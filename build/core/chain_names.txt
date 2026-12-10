@@ -84,3 +84,8 @@ applySt
 gainXp
 ultFire
 tSpec
+showShop
+showRest
+showCodex
+startAct2
+startAct3

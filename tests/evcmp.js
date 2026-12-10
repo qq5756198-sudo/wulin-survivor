@@ -1,4 +1,4 @@
-// 奇遇、升级三选一、对话、开局：固定随机数打开画面，记下画面 HTML 和 run，给整理这几个函数时对比用
+// 奇遇、升级三选一、对话、开局、商店、休息、图鉴：固定随机数打开画面，记下画面 HTML 和 run，给整理这几个函数时对比用
 // 用法：node evcmp.js 游戏.html 输出.json
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{const br=await chromium.launch();const out=[];const errs=[];
@@ -18,6 +18,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
      __seed(300+c);startBattle('battle');for(let i=0;i<10;i++)updateBattle(1/60);
      __seed(400+c);let er='';try{openLevelUp();}catch(e){er=e.message;}res.push('lv '+c+' '+er+' '+state+' '+clean(UI.innerHTML).slice(0,4000)+' '+RJ());clearUI();
      __seed(500+c);try{const lc=levelChoices();res.push('lc '+c+' '+JSON.stringify(lc));}catch(e){res.push('lc ERR '+e.message);}
+     for(const [nm,f] of [['shop',showShop],['rest',showRest],['codex',showCodex]]){state='map';run.crystals=100+c*40;__seed(700+c);let er='';try{f();}catch(e){er=e.message;}res.push(nm+' '+c+' '+er+' '+state+' '+(typeof MUZ!=='undefined'?MUZ.scr:'NA')+' '+clean(UI.innerHTML).slice(0,5000)+' '+RJ());clearUI();}
      battle=null;__seed(600+c);er='';try{dialog([{who:'历飞雨',t:'测试一句'},{who:'禾二丫',t:'第二句'}],()=>{});}catch(e){er=e.message;}res.push('dlg '+c+' '+er+' '+clean(UI.innerHTML).slice(0,3000));clearUI();
    }
    return res;});

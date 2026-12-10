@@ -3,7 +3,7 @@
 
 function routeK(){if(!run)return 0;if(run.route==null)run.route=(run.line&&run.line[1])||0;return run.route;}
 // 旧存档进第三幕时也跟着第一幕的路线走
-{const _s3=startAct3;startAct3=function(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return _s3.apply(this,arguments);};}
+
 
 // ---------- 信物：每条路线一串，逐幕升级（不进随机池） ----------
 Object.assign(RELICS,{

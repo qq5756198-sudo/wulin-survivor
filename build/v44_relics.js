@@ -46,7 +46,8 @@ function cqPick(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if(!po
   bindCards(el,i=>{gainRelic(pool[i]);computeStats();run.hp=S.maxHp;clearUI();after();});}
 
 // 每进入新的一幕：前世记忆再 +1；轮回印重置
-for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return f.apply(this,arguments);};}
+
+
 
 // ---------- 数值 ----------
 

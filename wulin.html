@@ -786,7 +786,7 @@ function resultPanelBase(title,msg){
   const b=el.querySelector('#ok');b.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>b.focus(),30);
 }
 const ERYA=['飞雨！晶石带够了没？不够可以记账……利息嘛，好商量。','这些都是禾星老祖宗传下来的方子，假一赔十！','你最近打架的样子，跟换了个人似的。','护航舰队那帮四阶的，从来不在我们这买东西。哼，我还不卖呢！','岩甲族的小家伙说你是他偶像，你什么时候收的粉丝？'];
-function showShop(){
+function showShopBase(){
   const disc=(run.flags.fan?.8:1)*(R('suanpan')?.9:1)*(run.flags.he19?.85:1);
   const unlearned=SKILL_POOL.filter(k=>!run.skills[k]);
   const items=[
@@ -812,7 +812,7 @@ function showShop(){
   }
   render();
 }
-function showRest(){
+function showRestBase(){
   const ups=Object.keys(run.skills).filter(k=>run.skills[k]<SK[k].max);
   const opts=[{ic:'息',n:'调息',d:`回复 35% 生命（现在 ${Math.ceil(run.hp)} / ${S.maxHp}）`,a:()=>{healPct(.35);return '你盘膝而坐，气走周天。伤好了大半。';}}];
   opts.push({ic:'武',n:'演武',d:'对着星空练一夜拳：下一场战斗伤害 +25%，另得 20 晶石',a:()=>{run.drill=true;run.crystals+=20;return '你练到天亮，拳风把篝火都压低了。下一场，手会更重。';}});
@@ -3031,10 +3031,7 @@ if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩�
 const HE_RELIC={dagou:'这根破棍子你当宝贝？……行吧，看着是挺顺手。',yuxiao:'你还会吹箫？吹一个听听。……算了，别吹了。',hulu:'酒葫芦里的酒，记得分我一口。',yitian:'这把剑看着比我们整艘船都值钱。卖不卖？',tulong:'屠龙刀？这名字一听就不好卖。',
   ruanwei:'这件刺猬似的衣服，你穿着不扎吗？',xuantie:'这么重的剑你也背得动？你到底是不是搬货的？',heimu:'黑木令？我总觉得拿着它的人，以前都不是好人。',xingtu:'星图残片！……上面那颗星，好像是地球？',suanpan:'你拿我们禾星的算盘干什么？你会打吗？',chonghou:'虫后的晶核，你就这么揣兜里？',yanjiaxin:'岩甲族把护心石都送你了？他们可从来不送人东西。',tongxing:'四阶舰队的通行证，你从哪儿弄来的？'};
 const HE_HI=['你这次来得好快，好像早知道我在这儿。','又见面了。……我怎么觉得，我们见过很多次了？','今天的货都是好货，你随便挑。','扳手还是不卖？行，我就问问。'];
-{const _sh=showShop;showShop=function(){const r=_sh.apply(this,arguments);try{
-  const ks=run.relics.filter(k=>HE_RELIC[k]);const t=ks.length&&Math.random()<.7?HE_RELIC[pick(ks)]:pick(HE_HI);
-  const p=document.querySelector('#ui .panel');if(p&&!p.querySelector('.hesay')){const d=document.createElement('p');d.className='hesay';d.style.cssText='font-size:24px;color:#ffe08a;margin:0 0 10px';d.textContent='禾二丫：'+t;const h=p.querySelector('h2');h?h.after(d):p.prepend(d);}
-}catch(e){wlErr(e,8)}return r;};}
+
 
 // ================= v19b：货舱（局间落脚处）、第一幕低谷、回忆碎片与生平 =================
 const CAMP={
@@ -3096,11 +3093,6 @@ const LOW_OUT=[
   {who:'历飞雨',t:'晶石是谁塞的，我记着。我的人，轮不到别人栽赃。'},
   {who:'禾二丫',t:'从今天起，商队的东西，你一律八五折！……这次是真的，不是听错。'}];
 
-
-{const _sh2=showShop;showShop=function(){if(false&&run.caravanLock>0){state='event';
-  const el=setUI(`<div class="panel" style="max-width:640px"><h2>禾星商队 · 被扣</h2><p style="font-size:24px">商船停在护航舰队的泊位上，舱门贴着封条。禾二丫隔着舷窗冲你挥手。</p><p style="font-size:24px">再赢 ${run.caravanLock} 场擂台，才能把商队赎回来。</p><div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
-  const ok=el.querySelector('#ok');ok.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>ok.focus(),30);return;}
-  return _sh2.apply(this,arguments);};}
 
 // ---- 回忆碎片与历飞雨生平 ----
 const MEMS=[
@@ -3364,8 +3356,8 @@ const SCROLLS=[
   {id:'xixing',ic:'吸',n:'吸星残卷',d:'开局 吸星大法 2 重；生命上限 -20',a:()=>{run.maxHpBase-=20;},need:['lhc'],hint:'想起令狐冲'},
   {id:'jiuyin',ic:'阴',n:'九阴残卷',d:'开局 九阴白骨爪 2 重；每场战斗开始失去 5% 生命',a:()=>{run.flags.jyScroll=1;},wins:1,hint:'通关一次'},
 ];
-function scrollOpen(s){if(!s.need&&!s.wins)return true;let m={};try{m=metaGet()||{};}catch(e){wlErr(e,9)}const mem=m.mem||[];
-  if(s.need&&s.need.some(x=>mem.includes(x)))return true;let w=0;try{w=cicGet().wins||0;}catch(e){wlErr(e,10)}return s.wins&&w>=s.wins;}
+function scrollOpen(s){if(!s.need&&!s.wins)return true;let m={};try{m=metaGet()||{};}catch(e){wlErr(e,8)}const mem=m.mem||[];
+  if(s.need&&s.need.some(x=>mem.includes(x)))return true;let w=0;try{w=cicGet().wins||0;}catch(e){wlErr(e,9)}return s.wins&&w>=s.wins;}
 function showScroll(next){state='story';const open=SCROLLS.filter(scrollOpen),locked=SCROLLS.filter(s=>!scrollOpen(s));
   const el=setUI(`<div class="panel book scrollp"><div class="sub" style="letter-spacing:.3em">前 世 残 卷</div><h2>带哪一卷上路</h2><p>冰洞里醒来时，你脑子里还剩几卷残缺的武功。挑一卷，先练熟它。</p>
     <div class="cards">${open.map((s,i)=>cardHtml({i,rar:s.id==='none'?1:3,seal:sealHtml(s.ic,'gold'),name:s.n,desc:s.d})).join('')}</div>
@@ -3519,7 +3511,7 @@ function polishUI(el){if(!el)return;
   fitPanel(el);}
 function fitPanelBase(el){const p=el&&el.querySelector('.panel');if(!p)return;p.style.zoom='';p.style.maxHeight='none';p.style.overflow='visible';requestAnimationFrame(()=>{const h=Math.max(p.offsetHeight,p.scrollHeight),w=p.offsetWidth,k=Math.min(1,(innerHeight*.96)/h,(innerWidth*.98)/w);if(k<1)p.style.zoom=k.toFixed(3);});}
 
-addEventListener('resize',()=>{try{fitPanel(UI.firstElementChild);}catch(e){wlErr(e,11)}});
+addEventListener('resize',()=>{try{fitPanel(UI.firstElementChild);}catch(e){wlErr(e,10)}});
 
 // ---- 选卡反馈：选中的放大闪光，其余下沉淡出，0.28 秒后生效 ----
 
@@ -3996,11 +3988,11 @@ function boss2WinBase(){const b=battle;state='story';b.paused=true;run.floorsDon
 
 
 // ---------- 进入第二幕 / 春秋蝉回到第二幕开头 ----------
-function startAct2(){if(!run)return;
+function startAct2Base(){if(!run)return;
   run.act=2;run.base=15;NF=10;run.pos=null;run.map=genMap();run.scenes=run.scenes.slice(0,15).concat([15,...shuffle([16,17,18,19,20,21,22,23]),24]);
   run.score2=0;run.rank2=0;run.evs=run.evs||[];run.metaGot=null;run.caravanLock=0;computeStats();run.hp=S.maxHp;battle=null;
   saveAct2();state='story';clearUI();dialog(ACT2_PRO,()=>{state='map';showMap();});}
-function saveAct2(){try{localStorage.setItem('wlxcz_act2',JSON.stringify(run));}catch(e){wlErr(e,12)}}
+function saveAct2(){try{localStorage.setItem('wlxcz_act2',JSON.stringify(run));}catch(e){wlErr(e,11)}}
 function loadAct2(){try{const s=localStorage.getItem('wlxcz_act2');return s?JSON.parse(s):null;}catch(e){return null;}}
 function resumeAct2(){const r=loadAct2();if(!r)return startRun();run=r;NF=10;battle=null;computeStats();run.hp=S.maxHp;run.start=Date.now();run.metaGot=null;
   clearUI();state='story';dialog(ACT2_RE,()=>{state='map';showMap();});}
@@ -4047,7 +4039,7 @@ ROT.querySelector('#rotok').addEventListener('click',()=>{TOUCH.rotOk=true;docum
 {const R=52,DEAD=8,z=TC.querySelector('#tcz'),st=TC.querySelector('#tcs'),kn=st.firstElementChild;let id=null,ox=0,oy=0;
   const place=()=>{st.style.left=ox+'px';st.style.top=oy+'px';};
   const reset=()=>{id=null;TOUCH.on=false;TOUCH.mx=TOUCH.my=0;st.classList.remove('act');kn.style.transform='';};
-  z.addEventListener('pointerdown',e=>{if(id!==null)return;e.preventDefault();audioInit();id=e.pointerId;try{z.setPointerCapture(id);}catch(_){wlErr(_,13)}
+  z.addEventListener('pointerdown',e=>{if(id!==null)return;e.preventDefault();audioInit();id=e.pointerId;try{z.setPointerCapture(id);}catch(_){wlErr(_,12)}
     const rc=st.getBoundingClientRect();ox=rc.left+rc.width/2;oy=rc.top+rc.height/2;st.classList.add('act');kn.style.transform='';move(e);});
   // 固定摇杆：底座不动，方向 = 手指相对底座中心
   function move(e){let dx=e.clientX-ox,dy=e.clientY-oy;const l=Math.hypot(dx,dy);
@@ -4057,7 +4049,7 @@ ROT.querySelector('#rotok').addEventListener('click',()=>{TOUCH.rotOk=true;docum
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])z.addEventListener(ev,e=>{if(e.pointerId===id)reset();});
   TOUCH.reset=reset;}
 function holdBtn(el,code){let t0=0,tm=0;const up=()=>{el.classList.remove('dn');clearTimeout(tm);tm=setTimeout(()=>{keys[code]=false;},Math.max(0,70-(performance.now()-t0)));};
-  el.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();clearTimeout(tm);t0=performance.now();keys[code]=true;el.classList.add('dn');try{el.setPointerCapture(e.pointerId);}catch(_){wlErr(_,14)}});
+  el.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();clearTimeout(tm);t0=performance.now();keys[code]=true;el.classList.add('dn');try{el.setPointerCapture(e.pointerId);}catch(_){wlErr(_,13)}});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(ev,up);
   el.addEventListener('contextmenu',e=>e.preventDefault());}
 holdBtn(TC.querySelector('#tcd'),'Space');holdBtn(TC.querySelector('#tcu'),'KeyE');
@@ -4079,7 +4071,7 @@ requestAnimationFrame(tcTick);
 
 // ---------- 标题：触屏说明 + 全屏 ----------
 function goFull(){const d=document.documentElement;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});
-  if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(_){wlErr(_,15)}}).catch(()=>{});}catch(_){wlErr(_,16)}}
+  if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(_){wlErr(_,14)}}).catch(()=>{});}catch(_){wlErr(_,15)}}
 
 
 // ---------- 小屏排版：面板不再缩到看不清，改成可以上下滑 ----------
@@ -4111,7 +4103,7 @@ function ssRaise(e,t){if(t.dead&&e.ssRaise&&ssCount()<10&&!t.puppet&&!t.big&&Mat
 
 // ---- 偷天换日：不再变身。点一下，已学的全部武功暴涨 8 秒 ----
 const ULT_CD=60,ULT_DUR=8;function ultDur(){return ULT_DUR+(run&&run.relics&&run.relics.includes('r_lvzhu')?3:0);}
-function ultNeed0(){let lv=0;try{lv=(metaGet().lv||{}).ult||0;}catch(_){wlErr(_,17)}return Math.round(100*(1-.15*lv));}
+function ultNeed0(){let lv=0;try{lv=(metaGet().lv||{}).ult||0;}catch(_){wlErr(_,16)}return Math.round(100*(1-.15*lv));}
 function ultK(){const b=battle;if(!b)return 0;return Math.min(1,(b.ult||0)/(run.ultNeed||100),(run.ultClock||0)/ULT_CD);}
 function ultReady(){const b=battle;return !!b&&!b.surge&&ultK()>=1;}
 function ultLabel(){const b=battle,need=run.ultNeed||100;
@@ -4135,10 +4127,10 @@ function updSurge(dt){const b=battle;if(!b||!b.surge)return;b.surge.t+=dt;
 
 
 // ================= v29：设置（画质 / 帧数 / 音量）、本局战报 =================
-const SET=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('wlxcz_set')||'{}');}catch(_){wlErr(_,18)}
+const SET=(()=>{let s={};try{s=JSON.parse(localStorage.getItem('wlxcz_set')||'{}');}catch(_){wlErr(_,17)}
   if(!s.q)s.q=(TOUCH&&TOUCH.dev)?'mid':'high';if(s.fps==null)s.fps=false;if(s.vol==null)s.vol=.8;if(s.mus==null)s.mus=.5;return s;})();
 var QUAL=SET.q;
-function setSave(){try{localStorage.setItem('wlxcz_set',JSON.stringify(SET));}catch(_){wlErr(_,19)}const ch=QUAL!==SET.q;QUAL=SET.q;if(ch){resize();mobPX();qualDPR();}}
+function setSave(){try{localStorage.setItem('wlxcz_set',JSON.stringify(SET));}catch(_){wlErr(_,18)}const ch=QUAL!==SET.q;QUAL=SET.q;if(ch){resize();mobPX();qualDPR();}}
 function qualDPR(){if(QUAL==='low'&&DPR>1){DPR=1;cv.width=Math.round(W);cv.height=Math.round(H);vignette=null;}}
 addEventListener('resize',()=>qualDPR());setTimeout(qualDPR,0);
 const QK={high:1,mid:.6,low:.32},QCAP={high:700,mid:420,low:220},ECAP={high:420,mid:260,low:170};
@@ -4349,7 +4341,7 @@ function fuseCard(o,i){if(o.t==='fuse'){const f=FUSE[o.k];return cardHtml({i,rar
   return cardHtml({i,rar:3,seal:sealHtml('双','gold'),name:`双修 · ${SK[o.a].n} + ${SK[o.b].n}`,tag:'双修 · 两门都已大成',desc:'两门武功伤害 +20%，出招快 20%'});}
 function fuseGainBase(o){if(o.t==='fuse'){run.skills[o.k]=5;stampFx('合璧');const f=FUSE[o.k];note(`合璧 · ${f.n}：${f.d}`,f.col);
     dm([`合璧了！${f.n}！`,'【五阶】两门功夫……融成一门了？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
-    try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[o.k]=1;metaSet(m);}catch(_){wlErr(_,20)}}
+    try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[o.k]=1;metaSet(m);}catch(_){wlErr(_,19)}}
   else{(run.dual||(run.dual=[])).push(o.k);note(`双修：${SK[o.a].n} + ${SK[o.b].n}，伤害 +20%，出招快 20%`,'#ffd23c');}}
 function dualOf(id){return (run.dual||[]).some(k=>k.split('+').includes(id));}
 
@@ -4410,7 +4402,7 @@ function rvFinal(after){const v=run.rv,c=RIVALS[v.id];run.rvPending=0;
    <div class="cards">${cardHtml({i:0,rar:4,seal:sealHtml('收','gold'),name:'收他当帮手',tag:'以后每场战斗他替你打',desc:`${c.n}从此跟着你：每场战斗都会出现在你身边，自动攻击敌人。`})}
    ${cardHtml({i:1,rar:3,seal:sealHtml('辱','jade'),name:'当众羞辱',tag:'换一笔大奖励',desc:'让他当着全场说一遍“地球是三阶里最强的”。得 150 晶石、一件随机遗物和一大波弹幕。'})}</div></div>`,'dim');
   bindCards(el,i=>{clearUI();if(i===0){v.ally=true;setTimeout(()=>council(c.n,'……行。跟着你，至少不会无聊。'),300);note(`${c.n}成了你的帮手`,'#7fe8c4');}
-    else{run.crystals+=150;if(run.q)run.q.shame=1;try{const pool=Object.keys(RELICS).filter(r=>!run.relics.includes(r));if(pool.length)gainRelic(pick(pool));}catch(_){wlErr(_,21)}
+    else{run.crystals+=150;if(run.q)run.q.shame=1;try{const pool=Object.keys(RELICS).filter(r=>!run.relics.includes(r));if(pool.length)gainRelic(pick(pool));}catch(_){wlErr(_,20)}
       setTimeout(()=>council(c.n,'……地球……是三阶里……最强的。'),300);}
     after();});}
 
@@ -4429,8 +4421,8 @@ function rvAllyDraw(){const b=battle,v=run&&run.rv;if(!b||!b.ally||!v||!v.ally)r
 // 精英战里宿敌被打倒不触发精英胜利；普通战照常
 
 // ================= v31：江湖名册（任务解锁 + 图鉴） =================
-function cdx(){let c={};try{c=JSON.parse(localStorage.getItem('wlxcz_codex')||'{}');}catch(_){wlErr(_,22)}c.q=c.q||{};c.st=c.st||{};c.seen=c.seen||{};for(const k of ['sk','relic','mon','ev','champ'])c.seen[k]=c.seen[k]||{};return c;}
-let CDX=cdx();function cdxSave(){try{localStorage.setItem('wlxcz_codex',JSON.stringify(CDX));}catch(_){wlErr(_,23)}}
+function cdx(){let c={};try{c=JSON.parse(localStorage.getItem('wlxcz_codex')||'{}');}catch(_){wlErr(_,21)}c.q=c.q||{};c.st=c.st||{};c.seen=c.seen||{};for(const k of ['sk','relic','mon','ev','champ'])c.seen[k]=c.seen[k]||{};return c;}
+let CDX=cdx();function cdxSave(){try{localStorage.setItem('wlxcz_codex',JSON.stringify(CDX));}catch(_){wlErr(_,22)}}
 function qd(){return run&&(run.q||(run.q={}));}
 function qInc(k,n,life){const q=qd();if(q)q[k]=(q[k]||0)+(n||1);if(life){CDX.st[k]=(CDX.st[k]||0)+(n||1);}}
 function lifeInc(k,n){CDX.st[k]=(CDX.st[k]||0)+(n||1);}
@@ -4467,7 +4459,7 @@ function relicUnlockedBase(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 
 
 
-{const f=showShop;showShop=function(){run._shopC=run.crystals;return f.apply(this,arguments);};}
+
 
 
 
@@ -4530,13 +4522,13 @@ const QUESTS=[
  ['die5','屡败屡战','累计倒下 5 次',()=>(CDX.st.deaths||0)>=5,{rep:30}],
  ['all','江湖传说','完成 40 个江湖名册任务',()=>Object.keys(CDX.q).length>=40,{rep:300}]];
 for(const q of QUESTS)if(q[4].relic)RELIC_LOCK[q[4].relic]=q[0];
-function qCheck(){if(!run)return;let any=false;for(const q of QUESTS){if(CDX.q[q[0]])continue;let ok=false;try{ok=q[3]();}catch(_){wlErr(_,24)}
+function qCheck(){if(!run)return;let any=false;for(const q of QUESTS){if(CDX.q[q[0]])continue;let ok=false;try{ok=q[3]();}catch(_){wlErr(_,23)}
   if(ok){CDX.q[q[0]]=1;any=true;const rw=q[4];let t='';if(rw.rep){const m=metaGet();m.rep+=rw.rep;metaSet(m);t=`武林声望 +${rw.rep}`;}if(rw.relic)t=`新遗物「${RELICS[rw.relic].n}」加入掉落池`;
     const s=`江湖名册 · ${q[1]}：${t}`;if(state==='battle'&&battle&&!battle.paused)note(s,'#ffd23c');else toast(s);}}
   if(any)cdxSave();}
 // ---- 名册界面 ----
 let CDX_TAB='q';
-function showCodex(){seenSync();const tabs=[['q','任务'],['sk','武功'],['relic','遗物'],['mon','外星人'],['ev','奇遇']];
+function showCodexBase(){seenSync();const tabs=[['q','任务'],['sk','武功'],['relic','遗物'],['mon','外星人'],['ev','奇遇']];
   const done=Object.keys(CDX.q).length;let body='';
   if(CDX_TAB==='q')body=`<div class="cdxq">${QUESTS.map(q=>{const ok=CDX.q[q[0]],rw=q[4];return `<div class="cq ${ok?'ok':''}"><b>${ok?'✓':'○'} ${esc(q[1])}</b><span>${esc(q[2])}</span><em>${rw.relic?'解锁遗物 · '+esc(RELICS[rw.relic].n):'声望 +'+rw.rep}</em></div>`;}).join('')}</div>`;
   else if(CDX_TAB==='sk')body=`<div class="cdxg">${Object.keys(SK).map(k=>{const s=SK[k],ok=CDX.seen.sk[k]||k==='wrench';return `<div class="cg ${ok?'':'lock'}"><span class="cgi">${ok?s.ic:'？'}</span><b>${ok?esc(s.n):'？？？'}</b><small>${ok?esc(s.from||''):(s.fuse?'合璧绝学':'未遇见')}</small></div>`;}).join('')}</div>`;
@@ -4557,15 +4549,15 @@ let SFXG=null,MUSG=null,NOISE=null;
 function audioBus(){if(!AC)return false;if(!SFXG){const C=AC.createDynamicsCompressor();C.threshold.value=-14;C.ratio.value=6;C.connect(AC.destination);SFXG=AC.createGain();SFXG.connect(C);MUSG=AC.createGain();MUSG.gain.value=0;MUSG.connect(C);
   const n=AC.sampleRate,buf=AC.createBuffer(1,n,n),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NOISE=buf;musicVol();}return true;}
 function musicVol(){if(!SFXG)return;SFXG.gain.value=muted?0:SET.vol;}
-addEventListener('pointerdown',()=>{try{audioInit();if(AC&&AC.state==='suspended')AC.resume();audioBus();}catch(_){wlErr(_,25)}},true);
-addEventListener('keydown',()=>{try{audioInit();if(AC&&AC.state==='suspended')AC.resume();audioBus();musicVol();}catch(_){wlErr(_,26)}},true);
+addEventListener('pointerdown',()=>{try{audioInit();if(AC&&AC.state==='suspended')AC.resume();audioBus();}catch(_){wlErr(_,24)}},true);
+addEventListener('keydown',()=>{try{audioInit();if(AC&&AC.state==='suspended')AC.resume();audioBus();musicVol();}catch(_){wlErr(_,25)}},true);
 // 合成小工具：t 为 AudioContext 时间
 function osc(type,f1,f2,t,dur,vol,dest,att){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f1,t);if(f2!==f1)o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+(att||.005));g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);return o;}
 function nz(t,dur,vol,ftype,f1,f2,dest,q){const s=AC.createBufferSource();s.buffer=NOISE;const fl=AC.createBiquadFilter();fl.type=ftype;fl.frequency.setValueAtTime(f1,t);if(f2&&f2!==f1)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||1;
   const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur+.05);}
 // 原有的合成音也走音效音量
-tone=function(f1,f2,dur,vol,type){if(!AC||muted||!audioBus())return;try{osc(type||'sine',f1,f2,AC.currentTime,dur,vol,SFXG);}catch(e){wlErr(e,27)}};
+tone=function(f1,f2,dur,vol,type){if(!AC||muted||!audioBus())return;try{osc(type||'sine',f1,f2,AC.currentTime,dur,vol,SFXG);}catch(e){wlErr(e,26)}};
 // ---- 每门武功的出招声 ----
 const SKS={
  wrench:t=>{osc('square',900,700,t,.07,.03,SFXG);osc('square',450,380,t+.02,.08,.02,SFXG);},
@@ -4638,7 +4630,7 @@ function mzTickBase(){if(!AC||!audioBus())return;const want=muted||SET.mus<=0?nu
         if(MZ.cur==='surge'||MZ.cur==='boss')pluck(mtof(mzNote(deg,2)),t+sd,sd*2,.025);}}
     MZ.step++;MZ.next+=sd;}}
 let _lr=1;function mzRandLead(p){_lr=(_lr*48271)%2147483647;return (_lr/2147483647)<p;}
-setInterval(()=>{try{mzTick();}catch(_){wlErr(_,28)}},60);
+setInterval(()=>{try{mzTick();}catch(_){wlErr(_,27)}},60);
 // 静音键 M 同时管音乐
 addEventListener('keydown',e=>{if(e.code==='KeyM')setTimeout(musicVol,0);});
 
@@ -5206,7 +5198,7 @@ function tBreak(e,k,line){const b=battle;if(!e.tBroke||e.tBroke[k])return;e.tBro
   const cr=Math.round(30+DF(b.floor)*5);b.crystals+=cr;b.ult=(b.ult||0)+(run.ultNeed||100)*.2;run.ultClock=(run.ultClock||0)+ULT_CD*.2;
   stampFx('破 · '+TAL[k].n);shake(16);sfx('boom');puff(e.x,e.y,40,'#ffffff',320,4,.6);
   note(`破了 ${TAL[k].n}！+${cr} 晶石，偷天换日充能 +20%`,'#ffe08a');if(line)setTimeout(()=>{if(battle===b)council(e.title||e.name||'强敌',line);},500);
-  dm(['【全场】破了！！','【赌坊】三阶又破一个天赋','【五阶】这不可能','【禾星】大哥威武！','【光翼】把录像给我'],4);try{lifeInc('tbreak');}catch(_){wlErr(_,29)}}
+  dm(['【全场】破了！！','【赌坊】三阶又破一个天赋','【五阶】这不可能','【禾星】大哥威武！','【光翼】把录像给我'],4);try{lifeInc('tbreak');}catch(_){wlErr(_,28)}}
 function tMini(e,type,sk,hpK,sc,props){const b=battle,m=spawnEnemy(type,e.x,e.y);m.sk=sk;m.tr=null;m.armor=null;m.hp=m.maxHp=Math.max(10,Math.round(e.maxHp*hpK));m.sc=sc;m.spd=0;m.xp=3;m.born=b.time;m.tOwn=e;Object.assign(m,props||{});return m;}
 function tAoE(x,y,R,d,col,big){const b=battle;let n=0;for(const o of b.enemies)if(!o.dead&&!(o.charmT>0)&&Math.hypot(o.x-x,(o.y-y)/.8)<R){CUR_SK='talent';try{rawDmg(o,d*(o.big?1.2:1),col);}finally{CUR_SK=null;}n++;}
   b.flashes.push({x,y,r:R,col,life:.22,max:.22});puff(x,y,big?30:14,col,R*.9,3,.4);return n;}
@@ -5391,7 +5383,7 @@ function tStealPick(after){const q=run.tStealQ.shift();const ids=q.ids.filter(k=
     <p class="sub">偷来的天赋放进「天赋囊」，整局都在。同时只能装一个：按 ${TOUCH.dev?'「夺」':'Q'} 使用。持续型按一次开到本场结束；一次性的要打怪攒「夺天值」。</p>
     <div class="cards">${ids.map((k,i)=>{const T=TAL[k];return cardHtml({i,rar:{C:1,B:2,A:3,S:4}[T.t]||3,seal:tSeal(k,true),name:T.n,tag:`${T.t} 档 · ${T.k==='p'?'持续型':'一次性 · 攒 '+TNEED[T.t]+' 斩杀'}`,desc:T.pd});}).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost" data-i="${ids.length}">不偷，放弃</button></div></div>`,'dim');
-  bindCards(el,i=>{const k=ids[i];if(k){run.tbag.push(k);if(!run.teq)run.teq=k;run.tch=Math.max(run.tch||0,TNEED[TAL[k].t]);note(`偷到天赋：${TAL[k].n}${run.teq===k?'（已装备）':'，在地图上的「天赋囊」里换装'}`,TCOL[TAL[k].t][0]);try{lifeInc('tsteal');}catch(_){wlErr(_,30)}}clearUI();after();});}
+  bindCards(el,i=>{const k=ids[i];if(k){run.tbag.push(k);if(!run.teq)run.teq=k;run.tch=Math.max(run.tch||0,TNEED[TAL[k].t]);note(`偷到天赋：${TAL[k].n}${run.teq===k?'（已装备）':'，在地图上的「天赋囊」里换装'}`,TCOL[TAL[k].t][0]);try{lifeInc('tsteal');}catch(_){wlErr(_,29)}}clearUI();after();});}
 
 function tBagHtml(canEq){const bag=run.tbag||[];if(!bag.length)return `<div class="sec">天 赋 囊<em>空</em></div><p class="sub" style="font-size:20px">打败精英、宿敌或首领后，可以从它身上偷一个天赋（宿敌偷不了）。</p>`;
   return `<div class="sec">天 赋 囊<em>${bag.length} 个 · 同时只装一个${canEq?'':' · 战斗中不能换'}</em></div><div class="tbag">${bag.map(k=>{const T=TAL[k],on=run.teq===k;
@@ -5422,7 +5414,7 @@ function tOnHurt(lost){const b=battle,p=player;if(!b.tOn)return;const q=run.teq;
   if(q==='b11'&&!b.b11u&&run.hp<S.maxHp*.5){b.b11u=1;healAmt(S.maxHp*.2);note('急救针剂！','#5ad070');}
   if(q==='hui'&&!b.huiu&&run.hp<S.maxHp*.3){b.huiu=1;healAmt(S.maxHp*.25);note('回光！','#4aa0ff');}
   if(q==='a7'){b.a7n=(b.a7n||0)+1;if(b.a7n>=6){b.a7n=0;tAoE(p.x,p.y,220,tPD()*1.2,'#4aa0ff');}}
-  if(q==='a10')for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<160){try{poison(o,(4+DF(b.floor))*S.dmg,3);}catch(_){wlErr(_,31)}}
+  if(q==='a10')for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<160){try{poison(o,(4+DF(b.floor))*S.dmg,3);}catch(_){wlErr(_,30)}}
   if(q==='b19')tAoE(p.x,p.y,140,tPD()*.8,'#5ad070');}
 function tPlayerUpdBase(dt){const b=battle,p=player;if(!b.tOn)return;const q=run.teq;b.tpT=b.tpT||{};const T=(k,cd)=>{b.tpT[k]=(b.tpT[k]??0)-dt;if(b.tpT[k]<=0){b.tpT[k]=cd;return true;}return false;};
   if(q==='jin'&&T('jin',10)){b.pShield=Math.max(b.pShield||0,S.maxHp*.08);}
@@ -5445,7 +5437,7 @@ function tActiveBase(q){const b=battle,p=player,D=tPD(),c=TCOL[TAL[q].t][0];
   case 'dan':tAoE(p.x,p.y,300,D*2.2,c,true);break;
   case 'ying':{const t=bigs()[0]||near(1)[0];if(t){p.x=t.x-50;p.y=t.y+10;for(let i=0;i<3;i++)setTimeout(()=>{if(battle===b&&!t.dead)hit(t,1.6);},i*150);}break;}
   case 'lei':for(let i=0;i<6;i++)setTimeout(()=>{if(battle!==b)return;const c0=tCluster();tAoE(c0.x,c0.y,90,D*1.6,'#9fd8ff');},i*180);break;
-  case 'hao':near(6,420).filter(e=>!e.big).forEach(e=>{try{charm(e,8,1);}catch(_){wlErr(_,32)}});break;
+  case 'hao':near(6,420).filter(e=>!e.big).forEach(e=>{try{charm(e,8,1);}catch(_){wlErr(_,31)}});break;
   case 'b7':{const g=Math.atan2(p.vy||0,p.vx||(p.fx||1)),L=260;for(const e of b.enemies)if(!e.dead){const dx=e.x-p.x,dy=e.y-p.y,a=dx*Math.cos(g)+dy*Math.sin(g),pr=Math.abs(-dx*Math.sin(g)+dy*Math.cos(g));if(a>0&&a<L&&pr<70)hit(e,2);}p.x+=Math.cos(g)*L;p.y+=Math.sin(g)*L;p.inv=Math.max(p.inv,.4);break;}
   case 'b8':tAoE(p.x,p.y,320,D*1.8,c,true);break;
   case 'b9':near(6).forEach((e,i)=>setTimeout(()=>{if(battle===b&&!e.dead)tAoE(e.x,e.y,60,D*1.8,c);},i*90));break;
@@ -5466,7 +5458,7 @@ function tActiveBase(q){const b=battle,p=player,D=tPD(),c=TCOL[TAL[q].t][0];
   case 's9':b.pWar=b.time+8;b.shSpd=1;computeStats();setTimeout(()=>{if(battle===b){b.shSpd=0;computeStats();}},8000);break;
   case 's10':near(5,600).forEach((e,i)=>setTimeout(()=>{if(battle!==b||e.dead)return;p.x=e.x+30;p.y=e.y;p.inv=Math.max(p.inv,.3);hit(e,2.4);},i*160));break;
   case 's11':{let n=0;for(const bl of b.ebul){if(bl.life>0&&!bl.own){bl.life=0;n++;}}near(Math.min(20,4+Math.ceil(n/3))).forEach(e=>hit(e,1.6));note(`吞掉 ${n} 发弹幕`,c);break;}
-  case 's14':near(8,460).filter(e=>!e.big).forEach(e=>{try{charm(e,8,1.2);}catch(_){wlErr(_,33)}});break;}}
+  case 's14':near(8,460).filter(e=>!e.big).forEach(e=>{try{charm(e,8,1.2);}catch(_){wlErr(_,32)}});break;}}
 
 // ---------- 宿敌被打倒时记录本命，图鉴 ----------
 
@@ -5582,7 +5574,7 @@ TN.n14={en(e,X){if(tnT(e,'n14',10))for(let i=0;i<3;i++){const g=rand(0,6.28),r=r
 TN.n15={en(e,X){if(tnT(e,'n15',6)){const b=battle;for(let i=0;i<3;i++)setTimeout(()=>{if(battle!==b||e.dead)return;const g=Math.atan2(player.y-e.y,player.x-e.x);tnShot(e,g,430,X.D*.55,'#9fe0ff',{r:6});},i*130);}},
   pa(){for(const o of tnNear(6,420)){o.stunT=Math.max(o.stunT||0,o.big?.5:2);tnHit(o,.8,'#9fe0ff');puff(o.x,o.y,8,'#bff0ff',120,3,.4);}}};
 TN.n16={en(e){if(tnT(e,'n16',10))for(let i=0;i<6;i++){const m=spawnEnemy('swarm',e.x+rand(-70,70),e.y+rand(-50,50));if(m)m.born=battle.time;}},
-  pa(){for(const o of tnNear(10,420).filter(o=>!o.big).slice(0,4)){try{charm(o,6,1);}catch(_){wlErr(_,34)}}}};
+  pa(){for(const o of tnNear(10,420).filter(o=>!o.big).slice(0,4)){try{charm(o,6,1);}catch(_){wlErr(_,33)}}}};
 TN.n17={en(e,X){if(tnT(e,'n17',8))tZone({x:e.x,y:e.y,r:280,warn:1.2,col:'#5ad070',dmg:S.maxHp*.05,own:e,kind:'siphon'});},
   pa(){let n=0;for(const o of tnNear(8,360)){tnHit(o,1,'#5ad070');n++;}healAmt(S.maxHp*.012*n);}};
 TN.n18={en(e,X){if(tnT(e,'n18',7)){const g=Math.atan2(X.p.y-e.y,X.p.x-e.x);for(const o of [-.6,.6])tnShot(e,g+o,110,X.D*.8,'#5ad070',{home:1,life:6,r:10});}},
@@ -5649,7 +5641,7 @@ TN.n44={init(e){const g=rand(0,6.28);e.n44c=tMini(e,'shell','m_lava',.12,2.2,{x:
   en(e){if(e.n44c&&e.n44c.dead&&!e.tBroke.n44){e.n44c=null;tBreak(e,'n44','核心……碎了？');e.hp-=e.maxHp*.05;}}};
 TN.n45={en(e,X){const b=battle;if(!e.n45&&tQ(e,'n45',15)){const t=tCtl(3);if(t>0){b.pConf=b.time+t;e.n45={t,h:0};note('混乱力场！方向颠倒了','#b070ff');}}
     if(e.n45){const c=e.n45;c.t-=1/60;if(c.h>=Math.ceil(6*tMul(e,'n45'))){e.n45=null;b.pConf=0;tBreak(e,'n45','力场……反噬了？');tStun(e,3);}else if(c.t<=0){e.n45=null;e.tFail.n45=(e.tFail.n45||0)+1;}}},
-  pa(){for(const o of tnNear(16,420).filter(o=>!o.big).slice(0,8)){try{charm(o,6,1.2);}catch(_){wlErr(_,35)}}}};
+  pa(){for(const o of tnNear(16,420).filter(o=>!o.big).slice(0,8)){try{charm(o,6,1.2);}catch(_){wlErr(_,34)}}}};
 TN.n46={en(e){const b=battle;const s=Math.floor((1-e.hp/e.maxHp)/.2);if(s>(e.n46s||0)&&!e.tBroke.n46){e.n46s=s;const ms=[];for(let i=0;i<2;i++)ms.push(tMini(e,'spitter','m_slime',.04,1.4,{x:e.x+rand(-70,70),y:e.y+rand(-50,50),spd:60}));for(const m of ms){m.spd=70;m.shootT=rand(1,2);}e.n46b={t:b.time,ms};note('分裂增殖！10 秒内清掉小体','#b070ff');}
     if(e.n46b){if(e.n46b.ms.every(m=>m.dead)){e.n46b=null;e.n46ok=(e.n46ok||0)+1;if(e.n46ok>=Math.ceil(1.3*tMul(e,'n46'))){tBreak(e,'n46','……不分了？');e.hp-=e.maxHp*.06;}}else if(b.time-e.n46b.t>10){e.n46b=null;e.tFail.n46=(e.tFail.n46||0)+1;}}},
   pa(){battle.pBoom=battle.time+8;}};
@@ -5789,7 +5781,7 @@ const RC3=[];function rc3(nk,bk,flt){RC3.push([nk,bk,flt]);}
 function v3Recolor(){for(const [nk,bk,flt] of RC3)for(const suf of ['_run','_hit','_death','_atk']){const s=SPR[bk+suf];if(!s||SPR[nk+suf])continue;
     const fr=s.fr.map(c=>{const o=mk(c.width,c.height),g=o.getContext('2d');g.filter=flt;g.drawImage(c,0,0);return o;});
     SPR[nk+suf]={...s,fr,_w:null,_g:null};
-    if(suf==='_run'&&SPRITE_DATA[bk+suf]){try{const st=mk(s.fw*s.n,s.fh),g=st.getContext('2d');fr.forEach((c,i)=>g.drawImage(c,i*s.fw,0));SPRITE_DATA[nk+suf]={...SPRITE_DATA[bk+suf],src:st.toDataURL()};}catch(_){wlErr(_,36)}}}}
+    if(suf==='_run'&&SPRITE_DATA[bk+suf]){try{const st=mk(s.fw*s.n,s.fh),g=st.getContext('2d');fr.forEach((c,i)=>g.drawImage(c,i*s.fw,0));SPRITE_DATA[nk+suf]={...SPRITE_DATA[bk+suf],src:st.toDataURL()};}catch(_){wlErr(_,35)}}}}
 
 function rk3(k,base,flt,sh,col,fly){rc3(k,base,flt);regV(k,sh,col,fly);}
 
@@ -5990,14 +5982,14 @@ const ACT3_RE=[
   {sys:true,who:'系 统',t:'春秋蝉 · 回溯至第三幕开头。武功、遗物、天赋囊，全部保留。'},
   {who:'曜衡（主持）',t:'……三阶，地球。末席。'},
   {who:'历飞雨',t:'（又是这句。）曜衡，这次念慢一点。下回你念我名字的时候，要念得清清楚楚。'}];
-function startAct3(){if(!run)return;
+function startAct3Base(){if(!run)return;
   run.act=3;run.base=25;NF=10;run.pos=null;run.map=genMap();const s0=(run.scenes||[]).slice(0,25);while(s0.length<25)s0.push(s0.length);
   run.scenes=s0.concat([25,...shuffle([26,27,28,29,30,31,32,33]),34]);
   run.score2=0;run.rank2=0;run.evs=(run.evs||[]).concat(EV2.map(e=>e.id));run.metaGot=null;run.caravanLock=0;run.slap3=[];
   if(!run.line)run.line={};if(run.line[3]==null)run.line[3]=ri(0,2);run.bossPick=run.bossPick||{};run.bossPick[3]=LINES[3][run.line[3]].boss;
   run.rv3=rv3Plan();run.foldTorn=false;computeStats();run.hp=S.maxHp;battle=null;
   saveAct3();state='story';clearUI();v3Rank();dialog(ACT3_PRO,()=>{state='map';showMap();});}
-function saveAct3(){try{localStorage.setItem('wlxcz_act3',JSON.stringify(run));}catch(e){wlErr(e,37)}}
+function saveAct3(){try{localStorage.setItem('wlxcz_act3',JSON.stringify(run));}catch(e){wlErr(e,36)}}
 function loadAct3(){try{const s=localStorage.getItem('wlxcz_act3');return s?JSON.parse(s):null;}catch(e){return null;}}
 function resumeAct3(){const r=loadAct3();if(!r)return startRun();run=r;NF=10;battle=null;computeStats();run.hp=S.maxHp;run.start=Date.now();run.metaGot=null;
   clearUI();state='story';v3Rank();dialog(ACT3_RE,()=>{state='map';showMap();});}
@@ -6427,7 +6419,7 @@ const EV3=[
 function showEvent3(){const seen=run.evs||(run.evs=[]);const pool=EV3.filter(e=>!seen.includes(e.id));const ev=pick(pool);seen.push(ev.id);
   const ok=ev.pool.filter(o=>!o.need||o.need());const opts=shuffle(ok.slice()).slice(0,3);
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.3em">正 赛 奇 遇</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
-    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:2,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),ev.id);}catch(_){wlErr(_,38)}
+    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:2,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),ev.id);}catch(_){wlErr(_,37)}
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
 
 
@@ -6487,7 +6479,7 @@ function boss3WinBase(){const b=battle;state='story';if(b)b.paused=true;run.floo
 
 function routeK(){if(!run)return 0;if(run.route==null)run.route=(run.line&&run.line[1])||0;return run.route;}
 // 旧存档进第三幕时也跟着第一幕的路线走
-{const _s3=startAct3;startAct3=function(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return _s3.apply(this,arguments);};}
+
 
 // ---------- 信物：每条路线一串，逐幕升级（不进随机池） ----------
 Object.assign(RELICS,{
@@ -6554,7 +6546,7 @@ const QEV={
 const QFL={1:9,2:20,3:30};
 function showQEv(){const a=actN(),ev=QEV[a][routeK()];run.qev=run.qev||{};run.qev[a]=1;const opts=ev.pool.filter(o=>!o.need||o.need());
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.3em">${a===1?'奇 遇':a===2?'海 选 奇 遇':'正 赛 奇 遇'}</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
-    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),'q'+a);}catch(_){wlErr(_,39)}
+    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),'q'+a);}catch(_){wlErr(_,38)}
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
 
 
@@ -6697,7 +6689,7 @@ const CQ=['cq_tui','cq_ying','cq_ji','cq_ming','cq_lou','cq_ni','cq_zhi','cq_lie
 
 
 function cqJi(){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&run.skills[k]<SK[k].max);if(!ks.length)return;ks.sort((a,b)=>run.skills[a]-run.skills[b]);gainSkill(ks[0],true);
-  setTimeout(()=>{try{note(`前世记忆：${SK[ks[0]].n} +1 重`,'#ffd23c');}catch(_){wlErr(_,40)}},400);}
+  setTimeout(()=>{try{note(`前世记忆：${SK[ks[0]].n} +1 重`,'#ffd23c');}catch(_){wlErr(_,39)}},400);}
 
 // ---------- 开局：春秋蝉三选一 ----------
 function cqPickBase(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if(!pool.length)return after();
@@ -6707,7 +6699,8 @@ function cqPickBase(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if
   bindCards(el,i=>{gainRelic(pool[i]);computeStats();run.hp=S.maxHp;clearUI();after();});}
 
 // 每进入新的一幕：前世记忆再 +1；轮回印重置
-for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return f.apply(this,arguments);};}
+
+
 
 // ---------- 数值 ----------
 
@@ -6720,7 +6713,7 @@ for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='fun
 // 保命遗物触发时：清掉身边弹幕、震开敌人，画面明显
 function cqSaveFx(col){const b=battle,p=player;b.ebul=(b.ebul||[]).filter(q=>Math.hypot(q.x-p.x,q.y-p.y)>420);if(b.v55)b.v55=b.v55.filter(h=>h.k!=='met'&&h.k!=='mark'&&h.k!=='safe'&&h.k!=='cross');
   for(const o of b.enemies)if(!o.dead){const d=Math.hypot(o.x-p.x,o.y-p.y)||1;if(d<300&&!o.big){o.kbx=(o.kbx||0)+(o.x-p.x)/d*900/(o.mass||1);o.kby=(o.kby||0)+(o.y-p.y)/d*900/(o.mass||1);o.stunT=Math.max(o.stunT||0,1);}}
-  b.flashes.push({x:p.x,y:p.y,r:1200,col,life:.5,max:.5});b.parts.push({ring:true,x:p.x,y:p.y,r:10,R:300,life:.6,max:.6,col:'rgba(160,255,210,'});b.slowT=Math.max(b.slowT||0,.5);shake(12);try{vib([60,40,60]);}catch(_){wlErr(_,41)}}
+  b.flashes.push({x:p.x,y:p.y,r:1200,col,life:.5,max:.5});b.parts.push({ring:true,x:p.x,y:p.y,r:10,R:300,life:.6,max:.6,col:'rgba(160,255,210,'});b.slowT=Math.max(b.slowT||0,.5);shake(12);try{vib([60,40,60]);}catch(_){wlErr(_,40)}}
 // 致命伤：蝉蜕倒流 / 轮回印
 
 
@@ -6927,7 +6920,7 @@ function subUpd(dt){const b=battle;if(!b)return;for(const e of b.enemies){const 
 @keyframes cl7{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 .pg7{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px}.pg7 div{border:2px solid #4a4366;padding:8px 10px;font-size:24px;line-height:1.45;background:rgba(14,12,26,.7);color:#e8e0ff}
 .pg7 div.lock{color:#6a6488}.pg7 b{color:#ffd23c;margin-right:6px}.nm7{margin-top:12px;font-size:24px;color:#ffb070}`;document.head.appendChild(st);}
-function vib(p){try{if(navigator.vibrate&&TOUCH&&TOUCH.dev)navigator.vibrate(p);}catch(_){wlErr(_,42)}}
+function vib(p){try{if(navigator.vibrate&&TOUCH&&TOUCH.dev)navigator.vibrate(p);}catch(_){wlErr(_,41)}}
 
 // ---------- 3 前世残页 · 天魔录 ----------
 const PAGES=[
@@ -6980,13 +6973,7 @@ function pageDrop(why){const H=pgHave(),left=PAGES.map((_,i)=>i).filter(i=>!H[i]
 
 
 // 名册里加「天魔录」
-{const _sc=showCodex;showCodex=function(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';_sc.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
-  const bt=document.createElement('button');bt.className='btn ct'+(tm?'':' ghost');bt.textContent='天魔录';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='tm';showCodex();});
-  if(tm){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});const H=pgHave(),n=Object.keys(H).length,names=CDX.names||{};
-    const body=bar.nextElementSibling,div=document.createElement('div');
-    div.innerHTML=`<p class="sub">前世残页 ${n} / ${PAGES.length}。精英、宿敌、宝箱、奇遇里都可能找到，首领身上一定有。</p><div class="pg7">${PAGES.map((p,i)=>H[i]?`<div><b>${i+1}</b>${esc(p[0])}</div>`:`<div class="lock"><b>${i+1}</b>？ ${esc(p[1])}</div>`).join('')}</div>
-      <div class="nm7">江湖名号（${Object.keys(names).length}）：${Object.keys(names).map(esc).join('、')||'还没有。打完一局就会有。'}</div>`;
-    if(body)body.replaceWith(div);else bar.after(div);}}catch(err){console.error(err);}};}
+
 
 // ---------- 4 外星快讯 + 江湖名号 ----------
 function nameOf(){const R0=run.rep||{dmg:{}},f=run.pos?gF():run.floorsDone||0,top=Object.entries(R0.dmg).filter(([k])=>SK[k]).sort((a,b)=>b[1]-a[1])[0];
@@ -7022,10 +7009,10 @@ const XN=[
  ['x_max','把一门武功练到大成',()=>Object.keys(run.skills).some(k=>k!=='wrench'&&SK[k]&&run.skills[k]>=SK[k].max)]];
 function xnState(){const X=CDX.xn||(CDX.xn={on:[],done:{}});X.on=X.on.filter(id=>XN.some(x=>x[0]===id)&&!X.done[id]);
   const left=XN.filter(x=>!X.done[x[0]]&&!X.on.includes(x[0]));while(X.on.length<3&&left.length){const i=ri(0,left.length-1);X.on.push(left.splice(i,1)[0][0]);}return X;}
-function xnCheck(){if(!run)return;const X=xnState();let any=0;for(const id of X.on.slice()){const x=XN.find(q=>q[0]===id);let ok=false;try{ok=x[2]();}catch(_){wlErr(_,43)}
+function xnCheck(){if(!run)return;const X=xnState();let any=0;for(const id of X.on.slice()){const x=XN.find(q=>q[0]===id);let ok=false;try{ok=x[2]();}catch(_){wlErr(_,42)}
   if(ok){X.done[id]=1;any=1;const m=metaGet();m.rep+=30;metaSet(m);const s=`江湖悬念 · 「${x[1]}」达成！武林声望 +30`;if(state==='battle'&&battle&&!battle.paused)note(s,'#ffd23c');else toast(s);}}
   if(any){xnState();cdxSave();}}
-function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div class="xh">${head||'江 湖 悬 念'}</div>${X.on.map(id=>{const x=XN.find(q=>q[0]===id);let pr='';try{pr=x[3]&&run?x[3]():'';}catch(_){wlErr(_,44)}
+function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div class="xh">${head||'江 湖 悬 念'}</div>${X.on.map(id=>{const x=XN.find(q=>q[0]===id);let pr='';try{pr=x[3]&&run?x[3]():'';}catch(_){wlErr(_,43)}
   return `<div>◇ ${esc(x[1])}${pr?`<small>${esc(pr)}</small>`:''}</div>`;}).join('')}</div>`;}
 
 
@@ -7035,7 +7022,7 @@ function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div 
 const SEAT7={1:['……地球？','让那颗星的选手，上来。'],2:['……三阶，到正赛了？','三万年了。'],3:['……像。太像了。','把天骄战的位子，给他留着。']};
 function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(b.tz)b.tz=[];b.flashes.push({x:e.x,y:e.y,r:1400,col:'#ffffff',life:.5,max:.5});stampFx('胜');shake(26);vib([60,40,140]);sfx('boom');
   dm(['【全场】倒了！！！','【全场】首领倒了！！','【赌坊】全部赔光','【地球】赢了！！！','【全场】三阶！三阶！三阶！'],6);
-  setTimeout(()=>{if(battle===b)try{council('最高处的一道光幕',pick(SEAT7[run.act]||SEAT7[1]));}catch(_){wlErr(_,45)}},1500);}
+  setTimeout(()=>{if(battle===b)try{council('最高处的一道光幕',pick(SEAT7[run.act]||SEAT7[1]));}catch(_){wlErr(_,44)}},1500);}
 
 // ---------- 6 打击感分四档 ----------
 
@@ -7144,7 +7131,7 @@ const RV_ABX=['ring','orbs','spears','storm','bombs','triple','blink','charge'],
 const RVR=[];
 function rvRelicPick(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const L=run.rvLast||{},c=RIVALS[L.id]||{n:'宿敌',civ:''};
   let pool=shuffle(RVR.filter(r=>!R(r))).slice(0,R('rv_fenzang')?4:3);
-  if(pool.length<3){let more=[];try{more=(L.act===3&&typeof relic3Pick==='function')?relic3Pick(3):relicPick3();}catch(_){wlErr(_,46)}for(const r of more)if(pool.length<3&&!pool.includes(r))pool.push(r);}
+  if(pool.length<3){let more=[];try{more=(L.act===3&&typeof relic3Pick==='function')?relic3Pick(3):relicPick3();}catch(_){wlErr(_,45)}for(const r of more)if(pool.length<3&&!pool.includes(r))pool.push(r);}
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 战 利 品</div><h2>${esc(c.n)}留下的东西</h2>
     <p class="sub">${esc(c.civ)}的${esc(c.n)}走的时候，身上掉了几件东西。挑一件：</p>
     <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:(RVR.includes(r)?'宿敌遗物 · ':'遗物 · ')+(RELICS[r].lore||''),desc:RELICS[r].d})).join('')||'<p>什么也没剩下。</p>'}</div>
@@ -7184,7 +7171,7 @@ function v48Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
     if(big){b.rvLzT=7;b.flashes.push({x:big.x,y:big.y,r:160,col:'#80d0ff',life:.25,max:.25});puff(big.x,big.y-20,16,'#bfe8ff',260,3,.4);dmgEnemy(big,tPD()*2.2,0,0,0);}else b.rvLzT=1;}}
   if(R('rv_chaoge')){b.rvCgT=(b.rvCgT??6)-dt;if(b.rvCgT<=0){b.rvCgT=12;b.parts.push({ring:true,x:p.x,y:p.y,r:10,R:240,life:.5,max:.5,col:'rgba(64,224,208,'});
     for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-p.x,o.y-p.y)<240){const l=Math.hypot(o.x-p.x,o.y-p.y)||1;o.kbx=(o.kbx||0)+(o.x-p.x)/l*600/(o.mass||1);o.kby=(o.kby||0)+(o.y-p.y)/l*600/(o.mass||1);o.slowT=Math.max(o.slowT||0,2);}}}
-  if(p.dashT>0&&!b.rvDashing){b.rvDashing=1;if(R('rv_tieyu'))try{tnCone(240,.55,1.3,'#e0b060');}catch(_){wlErr(_,47)}}else if(p.dashT<=0)b.rvDashing=0;}
+  if(p.dashT>0&&!b.rvDashing){b.rvDashing=1;if(R('rv_tieyu'))try{tnCone(240,.55,1.3,'#e0b060');}catch(_){wlErr(_,46)}}else if(p.dashT<=0)b.rvDashing=0;}
 
 
 // ---------- 进场：要不要下战书；宿敌要来就先让他在看台上露个脸 ----------
@@ -7219,12 +7206,12 @@ function rvKneelBase(after){const a=run.act||1,v=rvActPlan(),id=v.who[a],c=RIVAL
    ${cardHtml({i:1,rar:3,seal:sealHtml('辱','jade'),name:'当众羞辱',tag:'换一笔大奖励',desc:'让他当着全场说一遍“地球是三阶里最强的”。得 150 晶石和一件随机遗物。'})}</div></div>`,'dim');
   bindCards(el,i=>{clearUI();const main=run.rv;
     if(i===0||both){main.ally=true;main.allyId=id;run.rvHist[a].fate='ally';}
-    if(i===1||both){run.crystals+=150;if(run.q)run.q.shame=1;try{gainRelic();}catch(_){wlErr(_,48)}if(i===1)run.rvHist[a].fate='shame';}
+    if(i===1||both){run.crystals+=150;if(run.q)run.q.shame=1;try{gainRelic();}catch(_){wlErr(_,47)}if(i===1)run.rvHist[a].fate='shame';}
     after();
-    setTimeout(()=>{try{council(c.n,run.rvHist[a].fate==='ally'?'……行。跟着你，至少不会无聊。':'……地球……是三阶里……最强的。');}catch(_){wlErr(_,49)}},600);});}
+    setTimeout(()=>{try{council(c.n,run.rvHist[a].fate==='ally'?'……行。跟着你，至少不会无聊。':'……地球……是三阶里……最强的。');}catch(_){wlErr(_,48)}},600);});}
 // 某一幕没打服（赢得太少）也记一笔，下一幕的宿敌照样提他
-for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){try{if(run){const a=nm==='startAct2'?1:2,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
-  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){wlErr(_,50)}return f.apply(this,arguments);};}
+
+
 
 // ---------- 30 件宿敌遗物（只从宿敌身上掉） ----------
 Object.assign(RELICS,{
@@ -7513,7 +7500,7 @@ function faceCut(src){if(FACECUT[src]!==undefined)return FACECUT[src]||src;FACEC
   while(st.length){const i=st.pop();if(seen[i]||!ok(i))continue;seen[i]=1;a[i*4+3]=0;const x=i%w,y=(i/w)|0;if(x>0)st.push(i-1);if(x<w-1)st.push(i+1);if(y>0)st.push(i-w);if(y<h-1)st.push(i+w);}
   g.putImageData(d,0,0);FACECUT[src]=c.toDataURL();document.querySelectorAll('.vst-img').forEach(e=>{if(e.dataset.src===src)e.style.backgroundImage=`url(${FACECUT[src]})`;});}catch(e){FACECUT[src]=src;}};im.src=src;return src;}
 function vnStage(stg,on){return ['L','R'].map(s=>stg[s]?`<div class="vst ${s} ${on===s?'on':'off'}${stg[s].mem?' mem':''}" style="--vc:${stg[s].col}"><div class="vst-img" data-src="${stg[s].face}" style="background-image:url(${faceCut(stg[s].face)})"></div></div>`:'').join('');}
-setTimeout(()=>{try{const F=SPRITE_DATA._faces2||{};for(const k in F)faceCut(F[k]);}catch(e){wlErr(e,51)}},500);
+setTimeout(()=>{try{const F=SPRITE_DATA._faces2||{};for(const k in F)faceCut(F[k]);}catch(e){wlErr(e,49)}},500);
 function vnHolo(wrap){const h=wrap.querySelector('.holo-ic');if(!h)return;const c=icCanvas('third-eye','cyan');if(c)h.style.backgroundImage=`url(${c.url})`;}
 
 // ---------- 标题 ----------
@@ -7522,18 +7509,17 @@ const TAGLINE='三阶文明？那是你们没见过地球。';
 
 
 // ---------- 商店 ----------
-{const _sh=showShop;showShop=function(){const r=_sh.apply(this,arguments);try{shopDeco();}catch(e){wlErr(e,52)}return r;};}
+
 function shopDeco(){const pn=UI.querySelector('.panel.shop');if(!pn)return;pn.classList.add('s2');const left=pn.querySelector('.shopgrid>div:first-child');if(!left||left.querySelector('.shopkeep'))return;
   const face=SPRITE_DATA._faces2&&SPRITE_DATA._faces2['禾二丫'];const p=left.querySelector('p.sub');if(!face||!p)return;
   const poor=[...pn.querySelectorAll('.shopitem')].every(s=>s.classList.contains('poor')||s.classList.contains('sold'));const rich=run&&run.crystals>=300;
   const k=document.createElement('div');k.className='shopkeep';k.innerHTML=`<div class="kf ${poor?'sad':rich?'happy':''}" style="background-image:url(${face})"></div>`;p.parentNode.insertBefore(k,p);k.appendChild(p);}
 // 买东西会重绘：用观察者补上装饰
-new MutationObserver(()=>{const pn=UI.querySelector('.panel.shop:not(.s2)');if(pn)try{shopDeco();}catch(e){wlErr(e,53)}}).observe(UI,{childList:true});
+new MutationObserver(()=>{const pn=UI.querySelector('.panel.shop:not(.s2)');if(pn)try{shopDeco();}catch(e){wlErr(e,50)}}).observe(UI,{childList:true});
 
 // ---------- 名册、传承、生平：整屏压暗，标题跟页签走 ----------
 function deepLayer(){const l=UI.querySelector('.layer');if(l)l.classList.add('deep');}
-{const _c=showCodex;showCodex=function(){const r=_c.apply(this,arguments);try{deepLayer();const h=UI.querySelector('.cdxp h2'),on=UI.querySelector('.cdxt .ct:not(.ghost)');
-  if(h&&on&&CDX_TAB!=='q'){const all=UI.querySelectorAll('.cdxp .cg').length,lk=UI.querySelectorAll('.cdxp .cg.lock').length;h.textContent=`${on.textContent.trim()} ${all-lk} / ${all}`;}}catch(e){wlErr(e,54)}return r;};}
+
 
 
 
@@ -7628,7 +7614,7 @@ function edgeFog(){const b=battle;if(!b||state!=='battle')return;const sc=sceneO
 // ---------- 字号：像素字只用 12 的整数倍（12/24/36/48…），手机最小 12 ----------
 function snapPx(v){return v<=18?12:Math.round(v/12)*12;}
 function snapRules(rules){for(const r of rules){if(r.cssRules&&!r.selectorText)snapRules(r.cssRules);else if(r.style&&r.style.fontSize){const m=/^([\d.]+)px$/.exec(r.style.fontSize);if(m&&+m[1]>0){const v=+m[1],s=snapPx(v);if(s!==v)r.style.setProperty('font-size',s+'px',r.style.getPropertyPriority('font-size'));}}}}
-function snapFonts(){for(const ss of document.styleSheets){try{snapRules(ss.cssRules);}catch(e){wlErr(e,55)}}}
+function snapFonts(){for(const ss of document.styleSheets){try{snapRules(ss.cssRules);}catch(e){wlErr(e,51)}}}
 // 手打空格的字距（“江 湖 名 册”“第 一 幕”）去掉空格，改用样式字距
 const LS_SEL='.sub,.sec,.act,.cn-h,h2,h3,.tag,.lbl,.vn-name i,.legend,.rt-h';
 const SPACED_RE=/^\s*([\u4e00-\u9fff·【】][ \u3000]){2,}[\u4e00-\u9fff·【】]\s*$/;
@@ -7647,7 +7633,7 @@ setTimeout(snapFonts,0);setTimeout(snapFonts,1200);
 {const css=document.createElement('style');css.textContent=`.panel.wide2{max-width:min(1200px,96vw)!important;width:min(1200px,96vw);columns:2;column-gap:40px;column-fill:balance;}
 .panel.wide2>*{break-inside:avoid;}.panel.wide2>.sub,.panel.wide2>h2,.panel.wide2>.row{column-span:all;}
 .panel.wide2>p:first-of-type{margin-top:0}`;document.head.appendChild(css);}
-new MutationObserver(()=>{const p=UI.querySelector('.panel:not(.wide2)');if(!p||!p.querySelector('#again')||!p.querySelector('#home'))return;p.classList.add('wide2');try{fitPanel(UI.firstElementChild);}catch(e){wlErr(e,56)}}).observe(UI,{childList:true});
+new MutationObserver(()=>{const p=UI.querySelector('.panel:not(.wide2)');if(!p||!p.querySelector('#again')||!p.querySelector('#home'))return;p.classList.add('wide2');try{fitPanel(UI.firstElementChild);}catch(e){wlErr(e,52)}}).observe(UI,{childList:true});
 
 // ================= v52：主角发带飘动、冲刺残影、小体型首领放大、首领绝招切入演出 =================
 // ---------- 发带：每帧从主角精灵里找发带结（暗红像素），挂一条有惯性的飘带 ----------
@@ -7680,7 +7666,7 @@ const _ghostTint={};function ghostImg(s,i){const k=s.k+'|'+i;if(!_ghostTint[k])_
     const [s,i]=heroFrame(),flip=p.fxT<0,q=w2l(p.x,p.y+30);if(!s.k)for(const k in SPR)if(SPR[k]===s){s.k=k;break;}
     if(p.dashT>0&&(!p._gT||now-p._gT>.035)){p._gT=now;(p._ghosts||(p._ghosts=[])).push({s,i,x:q.x,y:q.y,flip,img:ghostImg(s,Math.floor(i)%s.n),life:.28});}
     ghostsDraw(p,dt);
-    const kn=s._knot&&s._knot[Math.floor(i)%s.n];if(kn){const rx=flip?q.x+s.ax-kn.x-1:q.x-s.ax+kn.x,ry=q.y-s.ay+kn.y+1;scarfDraw(scarfStep(p,rx,ry,flip,dt));}}}catch(e){wlErr(e,57)}
+    const kn=s._knot&&s._knot[Math.floor(i)%s.n];if(kn){const rx=flip?q.x+s.ax-kn.x-1:q.x-s.ax+kn.x,ry=q.y-s.ay+kn.y+1;scarfDraw(scarfStep(p,rx,ry,flip,dt));}}}catch(e){wlErr(e,53)}
   return _dh.apply(this,arguments);};}
 
 // ---------- 体型偏小的首领放大（只放大画面，判定不变） ----------
@@ -7747,7 +7733,7 @@ function paceUpdate(dt){const b=battle;if(!b||b.paused||b.won||state!=='battle')
   P.hist.push(alive);if(P.hist.length>8)P.hist.shift();}
 // 每层结束：更新“打大怪的单体输出”估计（指数平均）
 function paceEnd(b){try{const P=b&&b._pace;if(!P)return;if(P.bigT>6&&P.dmgB>0){const d=P.dmgB/P.bigT;run.bigDps=run.bigDps?run.bigDps*.55+d*.45:d;}
-  else if(P.dmgN>0&&b.time>10){const d=P.dmgN/b.time*.35;run.bigDps=run.bigDps?Math.max(run.bigDps,run.bigDps*.8+d*.2):d;}}catch(_){wlErr(_,58)}}
+  else if(P.dmgN>0&&b.time>10){const d=P.dmgN/b.time*.35;run.bigDps=run.bigDps?Math.max(run.bigDps,run.bigDps*.8+d*.2):d;}}catch(_){wlErr(_,54)}}
 
 // 大怪出场时按实测输出把血量压进目标区间：首领 30–52 秒的量（加上替身阵等机制约 35–68 秒），精英 10–24 秒，场景异种 7–18 秒，宿敌 6–16 秒（越往后越高一点）
 function paceBig(e){const b=battle;if(!e||e._paced||!b||!run.bigDps||e.dead)return;if(e.hp<e.maxHp*.999)return;e._paced=1;if(b.no7pace&&e===b.boss)return;
@@ -8283,7 +8269,7 @@ const V58T2=[
  [B('地球代表团长','飞雨……裁决者后台的最高优先级，我们抄下来了。'),B('地球代表团长','落款是一道光。机械族自己，也改不动它。')]];
 const V58MEM={queen:'gj',flame:'zwj',zero:'fqy'};
 const V58MEND={gj:'守城那一夜，我什么都没偷。今天，也是来守的。',zwj:'光明顶上谁也没赢。今天，有人要输了。',fqy:'一成看，九成自己破。你那一万次演算，也就是在看。'};
-function v58Mem(id){const M=MEMS.find(m=>m.id===id);if(!M)return [];try{memAdd(id);}catch(_){wlErr(_,59)}return [{sys:true,who:'系 统',t:`记忆碎片解封：${M.era}。`},...M.L.map(t=>({mem:true,who:M.who+'（回忆）',t})),B('历飞雨',V58MEND[id])];}
+function v58Mem(id){const M=MEMS.find(m=>m.id===id);if(!M)return [];try{memAdd(id);}catch(_){wlErr(_,55)}return [{sys:true,who:'系 统',t:`记忆碎片解封：${M.era}。`},...M.L.map(t=>({mem:true,who:M.who+'（回忆）',t})),B('历飞雨',V58MEND[id])];}
 function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):'';
   // 第一幕结尾
   const iEnd=lines.findIndex(l=>l&&/搬货的。……顺便/.test(l.t||''));
@@ -8304,7 +8290,7 @@ function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):''
 
 // ---------- 8 持续一层的大压力 ----------
 function v58Fx(k){if(!run)return;const f=gF();
-  if(k==='pA'){run.v58pA=f;setTimeout(()=>{try{dm(['【四阶】造假','【五阶】造假','【赤鳞】造假！','【菌语】造……假？','【禾星】你们瞎吗'],5);}catch(_){wlErr(_,60)}},400);note('本层：海选积分减半','#ff7a7a');}
+  if(k==='pA'){run.v58pA=f;setTimeout(()=>{try{dm(['【四阶】造假','【五阶】造假','【赤鳞】造假！','【菌语】造……假？','【禾星】你们瞎吗'],5);}catch(_){wlErr(_,56)}},400);note('本层：海选积分减半','#ff7a7a');}
   if(k==='pB'){run.v58pB=f;note('本层：伤害 +25%，受到伤害 +20%','#ff7a7a');}
   if(k==='pC'){run.v58pC='next';note('下一场战斗：只准用扳手（扳手伤害 ×3）','#ff7a7a');}}
 
@@ -8372,10 +8358,7 @@ pageDrop=function(why){const H=pgHave(),mx=v58PgMax(),all3=qCleared().length>=3;
   const i=left.length>6?pick(left.slice(0,6)):pick(left);H[i]=1;cdxSave();run.pgRun=(run.pgRun||0)+1;
   const t=`前世残页 · 第 ${i+1} 页（${Object.keys(H).length} / ${PAGES.length}）：${PAGES[i][0]}`;
   if(state==='battle'&&battle&&!battle.paused)note(t,'#9fffd0');else toast('前世残页 · 第 '+(i+1)+' 页');};
-{const _sc=showCodex;showCodex=function(){const r=_sc.apply(this,arguments);try{if(CDX_TAB!=='tm')return r;const g=UI.querySelector('.pg7');if(!g)return r;const kids=[...g.children];
-  const hd=(t,s)=>{const d=document.createElement('div');d.style.cssText='grid-column:1/-1;border:none;background:none;color:#ffd23c;font-size:24px;padding:10px 0 2px';d.textContent=t+(s?'　'+s:'');return d;};
-  if(kids[0])g.insertBefore(hd('卷一 · 母星','第一幕里找'),kids[0]);if(kids[13])g.insertBefore(hd('卷二 · 海选','第二幕里找'),kids[13]);if(kids[27])g.insertBefore(hd('卷三 · 天穹','第三幕里找'),kids[27]);
-  if(kids[37])g.insertBefore(hd('卷末 · 无名','三段经历都走完，第三幕里才会出现'),kids[37]);}catch(err){console.error(err);}return r;};}
+
 
 // ================= v58：古痕遗物 20 件——那个人打穿议会时留下的东西（不点名，只留痕迹） =================
 // 掉落：精英、宿敌、首领、宝箱的遗物三选一里，35% 有一格换成一件古痕；也会出现在普通随机池里。集齐 5 / 10 件有共鸣。
@@ -8450,9 +8433,9 @@ fuseOptions=function(){if(!run)return [];const fused=v59Fused();if(fused.length>
     out.push({t:'fuse',a,b,k:v59Pair(a,b)});}
   return out;};
 fuseCard=function(o,i){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合招 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合成新武功`,desc:f.d+'\n原来两门照常保留；合招从一重练起，五重有变招'});};
-fuseGain=function(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[id]=1;try{if(battle)stampFx('合招');}catch(_){wlErr(_,61)}note(`合招 · ${f.n}：${f.d}`,f.col||'#ffd23c');
+fuseGain=function(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[id]=1;try{if(battle)stampFx('合招');}catch(_){wlErr(_,57)}note(`合招 · ${f.n}：${f.d}`,f.col||'#ffd23c');
   dm([`合招！${f.n}！`,'【五阶】两门功夫……又生出一门？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
-  try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[id]=1;metaSet(m);}catch(_){wlErr(_,62)}};
+  try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[id]=1;metaSet(m);}catch(_){wlErr(_,58)}};
 // 合招出现得更常见一点：可合的时候，升级三选一里 75% 有一张合招卡
 
 
@@ -8541,13 +8524,13 @@ v57UltPanel=function(id){const b=battle;b.paused=true;const s=SK[id],vs=v59Vars(
   if(!vs){resume();return;}const ks=shuffle(vs.slice()).slice(0,3);
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">五 重 大 成 · 变 招 三 选 一</div><h2>${esc(s.n)}</h2><p class="sysv">练到五重，招式要变了。五种变化里抽到三种，挑一种，本局定下不改。</p>
     <div class="cards">${ks.map((k,i)=>cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`变招 · ${v59Name(id,k)}`,tag:`${s.n} · 五重`,desc:v59Desc(id,k)})).join('')}</div></div>`,'dim');
-  try{stampFx('变招');}catch(_){wlErr(_,63)}sfx('lv');
+  try{stampFx('变招');}catch(_){wlErr(_,59)}sfx('lv');
   bindCards(el,i=>{run.v59b=run.v59b||{};run.v59b[id]=ks[i];note(`${s.n} · 变招「${v59Name(id,ks[i])}」`,'#ffd36a');resume();});};
 function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=y;}try{return withSk(id,5,()=>withLvm(lvMul(5)*(mul||1),()=>fireSkillBase(id,5)));}finally{p.x=ox;p.y=oy;}}
 // 回响
 
 // 巨化：招式变大
-{const BIG=f=>function(o){try{if(o&&CUR_SK&&V5H(CUR_SK,'big')&&!o._v59big){o._v59big=1;for(const k of ['r','R','len'])if(typeof o[k]==='number')o[k]*=1.45;if(o.knock)o.knock*=1.4;}}catch(_){wlErr(_,64)}return f(o);};
+{const BIG=f=>function(o){try{if(o&&CUR_SK&&V5H(CUR_SK,'big')&&!o._v59big){o._v59big=1;for(const k of ['r','R','len'])if(typeof o[k]==='number')o[k]*=1.45;if(o.knock)o.knock*=1.4;}}catch(_){wlErr(_,60)}return f(o);};
  A_slash=BIG(A_slash);A_palm=BIG(A_palm);A_bolt=BIG(A_bolt);A_ring=BIG(A_ring);A_vortex=BIG(A_vortex);A_beam=BIG(A_beam);A_qi=BIG(A_qi);A_bigpalm=BIG(A_bigpalm);if(typeof A_image==='function')A_image=BIG(A_image);}
 // 打中时的变招：化火、寒劲、积印、连锁、分裂、气势
 let V59IN=0;
@@ -8591,19 +8574,19 @@ function muWant(){
   if(MUZ.scr)return MUZ.scr;
   return 'map'+muAct();}
 function muPlay(id){const buf=MUZ.buf[id];if(!buf)return;const t=AC.currentTime;
-  if(MUZ.src){const o=MUZ.src,og=MUZ.g;try{og.gain.cancelScheduledValues(t);og.gain.setValueAtTime(og.gain.value,t);og.gain.linearRampToValueAtTime(0,t+1.1);o.stop(t+1.2);}catch(_){wlErr(_,65)}}
+  if(MUZ.src){const o=MUZ.src,og=MUZ.g;try{og.gain.cancelScheduledValues(t);og.gain.setValueAtTime(og.gain.value,t);og.gain.linearRampToValueAtTime(0,t+1.1);o.stop(t+1.2);}catch(_){wlErr(_,61)}}
   const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.loop=true;const L=MU_LOOP[id]||buf.duration-2.5;
   s.loopStart=.3;s.loopEnd=Math.min(buf.duration-.05,.3+L);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(MUZ.src?1.1:.6));
   s.connect(g);g.connect(MUSG);s.start(t+.02,0);MUZ.src=s;MUZ.g=g;MUZ.playing=id;}
-function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtTime(0,t,.25);MUZ.src.stop(t+1.5);}catch(_){wlErr(_,66)}MUZ.src=null;MUZ.playing=null;}}
+function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtTime(0,t,.25);MUZ.src.stop(t+1.5);}catch(_){wlErr(_,62)}MUZ.src=null;MUZ.playing=null;}}
 
 // 场景标记：商店、篝火、天魔录；回地图或开战时清掉
-{const W=(n,k)=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUZ.scr=k;return f.apply(this,arguments);};};
- W('showShop','shop');W('showRest','rest');W('showCodex','codex');
-}
-setInterval(()=>{try{if(state==='battle'&&MUZ.scr)MUZ.scr=null;if(state==='title'&&MUZ.scr&&MUZ.scr!=='codex')MUZ.scr=null;}catch(_){wlErr(_,67)}},500);
+
+
+
+setInterval(()=>{try{if(state==='battle'&&MUZ.scr)MUZ.scr=null;if(state==='title'&&MUZ.scr&&MUZ.scr!=='codex')MUZ.scr=null;}catch(_){wlErr(_,63)}},500);
 // 在地图上先把本幕两首战斗曲的 mp3 下好（只下载不解码，省内存）
-setInterval(()=>{try{if(!AC||!MUZ.ok||!MUZ.cur||!MUZ.cur.startsWith('map'))return;const a=muAct();['b'+a+'a','b'+a+'b','elite','rival','boss'+a].forEach(x=>{if(!(MUZ.raw&&MUZ.raw[x]))muRaw(x).catch(()=>{});});}catch(_){wlErr(_,68)}},5000);
+setInterval(()=>{try{if(!AC||!MUZ.ok||!MUZ.cur||!MUZ.cur.startsWith('map'))return;const a=muAct();['b'+a+'a','b'+a+'b','elite','rival','boss'+a].forEach(x=>{if(!(MUZ.raw&&MUZ.raw[x]))muRaw(x).catch(()=>{});});}catch(_){wlErr(_,64)}},5000);
 
 
 // ================= v61：报错不再吞掉（记日志 + 角落小红点）、每局数据记录（名册「统计」页） =================
@@ -8674,23 +8657,7 @@ function st61Finish(c,res){if(!c||c.done)return;c.done=1;
 
 
 // ---------- 名册「统计」页 ----------
-{const _sc=showCodex;showCodex=function(){const st=CDX_TAB==='st';if(st)CDX_TAB='ev';const r=_sc.apply(this,arguments);if(st)CDX_TAB='st';
-  try{const bar=UI.querySelector('.cdxt');if(!bar)return r;
-    const bt=document.createElement('button');bt.className='btn ct'+(st?'':' ghost');bt.textContent='统计';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='st';showCodex();});
-    if(st){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});
-      const h=UI.querySelector('.cdxp h2');if(h)h.textContent='江湖名册 · 统计';
-      const S0=st61Load(),avg=S0.runs?(S0.fsum/S0.runs).toFixed(1):'-';
-      const tbl=(tab,title)=>{const rows=Object.entries(tab).sort((a,b)=>b[1].n-a[1].n);if(!rows.length)return `<p class="sub">${title}：还没有记录。</p>`;
-        return `<div class="st61h">${title}（${rows.length} 种）</div><table class="st61"><tr><th>名字</th><th>拿过</th><th>平均层</th><th>最远</th><th>阵亡</th><th>通关</th></tr>`+
-          rows.map(([id,x])=>`<tr><td>${esc(x.nm||id)}</td><td>${x.n}</td><td>${(x.f/x.n).toFixed(1)}</td><td>${x.best}</td><td>${x.die}</td><td>${x.clr}</td></tr>`).join('')+`</table>`;};
-      const RES={die:'阵亡',clear:'通关',quit:'中途结束'};
-      const div=document.createElement('div');div.className='st61w';
-      div.innerHTML=`<p class="sub" style="font-size:24px">一共 ${S0.runs} 局，平均打到第 ${avg} 层，最远第 ${S0.best} 层，通关 ${S0.clr} 次。“拿过”是带着它的局数，“平均层”是那些局平均打到第几层。</p>`+
-        tbl(S0.sk,'武功')+tbl(S0.rl,'遗物')+
-        (S0.recent.length?`<div class="st61h">最近 ${Math.min(10,S0.recent.length)} 局</div><table class="st61"><tr><th>日期</th><th>层数</th><th>结果</th><th>武功</th></tr>`+
-          S0.recent.slice(0,10).map(x=>{const d=new Date(x.d);return `<tr><td>${d.getMonth()+1}/${d.getDate()}</td><td>${x.f}</td><td>${RES[x.res]||x.res}</td><td class="l">${esc(x.sk.join('、'))}</td></tr>`;}).join('')+`</table>`:'');
-      const body=bar.nextElementSibling;if(body)body.replaceWith(div);else bar.after(div);}
-  }catch(err){wlErr(err,'st61');}return r;};}
+
 {const css=document.createElement('style');css.textContent=`.st61w{max-height:60vh;overflow:auto;padding-right:6px}.st61h{font-size:24px;margin:14px 0 6px;color:#ffd27a}
 table.st61{width:100%;border-collapse:collapse;font-size:24px}table.st61 th{color:#9fb3c8;font-weight:normal;text-align:right;padding:4px 8px;border-bottom:1px solid #fff3}
 table.st61 td{text-align:right;padding:4px 8px;border-bottom:1px solid #ffffff12}table.st61 th:first-child,table.st61 td:first-child,table.st61 td.l{text-align:left}`;document.head.appendChild(css);}
@@ -9087,7 +9054,7 @@ function sbAfter(kind){
 // 五重变招（v59）
 function dmgEnemy(e,base,kx,ky,knock){
   const b=battle;if(!e||e.dead||!run||!b)return dmgA(e,base,kx,ky,knock);const k=CUR_SK;let m=1;
-  try{if(b.v59st&&b.v59st.n>0&&b.time<b.v59st.until)m*=1+.03*b.v59st.n;}catch(_){wlErr(_,69)}
+  try{if(b.v59st&&b.v59st.n>0&&b.time<b.v59st.until)m*=1+.03*b.v59st.n;}catch(_){wlErr(_,65)}
   dmgA(e,base*m,kx,ky,knock);if(!k||V59IN||!run.v59b)return;
   try{const v=run.v59b[k];if(!v||(run.skills[k]||0)<5)return;V59IN=1;
    if(v==='burn'){burn(e,6,4);e.v59burn=1;}
@@ -9170,7 +9137,7 @@ function dmgC(e,base,kx,ky,knock){
     if(isRv&&R('rv_ciqing'))m*=1+Math.min(.5,(b.rvCiN||0)*.05);
     if(R('rv_gepao')&&b.rvGe)m*=1.2;
     if(R('rv_laoyin')&&(b.rvLy||[]).some(z=>z.t>0&&Math.hypot(p.x-z.x,p.y-z.y)<z.r))m*=1.3;
-    if(R('cq_xiang')&&!b._cqEcho&&Math.random()<.12)(b.cqEcho=b.cqEcho||[]).push({e,base:base*.8,t:t+.3});}}catch(_){wlErr(_,70)}
+    if(R('cq_xiang')&&!b._cqEcho&&Math.random()<.12)(b.cqEcho=b.cqEcho||[]).push({e,base:base*.8,t:t+.3});}}catch(_){wlErr(_,66)}
   base=base*m;
   const h53=e?e.hp:0;   // 数值导演记账用（v53）
   // 宿敌遗物（v48）
@@ -9184,11 +9151,11 @@ function dmgC(e,base,kx,ky,knock){
     if(R('rv_xueguan')&&e.big&&Math.random()<.12&&t-(b.rvXgT||-9)>1){b.rvXgT=t;run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.01);}
     if(R('rv_rongxin')&&!b._rvRx){b.rvRxN=(b.rvRxN||0)+1;if(b.rvRxN>=25){b.rvRxN=0;b._rvRx=1;try{b.parts.push({ring:true,x:e.x,y:e.y,r:10,R:140,life:.4,max:.4,col:'rgba(255,128,48,'});
       for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<140)dmgEnemy(o,tPD()*1.2,o.x-e.x,o.y-e.y,200);}finally{b._rvRx=0;}}}
-    base*=m;}}}catch(_){wlErr(_,71)}
+    base*=m;}}}catch(_){wlErr(_,67)}
   {const b=battle;if(b&&b.standT>0)base*=1.35;}   // 站定蓄势（v47）
   dmgGate(e,base,kx,ky,knock);
-  try{const b=battle;if(e&&b&&b._pace){const d=Math.max(0,Math.min(h53,h53-e.hp));if(isFinite(d)&&d>0){if(e._fh==null)e._fh=b.time;if(paceNormal(e))b._pace.dmgN+=d;else b._pace.dmgB+=d;}}}catch(_){wlErr(_,72)}
-  try{if(b&&e&&run&&R('rv_qianji')&&!b._rvQj){const rv=b.rival;if(rv&&!rv.dead&&e!==rv&&!v54Big(e)){const d=Math.max(0,h0-(e.hp>0?e.hp:0));if(d>0&&isFinite(d)){b._rvQj=1;try{rawDmg(rv,d*.15,'#d0a0ff');}finally{b._rvQj=0;}}}}}catch(_){wlErr(_,73)}
+  try{const b=battle;if(e&&b&&b._pace){const d=Math.max(0,Math.min(h53,h53-e.hp));if(isFinite(d)&&d>0){if(e._fh==null)e._fh=b.time;if(paceNormal(e))b._pace.dmgN+=d;else b._pace.dmgB+=d;}}}catch(_){wlErr(_,68)}
+  try{if(b&&e&&run&&R('rv_qianji')&&!b._rvQj){const rv=b.rival;if(rv&&!rv.dead&&e!==rv&&!v54Big(e)){const d=Math.max(0,h0-(e.hp>0?e.hp:0));if(d>0&&isFinite(d)){b._rvQj=1;try{rawDmg(rv,d*.15,'#d0a0ff');}finally{b._rvQj=0;}}}}}catch(_){wlErr(_,69)}
 }
 
 // 七阶首领的替身关口（v46）：血量到关口就锁住、换替身上场
@@ -9213,7 +9180,7 @@ function dmgD(e,base,kx,ky,knock){
     if(R('v4_duan')&&e.hp<e.maxHp*.25)m*=1.35;
     if(R('v4_mi')&&b.v4DashT>t-1)m*=1.25;
     if(R('v4_tiao')&&b.v4HurtT>t-3&&Math.random()<.3)m*=S.critMul;
-    base*=m;}}catch(_){wlErr(_,74)}
+    base*=m;}}catch(_){wlErr(_,70)}
   const b=battle;if(!A3()||!e||e.dead||!b)return dmgTal(e,base,kx,ky,knock);
   if(e.tr==='phase'&&e.phased){if(Math.random()<.12)addNum(e.x,e.y-e.r,'虚',false);return;}
   if(e.fImm>b.time){if(Math.random()<.1)addNum(e.x,e.y-e.r,'免',false);return;}
@@ -9306,7 +9273,7 @@ function killEnemy(e,noDrop){
   let k57,lv57,x57,y57,wasPup,big57,xx57,pf57,jyK;
   if(on57){k57=CUR_SK;lv57=CUR_LV||1;x57=e.x;y57=e.y;wasPup=!!e.jyPup;big57=isBig(e);xx57=e.xxT>b57.time;pf57=e.poT>0&&e.buT>0;jyK=e.jyT>b57.time;}
   const b54=battle,was54=e&&e.dead;                                        // 春秋蝉/宿敌遗物（v54）
-  try{const b=battle;if(e&&!e.dead&&b&&b._pace&&paceNormal(e)){const P=b._pace,t=e._fh==null?0:b.time-e._fh;P.ttk.push([b.time,t]);P.kl.push(b.time);P.n++;if(t<.05)P.one++;}}catch(_){wlErr(_,75)}  // 数值导演（v53）
+  try{const b=battle;if(e&&!e.dead&&b&&b._pace&&paceNormal(e)){const P=b._pace,t=e._fh==null?0:b.time-e._fh;P.ttk.push([b.time,t]);P.kl.push(b.time);P.n++;if(t<.05)P.one++;}}catch(_){wlErr(_,71)}  // 数值导演（v53）
   const b48=battle,was48=e&&e.dead;const tg=b48&&e&&!was48&&!noDrop&&!b48.won&&((e===b48.elite&&b48.kind==='elite')||(e===b48.champ&&b48.kind==='battle'));  // 提前过关（v48）
   const was47b=e&&e.dead,was47a=e&&e.dead,was44=e&&e.dead,was42=e&&e.dead;
   // —— 天赋：不死核心 / 不屈（v39）——
@@ -9329,7 +9296,7 @@ function killEnemy(e,noDrop){
     if(e.tr==='bhole'){const p=player,d=Math.hypot(p.x-e.x,p.y-e.y);if(d<260)v3Pull(e.x,e.y,.45,320);for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-e.x,o.y-e.y)<220){o.x=lerp(o.x,e.x,.6);o.y=lerp(o.y,e.y,.6);}
       tZone({x:e.x,y:e.y,r:90,warn:.55,col:'#8060ff',dmg:H3D()*.8,kind:'nade'});}
     if(R('z3_zhenguan')&&(e===b.elite||e.champ||e.rival)){b.zgT=b.time+30;note('第七号的针管：抽到它的天赋精华，30 秒内伤害 +30%','#ff80b0');}
-    if(R('beiming')){b.bm3=(b.bm3||0)+1;if(b.bm3%12===0)healPct(.02);}}}catch(_){wlErr(_,76)}
+    if(R('beiming')){b.bm3=(b.bm3||0)+1;if(b.bm3%12===0)healPct(.02);}}}catch(_){wlErr(_,72)}
   // 第四幕前的遗物：连杀、吸血、妖火、蝉鸣（v44）
   try{const b=battle;if(b&&e&&!was44&&!noDrop){
     if(R('v4_lian')){(b.v4Lian=b.v4Lian||[]).push(b.time);if(b.v4Lian.length>40)b.v4Lian.shift();}
@@ -9338,7 +9305,7 @@ function killEnemy(e,noDrop){
     if(big&&R('v4_yao')&&e!==b.boss){b.flashes.push({x:e.x,y:e.y,r:240,col:'#ff9040',life:.3,max:.3});shake(10);sfx('boom');
       for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<240)dmgEnemy(o,90,o.x-e.x,o.y-e.y,300);}
     if(R('cq_ming')){b.cqMing=(b.cqMing||0)+1;run.cqMingN=(run.cqMingN||0)+1;if(run.cqMingN%40===0){msg('蝉鸣',1.5,true);b.flashes.push({x:player.x,y:player.y,r:900,col:'#9fffd0',life:.35,max:.35});
-      for(const o of b.enemies)if(!o.dead&&!o.big){o.slowT=3;o.cqSlow=3;dmgEnemy(o,45,0,0,0);}}}}}catch(_){wlErr(_,77)}
+      for(const o of b.enemies)if(!o.dead&&!o.big){o.slowT=3;o.cqSlow=3;dmgEnemy(o,45,0,0,0);}}}}}catch(_){wlErr(_,73)}
   // 天魔录残页掉落（v47）
   try{const b=battle;if(b&&e&&!was47a&&!noDrop&&!e.mir3&&!e.sub7){
     if(e===b.boss&&!(A3()&&e.b3&&!B3[e.b3].b7)){pageDrop();pageDrop();}
@@ -9355,8 +9322,8 @@ function killEnemy(e,noDrop){
   // 锁魂铃、旧冢、擂鼓（v54）
   try{if(b54&&e&&!was54&&!noDrop){const b=b54;
     if(R('cq_suo')&&e!==b.boss&&(e.champ||e===b.elite||e.rvId||e.big)){(b.cqSouls=b.cqSouls||[]).push({t:20,a:rand(0,6.28),k:0});note('锁魂铃：收了一个魂','#c0b0ff');}
-    if(R('cq_zhong')&&e===b.elite&&!b.cqZhong){b.cqZhong=1;setTimeout(()=>{try{const g=gainRelic();if(g)note(`旧冢：挖出「${RELICS[g].n}」`,'#e0c080');}catch(_){wlErr(_,78)}},600);}
-    if(R('rv_jigu')&&b.rival&&!b.rival.dead&&!v54Big(e)){b.rvJg=(b.rvJg||0)+1;if(b.rvJg%10===0){const rv=b.rival;rawDmg(rv,rv.maxHp*.04,'#ffd080');addNum(rv.x,rv.y-60,'擂鼓',true);sfx('boom');}}}}catch(_){wlErr(_,79)}
+    if(R('cq_zhong')&&e===b.elite&&!b.cqZhong){b.cqZhong=1;setTimeout(()=>{try{const g=gainRelic();if(g)note(`旧冢：挖出「${RELICS[g].n}」`,'#e0c080');}catch(_){wlErr(_,74)}},600);}
+    if(R('rv_jigu')&&b.rival&&!b.rival.dead&&!v54Big(e)){b.rvJg=(b.rvJg||0)+1;if(b.rvJg%10===0){const rv=b.rival;rawDmg(rv,rv.maxHp*.04,'#ffd080');addNum(rv.x,rv.y-60,'擂鼓',true);sfx('boom');}}}}catch(_){wlErr(_,75)}
   // 武功特性：弹指跳弹、九阴傀儡、毒火爆、吸星（v57）
   if(on57){const b=b57,k=k57,lv=lv57,x=x57,y=y57;
   try{const st=V57S();
@@ -9406,7 +9373,7 @@ function killCore(e,noDrop){
   if(alive31&&e.dead&&!noDrop&&battle){lifeInc('kills');if(battle.surge)qInc('sk');if(e===battle.elite)qInc('elite');}   // 名册（v31）
   if(alive32&&e.dead&&AC&&!muted&&audioBus()){const n=performance.now();if(n-_kt>70){_kt=n;const t=AC.currentTime;osc('square',520,260,t,.06,.015,SFXG);if(e.big){osc('sine',90,30,t,.8,.15,SFXG);nz(t,.7,.12,'lowpass',800,100,SFXG);}}}   // 击杀音效（v32）
   try{if(e&&!was37&&e.afx&&e.afx.includes('x_bomb')&&battle){const b=battle;      // 自爆词缀（v37）
-    for(let i=0;i<8;i++){const g=i/8*6.28;b.hz.push({k:'bomb',sx:e.x,sy:e.y-30,x:e.x+Math.cos(g)*130,y:e.y+Math.sin(g)*130*.75,r:50,t:-.1,land:.9,dmg:(e.adm||16)*.8});}}}catch(_){wlErr(_,80)}
+    for(let i=0;i<8;i++){const g=i/8*6.28;b.hz.push({k:'bomb',sx:e.x,sy:e.y-30,x:e.x+Math.cos(g)*130,y:e.y+Math.sin(g)*130*.75,r:50,t:-.1,land:.9,dmg:(e.adm||16)*.8});}}}catch(_){wlErr(_,76)}
   try{const b=battle;if(e&&!was38&&b){                                          // 天赋：金子、晶石、卵、夺天（v38）
     if(e.gold)for(let i=0;i<4;i++)b.gems.push({x:e.x+rand(-20,20),y:e.y+rand(-20,20),v:Math.ceil(e.gold*2/4),k:'xp',fly:false,vx:0,vy:0});
     if(tHas(e,'c20'))b.crystals+=Math.round(20+DF(b.floor)*3);
@@ -9449,16 +9416,16 @@ function hurt(d){
   // 故事压力层、只准用扳手、古痕·碑（v58）
   if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;
   const h57=run?run.hp:0;                                                    // 蛤蟆泄气用（v57）
-  const b54=battle,p54=player;try{if(b54&&run&&!b54.won&&!(p54.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){wlErr(_,81)}   // 混沌经（v54）
+  const b54=battle,p54=player;try{if(b54&&run&&!b54.won&&!(p54.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){wlErr(_,77)}   // 混沌经（v54）
   const h54=run.hp,h53=run.hp;
   hurtA(d);
   // —— 受伤后 ——
-  try{const b=battle;if(b&&b._pace){const d=h53-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){wlErr(_,82)}   // 数值导演（v53）
+  try{const b=battle;if(b&&b._pace){const d=h53-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){wlErr(_,78)}   // 数值导演（v53）
   try{if(b54&&run.hp<h54){const b=b54,p=p54,t=b.time||0,L=h54-Math.max(0,run.hp);b.cqLastHurt=t;   // 春秋蝉：折翼、反震、刺青（v54）
     if(R('cq_zhe')){b.cqZheT=t+3;p.inv+=.4;}
     if(R('cq_fan')&&L>0){v54Ring(p.x,p.y,220,'rgba(200,230,255,',.35);for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<220)dmgEnemy(o,L*5,o.x-p.x,o.y-p.y,180);}
-    if(b.rival&&!b.rival.dead&&R('rv_ciqing'))b.rvCiN=Math.min(10,(b.rvCiN||0)+1);}}catch(_){wlErr(_,83)}
-  try{if(battle&&battle.v57&&run.hp<h57-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){wlErr(err,84)}   // 蛤蟆挨打泄气（v57）
+    if(b.rival&&!b.rival.dead&&R('rv_ciqing'))b.rvCiN=Math.min(10,(b.rvCiN||0)+1);}}catch(_){wlErr(_,79)}
+  try{if(battle&&battle.v57&&run.hp<h57-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){wlErr(err,80)}   // 蛤蟆挨打泄气（v57）
   try{const b=battle;if(run&&b&&R('gu_lian')&&!b._guLian&&run.hp>0&&run.hp<S.maxHp*.3){b._guLian=1;healPct(.25);const p=player;   // 挣断的封印链（v58）
     for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<160){if(!e.big)stun(e,1);const l=Math.hypot(e.x-p.x,e.y-p.y)||1;e.kbx=(e.kbx||0)+(e.x-p.x)/l*500;e.kby=(e.kby||0)+(e.y-p.y)/l*500;}
     b.flashes.push({x:p.x,y:p.y,r:200,col:'#ffe6a0',life:.3,max:.3});shake(10);note('挣断的封印链：锁链断了！','#ffe6a0');}}catch(err){wlErr(err,'hurt.lian');}
@@ -9469,22 +9436,22 @@ function hurtA(d){
   const b=battle,p=player;
   try{if(b&&!b.won&&run&&!(p.inv>0)){
     if(b._rvSp&&R('rv_yeshi')){addNum(p.x,p.y-30,'看穿',false);return;}
-    if(R('rv_lingshi')&&(b.time||0)>=(b.rvLsT||0)){b.rvLsT=(b.time||0)+15;p.inv=Math.max(p.inv,.3);addNum(p.x,p.y-30,'读心',false);return;}}}catch(_){wlErr(_,85)}
+    if(R('rv_lingshi')&&(b.time||0)>=(b.rvLsT||0)){b.rvLsT=(b.time||0)+15;p.inv=Math.max(p.inv,.3);addNum(p.x,p.y-30,'读心',false);return;}}}catch(_){wlErr(_,81)}
   const h48=run.hp,h47=run.hp;
   hurtB(d);
-  try{const b=battle;if(b&&run.hp<h47){b.hurtAny=1;if(!(b.standT>0))b.hype=Math.max(0,(b.hype||0)-5);}}catch(_){wlErr(_,86)}
+  try{const b=battle;if(b&&run.hp<h47){b.hurtAny=1;if(!(b.standT>0))b.hype=Math.max(0,(b.hype||0)-5);}}catch(_){wlErr(_,82)}
   try{if(b&&run.hp<h48){const W=b.wg;if(W&&W.k==='hp'&&W.t0!=null&&b.rival&&!b.rival.dead)W.lost=(W.lost||0)+(h48-run.hp);
-    if(R('rv_yingdou')&&(b.time||0)>=(b.rvYdT||0)&&run.hp>0){b.rvYdT=(b.time||0)+8;p.inv=Math.max(p.inv,1);}}}catch(_){wlErr(_,87)}
+    if(R('rv_yingdou')&&(b.time||0)>=(b.rvYdT||0)&&run.hp>0){b.rvYdT=(b.time||0)+8;p.inv=Math.max(p.inv,1);}}}catch(_){wlErr(_,83)}
 }
 
 // 守宫砂、蝉翼裂纹（v44）
 function hurtB(d){
   try{const b=battle,p=player;if(b&&!b.won&&run&&!(p.inv>0)){
-    if(R('v4_gong')&&!b.v4Gong){b.v4Gong=1;p.inv=.6;addNum(p.x,p.y-30,'守宫砂',false);return;}}}catch(_){wlErr(_,88)}
+    if(R('v4_gong')&&!b.v4Gong){b.v4Gong=1;p.inv=.6;addNum(p.x,p.y-30,'守宫砂',false);return;}}}catch(_){wlErr(_,84)}
   // 注：原来这里还有“旧斗笠 v4_dou：站定 1 秒后受伤 -30%”，但它改了 d 之后往下传的是没改过的原值（严格模式下 arguments 不跟着变），一直没生效。合并时保持原样。
   const hp0=run.hp;hurtC(d);
   try{const b=battle;if(b&&run.hp<hp0){b.v4HurtT=b.time;
-    if(R('cq_lie')&&!b.cqLie&&run.hp>0&&run.hp<S.maxHp*.25){b.cqLie=1;player.inv=Math.max(player.inv,1);b.cqLieT=b.time+6;msg('蝉翼裂纹：伤害翻倍！',2.5,true);}}}catch(_){wlErr(_,89)}
+    if(R('cq_lie')&&!b.cqLie&&run.hp>0&&run.hp<S.maxHp*.25){b.cqLie=1;player.inv=Math.max(player.inv,1);b.cqLieT=b.time+6;msg('蝉翼裂纹：伤害翻倍！',2.5,true);}}}catch(_){wlErr(_,85)}
 }
 
 // 第三幕：折纸、残影、引力井（v42）；敌人天赋和主角装备的天赋（v39、v38）
@@ -9500,7 +9467,7 @@ function hurtC(d){
       if(q==='n1')d*=1-.15*(1-run.hp/S.maxHp);
       if(q==='n5'){let n=0;for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<200)n++;d*=1-.015*Math.min(10,n);}
       if(q==='n33'&&!b.n33u&&d>=run.hp&&p.inv<=0){b.n33u=1;d=Math.max(0,run.hp-1);p.inv=1.5;stampFx('不屈');}
-      if(q==='n44'&&!b.n44u&&d>=run.hp&&p.inv<=0){b.n44u=1;d=0;healAmt(S.maxHp*.3);p.inv=1.5;stampFx('不死核心');}}}}catch(_){wlErr(_,90)}}
+      if(q==='n44'&&!b.n44u&&d>=run.hp&&p.inv<=0){b.n44u=1;d=0;healAmt(S.maxHp*.3);p.inv=1.5;stampFx('不死核心');}}}}catch(_){wlErr(_,86)}}
   const b=battle,p=player;try{if(b&&p&&run){let m=1;
     if(run.hp<S.maxHp*.3&&b.enemies.some(e=>!e.dead&&tHas(e,'a15')&&Math.hypot(e.x-p.x,e.y-p.y)<260))m*=1.5;
     if(b.enemies.some(e=>!e.dead&&tHas(e,'c14')&&Math.hypot(e.x-p.x,e.y-p.y)<200)&&Math.random()<.1)m*=2;
@@ -9509,8 +9476,8 @@ function hurtC(d){
       if(q==='ren')d=Math.min(d,S.maxHp*.15);}
     if(b.pShield>0&&p.inv<=0){const s=Math.min(b.pShield,d*m);b.pShield-=s;d=d-s/m;if(d<=0.5){p.inv=.4;addNum(p.x,p.y-40,'护体',false);return;}}
     d*=m;
-    for(const e of b.enemies)if(!e.dead&&tHas(e,'s15')&&Math.hypot(e.x-p.x,e.y-p.y)<600){const dd=d*.3;setTimeout(()=>{if(battle===b&&!b.won&&run.hp>1)hurtRaw(Math.min(dd,run.hp-1));},3000);break;}}}catch(_){wlErr(_,91)}
-  const h0=run.hp;hurtD(d);try{if(battle&&run.hp<h0){b.lastHit=battle.time;tOnHurt(h0-run.hp);}}catch(_){wlErr(_,92)}
+    for(const e of b.enemies)if(!e.dead&&tHas(e,'s15')&&Math.hypot(e.x-p.x,e.y-p.y)<600){const dd=d*.3;setTimeout(()=>{if(battle===b&&!b.won&&run.hp>1)hurtRaw(Math.min(dd,run.hp-1));},3000);break;}}}catch(_){wlErr(_,87)}
+  const h0=run.hp;hurtD(d);try{if(battle&&run.hp<h0){b.lastHit=battle.time;tOnHurt(h0-run.hp);}}catch(_){wlErr(_,88)}
 }
 
 // 受伤闪屏（v24）、战报记账（v29）、吸血词缀回血（v34）
@@ -9616,7 +9583,7 @@ function ubVar5(dt){
 
 // 数值导演、七阶击破慢动作、春秋蝉定身，以及之后的各系统更新（v43–v57）
 function ubA(dt0){
-  try{paceFixNaN();}catch(_){wlErr(_,93)}                                              // 每帧兜底坐标非数（v53）
+  try{paceFixNaN();}catch(_){wlErr(_,89)}                                              // 每帧兜底坐标非数（v53）
   let dt=dt0;const b47=battle;if(b47&&b47.slow7>0&&!b47.paused){b47.slow7-=dt;dt*=.25;}   // 击破慢动作（v47）
   // 春秋蝉定身：这一帧敌人和子弹位置不动（v44）
   const b44=battle,frz=b44&&b44.cqFreeze>0&&!b44.paused&&!b44.won;let es,bs;
@@ -9629,7 +9596,7 @@ function ubA(dt0){
   try{const p=player,b=b47;if(b&&!b.paused){                                                           // 冲刺计数、热度（v47）
     if(p.dashT>0&&!b.d7){b.d7=1;b.dashUsed=1;run.dashN=(run.dashN||0)+1;}else if(p.dashT<=0)b.d7=0;run.crMax=Math.max(run.crMax||0,run.crystals||0);hypeUpd(dt);}}catch(err){wlErr(err,'ub.hype');}
   try{v48Upd(dt0);}catch(err){wlErr(err,'ub.v48');}                                                   // 宿敌（v48）
-  try{paceUpdate(dt0);const b=battle;if(b&&!b.paused)for(const e of b.enemies)if(!e._paced&&!paceNormal(e))paceBig(e);}catch(_){wlErr(_,94)}   // 数值导演（v53）
+  try{paceUpdate(dt0);const b=battle;if(b&&!b.paused)for(const e of b.enemies)if(!e._paced&&!paceNormal(e))paceBig(e);}catch(_){wlErr(_,90)}   // 数值导演（v53）
   try{v54Upd(dt0);}catch(err){wlErr(err,'ub.v54');}                                                   // 春秋蝉/宿敌遗物（v54）
   try{v55Upd(dt0);}catch(err){wlErr(err,'ub.v55');}                                                   // 强敌大招（v55）
   try{v57Upd(dt0);}catch(err){wlErr(err,'ub.v57');}                                                   // 武功特性（v57）
@@ -9654,7 +9621,7 @@ function ubC(dt){
   {const b=battle;if(b){                                                      // 偷天换日充能（v28）
     if(!b.won&&state==='battle'&&!b.paused){if(!b.surge)run.ultClock=Math.min(ULT_CD,(run.ultClock||0)+dt);run.ultSave=b.ult||0;}
     updSurge(dt);}}
-  ubMt+=dt;if(ubMt>.5){ubMt=0;try{mergeCrowd();}catch(_){wlErr(_,95)}}                // 每半秒合并扎堆的小怪（v29）
+  ubMt+=dt;if(ubMt>.5){ubMt=0;try{mergeCrowd();}catch(_){wlErr(_,91)}}                // 每半秒合并扎堆的小怪（v29）
   try{updShr(dt);}catch(e){wlErr(e,'ub.shr');}                               // 战场神坛（v29）
   try{rvUpd(dt);}catch(e){wlErr(e,'ub.rv');}                                 // 宿敌（v30）
   {const b=battle;if(b&&!b._cs&&b.time>1){b._cs=1;for(const e of b.enemies)if(e.champ&&e.cfg&&e.cfg.n)CDX.seen.champ[e.cfg.n]=1;}   // 名册登记见过的异种（v31）
@@ -9832,7 +9799,7 @@ function drawChampFx_v55power(){const b=battle;if(!b)return;const t=b.time,p=pla
   for(const e of b.enemies){if(e.dead)continue;if(e.v55Gold>0){ctx.globalAlpha=.45+.15*Math.sin(t*12);ctx.strokeStyle='#ffd860';ctx.lineWidth=5;ctx.beginPath();ctx.arc(e.x,e.y-(e.r||30)*.6,(e.r||30)*(e.sc||1)+10,0,6.28);ctx.stroke();
       ctx.globalAlpha=1;ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`${(e.v55GoldNeed||15)-(e.v55GoldN||0)}`,e.x,e.y-(e.r||30)*2-20);}
     if(e.v55Rage>0){ctx.globalAlpha=.25+.1*Math.sin(t*25);ctx.fillStyle='#ff2a10';ctx.beginPath();ctx.arc(e.x,e.y-(e.r||30)*.5,(e.r||30)*1.4+8,0,6.28);ctx.fill();}}
-  }catch(err){wlErr(err,96)}ctx.globalAlpha=1;ctx.globalCompositeOperation=gco;}
+  }catch(err){wlErr(err,92)}ctx.globalAlpha=1;ctx.globalCompositeOperation=gco;}
 // v57_skills.js
 function drawChampFx_v57skills(){const b=battle,p=player;if(!b||!b.v57||!p)return;const st=b.v57,t=b.time||0;
   ctx.save();ctx.globalCompositeOperation='source-over';try{
@@ -9850,7 +9817,7 @@ function drawChampFx_v57skills(){const b=battle,p=player;if(!b||!b.v57||!p)retur
   for(const f of st.fx){const k=f.t/f.life;if(f.k==='ring'){ctx.globalAlpha=(1-k)*.8;ctx.strokeStyle=`rgba(${f.c},1)`;ctx.lineWidth=4*(1-k)+1;ctx.beginPath();ctx.arc(f.x,f.y,f.R*(.3+.7*k),0,6.28);ctx.stroke();}
     else if(f.k==='bagua'){ctx.globalAlpha=(1-k)*.85;ctx.strokeStyle='#a8f0ff';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=8;i++){const a=i/8*6.28+k;const x=f.x+Math.cos(a)*f.R,y=f.y+Math.sin(a)*f.R*.75;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
       ctx.globalAlpha=(1-k)*.18;ctx.fillStyle='#a8f0ff';ctx.fill();ctx.globalAlpha=(1-k)*.8;ctx.beginPath();ctx.arc(f.x,f.y,f.R*.2,0,6.28);ctx.stroke();}}
-  }catch(err){wlErr(err,97)}ctx.restore();}
+  }catch(err){wlErr(err,93)}ctx.restore();}
 // v59_wugong.js
 function drawChampFx_v59wugong(){const b=battle,p=player;if(!b||!b.v59||!p)return;const st=b.v59;try{ctx.save();
   for(const s of st.sun){const k=s.t/s.life,R0=150*S.area,a=Math.min(1,(1-k)*2);const g=ctx.createRadialGradient(s.x,s.y,4,s.x,s.y,R0);g.addColorStop(0,`rgba(255,230,140,${.55*a})`);g.addColorStop(.5,`rgba(255,150,40,${.25*a})`);g.addColorStop(1,'rgba(255,120,20,0)');
@@ -9907,14 +9874,14 @@ function boss3Start(){
   boss3Start_v46boss7();
 }
 // v46_boss7.js
-function boss3Start_v46boss7(){try{battle.t6s=battle.time;}catch(_){wlErr(_,98)}return;}
+function boss3Start_v46boss7(){try{battle.t6s=battle.time;}catch(_){wlErr(_,94)}return;}
 // 底稿改名 cqPickBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function cqPick(after){
   cqPickBase(after);
   cqPick_v47immerse(after);
 }
 // v47_immerse.js
-function cqPick_v47immerse(after){try{const pn=UI.querySelector('.panel');if(pn&&!pn.querySelector('.xn7'))pn.insertAdjacentHTML('beforeend',xnHtml('这 一 世 的 江 湖 悬 念'));}catch(_){wlErr(_,99)}return;}
+function cqPick_v47immerse(after){try{const pn=UI.querySelector('.panel');if(pn&&!pn.querySelector('.xn7'))pn.insertAdjacentHTML('beforeend',xnHtml('这 一 世 的 江 湖 悬 念'));}catch(_){wlErr(_,95)}return;}
 // 底稿改名 dmSyncBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function dmSync(){
   dmSyncBase();
@@ -9932,9 +9899,9 @@ function drawHUD(){
   drawHUD_v47immerse();
 }
 // v24_ui.js
-function drawHUD_v24ui(){try{drawHUD24();}catch(e){wlErr(e,100)}}
+function drawHUD_v24ui(){try{drawHUD24();}catch(e){wlErr(e,96)}}
 // v47_immerse.js
-function drawHUD_v47immerse(){try{drawHype();}catch(_){wlErr(_,101)}}
+function drawHUD_v47immerse(){try{drawHype();}catch(_){wlErr(_,97)}}
 // 底稿改名 drawHUD12Base 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function drawHUD12(){
   drawHUD12Base();
@@ -9942,7 +9909,7 @@ function drawHUD12(){
   drawHUD12_v38talents();
 }
 // v29_shrine.js
-function drawHUD12_v29shrine(){try{drawShrHud();}catch(_){wlErr(_,102)}}
+function drawHUD12_v29shrine(){try{drawShrHud();}catch(_){wlErr(_,98)}}
 // v38_talents.js
 function drawHUD12_v38talents(){try{tHud();}catch(err){console.error(err);}}
 // 底稿改名 drawNotes2Base 留在原处；下面按原来由内到外的顺序依次执行每一层。
@@ -9952,16 +9919,16 @@ function drawNotes2(F,Z){
   drawNotes2_v53pace(F,Z);
 }
 // v52_motion.js
-function drawNotes2_v52motion(F,Z){try{drawCutin(F,Z);}catch(e){wlErr(e,103)}return;}
+function drawNotes2_v52motion(F,Z){try{drawCutin(F,Z);}catch(e){wlErr(e,99)}return;}
 // v53_pace.js
-function drawNotes2_v53pace(F,Z){try{paceMon(F,Z);}catch(e){wlErr(e,104)}return;}
+function drawNotes2_v53pace(F,Z){try{paceMon(F,Z);}catch(e){wlErr(e,100)}return;}
 // 底稿改名 drawV12GlowBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function drawV12Glow(){
   drawV12GlowBase();
   drawV12Glow_v29shrine();
 }
 // v29_shrine.js
-function drawV12Glow_v29shrine(){try{drawShrGlow();}catch(_){wlErr(_,105)}}
+function drawV12Glow_v29shrine(){try{drawShrGlow();}catch(_){wlErr(_,101)}}
 // 底稿改名 drawV12LoBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function drawV12Lo(){
   drawV12LoBase();
@@ -9969,9 +9936,9 @@ function drawV12Lo(){
   drawV12Lo_v30rival();
 }
 // v29_shrine.js
-function drawV12Lo_v29shrine(){try{drawShrLo();}catch(_){wlErr(_,106)}}
+function drawV12Lo_v29shrine(){try{drawShrLo();}catch(_){wlErr(_,102)}}
 // v30_rival.js
-function drawV12Lo_v30rival(){try{rvAllyDraw();}catch(_){wlErr(_,107)}}
+function drawV12Lo_v30rival(){try{rvAllyDraw();}catch(_){wlErr(_,103)}}
 // 底稿改名 fitPanelBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function fitPanel(el){
   fitPanelBase(el);
@@ -9998,7 +9965,7 @@ function openChest_v47immerse(){try{const lv=Math.min(4,run._chestTop||1),col=['
   const pn=UI.querySelector('.panel');if(pn){pn.style.transition='none';pn.style.opacity='0';pn.style.transform='scale(.9)';}
   const d=document.createElement('div');d.id='chestlight7';d.innerHTML=`<i style="background:radial-gradient(circle,${col} 0,${col}88 35%,transparent 70%)"></i>`;document.body.appendChild(d);
   const hold=lv>=4?1300:700;if(lv>=4){shake(14);vib([30,30,80]);dm(['【全场】金光！！','【全场】这是什么宝物？？','【赌坊】这箱子我出一万','【禾星】给我看看！给我看看！'],4);}
-  if(battle)try{msg(`${nm}光`,1,lv>=4);}catch(_){wlErr(_,108)}
+  if(battle)try{msg(`${nm}光`,1,lv>=4);}catch(_){wlErr(_,104)}
   setTimeout(()=>{d.remove();if(pn){pn.style.transition='opacity .25s, transform .25s';pn.style.opacity='1';pn.style.transform='';}},hold);}catch(err){console.error(err);}return;}
 // 底稿改名 rvKneelBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function rvKneel(after){
@@ -10006,28 +9973,28 @@ function rvKneel(after){
   rvKneel_v58story(after);
 }
 // v58_story.js
-function rvKneel_v58story(after){try{const t=V58KN[routeK()][run.act||1];const p=UI.querySelector('.panel h2+p');if(t&&p)p.insertAdjacentHTML('afterend',`<p class="sub" style="color:#ffd9a0">${esc(t)}</p>`);}catch(_){wlErr(_,109)}return;}
+function rvKneel_v58story(after){try{const t=V58KN[routeK()][run.act||1];const p=UI.querySelector('.panel h2+p');if(t&&p)p.insertAdjacentHTML('afterend',`<p class="sub" style="color:#ffd9a0">${esc(t)}</p>`);}catch(_){wlErr(_,105)}return;}
 // 底稿改名 showEvent2Base 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function showEvent2(){
   showEvent2Base();
   showEvent2_v31codex();
 }
 // v31_codex.js
-function showEvent2_v31codex(){try{const h=UI.querySelector('h2');const e=EV2.find(x=>h&&x.t===h.textContent);if(e){CDX.seen.ev[e.id]=1;cdxSave();}}catch(_){wlErr(_,110)}return;}
+function showEvent2_v31codex(){try{const h=UI.querySelector('h2');const e=EV2.find(x=>h&&x.t===h.textContent);if(e){CDX.seen.ev[e.id]=1;cdxSave();}}catch(_){wlErr(_,106)}return;}
 // 底稿改名 showLifeBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function showLife(back){
   showLifeBase(back);
   showLife_v50art2();
 }
 // v50_art2.js
-function showLife_v50art2(){try{deepLayer();}catch(e){wlErr(e,111)}return;}
+function showLife_v50art2(){try{deepLayer();}catch(e){wlErr(e,107)}return;}
 // 底稿改名 showMetaBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function showMeta(){
   showMetaBase();
   showMeta_v50art2();
 }
 // v50_art2.js
-function showMeta_v50art2(){try{deepLayer();}catch(e){wlErr(e,112)}return;}
+function showMeta_v50art2(){try{deepLayer();}catch(e){wlErr(e,108)}return;}
 // 底稿改名 showPauseBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function showPause(){
   showPauseBase();
@@ -10042,7 +10009,7 @@ function showSettings(back){
   showSettings_v53pace(back);
 }
 // v53_pace.js
-function showSettings_v53pace(back){try{const bt=UI.querySelector('#spmon');if(bt)bt.addEventListener('click',()=>{SET.paceMon=!SET.paceMon;try{setSave();}catch(_){wlErr(_,113)}showSettings(back);});}catch(e){wlErr(e,114)}return;}
+function showSettings_v53pace(back){try{const bt=UI.querySelector('#spmon');if(bt)bt.addEventListener('click',()=>{SET.paceMon=!SET.paceMon;try{setSave();}catch(_){wlErr(_,109)}showSettings(back);});}catch(e){wlErr(e,110)}return;}
 // 底稿改名 spawnBossBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function spawnBoss(){
   spawnBossBase();
@@ -10075,7 +10042,7 @@ function start7(){
   start7_v53pace();
 }
 // v53_pace.js
-function start7_v53pace(){try{if(battle){battle.no7pace=1;if(battle.boss)battle.boss._paced=1;}}catch(_){wlErr(_,115)}return;}
+function start7_v53pace(){try{if(battle){battle.no7pace=1;if(battle.boss)battle.boss._paced=1;}}catch(_){wlErr(_,111)}return;}
 // 底稿改名 tAfterHitBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function tAfterHit(e,lost){
   tAfterHitBase(e,lost);
@@ -10201,7 +10168,7 @@ function boss3Win(){const b=battle,e=b&&b.boss;if(e&&e.b7&&!b._w7){b._w7=1;state
 }
 // v43_routes.js
 function boss3Win_v43routes(){try{const bs=bestGet(),k=routeK();bs.routes=Array.isArray(bs.routes)?bs.routes:[];run.qNew=!bs.routes.includes(k);
-  if(run.qNew)bs.routes.push(k);if(bs.routes.length>=3)bs.act4=1;bestSet(bs);}catch(_){wlErr(_,116)}return boss3WinBase.apply(this,arguments);
+  if(run.qNew)bs.routes.push(k);if(bs.routes.length>=3)bs.act4=1;bestSet(bs);}catch(_){wlErr(_,112)}return boss3WinBase.apply(this,arguments);
 }
 // ================= bossAI：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：bossAI → bossAI_v23 → bossAIBase（底稿，留在原处）
@@ -10307,13 +10274,13 @@ function dmgMulV12_v23(){let m=dmgMulV12Base();const b=battle;if(b&&R('xueyin')&
 // ================= drawEnemyLo：底稿 + 8 层（core/chainmerge.py）=================
 // 由外到内：drawEnemyLo → drawEnemyLo_v57skills → drawEnemyLo_v52motion → drawEnemyLo_v46boss7 → drawEnemyLo_v42act3 → drawEnemyLo_v35foes → drawEnemyLo_v26 → drawEnemyLo_v22 → drawEnemyLoBase（底稿，留在原处）
 // v59_wugong.js
-function drawEnemyLo(e){const r=drawEnemyLo_v57skills.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){wlErr(_,117)}return r;
+function drawEnemyLo(e){const r=drawEnemyLo_v57skills.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){wlErr(_,113)}return r;
 }
 // v57_skills.js
 function drawEnemyLo_v57skills(e){if(e&&e.charmT>0&&!e.dead){V57TINT=1;try{return drawEnemyLo_v52motion.apply(this,arguments);}finally{V57TINT=0;}}return drawEnemyLo_v52motion.apply(this,arguments);
 }
 // v52_motion.js
-function drawEnemyLo_v52motion(e){try{if(e&&!e._scFix&&battle&&e===battle.boss){e._scFix=1;const k=e.sk||e.type,m=BOSS_MINSC[k];if(m)e.sc=Math.max(e.sc||1,m);}}catch(_){wlErr(_,118)}return drawEnemyLo_v46boss7.apply(this,arguments);
+function drawEnemyLo_v52motion(e){try{if(e&&!e._scFix&&battle&&e===battle.boss){e._scFix=1;const k=e.sk||e.type,m=BOSS_MINSC[k];if(m)e.sc=Math.max(e.sc||1,m);}}catch(_){wlErr(_,114)}return drawEnemyLo_v46boss7.apply(this,arguments);
 }
 // v46_boss7.js
 function drawEnemyLo_v46boss7(e,...a){if(e&&e.ghost7>0&&battle&&battle.dark7){ctx.save();ctx.globalAlpha=.12;const r=drawEnemyLo_v42act3.call(this,e,...a);ctx.restore();return r;}return drawEnemyLo_v42act3.call(this,e,...a);
@@ -10340,12 +10307,12 @@ function drawEnemyLo_v22(e){drawEnemyLoBase(e);try{
   if(!pips.length)return;const q=w2l(e.x,e.y-e.r*1.7-(e.big?10:0));const w=pips.length*4-2;let x=Math.round(q.x-w/2),y=Math.round(q.y);
   for(const k of pips){LC.fillStyle='#05040a';LC.fillRect(x-1,y-1,4,4);LC.fillStyle=ST_COL[k];LC.fillRect(x,y,2,2);x+=4;}
   if(e.stunT>0){const a=battle.time*8;LC.fillStyle='#ffe060';LC.fillRect(Math.round(q.x+Math.cos(a)*4),y-3,1,1);LC.fillRect(Math.round(q.x+Math.cos(a+3.14)*4),y-3,1,1);}
-}catch(err){wlErr(err,119)}
+}catch(err){wlErr(err,115)}
 }
 // ================= drawSpr：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：drawSpr → drawSprBase（底稿，留在原处）
 // v57_skills.js
-function drawSpr(g,s,i,x,y,flip,sc,img){drawSprBase.apply(this,arguments);if(!V57TINT||img||!s||!s.fr)return;try{const n=s.n||s.fr.length,k=(((Math.floor(i)||0)%n)+n)%n;const a=g.globalAlpha;g.globalAlpha=a*(.5+.12*Math.sin((battle?battle.time:0)*6));drawSprBase.call(this,g,s,k,x,y,flip,sc,cyanOf(s,k));g.globalAlpha=a;}catch(err){wlErr(err,120)}
+function drawSpr(g,s,i,x,y,flip,sc,img){drawSprBase.apply(this,arguments);if(!V57TINT||img||!s||!s.fr)return;try{const n=s.n||s.fr.length,k=(((Math.floor(i)||0)%n)+n)%n;const a=g.globalAlpha;g.globalAlpha=a*(.5+.12*Math.sin((battle?battle.time:0)*6));drawSprBase.call(this,g,s,k,x,y,flip,sc,cyanOf(s,k));g.globalAlpha=a;}catch(err){wlErr(err,116)}
 }
 // ================= dropChest：底稿 + 4 层（core/chainmerge.py）=================
 // 由外到内：dropChest → dropChest_v42boss3 → dropChest_v35foes → dropChest_v26 → dropChestBase（底稿，留在原处）
@@ -10393,10 +10360,10 @@ function healPct(p){return healPctBase(xm()>=4?p*.7:p);
 // ================= loadSprites：底稿 + 3 层（core/chainmerge.py）=================
 // 由外到内：loadSprites → loadSprites_v51art3 → loadSprites_v42act3 → loadSpritesBase（底稿，留在原处）
 // v52_motion.js
-function loadSprites(){return loadSprites_v51art3.apply(this,arguments).then(r=>{try{for(const k of ['hero_idle','hero_run','hero_a1','hero_a2','hero_hit','hero_jump'])scarfKnots(SPR[k]);}catch(e){wlErr(e,121)}return r;});
+function loadSprites(){return loadSprites_v51art3.apply(this,arguments).then(r=>{try{for(const k of ['hero_idle','hero_run','hero_a1','hero_a2','hero_hit','hero_jump'])scarfKnots(SPR[k]);}catch(e){wlErr(e,117)}return r;});
 }
 // v51_art3.js
-function loadSprites_v51art3(){return loadSprites_v42act3.apply(this,arguments).then(r=>{try{for(const k in SPR){if(!OUTLINE_RE.test(k))continue;const s=SPR[k];if(!s||!s.fr||s._ol)continue;s._ol=1;s.fr.forEach(outlineFrame);s._w=null;}}catch(e){wlErr(e,122)}return r;});
+function loadSprites_v51art3(){return loadSprites_v42act3.apply(this,arguments).then(r=>{try{for(const k in SPR){if(!OUTLINE_RE.test(k))continue;const s=SPR[k];if(!s||!s.fr||s._ol)continue;s._ol=1;s.fr.forEach(outlineFrame);s._w=null;}}catch(e){wlErr(e,118)}return r;});
 }
 // v42_act3.js
 function loadSprites_v42act3(){return loadSpritesBase.apply(this,arguments).then(r=>{try{v3Recolor();}catch(e){console.error(e);}return r;});
@@ -10416,14 +10383,14 @@ function monIntro(m){CDX.seen.mon[m.k]=1;cdxSave();return monIntroBase(m);
 // 由外到内：msg → msg_v49layout → msg_v47immerse → msg_v35foes → msg_v27mobile → msgBase（底稿，留在原处）
 // v52_motion.js
 function msg(t,d,big){try{const s=String(t),m=/^(绝招|绝技) · (.+?)！?$/.exec(s);if(big&&battle&&m){const e=battle.boss,v=e&&EVIS[e.sk||e.type];
-  battle.cutin={t:0,k:m[1],n:m[2],who:e?(e.name||'').split(' · ').slice(-1)[0]:'',col:(v&&v.col)||'#ff4d5a',spr:e&&v?SPR[v.w]:null};battle.hitstop=Math.max(battle.hitstop||0,.12);return;}}catch(_){wlErr(_,123)}return msg_v49layout.apply(this,arguments);
+  battle.cutin={t:0,k:m[1],n:m[2],who:e?(e.name||'').split(' · ').slice(-1)[0]:'',col:(v&&v.col)||'#ff4d5a',spr:e&&v?SPR[v.w]:null};battle.hitstop=Math.max(battle.hitstop||0,.12);return;}}catch(_){wlErr(_,119)}return msg_v49layout.apply(this,arguments);
 }
 // v49_layout.js
-function msg_v49layout(t,dur,big){const b=battle;msg_v47immerse.apply(this,arguments);try{if(b&&b.kind!=='boss'&&b.time<2.2){const m=b.msgs[b.msgs.length-1];m.life+=2.2-b.time;m.max+=2.2-b.time;}}catch(_){wlErr(_,124)}
+function msg_v49layout(t,dur,big){const b=battle;msg_v47immerse.apply(this,arguments);try{if(b&&b.kind!=='boss'&&b.time<2.2){const m=b.msgs[b.msgs.length-1];m.life+=2.2-b.time;m.max+=2.2-b.time;}}catch(_){wlErr(_,120)}
 }
 // v47_immerse.js
 function msg_v47immerse(t){try{const b=battle,s=String(t);if(s.includes('替身全灭')){run.subClear=(run.subClear||0)+1;b.hitstop=.15;vib(70);shake(18);b.flashes.push({x:player.x,y:player.y,r:900,col:'#ffe080',life:.3,max:.3});run.hypeAdd=(run.hypeAdd||0)+20;}
-  if(/蝉蜕|轮回印/.test(s))run.cqSaved=1;}catch(_){wlErr(_,125)}return msg_v35foes.apply(this,arguments);
+  if(/蝉蜕|轮回印/.test(s))run.cqSaved=1;}catch(_){wlErr(_,121)}return msg_v35foes.apply(this,arguments);
 }
 // v35_foes.js
 function msg_v35foes(t,d,big){if(typeof t==='string'&&battle&&battle.boss&&battle.boss.bx&&/^首领：(虫巢母舰|赤鳞族)/.test(t))return;return msg_v27mobile(t,d,big);
@@ -10448,7 +10415,7 @@ function mzTick(){
 // 由外到内：nitaiSave → nitaiSave_v44relics → nitaiSaveBase（底稿，留在原处）
 // v54_relics.js
 function nitaiSave(){if(nitaiSave_v44relics())return true;const b=battle;
-  if(b&&R('cq_hua')&&!b.cqHua){b.cqHua=1;b.cqHuaT=4;run.hp=1;player.inv=4.2;try{cqSaveFx('#ffb0e8');}catch(_){wlErr(_,126)}msg('化蝶！',2.5,true);shake(10);v54Ring(player.x,player.y,260,'rgba(255,170,230,',.6);return true;}
+  if(b&&R('cq_hua')&&!b.cqHua){b.cqHua=1;b.cqHuaT=4;run.hp=1;player.inv=4.2;try{cqSaveFx('#ffb0e8');}catch(_){wlErr(_,122)}msg('化蝶！',2.5,true);shake(10);v54Ring(player.x,player.y,260,'rgba(255,170,230,',.6);return true;}
   return false;
 }
 // v44_relics.js
@@ -10475,7 +10442,7 @@ function onHit(e,crit){const b=battle;b._tier=crit?(e.big?2:1):0;if(crit&&e.big&
 }
 // v42_act3.js
 function onHit_v42act3(e,crit){const r=onHitBase.apply(this,arguments);try{const b=battle;if(A3()&&crit&&R('z3_fachui')&&b&&b.time>(b.fc3||0)){b.fc3=b.time+.8;
-  tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){wlErr(_,127)}return r;
+  tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){wlErr(_,123)}return r;
 }
 // ================= perfectDodge：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：perfectDodge → perfectDodgeBase（底稿，留在原处）
@@ -10502,12 +10469,12 @@ function puff(x,y,n,col,spd,size,life){const k=QK[QUAL]||1;if(k<1){n=n*k;n=Math.
 // ================= relic3Pick：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：relic3Pick → relic3PickBase（底稿，留在原处）
 // v48_rivals.js
-function relic3Pick(n){const a=relic3PickBase(n);if(a.length>=n||!run||!run.rv3)return a;try{for(const r of relicPick3())if(a.length<n&&!a.includes(r))a.push(r);}catch(_){wlErr(_,128)}return a;
+function relic3Pick(n){const a=relic3PickBase(n);if(a.length>=n||!run||!run.rv3)return a;try{for(const r of relicPick3())if(a.length<n&&!a.includes(r))a.push(r);}catch(_){wlErr(_,124)}return a;
 }
 // ================= relicPick3：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：relicPick3 → relicPick3Base（底稿，留在原处）
 // v58_relics.js
-function relicPick3(){const out=relicPick3Base.apply(this,arguments);try{if(run&&Math.random()<.35){const left=GUK.filter(r=>!R(r)&&!out.includes(r));if(left.length&&out.length){out[out.length-1]=pick(left);}}}catch(_){wlErr(_,129)}return out;
+function relicPick3(){const out=relicPick3Base.apply(this,arguments);try{if(run&&Math.random()<.35){const left=GUK.filter(r=>!R(r)&&!out.includes(r));if(left.length&&out.length){out[out.length-1]=pick(left);}}}catch(_){wlErr(_,125)}return out;
 }
 // ================= relicUnlocked：底稿 + 4 层（core/chainmerge.py）=================
 // 由外到内：relicUnlocked → relicUnlocked_v44relics → relicUnlocked_v43routes → relicUnlocked_v42extra → relicUnlockedBase（底稿，留在原处）
@@ -10526,7 +10493,7 @@ function relicUnlocked_v42extra(r){if(RELICS3.includes(r)||r==='beiming')return 
 // ================= resultPanel：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：resultPanel → resultPanel_v23 → resultPanelBase（底稿，留在原处）
 // v47_immerse.js
-function resultPanel(t,m){try{if(Math.random()<.25)setTimeout(()=>pageDrop(),400);}catch(_){wlErr(_,130)}return resultPanel_v23.apply(this,arguments);
+function resultPanel(t,m){try{if(Math.random()<.25)setTimeout(()=>pageDrop(),400);}catch(_){wlErr(_,126)}return resultPanel_v23.apply(this,arguments);
 }
 // v23_content.js
 function resultPanel_v23(title,m){if(m===false)return;return resultPanelBase(title,m);
@@ -10534,7 +10501,7 @@ function resultPanel_v23(title,m){if(m===false)return;return resultPanelBase(tit
 // ================= runStats0：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：runStats0 → runStats0_v29report → runStats0Base（底稿，留在原处）
 // v47_immerse.js
-function runStats0(){let pre='';try{xnCheck();pre=newsHtml();}catch(err){console.error(err);}let post='';try{post=xnHtml('还 没 了 结 的 江 湖 悬 念');}catch(_){wlErr(_,131)}return pre+runStats0_v29report()+post;
+function runStats0(){let pre='';try{xnCheck();pre=newsHtml();}catch(err){console.error(err);}let post='';try{post=xnHtml('还 没 了 结 的 江 湖 悬 念');}catch(_){wlErr(_,127)}return pre+runStats0_v29report()+post;
 }
 // v29_report.js
 function runStats0_v29report(){return runStats0Base()+reportHtml(true);
@@ -10606,7 +10573,7 @@ function rvSpawn_v42act3(){const r=rvSpawn_v38talents.apply(this,arguments);cons
   if(e.rvId==='afu')afuDrone(e);}return r;
 }
 // v38_talents.js
-function rvSpawn_v38talents(){const r=rvSpawn_v35foes.apply(this,arguments);try{const e=battle&&battle.rival;if(e)e.rvId=run.rv.id;}catch(_){wlErr(_,132)}return r;
+function rvSpawn_v38talents(){const r=rvSpawn_v35foes.apply(this,arguments);try{const e=battle&&battle.rival;if(e)e.rvId=run.rv.id;}catch(_){wlErr(_,128)}return r;
 }
 // v35_foes.js
 function rvSpawn_v35foes(){const v=run.rv;if(v&&v.ids&&v.ids[v.n])v.id=v.ids[v.n];rvSpawnBase.apply(this,arguments);const e=battle&&battle.rival;
@@ -10616,7 +10583,7 @@ function rvSpawn_v35foes(){const v=run.rv;if(v&&v.ids&&v.ids[v.n])v.id=v.ids[v.n
 // 由外到内：rvUpd → rvUpdBase（底稿，留在原处）
 // v42_act3.js
 function rvUpd(dt){if(!A3()||!run.rv3)return rvUpdBase(dt);const keep=run.rv,pend=run.rvPending;run.rv=run.rv3;
-  try{rvUpdBase(dt);}finally{run.rv3=run.rv;run.rv=keep;run.rvPending=pend;}if(keep&&keep.ally)try{rvAllyUpd(dt);}catch(_){wlErr(_,133)}
+  try{rvUpdBase(dt);}finally{run.rv3=run.rv;run.rv=keep;run.rvPending=pend;}if(keep&&keep.ally)try{rvAllyUpd(dt);}catch(_){wlErr(_,129)}
 }
 // ================= sceneStory：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：sceneStory → sceneStory_v37lines → sceneStoryBase（底稿，留在原处）
@@ -10641,14 +10608,14 @@ function sceneTile(k){if(!TILES2[k]&&T26[k])TILES2[k]=T26[k]();return sceneTileB
 // v35_foes.js
 function setUI(html,cls){const el=setUI_v27mobile(html,cls);try{if(el&&run&&typeof html==='string'){
     const D=html.indexOf('第 一 幕 · 启 程 · 完')>=0?BX[bPick(1)]:html.indexOf('第 二 幕 · 海 选 · 完')>=0?BX[bPick(2)]:null;
-    if(D){const h=el.querySelector('h2'),p=el.querySelector('h2+p');if(h)h.textContent=D.h2;if(p)p.textContent=D.p;}}}catch(_){wlErr(_,134)}return el;
+    if(D){const h=el.querySelector('h2'),p=el.querySelector('h2+p');if(h)h.textContent=D.h2;if(p)p.textContent=D.p;}}}catch(_){wlErr(_,130)}return el;
 }
 // v27_mobile.js
 function setUI_v27mobile(html,cls){const el=setUI_v24ui(html,cls);if(el&&(TOUCH.dev||mobSmall()))requestAnimationFrame(()=>{
     if(el.scrollHeight>el.clientHeight+4)el.classList.add('scrolly');});return el;
 }
 // v24_ui.js
-function setUI_v24ui(html,cls){const el=setUIBase(html,cls);try{polishUI(el);}catch(e){wlErr(e,135)}return el;
+function setUI_v24ui(html,cls){const el=setUIBase(html,cls);try{polishUI(el);}catch(e){wlErr(e,131)}return el;
 }
 // ================= settingsHtml：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：settingsHtml → settingsHtml_v50art2 → settingsHtmlBase（底稿，留在原处）
@@ -10715,7 +10682,7 @@ function skinEnemy(e){if(!A3())return skinEnemy_v37lines.apply(this,arguments);c
 function skinEnemy_v37lines(e){const r=skinEnemyBase.apply(this,arguments);try{const b=battle;if(!b||e.big||e.champ)return r;const S0=curLine().skin;
   if(S0&&S0[e.type]&&Math.random()<.55){const k=pick(S0[e.type]),m=MONS.find(x=>x.k===k&&x.base===e.type)||MONS.find(x=>x.k===k);if(!m||!EVIS[m.k])return r;
     if(e.sk!==m.k){if(e.tr==='armor')e.armor=null;e.sk=m.k;e.tr=m.tr;e.tT=rand(1,3);e.ph=rand(0,6.28);if(m.tr==='fast'&&e._fast!==1){e._fast=1;e.spd*=1.35;e.hp*=.75;e.maxHp*=.75;}
-      if(m.tr==='armor')e.armor=3;if(m.base==='shell')e.sc=1.15;const seen=run.seenM||(run.seenM={});if(!seen[m.k]){seen[m.k]=1;monIntro(m);}}}}catch(_){wlErr(_,136)}return r;
+      if(m.tr==='armor')e.armor=3;if(m.base==='shell')e.sc=1.15;const seen=run.seenM||(run.seenM={});if(!seen[m.k]){seen[m.k]=1;monIntro(m);}}}}catch(_){wlErr(_,132)}return r;
 }
 // ================= slapWin：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：slapWin → slapWin_v29report → slapWinBase（底稿，留在原处）
@@ -10741,7 +10708,7 @@ function spawnElite_v35foes(){const b=battle,c=elPick();
   const f=DF(b.floor),p=spawnPos(420);
   const hp=A2()?Math.round(2200*(1+.2*(f-10))*(b.mod==='burn'?1.5:1)):Math.round(950*(1+.16*(f-4))*(b.mod==='burn'?1.6:1));
   const e=mkChampLike(c,hp,p.x,p.y,{dmg:(A2()?16+f*1.6:14+f*1.4),adm:(A2()?18+f*2:16+f*1.8),noChest:true,name:`${c.n} · 精英`});
-  b.enemies.push(e);b.elite=e;try{giveAfx(e,f>=(A2()?12:8)?2:1);}catch(_){wlErr(_,137)}xGive(e,c.x);
+  b.enemies.push(e);b.elite=e;try{giveAfx(e,f>=(A2()?12:8)?2:1);}catch(_){wlErr(_,133)}xGive(e,c.x);
   fxSpr('ring',e.x,e.y,3,16);puff(e.x,e.y,30,c.col,260,4,.6);b.msgs=b.msgs.filter(m=>!/精英擂台/.test(m.t));msg(`精英擂台：${c.n}`,3);
   dm([`【全场】${c.n.split(' · ')[1]}上台了`,'【赌坊】精英场，开盘','【禾星】大哥稳住！'],2);
 }
@@ -10749,7 +10716,7 @@ function spawnElite_v35foes(){const b=battle,c=elPick();
 function spawnElite_v26(){if(!A2())return spawnElite_v24events();const b=battle,f=DF(b.floor),p=spawnPos(420),c=pick(ELITE2);
   const hp=Math.round(2200*(1+.2*(f-10))*(b.mod==='burn'?1.5:1)*(run.flags.pressHard?1.25:1));if(run.flags.pressHard)run.flags.pressHard=0;
   const e=mkChampLike(c,hp,p.x,p.y,{dmg:16+f*1.6,adm:18+f*2,noChest:true,name:`${c.n} · 精英`});b.enemies.push(e);b.elite=e;
-  try{giveAfx(e,f>=12?2:1);}catch(_){wlErr(_,138)}
+  try{giveAfx(e,f>=12?2:1);}catch(_){wlErr(_,134)}
   fxSpr('ring',e.x,e.y,3,16);puff(e.x,e.y,30,c.col,260,4,.6);msg(`精英擂台：${c.n}`,3);
 }
 // v24_events.js
@@ -10761,10 +10728,10 @@ function spawnElite_v23(){spawnEliteBase();const e=battle.elite;if(e)giveAfx(e,b
 // ================= spawnEnemy：底稿 + 4 层（core/chainmerge.py）=================
 // 由外到内：spawnEnemy → spawnEnemy_v53pace → spawnEnemy_v29xinmo → spawnEnemy_v26 → spawnEnemyBase（底稿，留在原处）
 // v54_relics.js
-function spawnEnemy(){const e=spawnEnemy_v53pace.apply(this,arguments);try{const b=battle;if(e&&b&&b.cqTian==='凶'&&!v54Big(e)){e.hp*=1.2;e.maxHp*=1.2;}}catch(_){wlErr(_,139)}return e;
+function spawnEnemy(){const e=spawnEnemy_v53pace.apply(this,arguments);try{const b=battle;if(e&&b&&b.cqTian==='凶'&&!v54Big(e)){e.hp*=1.2;e.maxHp*=1.2;}}catch(_){wlErr(_,135)}return e;
 }
 // v53_pace.js
-function spawnEnemy_v53pace(){const e=spawnEnemy_v29xinmo.apply(this,arguments);try{const b=battle;if(e&&b&&paceNormal(e)){paceInit(b);const k=run.hpK||1;e.hp*=k;e.maxHp*=k;e.dmg*=b.dmgK||1;e._ps=b.time;b._pace.sp.push(b.time);}}catch(_){wlErr(_,140)}return e;
+function spawnEnemy_v53pace(){const e=spawnEnemy_v29xinmo.apply(this,arguments);try{const b=battle;if(e&&b&&paceNormal(e)){paceInit(b);const k=run.hpK||1;e.hp*=k;e.maxHp*=k;e.dmg*=b.dmgK||1;e._ps=b.time;b._pace.sp.push(b.time);}}catch(_){wlErr(_,136)}return e;
 }
 // v29_xinmo.js
 function spawnEnemy_v29xinmo(type,x,y){const e=spawnEnemy_v26(type,x,y);const v=xm();if(e&&v){if(v>=2){e.hp*=1.15;e.maxHp*=1.15;}if(v>=7)e.spd*=1.1;if(v>=8)e.dmg*=1.15;if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}return e;
@@ -10775,7 +10742,7 @@ function spawnEnemy_v26(type,x,y){const b=battle,e=spawnEnemyBase(type,x,y);if(b
 // ================= stTxt：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：stTxt → stTxt_v57skills → stTxtBase（底稿，留在原处）
 // v59_var.js
-function stTxt(k,lv){let s=stTxt_v57skills(k,lv);try{if(lv+1===5&&v59Vars(k))s+='\n【五重变招】练到五重，从 5 种变招里抽 3 种挑一种';}catch(_){wlErr(_,141)}return s;
+function stTxt(k,lv){let s=stTxt_v57skills(k,lv);try{if(lv+1===5&&v59Vars(k))s+='\n【五重变招】练到五重，从 5 种变招里抽 3 种挑一种';}catch(_){wlErr(_,137)}return s;
 }
 // v57_skills.js
 function stTxt_v57skills(k,lv){let s=stTxtBase(k,lv);const d=V57D[k];if(d){const n=lv+1;const t=d[n]||(lv===0?d[1]:null);if(t)s+=`\n【新】${t}`;}return s;
@@ -10813,7 +10780,7 @@ function tDmgMul(e){let m=tDmgMulBase(e);if(m===0)return 0;const b=battle,p=play
 function tPick(e){if(!e||!e.rival||e.b7||!run)return tPickBase(e);const a=run.act||1,m=e.rvM||0;run.rvT=run.rvT||{};let st=run.rvT[a];
   if(!st||st.id!==e.rvId){const base=tPickBase(e).sort((p,q)=>TORD.indexOf(TAL[p].t)-TORD.indexOf(TAL[q].t)).slice(0,RV_T0[a]);st=run.rvT[a]={id:e.rvId,ks:base,m:0};}
   const log=[];while(st.m<m){st.m++;const r=rvEvolve(st,a,st.m);if(r)log.push(r);}
-  if(log.length)setTimeout(()=>{try{note(`${RIVALS[e.rvId].n}这一层更强了：${log.join('；')}`,'#ff9a72');}catch(_){wlErr(_,142)}},2200);
+  if(log.length)setTimeout(()=>{try{note(`${RIVALS[e.rvId].n}这一层更强了：${log.join('；')}`,'#ff9a72');}catch(_){wlErr(_,138)}},2200);
   return st.ks.slice();
 }
 // ================= tPlayerUpd：底稿 + 1 层（core/chainmerge.py）=================
@@ -10870,7 +10837,7 @@ function updateSkills_v15(dt){const b=battle;if(b&&b.empT>b.time)return;return u
 // ================= v55Cast：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：v55Cast → v55CastBase（底稿，留在原处）
 // v57_skills.js
-function v55Cast(e){const b=battle;b.v55=b.v55||[];const n0=b.v55.length;const out=v55CastBase.apply(this,arguments);try{for(let i=n0;i<b.v55.length;i++)b.v55[i].own=e;e.v57CastT=b.time;e.v57Int=0;}catch(err){wlErr(err,143)}return out;
+function v55Cast(e){const b=battle;b.v55=b.v55||[];const n0=b.v55.length;const out=v55CastBase.apply(this,arguments);try{for(let i=n0;i<b.v55.length;i++)b.v55[i].own=e;e.v57CastT=b.time;e.v57Int=0;}catch(err){wlErr(err,139)}return out;
 }
 // ================= vuln：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：vuln → vulnBase（底稿，留在原处）
@@ -10902,7 +10869,7 @@ function showDream_v19(){const args=arguments,self=this;const have=memGet();
   const r=showDreamBase.apply(self,args);try{const who=(document.querySelector('#ui .panel h2')||{}).textContent||'';
     const hit=DREAM_MEM.filter(([k])=>who.includes(k)).map(([,id])=>id).filter(id=>!have.includes(id));
     const id=hit.length?hit[0]:(!have.includes('cqc')&&Math.random()<.4?'cqc':null);
-    if(id){const M=MEMS.find(x=>x.id===id);memAdd(id);dialog(memDialog(M),()=>{});}}catch(e){wlErr(e,144)}
+    if(id){const M=MEMS.find(x=>x.id===id);memAdd(id);dialog(memDialog(M),()=>{});}}catch(e){wlErr(e,140)}
   return r;
 }
 // ================= slapStart：底稿 + 3 层（core/chainmerge.py）=================
@@ -10986,7 +10953,7 @@ function fireSkill_v59wugong(id,lv,noRe){const cd=fireSkill_v57skillsb.apply(thi
  }catch(err){console.error(err);}return cd;
 }
 // v57_skills.js
-function fireSkill_v57skillsb(id,lv,noRe){const cd=fireSkill_v57skills.apply(this,arguments);try{if(id==='bangfa'&&lv>=5&&cd>.4&&battle)V57S().bfSpin=battle.time+2.5;}catch(err){wlErr(err,145)}return cd;
+function fireSkill_v57skillsb(id,lv,noRe){const cd=fireSkill_v57skills.apply(this,arguments);try{if(id==='bangfa'&&lv>=5&&cd>.4&&battle)V57S().bfSpin=battle.time+2.5;}catch(err){wlErr(err,141)}return cd;
 }
 // v57_skills.js
 function fireSkill_v57skills(id,lv,noRe){const b=battle,p=player;if(!b||!p)return fireSkill_v32audio(id,lv);const st=V57S();let cd;
@@ -11028,7 +10995,7 @@ function fireSkill_v57skills(id,lv,noRe){const b=battle,p=player;if(!b||!p)retur
   return cd;
 }
 // v32_audio.js
-function fireSkill_v32audio(id,lv){const cd=fireSkill_v22(id,lv);try{if(AC&&!muted&&audioBus()&&cd!=null&&cd>.55){const n=performance.now();if(n-(_skT[id]||0)>110){_skT[id]=n;(SKS[id]||(FUSE[id]?SKS.fuse:SKS.wrench))(AC.currentTime+.005);}}}catch(_){wlErr(_,146)}return cd;
+function fireSkill_v32audio(id,lv){const cd=fireSkill_v22(id,lv);try{if(AC&&!muted&&audioBus()&&cd!=null&&cd>.55){const n=performance.now();if(n-(_skT[id]||0)>110){_skT[id]=n;(SKS[id]||(FUSE[id]?SKS.fuse:SKS.wrench))(AC.currentTime+.005);}}}catch(_){wlErr(_,142)}return cd;
 }
 // v22_content.js
 function fireSkill_v22(id,lv){return withSk(id,lv,()=>fireSkill_v14(id,lv));
@@ -11065,7 +11032,7 @@ function dialog_v35foes(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(
 // ================= levelChoices：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：levelChoices → levelChoices_v30fuse → levelChoicesBase（底稿，留在原处）
 // v59_wugong.js
-function levelChoices(){try{v59Fix();}catch(_){wlErr(_,147)}const out=levelChoices_v30fuse.apply(this,arguments).filter(o=>o.t!=='dual'&&o.t!=='evo');try{if(!out.some(o=>o.t==='fuse')){const fo=fuseOptions();
+function levelChoices(){try{v59Fix();}catch(_){wlErr(_,143)}const out=levelChoices_v30fuse.apply(this,arguments).filter(o=>o.t!=='dual'&&o.t!=='evo');try{if(!out.some(o=>o.t==='fuse')){const fo=fuseOptions();
   if(fo.length&&Math.random()<.75){const des=fo.filter(o=>o.k);const o=des.length&&Math.random()<.5?pick(des):pick(fo);out[Math.min(out.length,2)]=o;}}}catch(err){console.error(err);}return out;
 }
 // v30_fuse.js
@@ -11083,7 +11050,7 @@ function nearest(x,y,maxd,skip){const b=battle,e=b&&b.tauntE;if(e&&!e.dead&&b.ta
 function openLevelUp(){if(run&&run._v58keep)run.skills=run._v58keep;return openLevelUp_v47immerse.apply(this,arguments);
 }
 // v47_immerse.js
-function openLevelUp_v47immerse(){const r=openLevelUpBase.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){wlErr(_,148)}return r;
+function openLevelUp_v47immerse(){const r=openLevelUpBase.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){wlErr(_,144)}return r;
 }
 // ================= showEvent：底稿 + 3 层（core/chainmerge.py）=================
 // 由外到内：showEvent → showEvent_v26 → showEvent_v24events → showEventBase（底稿，留在原处）
@@ -11146,6 +11113,92 @@ function tSpec_v42extra(e){if(!A3())return tSpecBase(e);const b=battle,role=tRol
   const s=['S'];while(s.length<n)s.push(roll(b.floor>=31?[['A',.45],['B',.35],['S',.20]]:[['A',.45],['B',.43],['S',.12]]));
   return s.sort((p,q)=>'SABC'.indexOf(p)-'SABC'.indexOf(q));
 }
+// ================= showShop：底稿 + 4 层（core/chainmerge.py）=================
+// 由外到内：showShop → showShop_v50art2 → showShop_v31codex → showShop_v19 → showShopBase（底稿，留在原处）
+// v60_music.js
+function showShop(){MUZ.scr='shop';return showShop_v50art2.apply(this,arguments);
+}
+// v50_art2.js
+function showShop_v50art2(){const r=showShop_v31codex.apply(this,arguments);try{shopDeco();}catch(e){wlErr(e,145)}return r;
+}
+// v31_codex.js
+function showShop_v31codex(){run._shopC=run.crystals;return showShop_v19.apply(this,arguments);
+}
+// v19_content.js
+function showShop_v19(){const r=showShopBase.apply(this,arguments);try{
+  const ks=run.relics.filter(k=>HE_RELIC[k]);const t=ks.length&&Math.random()<.7?HE_RELIC[pick(ks)]:pick(HE_HI);
+  const p=document.querySelector('#ui .panel');if(p&&!p.querySelector('.hesay')){const d=document.createElement('p');d.className='hesay';d.style.cssText='font-size:24px;color:#ffe08a;margin:0 0 10px';d.textContent='禾二丫：'+t;const h=p.querySelector('h2');h?h.after(d):p.prepend(d);}
+}catch(e){wlErr(e,146)}return r;
+}
+// ================= showRest：底稿 + 1 层（core/chainmerge.py）=================
+// 由外到内：showRest → showRestBase（底稿，留在原处）
+// v60_music.js
+function showRest(){MUZ.scr='rest';return showRestBase.apply(this,arguments);
+}
+// ================= showCodex：底稿 + 5 层（core/chainmerge.py）=================
+// 由外到内：showCodex → showCodex_v60music → showCodex_v58story → showCodex_v50art2 → showCodex_v47immerse → showCodexBase（底稿，留在原处）
+// v61_stats.js
+function showCodex(){const st=CDX_TAB==='st';if(st)CDX_TAB='ev';const r=showCodex_v60music.apply(this,arguments);if(st)CDX_TAB='st';
+  try{const bar=UI.querySelector('.cdxt');if(!bar)return r;
+    const bt=document.createElement('button');bt.className='btn ct'+(st?'':' ghost');bt.textContent='统计';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='st';showCodex();});
+    if(st){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});
+      const h=UI.querySelector('.cdxp h2');if(h)h.textContent='江湖名册 · 统计';
+      const S0=st61Load(),avg=S0.runs?(S0.fsum/S0.runs).toFixed(1):'-';
+      const tbl=(tab,title)=>{const rows=Object.entries(tab).sort((a,b)=>b[1].n-a[1].n);if(!rows.length)return `<p class="sub">${title}：还没有记录。</p>`;
+        return `<div class="st61h">${title}（${rows.length} 种）</div><table class="st61"><tr><th>名字</th><th>拿过</th><th>平均层</th><th>最远</th><th>阵亡</th><th>通关</th></tr>`+
+          rows.map(([id,x])=>`<tr><td>${esc(x.nm||id)}</td><td>${x.n}</td><td>${(x.f/x.n).toFixed(1)}</td><td>${x.best}</td><td>${x.die}</td><td>${x.clr}</td></tr>`).join('')+`</table>`;};
+      const RES={die:'阵亡',clear:'通关',quit:'中途结束'};
+      const div=document.createElement('div');div.className='st61w';
+      div.innerHTML=`<p class="sub" style="font-size:24px">一共 ${S0.runs} 局，平均打到第 ${avg} 层，最远第 ${S0.best} 层，通关 ${S0.clr} 次。“拿过”是带着它的局数，“平均层”是那些局平均打到第几层。</p>`+
+        tbl(S0.sk,'武功')+tbl(S0.rl,'遗物')+
+        (S0.recent.length?`<div class="st61h">最近 ${Math.min(10,S0.recent.length)} 局</div><table class="st61"><tr><th>日期</th><th>层数</th><th>结果</th><th>武功</th></tr>`+
+          S0.recent.slice(0,10).map(x=>{const d=new Date(x.d);return `<tr><td>${d.getMonth()+1}/${d.getDate()}</td><td>${x.f}</td><td>${RES[x.res]||x.res}</td><td class="l">${esc(x.sk.join('、'))}</td></tr>`;}).join('')+`</table>`:'');
+      const body=bar.nextElementSibling;if(body)body.replaceWith(div);else bar.after(div);}
+  }catch(err){wlErr(err,'st61');}return r;
+}
+// v60_music.js
+function showCodex_v60music(){MUZ.scr='codex';return showCodex_v58story.apply(this,arguments);
+}
+// v58_story.js
+function showCodex_v58story(){const r=showCodex_v50art2.apply(this,arguments);try{if(CDX_TAB!=='tm')return r;const g=UI.querySelector('.pg7');if(!g)return r;const kids=[...g.children];
+  const hd=(t,s)=>{const d=document.createElement('div');d.style.cssText='grid-column:1/-1;border:none;background:none;color:#ffd23c;font-size:24px;padding:10px 0 2px';d.textContent=t+(s?'　'+s:'');return d;};
+  if(kids[0])g.insertBefore(hd('卷一 · 母星','第一幕里找'),kids[0]);if(kids[13])g.insertBefore(hd('卷二 · 海选','第二幕里找'),kids[13]);if(kids[27])g.insertBefore(hd('卷三 · 天穹','第三幕里找'),kids[27]);
+  if(kids[37])g.insertBefore(hd('卷末 · 无名','三段经历都走完，第三幕里才会出现'),kids[37]);}catch(err){console.error(err);}return r;
+}
+// v50_art2.js
+function showCodex_v50art2(){const r=showCodex_v47immerse.apply(this,arguments);try{deepLayer();const h=UI.querySelector('.cdxp h2'),on=UI.querySelector('.cdxt .ct:not(.ghost)');
+  if(h&&on&&CDX_TAB!=='q'){const all=UI.querySelectorAll('.cdxp .cg').length,lk=UI.querySelectorAll('.cdxp .cg.lock').length;h.textContent=`${on.textContent.trim()} ${all-lk} / ${all}`;}}catch(e){wlErr(e,147)}return r;
+}
+// v47_immerse.js
+function showCodex_v47immerse(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';showCodexBase.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
+  const bt=document.createElement('button');bt.className='btn ct'+(tm?'':' ghost');bt.textContent='天魔录';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='tm';showCodex();});
+  if(tm){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});const H=pgHave(),n=Object.keys(H).length,names=CDX.names||{};
+    const body=bar.nextElementSibling,div=document.createElement('div');
+    div.innerHTML=`<p class="sub">前世残页 ${n} / ${PAGES.length}。精英、宿敌、宝箱、奇遇里都可能找到，首领身上一定有。</p><div class="pg7">${PAGES.map((p,i)=>H[i]?`<div><b>${i+1}</b>${esc(p[0])}</div>`:`<div class="lock"><b>${i+1}</b>？ ${esc(p[1])}</div>`).join('')}</div>
+      <div class="nm7">江湖名号（${Object.keys(names).length}）：${Object.keys(names).map(esc).join('、')||'还没有。打完一局就会有。'}</div>`;
+    if(body)body.replaceWith(div);else bar.after(div);}}catch(err){console.error(err);}
+}
+// ================= startAct2：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：startAct2 → startAct2_v44relics → startAct2Base（底稿，留在原处）
+// v48_rivals.js
+function startAct2(){try{if(run){const a=1,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
+  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){wlErr(_,148)}return startAct2_v44relics.apply(this,arguments);
+}
+// v44_relics.js
+function startAct2_v44relics(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return startAct2Base.apply(this,arguments);
+}
+// ================= startAct3：底稿 + 3 层（core/chainmerge.py）=================
+// 由外到内：startAct3 → startAct3_v44relics → startAct3_v43routes → startAct3Base（底稿，留在原处）
+// v48_rivals.js
+function startAct3(){try{if(run){const a=2,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
+  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){wlErr(_,149)}return startAct3_v44relics.apply(this,arguments);
+}
+// v44_relics.js
+function startAct3_v44relics(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return startAct3_v43routes.apply(this,arguments);
+}
+// v43_routes.js
+function startAct3_v43routes(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return startAct3Base.apply(this,arguments);
+}
 
 
 // ============================================================
@@ -11162,7 +11215,7 @@ function frame(now){
   }catch(err){console.error(err);}
   requestAnimationFrame(frame);
 }
-loadSprites().then(()=>{const r=document.documentElement.style;try{r.setProperty('--hero-face',`url(${heroPortrait().toDataURL()})`);r.setProperty('--shop',`url(${SPRITE_DATA.shop.src})`);installIcons();}catch(e){wlErr(e,149)}
+loadSprites().then(()=>{const r=document.documentElement.style;try{r.setProperty('--hero-face',`url(${heroPortrait().toDataURL()})`);r.setProperty('--shop',`url(${SPRITE_DATA.shop.src})`);installIcons();}catch(e){wlErr(e,150)}
   const go=()=>{const bt=document.getElementById('boot');if(bt)bt.remove();requestAnimationFrame(frame);showTitle();};
   (document.fonts&&document.fonts.load?document.fonts.load('24px WLPix').catch(()=>{}):Promise.resolve()).then(go);});
 window.__wl={startBattle,showShop,showDream,showEvent,showRest,gainSkill,gainRelic,computeStats,get state(){return state},get run(){return run},get battle(){return battle},get player(){return player},S,gainXp,enterNode,reachable,showMap,startRun,keys};

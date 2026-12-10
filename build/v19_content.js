@@ -59,10 +59,7 @@ if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩�
 const HE_RELIC={dagou:'这根破棍子你当宝贝？……行吧，看着是挺顺手。',yuxiao:'你还会吹箫？吹一个听听。……算了，别吹了。',hulu:'酒葫芦里的酒，记得分我一口。',yitian:'这把剑看着比我们整艘船都值钱。卖不卖？',tulong:'屠龙刀？这名字一听就不好卖。',
   ruanwei:'这件刺猬似的衣服，你穿着不扎吗？',xuantie:'这么重的剑你也背得动？你到底是不是搬货的？',heimu:'黑木令？我总觉得拿着它的人，以前都不是好人。',xingtu:'星图残片！……上面那颗星，好像是地球？',suanpan:'你拿我们禾星的算盘干什么？你会打吗？',chonghou:'虫后的晶核，你就这么揣兜里？',yanjiaxin:'岩甲族把护心石都送你了？他们可从来不送人东西。',tongxing:'四阶舰队的通行证，你从哪儿弄来的？'};
 const HE_HI=['你这次来得好快，好像早知道我在这儿。','又见面了。……我怎么觉得，我们见过很多次了？','今天的货都是好货，你随便挑。','扳手还是不卖？行，我就问问。'];
-{const _sh=showShop;showShop=function(){const r=_sh.apply(this,arguments);try{
-  const ks=run.relics.filter(k=>HE_RELIC[k]);const t=ks.length&&Math.random()<.7?HE_RELIC[pick(ks)]:pick(HE_HI);
-  const p=document.querySelector('#ui .panel');if(p&&!p.querySelector('.hesay')){const d=document.createElement('p');d.className='hesay';d.style.cssText='font-size:24px;color:#ffe08a;margin:0 0 10px';d.textContent='禾二丫：'+t;const h=p.querySelector('h2');h?h.after(d):p.prepend(d);}
-}catch(e){}return r;};}
+
 
 // ================= v19b：货舱（局间落脚处）、第一幕低谷、回忆碎片与生平 =================
 const CAMP={
@@ -124,11 +121,6 @@ const LOW_OUT=[
   {who:'历飞雨',t:'晶石的事，我会查清楚。是谁塞进去的，迟早还回去。'},
   {who:'禾二丫',t:'从今天起，商队的东西，你一律八五折！……这次是真的，不是听错。'}];
 
-
-{const _sh2=showShop;showShop=function(){if(false&&run.caravanLock>0){state='event';
-  const el=setUI(`<div class="panel" style="max-width:640px"><h2>禾星商队 · 被扣</h2><p style="font-size:24px">商船停在赤鳞族的泊位上，舱门贴着封条。禾二丫隔着舷窗冲你挥手。</p><p style="font-size:24px">再赢 ${run.caravanLock} 场擂台，才能把商队赎回来。</p><div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
-  const ok=el.querySelector('#ok');ok.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>ok.focus(),30);return;}
-  return _sh2.apply(this,arguments);};}
 
 // ---- 回忆碎片与历飞雨生平 ----
 const MEMS=[

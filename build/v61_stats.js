@@ -19,23 +19,7 @@ function st61Finish(c,res){if(!c||c.done)return;c.done=1;
 
 
 // ---------- 名册「统计」页 ----------
-{const _sc=showCodex;showCodex=function(){const st=CDX_TAB==='st';if(st)CDX_TAB='ev';const r=_sc.apply(this,arguments);if(st)CDX_TAB='st';
-  try{const bar=UI.querySelector('.cdxt');if(!bar)return r;
-    const bt=document.createElement('button');bt.className='btn ct'+(st?'':' ghost');bt.textContent='统计';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='st';showCodex();});
-    if(st){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});
-      const h=UI.querySelector('.cdxp h2');if(h)h.textContent='江湖名册 · 统计';
-      const S0=st61Load(),avg=S0.runs?(S0.fsum/S0.runs).toFixed(1):'-';
-      const tbl=(tab,title)=>{const rows=Object.entries(tab).sort((a,b)=>b[1].n-a[1].n);if(!rows.length)return `<p class="sub">${title}：还没有记录。</p>`;
-        return `<div class="st61h">${title}（${rows.length} 种）</div><table class="st61"><tr><th>名字</th><th>拿过</th><th>平均层</th><th>最远</th><th>阵亡</th><th>通关</th></tr>`+
-          rows.map(([id,x])=>`<tr><td>${esc(x.nm||id)}</td><td>${x.n}</td><td>${(x.f/x.n).toFixed(1)}</td><td>${x.best}</td><td>${x.die}</td><td>${x.clr}</td></tr>`).join('')+`</table>`;};
-      const RES={die:'阵亡',clear:'通关',quit:'中途结束'};
-      const div=document.createElement('div');div.className='st61w';
-      div.innerHTML=`<p class="sub" style="font-size:24px">一共 ${S0.runs} 局，平均打到第 ${avg} 层，最远第 ${S0.best} 层，通关 ${S0.clr} 次。“拿过”是带着它的局数，“平均层”是那些局平均打到第几层。</p>`+
-        tbl(S0.sk,'武功')+tbl(S0.rl,'遗物')+
-        (S0.recent.length?`<div class="st61h">最近 ${Math.min(10,S0.recent.length)} 局</div><table class="st61"><tr><th>日期</th><th>层数</th><th>结果</th><th>武功</th></tr>`+
-          S0.recent.slice(0,10).map(x=>{const d=new Date(x.d);return `<tr><td>${d.getMonth()+1}/${d.getDate()}</td><td>${x.f}</td><td>${RES[x.res]||x.res}</td><td class="l">${esc(x.sk.join('、'))}</td></tr>`;}).join('')+`</table>`:'');
-      const body=bar.nextElementSibling;if(body)body.replaceWith(div);else bar.after(div);}
-  }catch(err){wlErr(err,'st61');}return r;};}
+
 {const css=document.createElement('style');css.textContent=`.st61w{max-height:60vh;overflow:auto;padding-right:6px}.st61h{font-size:24px;margin:14px 0 6px;color:#ffd27a}
 table.st61{width:100%;border-collapse:collapse;font-size:24px}table.st61 th{color:#9fb3c8;font-weight:normal;text-align:right;padding:4px 8px;border-bottom:1px solid #fff3}
 table.st61 td{text-align:right;padding:4px 8px;border-bottom:1px solid #ffffff12}table.st61 th:first-child,table.st61 td:first-child,table.st61 td.l{text-align:left}`;document.head.appendChild(css);}

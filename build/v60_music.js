@@ -38,9 +38,9 @@ function muPlay(id){const buf=MUZ.buf[id];if(!buf)return;const t=AC.currentTime;
 function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtTime(0,t,.25);MUZ.src.stop(t+1.5);}catch(_){}MUZ.src=null;MUZ.playing=null;}}
 
 // 场景标记：商店、篝火、天魔录；回地图或开战时清掉
-{const W=(n,k)=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUZ.scr=k;return f.apply(this,arguments);};};
- W('showShop','shop');W('showRest','rest');W('showCodex','codex');
-}
+
+
+
 setInterval(()=>{try{if(state==='battle'&&MUZ.scr)MUZ.scr=null;if(state==='title'&&MUZ.scr&&MUZ.scr!=='codex')MUZ.scr=null;}catch(_){}},500);
 // 在地图上先把本幕两首战斗曲的 mp3 下好（只下载不解码，省内存）
 setInterval(()=>{try{if(!AC||!MUZ.ok||!MUZ.cur||!MUZ.cur.startsWith('map'))return;const a=muAct();['b'+a+'a','b'+a+'b','elite','rival','boss'+a].forEach(x=>{if(!(MUZ.raw&&MUZ.raw[x]))muRaw(x).catch(()=>{});});}catch(_){}},5000);

@@ -66,13 +66,7 @@ function pageDrop(why){const H=pgHave(),left=PAGES.map((_,i)=>i).filter(i=>!H[i]
 
 
 // 名册里加「天魔录」
-{const _sc=showCodex;showCodex=function(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';_sc.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
-  const bt=document.createElement('button');bt.className='btn ct'+(tm?'':' ghost');bt.textContent='天魔录';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='tm';showCodex();});
-  if(tm){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});const H=pgHave(),n=Object.keys(H).length,names=CDX.names||{};
-    const body=bar.nextElementSibling,div=document.createElement('div');
-    div.innerHTML=`<p class="sub">前世残页 ${n} / ${PAGES.length}。精英、宿敌、宝箱、奇遇里都可能找到，首领身上一定有。</p><div class="pg7">${PAGES.map((p,i)=>H[i]?`<div><b>${i+1}</b>${esc(p[0])}</div>`:`<div class="lock"><b>${i+1}</b>？ ${esc(p[1])}</div>`).join('')}</div>
-      <div class="nm7">江湖名号（${Object.keys(names).length}）：${Object.keys(names).map(esc).join('、')||'还没有。打完一局就会有。'}</div>`;
-    if(body)body.replaceWith(div);else bar.after(div);}}catch(err){console.error(err);}};}
+
 
 // ---------- 4 外星快讯 + 江湖名号 ----------
 function nameOf(){const R0=run.rep||{dmg:{}},f=run.pos?gF():run.floorsDone||0,top=Object.entries(R0.dmg).filter(([k])=>SK[k]).sort((a,b)=>b[1]-a[1])[0];

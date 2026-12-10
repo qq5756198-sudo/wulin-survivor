@@ -149,8 +149,8 @@ function rvKneel(after){const a=run.act||1,v=rvActPlan(),id=v.who[a],c=RIVALS[id
     after();
     setTimeout(()=>{try{council(c.n,run.rvHist[a].fate==='ally'?'……行。跟着你，至少不会无聊。':'……地球……是三阶里……最强的。');}catch(_){}},600);});}
 // 某一幕没打服（赢得太少）也记一笔，下一幕的宿敌照样提他
-for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){try{if(run){const a=nm==='startAct2'?1:2,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
-  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){}return f.apply(this,arguments);};}
+
+
 
 // ---------- 30 件宿敌遗物（只从宿敌身上掉） ----------
 Object.assign(RELICS,{

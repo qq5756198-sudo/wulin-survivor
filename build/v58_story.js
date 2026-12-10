@@ -182,7 +182,4 @@ pageDrop=function(why){const H=pgHave(),mx=v58PgMax(),all3=qCleared().length>=3;
   const i=left.length>6?pick(left.slice(0,6)):pick(left);H[i]=1;cdxSave();run.pgRun=(run.pgRun||0)+1;
   const t=`前世残页 · 第 ${i+1} 页（${Object.keys(H).length} / ${PAGES.length}）：${PAGES[i][0]}`;
   if(state==='battle'&&battle&&!battle.paused)note(t,'#9fffd0');else toast('前世残页 · 第 '+(i+1)+' 页');};
-{const _sc=showCodex;showCodex=function(){const r=_sc.apply(this,arguments);try{if(CDX_TAB!=='tm')return r;const g=UI.querySelector('.pg7');if(!g)return r;const kids=[...g.children];
-  const hd=(t,s)=>{const d=document.createElement('div');d.style.cssText='grid-column:1/-1;border:none;background:none;color:#ffd23c;font-size:24px;padding:10px 0 2px';d.textContent=t+(s?'　'+s:'');return d;};
-  if(kids[0])g.insertBefore(hd('卷一 · 母星','第一幕里找'),kids[0]);if(kids[13])g.insertBefore(hd('卷二 · 海选','第二幕里找'),kids[13]);if(kids[27])g.insertBefore(hd('卷三 · 天穹','第三幕里找'),kids[27]);
-  if(kids[37])g.insertBefore(hd('卷末 · 无名','三段经历都走完，第三幕里才会出现'),kids[37]);}catch(err){console.error(err);}return r;};}
+

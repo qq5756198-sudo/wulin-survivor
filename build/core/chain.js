@@ -1006,3 +1006,89 @@ function tSpec_v42extra(e){if(!A3())return tSpecBase(e);const b=battle,role=tRol
   const s=['S'];while(s.length<n)s.push(roll(b.floor>=31?[['A',.45],['B',.35],['S',.20]]:[['A',.45],['B',.43],['S',.12]]));
   return s.sort((p,q)=>'SABC'.indexOf(p)-'SABC'.indexOf(q));
 }
+// ================= showShop：底稿 + 4 层（core/chainmerge.py）=================
+// 由外到内：showShop → showShop_v50art2 → showShop_v31codex → showShop_v19 → showShopBase（底稿，留在原处）
+// v60_music.js
+function showShop(){MUZ.scr='shop';return showShop_v50art2.apply(this,arguments);
+}
+// v50_art2.js
+function showShop_v50art2(){const r=showShop_v31codex.apply(this,arguments);try{shopDeco();}catch(e){}return r;
+}
+// v31_codex.js
+function showShop_v31codex(){run._shopC=run.crystals;return showShop_v19.apply(this,arguments);
+}
+// v19_content.js
+function showShop_v19(){const r=showShopBase.apply(this,arguments);try{
+  const ks=run.relics.filter(k=>HE_RELIC[k]);const t=ks.length&&Math.random()<.7?HE_RELIC[pick(ks)]:pick(HE_HI);
+  const p=document.querySelector('#ui .panel');if(p&&!p.querySelector('.hesay')){const d=document.createElement('p');d.className='hesay';d.style.cssText='font-size:24px;color:#ffe08a;margin:0 0 10px';d.textContent='禾二丫：'+t;const h=p.querySelector('h2');h?h.after(d):p.prepend(d);}
+}catch(e){}return r;
+}
+// ================= showRest：底稿 + 1 层（core/chainmerge.py）=================
+// 由外到内：showRest → showRestBase（底稿，留在原处）
+// v60_music.js
+function showRest(){MUZ.scr='rest';return showRestBase.apply(this,arguments);
+}
+// ================= showCodex：底稿 + 5 层（core/chainmerge.py）=================
+// 由外到内：showCodex → showCodex_v60music → showCodex_v58story → showCodex_v50art2 → showCodex_v47immerse → showCodexBase（底稿，留在原处）
+// v61_stats.js
+function showCodex(){const st=CDX_TAB==='st';if(st)CDX_TAB='ev';const r=showCodex_v60music.apply(this,arguments);if(st)CDX_TAB='st';
+  try{const bar=UI.querySelector('.cdxt');if(!bar)return r;
+    const bt=document.createElement('button');bt.className='btn ct'+(st?'':' ghost');bt.textContent='统计';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='st';showCodex();});
+    if(st){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});
+      const h=UI.querySelector('.cdxp h2');if(h)h.textContent='江湖名册 · 统计';
+      const S0=st61Load(),avg=S0.runs?(S0.fsum/S0.runs).toFixed(1):'-';
+      const tbl=(tab,title)=>{const rows=Object.entries(tab).sort((a,b)=>b[1].n-a[1].n);if(!rows.length)return `<p class="sub">${title}：还没有记录。</p>`;
+        return `<div class="st61h">${title}（${rows.length} 种）</div><table class="st61"><tr><th>名字</th><th>拿过</th><th>平均层</th><th>最远</th><th>阵亡</th><th>通关</th></tr>`+
+          rows.map(([id,x])=>`<tr><td>${esc(x.nm||id)}</td><td>${x.n}</td><td>${(x.f/x.n).toFixed(1)}</td><td>${x.best}</td><td>${x.die}</td><td>${x.clr}</td></tr>`).join('')+`</table>`;};
+      const RES={die:'阵亡',clear:'通关',quit:'中途结束'};
+      const div=document.createElement('div');div.className='st61w';
+      div.innerHTML=`<p class="sub" style="font-size:24px">一共 ${S0.runs} 局，平均打到第 ${avg} 层，最远第 ${S0.best} 层，通关 ${S0.clr} 次。“拿过”是带着它的局数，“平均层”是那些局平均打到第几层。</p>`+
+        tbl(S0.sk,'武功')+tbl(S0.rl,'遗物')+
+        (S0.recent.length?`<div class="st61h">最近 ${Math.min(10,S0.recent.length)} 局</div><table class="st61"><tr><th>日期</th><th>层数</th><th>结果</th><th>武功</th></tr>`+
+          S0.recent.slice(0,10).map(x=>{const d=new Date(x.d);return `<tr><td>${d.getMonth()+1}/${d.getDate()}</td><td>${x.f}</td><td>${RES[x.res]||x.res}</td><td class="l">${esc(x.sk.join('、'))}</td></tr>`;}).join('')+`</table>`:'');
+      const body=bar.nextElementSibling;if(body)body.replaceWith(div);else bar.after(div);}
+  }catch(err){wlErr(err,'st61');}return r;
+}
+// v60_music.js
+function showCodex_v60music(){MUZ.scr='codex';return showCodex_v58story.apply(this,arguments);
+}
+// v58_story.js
+function showCodex_v58story(){const r=showCodex_v50art2.apply(this,arguments);try{if(CDX_TAB!=='tm')return r;const g=UI.querySelector('.pg7');if(!g)return r;const kids=[...g.children];
+  const hd=(t,s)=>{const d=document.createElement('div');d.style.cssText='grid-column:1/-1;border:none;background:none;color:#ffd23c;font-size:24px;padding:10px 0 2px';d.textContent=t+(s?'　'+s:'');return d;};
+  if(kids[0])g.insertBefore(hd('卷一 · 母星','第一幕里找'),kids[0]);if(kids[13])g.insertBefore(hd('卷二 · 海选','第二幕里找'),kids[13]);if(kids[27])g.insertBefore(hd('卷三 · 天穹','第三幕里找'),kids[27]);
+  if(kids[37])g.insertBefore(hd('卷末 · 无名','三段经历都走完，第三幕里才会出现'),kids[37]);}catch(err){console.error(err);}return r;
+}
+// v50_art2.js
+function showCodex_v50art2(){const r=showCodex_v47immerse.apply(this,arguments);try{deepLayer();const h=UI.querySelector('.cdxp h2'),on=UI.querySelector('.cdxt .ct:not(.ghost)');
+  if(h&&on&&CDX_TAB!=='q'){const all=UI.querySelectorAll('.cdxp .cg').length,lk=UI.querySelectorAll('.cdxp .cg.lock').length;h.textContent=`${on.textContent.trim()} ${all-lk} / ${all}`;}}catch(e){}return r;
+}
+// v47_immerse.js
+function showCodex_v47immerse(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';showCodexBase.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
+  const bt=document.createElement('button');bt.className='btn ct'+(tm?'':' ghost');bt.textContent='天魔录';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='tm';showCodex();});
+  if(tm){bar.querySelectorAll('.ct').forEach(x=>{if(x!==bt)x.classList.add('ghost');});const H=pgHave(),n=Object.keys(H).length,names=CDX.names||{};
+    const body=bar.nextElementSibling,div=document.createElement('div');
+    div.innerHTML=`<p class="sub">前世残页 ${n} / ${PAGES.length}。精英、宿敌、宝箱、奇遇里都可能找到，首领身上一定有。</p><div class="pg7">${PAGES.map((p,i)=>H[i]?`<div><b>${i+1}</b>${esc(p[0])}</div>`:`<div class="lock"><b>${i+1}</b>？ ${esc(p[1])}</div>`).join('')}</div>
+      <div class="nm7">江湖名号（${Object.keys(names).length}）：${Object.keys(names).map(esc).join('、')||'还没有。打完一局就会有。'}</div>`;
+    if(body)body.replaceWith(div);else bar.after(div);}}catch(err){console.error(err);}
+}
+// ================= startAct2：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：startAct2 → startAct2_v44relics → startAct2Base（底稿，留在原处）
+// v48_rivals.js
+function startAct2(){try{if(run){const a=1,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
+  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){}return startAct2_v44relics.apply(this,arguments);
+}
+// v44_relics.js
+function startAct2_v44relics(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return startAct2Base.apply(this,arguments);
+}
+// ================= startAct3：底稿 + 3 层（core/chainmerge.py）=================
+// 由外到内：startAct3 → startAct3_v44relics → startAct3_v43routes → startAct3Base（底稿，留在原处）
+// v48_rivals.js
+function startAct3(){try{if(run){const a=2,v=a===2&&run.rv?run.rv:run.rv;run.rvHist=run.rvHist||{};
+  if(!run.rvHist[a]&&v&&v.who&&v.who[a])run.rvHist[a]={id:v.who[a],fate:'none'};}}catch(_){}return startAct3_v44relics.apply(this,arguments);
+}
+// v44_relics.js
+function startAct3_v44relics(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return startAct3_v43routes.apply(this,arguments);
+}
+// v43_routes.js
+function startAct3_v43routes(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return startAct3Base.apply(this,arguments);
+}

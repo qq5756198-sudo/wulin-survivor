@@ -128,7 +128,7 @@ const TAGLINE='三阶文明？那是你们没见过地球。';
 
 
 // ---------- 商店 ----------
-{const _sh=showShop;showShop=function(){const r=_sh.apply(this,arguments);try{shopDeco();}catch(e){}return r;};}
+
 function shopDeco(){const pn=UI.querySelector('.panel.shop');if(!pn)return;pn.classList.add('s2');const left=pn.querySelector('.shopgrid>div:first-child');if(!left||left.querySelector('.shopkeep'))return;
   const face=SPRITE_DATA._faces2&&SPRITE_DATA._faces2['禾二丫'];const p=left.querySelector('p.sub');if(!face||!p)return;
   const poor=[...pn.querySelectorAll('.shopitem')].every(s=>s.classList.contains('poor')||s.classList.contains('sold'));const rich=run&&run.crystals>=300;
@@ -138,8 +138,7 @@ new MutationObserver(()=>{const pn=UI.querySelector('.panel.shop:not(.s2)');if(p
 
 // ---------- 名册、传承、生平：整屏压暗，标题跟页签走 ----------
 function deepLayer(){const l=UI.querySelector('.layer');if(l)l.classList.add('deep');}
-{const _c=showCodex;showCodex=function(){const r=_c.apply(this,arguments);try{deepLayer();const h=UI.querySelector('.cdxp h2'),on=UI.querySelector('.cdxt .ct:not(.ghost)');
-  if(h&&on&&CDX_TAB!=='q'){const all=UI.querySelectorAll('.cdxp .cg').length,lk=UI.querySelectorAll('.cdxp .cg.lock').length;h.textContent=`${on.textContent.trim()} ${all-lk} / ${all}`;}}catch(e){}return r;};}
+
 
 
 

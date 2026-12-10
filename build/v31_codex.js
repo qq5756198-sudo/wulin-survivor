@@ -37,7 +37,7 @@ function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 
 
 
-{const f=showShop;showShop=function(){run._shopC=run.crystals;return f.apply(this,arguments);};}
+
 
 
 
