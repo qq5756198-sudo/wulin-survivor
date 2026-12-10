@@ -187,4 +187,4 @@ function showLife(back){state='story';const have=memGet();
   const el=setUI(`<div class="panel" style="max-width:820px"><div class="sub" style="letter-spacing:.3em">已 想 起 ${have.length} / ${MEMS.length}</div><h2>历飞雨生平</h2><div class="lifel">${rows}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="bk">返回</button></div></div>`,'dim');
   el.querySelectorAll('.lifer.on').forEach(r=>r.addEventListener('click',()=>{const M=MEMS.find(x=>x.id===r.dataset.id);dialog(memDialog(M),()=>showLife(back));}));
   el.querySelector('#bk').addEventListener('click',back);uiKey=e=>{if(e.code==='Escape'||e.code==='Enter')back();};}
-{const _st=showTitle;showTitle=function(){const r=_st.apply(this,arguments);try{const row=document.querySelector('#ui .title .row');if(row&&!row.querySelector('#life')){const b=document.createElement('button');b.className='btn ghost';b.id='life';b.textContent='历飞雨生平';b.addEventListener('click',()=>showLife(showTitle));row.appendChild(b);}}catch(e){}return r;};}
+

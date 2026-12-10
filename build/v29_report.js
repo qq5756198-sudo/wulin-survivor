@@ -38,8 +38,7 @@ function showSettings(back){const el=setUI(`<div class="panel glass" style="max-
   el.querySelector('#sback').addEventListener('click',back);uiKey=e=>{if(e.code==='Escape')back();};}
 {const _sp=showPause;showPause=function(){_sp();const row=UI.querySelector('#res')&&UI.querySelector('#res').parentNode;if(row&&!row.querySelector('#set')){
   const b=document.createElement('button');b.className='btn ghost';b.id='set';b.textContent='设置';b.addEventListener('click',()=>showSettings(()=>{showPause();}));row.insertBefore(b,row.querySelector('#quit'));}};}
-{const _st=showTitle;showTitle=function(...a){const r=_st.apply(this,a);const row=UI.querySelector('.row');if(row&&!row.querySelector('#set')){
-  const b=document.createElement('button');b.className='btn ghost';b.id='set';b.textContent='设置';b.addEventListener('click',()=>showSettings(showTitle));row.appendChild(b);}return r;};}
+
 
 // ---- 本局战报 ----
 function rep(){if(!run.rep)run.rep={dmg:{},kill:{},max:null,hurt:{},slap:null};return run.rep;}

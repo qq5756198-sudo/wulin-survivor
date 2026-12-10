@@ -121,5 +121,4 @@ function showCodex(){seenSync();const tabs=[['q','任务'],['sk','武功'],['rel
    <div class="row" style="margin-top:12px"><button class="btn" id="cback">返回</button></div></div>`,'dim');
   el.querySelectorAll('.ct').forEach(b=>b.addEventListener('click',()=>{CDX_TAB=b.dataset.t;showCodex();}));
   el.querySelector('#cback').addEventListener('click',showTitle);uiKey=e=>{if(e.code==='Escape')showTitle();};el.classList.add('scrolly');const pn=el.querySelector('.panel');const fx=()=>{if(pn){pn.style.zoom=mobSmall()?'.9':'';pn.style.maxHeight='none';}};fx();requestAnimationFrame(()=>requestAnimationFrame(fx));setTimeout(fx,60);}
-{const _st=showTitle;showTitle=function(...a){const r=_st.apply(this,a);const row=UI.querySelector('.row');if(row&&!row.querySelector('#cdx')){
-  const b=document.createElement('button');b.className='btn ghost';b.id='cdx';b.textContent='江湖名册';b.addEventListener('click',showCodex);const s=row.querySelector('#set');row.insertBefore(b,s||null);}return r;};}
+

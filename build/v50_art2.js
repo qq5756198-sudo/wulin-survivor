@@ -124,11 +124,7 @@ function vnHolo(wrap){const h=wrap.querySelector('.holo-ic');if(!h)return;const 
 
 // ---------- 标题 ----------
 const TAGLINE='三阶文明？那是你们没见过地球。';
-{const _t=showTitle;showTitle=function(){const r=_t.apply(this,arguments);try{const t=UI.querySelector('.title');if(t){t.classList.add('t2');const a=t.querySelector('.act');
-  const old=a?a.textContent.replace(/\s+/g,''):'';if(a)a.textContent=TAGLINE;
-  const b=bestGet();const p=[];if(old&&old!=='第一幕·启程')p.push(old);if(!p.length&&b.wins)p.push(`已通关第一幕 ${b.wins} 次`);else if(!p.length&&b.floor)p.push(`最远打到第 ${b.floor} 层`);
-  if(p.length){const d=document.createElement('div');d.className='prog';d.textContent=p.join(' · ');t.appendChild(d);}
-  const go=t.querySelector('#go');if(go)go.textContent='启程';}}catch(e){}return r;};}
+
 {const _s=settingsHtml;settingsHtml=function(){const h=_s.apply(this,arguments);if(TOUCH.dev)return h;
   const help=`<div class="sub" style="margin-top:14px">操作</div><div class="sethelp"><span class="kbd">WASD</span> 或方向键走位 · <span class="kbd">空格</span> 冲刺闪避 · <span class="kbd">E</span> 偷天换日 · <span class="kbd">Q</span> 夺天<br><span class="kbd">Esc</span>/<span class="kbd">Tab</span> 暂停与行囊 · <span class="kbd">M</span> 静音 · 选项可按数字键 · 武功自动出招</div>`;
   return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',help+'<div class="row" style="margin-top:12px"><button class="btn" id="sback">');};}

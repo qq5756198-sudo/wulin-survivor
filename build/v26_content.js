@@ -435,5 +435,4 @@ function resumeAct2(){const r=loadAct2();if(!r)return startRun();run=r;NF=10;bat
 {const _go=gameOver;gameOver=function(){const a2=A2();const r=_go.apply(this,arguments);if(a2&&loadAct2()){const b=battle;setTimeout(()=>{if(battle!==b)return;const row=document.querySelector('#ui .panel .row');if(!row||row.querySelector('#re2'))return;
     const bt=document.createElement('button');bt.className='btn';bt.id='re2';bt.textContent='春秋蝉 · 回到第二幕开头';row.prepend(bt);bt.addEventListener('click',resumeAct2);
     const ag=row.querySelector('#again');if(ag){ag.classList.add('ghost');ag.textContent='从第一层重来';}uiKey=e=>{if(e.code==='Enter')resumeAct2();};setTimeout(()=>bt.focus(),30);},2350);}return r;};}
-{const _ti=showTitle;showTitle=function(){const r=_ti.apply(this,arguments);try{if(loadAct2()){const row=document.querySelector('#ui .title .row');if(row&&!row.querySelector('#re2')){const bt=document.createElement('button');bt.className='btn ghost';bt.id='re2';bt.textContent='春秋蝉 · 从第二幕再来';row.appendChild(bt);bt.addEventListener('click',resumeAct2);}}
-  const a=document.querySelector('#ui .title .act');const bs=bestGet();if(a&&bs.wins)a.textContent=bs.act2?'第 二 幕 · 海 选 · 已通关':'第 二 幕 · 海 选';}catch(e){}return r;};}
+

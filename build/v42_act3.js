@@ -243,8 +243,7 @@ function resumeAct3(){const r=loadAct3();if(!r)return startRun();run=r;NF=10;bat
 {const _go=gameOver;gameOver=function(){const a3=A3();const r=_go.apply(this,arguments);if(a3&&loadAct3()){const b=battle;setTimeout(()=>{if(battle!==b)return;const row=document.querySelector('#ui .panel .row');if(!row||row.querySelector('#re3'))return;
     const o=row.querySelector('#re2');if(o)o.remove();const bt=document.createElement('button');bt.className='btn';bt.id='re3';bt.textContent='春秋蝉 · 回到第三幕开头';row.prepend(bt);bt.addEventListener('click',resumeAct3);
     const ag=row.querySelector('#again');if(ag){ag.classList.add('ghost');ag.textContent='从第一层重来';}uiKey=e=>{if(e.code==='Enter')resumeAct3();};setTimeout(()=>bt.focus(),30);},2450);}return r;};}
-{const _ti=showTitle;showTitle=function(){const r=_ti.apply(this,arguments);try{if(loadAct3()){const row=document.querySelector('#ui .title .row');if(row&&!row.querySelector('#re3')){const bt=document.createElement('button');bt.className='btn ghost';bt.id='re3';bt.textContent='春秋蝉 · 从第三幕再来';row.appendChild(bt);bt.addEventListener('click',resumeAct3);}}
-  const a=document.querySelector('#ui .title .act');const bs=bestGet();if(a&&bs.act3)a.textContent='第 三 幕 · 天 穹 正 赛 · 已通关';else if(a&&bs.act2)a.textContent='第 三 幕 · 天 穹 正 赛';}catch(e){}return r;};}
+
 
 // ---------- 场景机关（第三幕） ----------
 const H3D=()=>14+DF(battle.floor)*1.1;

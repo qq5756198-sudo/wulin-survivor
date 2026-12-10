@@ -71,14 +71,7 @@ requestAnimationFrame(tcTick);
 // ---------- 标题：触屏说明 + 全屏 ----------
 function goFull(){const d=document.documentElement;try{const r=(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d,{navigationUI:'hide'});
   if(r&&r.then)r.then(()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{});}catch(_){}}).catch(()=>{});}catch(_){}}
-{const _st=showTitle;showTitle=function(...a){const r=_st.apply(this,a);
-  if(TOUCH.dev){const h=UI.querySelector('.help');if(h){const extra=h.innerHTML.split('<br>').slice(2).join('<br>');
-      h.innerHTML=`左手：按住屏幕左半边拖动走位 · 右手：<span class="kbd">闪</span> 冲刺闪避 <span class="kbd">偷</span> 偷天换日<br>武功自动出招 · 右上 <span class="kbd">Ⅱ</span> 暂停与行囊${extra?'<br>'+extra:''}`;}
-    const row=UI.querySelector('.row');
-    if(row&&!document.fullscreenElement&&(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen)&&!row.querySelector('#fs')){
-      const fb=document.createElement('button');fb.className='btn ghost';fb.id='fs';fb.textContent='全屏';fb.addEventListener('click',goFull);row.appendChild(fb);}
-    const go=UI.querySelector('#go');if(go)go.addEventListener('click',goFull);}
-  return r;};}
+
 
 // ---------- 小屏排版：面板不再缩到看不清，改成可以上下滑 ----------
 {const _fp=fitPanel;fitPanel=function(el){_fp(el);if(!(TOUCH.dev||mobSmall()))return;const p=el&&el.querySelector&&el.querySelector('.panel');if(!p)return;
