@@ -41,8 +41,8 @@ function hurtA(d){
 // 守宫砂、蝉翼裂纹（v44）
 function hurtB(d){
   try{const b=battle,p=player;if(b&&!b.won&&run&&!(p.inv>0)){
-    if(R('v4_gong')&&!b.v4Gong){b.v4Gong=1;p.inv=.6;addNum(p.x,p.y-30,'守宫砂',false);return;}}}catch(_){}
-  // 注：原来这里还有“旧斗笠 v4_dou：站定 1 秒后受伤 -30%”，但它改了 d 之后往下传的是没改过的原值（严格模式下 arguments 不跟着变），一直没生效。合并时保持原样。
+    if(R('v4_gong')&&!b.v4Gong){b.v4Gong=1;p.inv=.6;addNum(p.x,p.y-30,'守宫砂',false);return;}
+    if(R('v4_dou')&&(b.v4Still||0)>=1)d*=.7;}}catch(_){}   // 旧斗笠：站定 1 秒后受伤 -30%（合并前因为 arguments 传原值一直没生效，12-10 修好）
   const hp0=run.hp;hurtC(d);
   try{const b=battle;if(b&&run.hp<hp0){b.v4HurtT=b.time;
     if(R('cq_lie')&&!b.cqLie&&run.hp>0&&run.hp<S.maxHp*.25){b.cqLie=1;player.inv=Math.max(player.inv,1);b.cqLieT=b.time+6;msg('蝉翼裂纹：伤害翻倍！',2.5,true);}}}catch(_){}
