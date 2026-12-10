@@ -151,8 +151,7 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
 {const _dh=drawHUD;drawHUD=function(){_dh();try{drawHype();}catch(_){}};}
 
 // ---------- 每帧：慢动作、统计 ----------
-{const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.slow7>0&&!b.paused){b.slow7-=dt;dt*=.25;}_ub(dt);try{const p=player;if(!b||b.paused)return;
-  if(p.dashT>0&&!b.d7){b.d7=1;b.dashUsed=1;run.dashN=(run.dashN||0)+1;}else if(p.dashT<=0)b.d7=0;run.crMax=Math.max(run.crMax||0,run.crystals||0);hypeUpd(dt);}catch(err){console.error(err);}};}
+
 
 
 

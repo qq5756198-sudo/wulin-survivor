@@ -33,7 +33,7 @@ function pwUpd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b.
     if(a.includes('hui')&&!e.huiOn&&e.hp<e.maxHp*.3){e.huiOn=1;e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.25);puff(e.x,e.y,30,'#70ff9a',260,4,.6);msg((e.cfg?e.cfg.n:'强敌')+'回光返照！',2,true);}
     if(a.includes('dan')){e.danT-=dt;if(e.danT<=0){e.danT=6;const n=14,o=rand(0,1);for(let i=0;i<n;i++){const g=(i+o)/n*Math.PI*2;b.ebul.push({x:e.x,y:e.y,vx:Math.cos(g)*175,vy:Math.sin(g)*175,r:6,dmg:Math.round(10+(b.floor||1)*.8),life:4});}puff(e.x,e.y,16,'#d08aff',240,3,.4);}}
     if(a.includes('ying')){e.yingT-=dt;if(e.yingT<=0){e.yingT=8;if(Math.hypot(e.x-p.x,e.y-p.y)>340){puff(e.x,e.y,20,'#8a8aff',220,3,.5);const g=rand(0,6.28);e.x=p.x+Math.cos(g)*180;e.y=p.y+Math.sin(g)*140;puff(e.x,e.y,20,'#8a8aff',220,3,.5);}}}}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{pwUpd(dt);}catch(e){console.error(e);}};}
+
 // 金身挡伤 + 坚韧封顶：包住两种伤害入口
 function pwGuard(fn){return function(e,...r){if(!e||e.dead||!e.afx||!(e.jinS>0||e.afx.includes('ren')))return fn.call(this,e,...r);
   const h0=e.hp,BIG=1e9;e.hp+=BIG;const out=fn.call(this,e,...r);if(e.dead)return out;

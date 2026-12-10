@@ -56,7 +56,7 @@ function bkUpd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;const e
   S0.atk-=dt;if(S0.atk<=0){S0.atk=A2()?2.6:3.2;S0.ai++;const a=S0.ph?(S0.ai%3===0?K.atk[0]:K.atk[1]):K.atk[0];try{a.f(e,D);}catch(err){console.error(err);}}
   for(let i=0;i<2;i++){S0.sk[i]-=dt;if(S0.sk[i]<=0&&b.time-(b.tqLast||-99)>3){const s=K.sk[i];S0.sk[i]=s.cd*(S0.ph?.85:1);b.tqLast=b.time;
     note(`技能 · ${s.n}`,K.c);bkSay(e,s.L);try{s.f(e,D);}catch(err){console.error(err);}break;}}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{bkUpd(dt);}catch(err){console.error(err);}};}
+
 // 绝技：第二幕第二次放的是第二个绝技
 {const _u=bxUlt;bxUlt=function(e){const K=BK[bkId(e)];e._ultN=(e._ultN||0)+1;if(A2()&&K&&K.ult2&&e._ultN%2===0){const b=battle;stampFx(K.ult2.n);shake(20);sfx('boom');msg(`绝技 · ${K.ult2.n}！`,2.6,true);bkSay(e,K.ult2.L);
     setTimeout(()=>{if(battle===b)council('历飞雨',pick(['第二招？比第一招还吵。','留着压箱底的，就这？','好，这一招我记下了。']));},2600);

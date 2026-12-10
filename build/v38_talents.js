@@ -242,7 +242,7 @@ function tUpdAll(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=
   b.ebul.push(...add);
   if(b.tauntT&&b.time>b.tauntT){b.tauntT=0;b.tauntE=null;}
   tPlayerUpd(dt);}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{tUpdAll(dt);}catch(err){console.error(err);}};}
+
 // 嘲讽：武功只找它
 {const _n=nearest;nearest=function(x,y,maxd,skip){const b=battle,e=b&&b.tauntE;if(e&&!e.dead&&b.tauntT>b.time&&Math.hypot(e.x-x,e.y-y)<maxd*1.4)return e;return _n.apply(this,arguments);};}
 

@@ -260,8 +260,7 @@ Object.assign(HAZ2,{
       setTimeout(()=>{if(battle!==b||b.won)return;for(let i=0;i<4;i++){const d=rand(300,800),m=spawnEnemy('swarm',sx+Math.cos(a)*d,sy+Math.sin(a)*d);if(m){m.sk='m3_egg';m.tr='egg';m.spd*=.3;m.eggT=rand(5,7);m.born=b.time;}}},1200);}},
   33:{n:'五根光柱来回扫，最亮的那根最疼',t:8,f:b=>{const hot=ri(0,4);for(let i=0;i<5;i++){const a=rand(0,6.28),o=rand(-160,160),cx=player.x+Math.cos(a+1.57)*o,cy=player.y+Math.sin(a+1.57)*o;
       b.lasers.push({x:cx-Math.cos(a)*600,y:cy-Math.sin(a)*600,ang:a,t:0,warn:1.0+i*.15,fire:.35,len:1200,w:i===hot?52:26,dmg:H3D()*(i===hot?1.7:.9),hit:false});}}}});
-{const _u=updateBattle;updateBattle=function(dt){const b=battle,s29=A3()&&b&&sceneIdx(b.floor)===29&&b.kind!=='boss';const k0=S.knock;if(s29)S.knock=k0*2;try{_u(dt);}finally{if(s29)S.knock=k0;}
-  if(A3()&&battle===b)try{v3Upd(dt);}catch(err){console.error(err);}};}
+
 
 
 // ---------- 第三幕每帧：机关、小怪特性、异种 / 精英 / 宿敌的招 ----------

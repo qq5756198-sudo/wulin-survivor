@@ -136,7 +136,7 @@ function v54Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   for(const o of b.enemies)if(o.v54Hold>0&&!o.dead){o.v54Hold-=dt;if(o.v54HX==null){o.v54HX=o.x;o.v54HY=o.y;}o.x=o.v54HX;o.y=o.v54HY;if(o.v54Hold<=0)o.v54HX=null;}
   // 擂台烙印
   if(b.rvLy){b.rvLy=b.rvLy.filter(z=>{z.t-=dt;if(Math.hypot(p.x-z.x,p.y-z.y)<z.r)run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.01*dt);return z.t>0;});}}
-{const _ub=updateBattle;updateBattle=function(dt){const r=_ub.apply(this,arguments);try{v54Upd(dt);}catch(err){console.error(err);}return r;};}
+
 
 // ---------- 画面 ----------
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;try{const t=b.time||0;

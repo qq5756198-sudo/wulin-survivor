@@ -94,7 +94,7 @@ function b7Upd(dt){const b=battle,p=player;if(!b)return;const e=b.boss;
   if(e&&e.inv7>0)e.inv7-=dt;if(e&&e.rev7>0)e.rev7-=dt;if(e&&e.ghost7>0)e.ghost7-=dt;
   const W=b.sweep7;if(W){W.t+=dt;W.a+=W.spd*dt;const E=W.e;if(!E||E.dead||W.t>W.dur){b.sweep7=null;return;}
     const d=Math.hypot(p.x-E.x,p.y-E.y);if(d>150&&!(p.dashT>0)){for(const o of W.two?[0,Math.PI]:[0]){if(b3OnLine(E.x,E.y,W.a+o,p.x,p.y,46)&&b.time>(W.hT||0)){W.hT=b.time+.35;hurt(W.D*(W.two?.9:1.6));}}}}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{const b=battle;if(b&&!b.paused&&!b.won)b7Upd(dt);b7HpFix();}catch(err){console.error(err);}};}
+
 {const _bd=b3Draw;b3Draw=function(){_bd();const b=battle,p=player,t=b.time,e=b.boss;ctx.save();
   const W=b.sweep7;if(W&&W.e&&!W.e.dead){for(const o of W.two?[0,Math.PI]:[0]){const g=W.a+o;ctx.globalAlpha=.55+.2*Math.sin(t*20);ctx.strokeStyle=W.col||'#ffb060';ctx.lineWidth=90;ctx.beginPath();
       ctx.moveTo(W.e.x+Math.cos(g)*150,W.e.y+Math.sin(g)*150);ctx.lineTo(W.e.x+Math.cos(g)*1600,W.e.y+Math.sin(g)*1600);ctx.stroke();}
@@ -142,7 +142,7 @@ function subUpd(dt){const b=battle;if(!b)return;for(const e of b.enemies){const 
     S0.sh=(S0.sh??1.6)-dt;if(S0.sh<=0){S0.sh=2.2;for(const m of live)bkRing(m,8,170,(e.adm||30)*.3,'#ffe080',rand(0,1));}
     if(S0.t>S0.dur){for(const m of live){b.flashes.push({x:m.x,y:m.y,r:200,col:'#ff9040',life:.3,max:.3});if(Math.hypot(player.x-m.x,player.y-m.y)<220)hurt((e.adm||30)*.8);killEnemy(m,true);e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.03);}
       msg(`替身自爆！本体回复 ${live.length*3}% 生命`,2.2,true);e.subOn=null;}}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{const b=battle;if(b&&!b.paused&&!b.won)subUpd(dt);}catch(err){console.error(err);}};}
+
 {const _bd=b3Draw;b3Draw=function(){_bd();const b=battle,t=b.time;ctx.save();for(const e of b.enemies){if(e.dead)continue;
     if(e.subOn){ctx.globalAlpha=.55+.25*Math.sin(t*8);ctx.strokeStyle='#ffe080';ctx.lineWidth=6;ctx.beginPath();ctx.arc(e.x,e.y-20,e.r*1.9,0,7);ctx.stroke();
       ctx.globalAlpha=1;ctx.font=`30px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`替身阵 ${Math.max(0,e.subOn.dur-e.subOn.t).toFixed(0)}`,e.x,e.y-e.r*2.7);}

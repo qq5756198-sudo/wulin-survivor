@@ -285,7 +285,7 @@ const HAZ2={
 function upd26(dt){const b=battle;if(!b||b.won||b.paused)return;
   if(b.haz&&b.haz.f){b.hazT-=dt;if(b.hazT<=0){b.hazT=b.haz.t*rand(.85,1.15);b.hz=b.hz||[];b.haz.f(b);}}
   if(b.boss&&b.boss.boss2)upd26Boss(dt);}
-{const _u=updateBattle;updateBattle=function(dt){const b=battle,s18=A2()&&b&&sceneIdx(b.floor)===18&&b.kind!=='boss';const k0=S.knock;if(s18)S.knock=k0*2;try{_u(dt);}finally{if(s18)S.knock=k0;}if(A2()&&battle===b)upd26(dt);};}
+
 // 积分：胜利时结算
 
 

@@ -49,7 +49,7 @@ function drawShrHud(){const b=battle;if(!b||!b.shr||state!=='battle')return;cons
 {const _l=drawV12Lo;drawV12Lo=function(){_l();try{drawShrLo();}catch(_){}};}
 {const _g=drawV12Glow;drawV12Glow=function(){_g();try{drawShrGlow();}catch(_){}};}
 {const _h=drawHUD12;drawHUD12=function(){_h();try{drawShrHud();}catch(_){}};}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{updShr(dt);}catch(e){console.error(e);}};}
+
 {const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return battle&&battle.shDmg?m*battle.shDmg:m;};}
 
 

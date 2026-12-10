@@ -124,17 +124,12 @@ function v58Fx(k){if(!run)return;const f=gF();
 
 const V58DM=['【老兵】这打法……我好像在哪本旧档案里见过','【匿名】别聊三万年前的事，会被删','【虚灵】我太爷爷说，以前也有个低阶的这么打上去过','【匿名】议会厅外那把劈开的椅子，你们见过吗','【岩甲】我们矿里那道斧痕，跟他这一掌一个方向','【四阶】……这条弹幕已被管理员删除'];
 // 只准用扳手：每帧把武功表换成只剩扳手（升级面板照常看到全部武功）
-{const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.v58wr&&run&&!(b.pendingLv>0)){const keep=run.skills;run._v58keep=keep;run.skills={wrench:keep.wrench||1};
-    try{return _ub.apply(this,arguments);}finally{if(run.skills!==keep&&run.skills.wrench)keep.wrench=run.skills.wrench;run.skills=keep;run._v58keep=null;}}
-  return _ub.apply(this,arguments);};}
+
 {const _ol=openLevelUp;openLevelUp=function(){if(run&&run._v58keep)run.skills=run._v58keep;return _ol.apply(this,arguments);};}
 
 // ---------- 7 多层打脸：零式胜率逐层改口；首领半血 ----------
 const V58HALF={queen:['菌语族看台','……女皇在往后退？'],capt:['四阶舰队频道','（频道自动静音了。）'],flame:['星焰族看台','……炎煌大人的火，是不是小了一圈？']};
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{const b=battle,e=b&&b.boss;if(!e||e.dead||!e.bx)return;const p=e.hp/e.maxHp;
-  if(e.bx==='zero'){if(p<.66&&!e._z1){e._z1=1;council('机械族 · 零式','演算更新。对象胜率：12%。');}
-    if(p<.33&&!e._z2){e._z2=1;council('机械族 · 零式','演算更新。对象胜率：61%。……请求重新演算。');}}
-  else if(V58HALF[e.bx]&&p<.5&&!e._h58){e._h58=1;council(...V58HALF[e.bx]);}}catch(err){console.error(err);}};}
+
 
 // ---------- 10 去掉套话；回忆配对；首领台词 ----------
 {const fix=(L,re,o)=>{const i=L.findIndex(l=>l&&re.test(l.t||''));if(i>=0){if(o===null)L.splice(i,1);else L[i]=o;}};

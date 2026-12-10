@@ -41,13 +41,7 @@ let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.targe
 // ---- 战斗：受伤红闪、慢动作、升级光柱、冲刺就绪光圈、跑动扬尘、晶石 +n、心跳声 ----
 
 
-{const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.slowT>0){b.slowT-=dt;dt*=.3;}
-  const p=player,lv0=run.level,dc0=p.dashCd;_ub(dt);if(!battle||battle!==b)return;
-  if(run.level>lv0)b.pillarT=b.time;
-  if(dc0>0&&p.dashCd<=0&&!b.won)b.dashRdy=b.time;
-  const sp=Math.hypot(p.vx||0,p.vy||0);if(sp>60&&!b.won){b.dustA=(b.dustA||0)+dt;if(b.dustA>.09){b.dustA=0;b.parts.push({x:p.x+rand(-6,6),y:p.y+rand(2,8),vx:-p.vx*.15+rand(-15,15),vy:-rand(10,30),life:.4,max:.4,size:rand(2,3.5),col:'#6a5a78'});}}
-  const cr=run.crystals+b.crystals;if(b.crPrev!=null&&cr>b.crPrev){(b.crPop=b.crPop||[]).push({v:cr-b.crPrev,t:b.time});if(b.crPop.length>4)b.crPop.shift();}b.crPrev=cr;
-  if(run.hp<S.maxHp*.3&&!b.won){b.hbA=(b.hbA||0)+dt;if(b.hbA>.95){b.hbA=0;tone(70,45,.16,.09,'sine');setTimeout(()=>tone(65,40,.12,.06,'sine'),170);}}};}
+
 {const _dh=drawHUD;drawHUD=function(){_dh();try{drawHUD24();}catch(e){}};}
 const AFX_COL={tie:'#c8c0e0',regen:'#60ff90',kuang:'#ff5a4a',zhao:'#b070ff',ji:'#7ff8ff',fen:'#ffb040'};
 function scr(wx,wy){const q=w2l(wx,wy);return {x:q.x*PX,y:q.y*PX};}

@@ -111,6 +111,6 @@ function v37Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b
   for(const o of b.enemies)if(o._ral>0){o._ral-=dt;if(o._ral<=0){o.spd=o._rs||o.spd;o.dmg/=1.3;}}
   for(const bl of b.ebul)if(bl.home&&bl.life>0){const tg=Math.atan2(p.y-bl.y,p.x-bl.x),cur=Math.atan2(bl.vy,bl.vx);let d=tg-cur;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
     const ng=cur+Math.max(-1.6*dt,Math.min(1.6*dt,d)),sp=Math.min(260,Math.hypot(bl.vx,bl.vy)+40*dt);bl.vx=Math.cos(ng)*sp;bl.vy=Math.sin(ng)*sp;}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{v37Upd(dt);}catch(err){console.error(err);}};}
+
 // 爆囊工兵死时炸一圈
 

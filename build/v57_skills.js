@@ -174,7 +174,7 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 // 打狗棒：被扫中的小怪挑飞（三重），出棒时转字诀（五重）
 
 {const _fs=fireSkill;fireSkill=function(id,lv,noRe){const cd=_fs.apply(this,arguments);try{if(id==='bangfa'&&lv>=5&&cd>.4&&battle)V57S().bfSpin=battle.time+2.5;}catch(err){}return cd;};}
-{const _ub=updateBattle;updateBattle=function(dt){const r=_ub.apply(this,arguments);try{v57Upd(dt);}catch(err){console.error(err);}return r;};}
+
 
 // ---------- 画 ----------
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle,p=player;if(!b||!b.v57||!p)return;const st=b.v57,t=b.time||0;

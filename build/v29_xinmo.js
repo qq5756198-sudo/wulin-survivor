@@ -25,7 +25,7 @@ function showXmPick(){const mx=xmMax();if(XM_PICK==null)XM_PICK=Math.min(mx,meta
 {const _s=spawnEnemy;spawnEnemy=function(type,x,y){const e=_s(type,x,y);const v=xm();if(e&&v){if(v>=2){e.hp*=1.15;e.maxHp*=1.15;}if(v>=7)e.spd*=1.1;if(v>=8)e.dmg*=1.15;if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}return e;};}
 function xmBig(){const b=battle,v=xm();if(!b||!v)return;for(const e of b.enemies){if(e._xm||e.dead||!(e.big||e.champ))continue;e._xm=1;
   if(v>=5&&(e===b.boss||e.champ)){e.hp*=1.2;e.maxHp*=1.2;e.dmg*=1.15;if(e.adm)e.adm*=1.15;}if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}}
-{const _ub=updateBattle;updateBattle=function(dt){xmBig();return _ub(dt);};}
+
 function xmPrice(){return xm()>=3?1.25:1;}
 {const _h=healPct;healPct=function(p){return _h(xm()>=4?p*.7:p);};}
 {const _ma=metaAward;metaAward=function(){if(!run)return '';const fresh=run.metaGot==null;_ma();if(fresh&&xm()&&!run.xmPaid){run.xmPaid=1;const ex=Math.round(run.metaGot*.2*xm());const m=metaGet();m.rep+=ex;metaSet(m);run.metaGot+=ex;}

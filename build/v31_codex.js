@@ -43,7 +43,7 @@ function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 {const f=monIntro;monIntro=function(m){CDX.seen.mon[m.k]=1;cdxSave();return f(m);};}
 function seenSync(){if(!run)return;for(const k in run.skills)CDX.seen.sk[k]=1;for(const k of run.relics)CDX.seen.relic[k]=1;for(const k of (run.evs||[]))CDX.seen.ev[k]=1;cdxSave();}
 {const f=showEvent2;showEvent2=function(){const r=f.apply(this,arguments);try{const h=UI.querySelector('h2');const e=EV2.find(x=>h&&x.t===h.textContent);if(e){CDX.seen.ev[e.id]=1;cdxSave();}}catch(_){}return r;};}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle;if(b&&!b._cs&&b.time>1){b._cs=1;for(const e of b.enemies)if(e.champ&&e.cfg&&e.cfg.n)CDX.seen.champ[e.cfg.n]=1;}if(b&&b.time>1&&((b._cs2=(b._cs2||0)+dt)>3)){b._cs2=0;for(const e of b.enemies)if(e.champ&&e.cfg&&e.cfg.n&&!e.rival)CDX.seen.champ[e.cfg.n]=1;}};}
+
 // ---- 50 个任务 ----
 const SKN=()=>Object.keys(run.skills).filter(k=>k!=='wrench'&&!SK[k].fuse);
 const Q5=()=>SKN().filter(k=>run.skills[k]>=5).length;

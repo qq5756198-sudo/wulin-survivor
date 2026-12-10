@@ -64,6 +64,6 @@ function rvAllyUpd(dt){const b=battle,v=run&&run.rv;if(!b||!v||!v.ally||b.won)re
 function rvAllyDraw(){const b=battle,v=run&&run.rv;if(!b||!b.ally||!v||!v.ally)return;const A=b.ally,s=SPR[RIVALS[v.id].k+'_run'];if(!s)return;const q=w2l(A.x,A.y);
   LC.drawImage(shadowTex(9),q.x-9,q.y-2);drawSpr(LC,s,Math.floor(A.an)%s.n,q.x,q.y,A.fx<0,.8);}
 {const _l=drawV12Lo;drawV12Lo=function(){_l();try{rvAllyDraw();}catch(_){}};}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{rvUpd(dt);}catch(e){console.error(e);}};}
+
 
 // 精英战里宿敌被打倒不触发精英胜利；普通战照常

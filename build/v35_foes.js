@@ -279,7 +279,7 @@ function v35Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b
       shake(30);b.hitstop=.2;sfx('boom');b.flashes.push({x:N.x,y:N.y,r:900,col:'#ffb040',life:.4,max:.4});
       if(!inS&&!(p.dashT>0))hurt(Math.round((N.e.adm||30)*2.6));for(const o of b.enemies)if(!o.dead&&!o.big)rawDmg(o,9999,'#ffb040');}
     if(N.t>N.dur+.6)b.nova=null;}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{v35Upd(dt);}catch(err){console.error(err);}};}
+
 function bxCopy(e,hpK,scK,nm,dx){const b=battle;if(!e.cfg||!e.cfg.ab)return {};const c={...e.cfg};const m=mkChampLike(c,Math.round(e.maxHp*hpK),e.x+dx,e.y+rand(-30,30),{dmg:e.dmg,adm:e.adm,noChest:true,name:nm,sc:(e.sc||c.sc||1)*scK,_pw:1,xp:6});
   b.enemies.push(m);puff(m.x,m.y,16,c.col||'#fff',200,3,.4);return m;}
 

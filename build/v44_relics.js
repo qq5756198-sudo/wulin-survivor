@@ -97,7 +97,4 @@ function v44Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run)return;
   if(R('cq_tou')){const n=Math.floor(run.level/4);if(run.cqTouLv==null)run.cqTouLv=n;if(n>run.cqTouLv){run.rerolls=(run.rerolls||0)+(n-run.cqTouLv);run.cqTouLv=n;note('偷来的光阴：重新推演 +1','#9fffd0');}}
   // 停摆的怀表
   if(R('cq_zhi')){b.cqZT=(b.cqZT??9)-dt;if(b.cqZT<=0){b.cqZT=18;b.cqFreeze=1.5;msg('时间停止',1.4,true);b.flashes.push({x:p.x,y:p.y,r:1200,col:'#c0e8ff',life:.3,max:.3});}}}
-{const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.cqFreeze>0&&!b.paused&&!b.won){b.cqFreeze-=dt;
-    const es=b.enemies.map(e=>[e,e.x,e.y]),bs=(b.ebul||[]).map(x=>[x,x.x,x.y,x.life]);player.inv=Math.max(player.inv,.12);_ub(dt);
-    for(const [e,x,y] of es){e.x=x;e.y=y;}for(const [x,a,c,l] of bs){x.x=a;x.y=c;if(l!=null)x.life=l;}try{v44Upd(dt);}catch(err){console.error(err);}return;}
-  _ub(dt);try{v44Upd(dt);}catch(err){console.error(err);}};}
+

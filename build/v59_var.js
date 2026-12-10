@@ -51,20 +51,7 @@ let V59IN=0;
 // 击杀：爆体、化火溅射
 
 // 每帧：随身、护身、足迹、法相、化龙
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle,p=player;try{if(!b||!p||!run||b.won||b.paused||!run.v59b)return;const st=V59S(),t=b.time;b._v59kc=0;b._v59sp=0;
-  for(const id of V5W('dash')){if(p.dashT>0&&!st['d_'+id]&&t>=(st['dc_'+id]||0)){st['dc_'+id]=t+1.2;v59Fire(id,1);}st['d_'+id]=p.dashT>0;}
-  const ob=V5W('orbit');st.orbs=[];ob.forEach((id,j)=>{for(let i=0;i<2;i++){const a=t*3+i*Math.PI+j*1.05,x=p.x+Math.cos(a)*100*S.area,y=p.y-8+Math.sin(a)*86*S.area;st.orbs.push({x,y,c:V59COL[id]||'#ffe890'});
-      for(const e of b.enemies){if(e.dead||e.charmT>0)continue;if(Math.hypot(e.x-x,e.y-y)>e.r+16)continue;const key='ob_'+id;if((e[key]||0)>t)continue;e[key]=t+.5;withSk(id,5,()=>withLvm(lvMul(5),()=>{dmgEnemy(e,20,e.x-p.x,e.y-p.y,120);if(!e.dead)applySt(e,id,5);}));}}});
-  const tr=V5W('trail');if(tr.length){st.tr=st.tr||[];const lp=st.trP||{x:p.x,y:p.y};if(Math.hypot(p.x-lp.x,p.y-lp.y)>26){st.trP={x:p.x,y:p.y};for(const id of tr)st.tr.push({x:p.x,y:p.y,t:0,id,k:0});}
-    for(const q of st.tr){q.t+=dt;q.k-=dt;if(q.k<=0){q.k=.5;withSk(q.id,5,()=>withLvm(lvMul(5),()=>{for(const e of b.enemies)if(!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-q.x,e.y-q.y)<40+e.r){dmgEnemy(e,9,0,0,0);if(!e.dead)applySt(e,q.id,5);}}));}}
-    st.tr=st.tr.filter(q=>q.t<2.5).slice(-60);}
-  for(const id of V5W('totem')){const key='tm_'+id;st[key]=(st[key]||0)+dt;if(st[key]>=10){st[key]=0;(st.tot=st.tot||[]).push({x:p.x,y:p.y,t:0,k:.3,id});addNum(p.x,p.y-70,'法相',true);}}
-  if(st.tot){for(const q of st.tot){q.t+=dt;q.k-=dt;if(q.k<=0&&nearest(q.x,q.y,520)){q.k=1.2;v59Fire(q.id,.8,q.x,q.y);}}st.tot=st.tot.filter(q=>q.t<6);}
-  for(const id of V5W('dragon')){const key='dr_'+id;st[key]=(st[key]||0)+dt;if(st[key]>=8){st[key]=0;const e=densest(560)||nearest(p.x,p.y,600);const a=e?Math.atan2(e.y-p.y,e.x-p.x):rand(0,6.28);(st.drg=st.drg||[]).push({x:p.x,y:p.y-10,a,t:0,k:0,id,ph:rand(0,6)});addNum(p.x,p.y-70,'化龙',true);sfx('palm');}}
-  if(st.drg){for(const d of st.drg){d.t+=dt;const sp=760,wig=Math.sin(d.t*9+d.ph)*1.1;d.x+=Math.cos(d.a+wig*.6)*sp*dt;d.y+=Math.sin(d.a+wig*.6)*sp*dt;(d.path=d.path||[]).push([d.x,d.y]);if(d.path.length>14)d.path.shift();
-      d.k-=dt;if(d.k<=0){d.k=.06;withSk(d.id,5,()=>withLvm(lvMul(5),()=>b.atks.push(A_palm({x:d.x,y:d.y,vx:Math.cos(d.a)*60,vy:Math.sin(d.a)*60,r:38*S.area,dmg:24,knock:260,life:.22}))));}}
-    st.drg=st.drg.filter(d=>d.t<1.15);}
- }catch(err){console.error(err);}};}
+
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b||!b.v59)return;const st=b.v59;try{ctx.save();
   for(const o of (st.orbs||[])){ctx.fillStyle=o.c;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(o.x,o.y,9,0,6.28);ctx.fill();ctx.globalAlpha=.3;ctx.beginPath();ctx.arc(o.x,o.y,16,0,6.28);ctx.fill();}
   for(const q of (st.tr||[])){ctx.globalAlpha=.35*(1-q.t/2.5);ctx.fillStyle=V59COL[q.id]||'#ffe890';ctx.beginPath();ctx.ellipse(q.x,q.y+4,26,12,0,0,6.28);ctx.fill();}

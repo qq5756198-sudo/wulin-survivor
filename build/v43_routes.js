@@ -105,7 +105,7 @@ function qeUpd(dt){const b=battle;if(!b||b.won||b.paused||b.kind==='boss'||state
   dialog(n.L,()=>{if(battle===b){b.paused=false;player.needRelease=true;}});}
 // 第三幕首领：信物集齐的路线，首领生命 -10%
 function qBossUpd(){const b=battle;if(!b||!b.boss||!b.boss.b3||b.boss._q3)return;b.boss._q3=1;if(qStage()===2){b.boss.hp*=.9;b.boss.maxHp*=.9;}}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{qeUpd(dt);qBossUpd();}catch(err){console.error(err);}};}
+
 
 // ---------- 重写各路线的剧情节点：先压一下，再当众打脸；每段不超过四句 ----------
 // 路线 1：吞星女皇 → 星焰压场 → 造物园（护短）

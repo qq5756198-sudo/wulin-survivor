@@ -134,7 +134,7 @@ function v48Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   if(R('rv_chaoge')){b.rvCgT=(b.rvCgT??6)-dt;if(b.rvCgT<=0){b.rvCgT=12;b.parts.push({ring:true,x:p.x,y:p.y,r:10,R:240,life:.5,max:.5,col:'rgba(64,224,208,'});
     for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-p.x,o.y-p.y)<240){const l=Math.hypot(o.x-p.x,o.y-p.y)||1;o.kbx=(o.kbx||0)+(o.x-p.x)/l*600/(o.mass||1);o.kby=(o.kby||0)+(o.y-p.y)/l*600/(o.mass||1);o.slowT=Math.max(o.slowT||0,2);}}}
   if(p.dashT>0&&!b.rvDashing){b.rvDashing=1;if(R('rv_tieyu'))try{tnCone(240,.55,1.3,'#e0b060');}catch(_){}}else if(p.dashT<=0)b.rvDashing=0;}
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{v48Upd(dt);}catch(err){console.error(err);}};}
+
 
 // ---------- 进场：要不要下战书；宿敌要来就先让他在看台上露个脸 ----------
 

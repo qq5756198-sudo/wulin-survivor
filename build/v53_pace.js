@@ -48,7 +48,7 @@ if(typeof start7==='function'){const _s7=start7;start7=function(){const r=_s7.ap
 // 防呆：个别宿敌出场时坐标会变成非数（第三幕一条线的宿敌一出场就贴身连打），出现就挪回玩家附近
 function paceFixNaN(){const b=battle,p=player;if(!b||!p)return;for(const e of b.enemies){if(e.dead)continue;if(!isFinite(e.x)||!isFinite(e.y)){const a=rand(0,6.28);e.x=p.x+Math.cos(a)*420;e.y=p.y+Math.sin(a)*300;e.vx=0;e.vy=0;e.kbx=0;e.kby=0;}
   if(!isFinite(e.vx)||!isFinite(e.vy)){e.vx=0;e.vy=0;}if(!isFinite(e.kbx)||!isFinite(e.kby)){e.kbx=0;e.kby=0;}}}
-{const _ub=updateBattle;updateBattle=function(dt){try{paceFixNaN();}catch(_){}const r=_ub.apply(this,arguments);try{paceUpdate(dt);const b=battle;if(b&&!b.paused)for(const e of b.enemies)if(!e._paced&&!paceNormal(e))paceBig(e);}catch(_){}return r;};}
+
 
 // ---------- 升级三选一：经脉项每次至少 +12% 的有效增幅（韦伯-费希纳：低于这档基本感觉不到） ----------
 Object.assign(STATS,{

@@ -32,14 +32,4 @@ let GU_IN=0;
 
 
 
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{const b=battle;if(!b||!run||b.paused||state!=='battle')return;const p=player;
-  if(p.dashT>0)b._guDash=b.time;
-  if(R('gu_bei')){const mv=Math.hypot(p.x-(b._guPx??p.x),p.y-(b._guPy??p.y));b._guPx=p.x;b._guPy=p.y;b._guStill=mv<.5?(b._guStill||0)+dt:0;}
-  if(R('gu_deng')&&b.time>=7&&b.time<14){if(!b._guD){b._guD=1;note('灯灭了七秒','#ffe6a0');}for(const x of b.ebul)if(!x._gd){x._gd=1;x.vx*=.6;x.vy*=.6;}}
-  if(R('gu_deng')&&b.time>=14&&b._guD===1){b._guD=2;for(const x of b.ebul)if(x._gd===1){x._gd=2;x.vx/=.6;x.vy/=.6;}}
-  if(R('gu_hao'))for(const t of [1,30])if(b.time>=t&&!(b._guHao&&b._guHao[t])){(b._guHao=b._guHao||{})[t]=1;for(const e of b.enemies)if(!e.dead&&!e.big)fear(e,2.5);note('号角响了','#ffe6a0');}
-  if(R('gu_mo'))for(const e of b.enemies)if(!e.dead&&e.tal&&e.tal.length&&!e._guMo){e._guMo=1;const ok=e.tal.filter(k=>!(e.tBroke&&e.tBroke[k]));if(ok.length){const k=pick(ok);e.tBroke=e.tBroke||{};e.tBroke[k]=1;
-    note(`档案员的三道线：涂掉了「${(typeof TAL!=='undefined'&&TAL[k]&&TAL[k].n)||'一个天赋'}」`,'#ffe6a0');}}
-  if(R('gu_lei')){b._guLei=(b._guLei||0)+dt;if(b._guLei>=9){b._guLei=0;let t=null,d=1e9;for(const e of b.enemies){if(e.dead)continue;const q=Math.hypot(e.x-p.x,e.y-p.y)-(e.big?2000:0);if(q<d){d=q;t=e;}}
-    if(t){b.flashes.push({x:t.x,y:t.y,r:70,col:'#d8e8ff',life:.25,max:.25});shake(5);dmgEnemy(t,30+gF()*5,0,0,0);}}}
- }catch(err){console.error(err);}};}
+

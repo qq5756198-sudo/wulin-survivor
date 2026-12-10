@@ -106,7 +106,7 @@ function v55Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||state!=='bat
     return false;});}
 // 金身：伤害只剩一成，连打够次数打碎
 
-{const _ub=updateBattle;updateBattle=function(dt){const r=_ub.apply(this,arguments);try{v55Upd(dt);}catch(err){console.error(err);}return r;};}
+
 // 画面：预警和特效（预警用正常混合，看得清；光柱、法阵用加法混合，够亮）
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const t=b.time,p=player,gco=ctx.globalCompositeOperation;try{
   if(b.v55dark>0){ctx.globalCompositeOperation='source-over';ctx.globalAlpha=Math.min(.55,b.v55dark*.4);ctx.fillStyle='#05000a';ctx.fillRect(p.x-2500,p.y-1800,5000,3600);}

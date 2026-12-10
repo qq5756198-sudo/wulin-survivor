@@ -99,29 +99,7 @@ let V59TJ2=0;
 // 蛤蟆倒立
 
 // 每帧：独孤冲刺剑、飞剑出鞘、烈日、洛神、打狗反弹、移魂、吞天、黯然
-{const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle,p=player;try{if(!b||!p||!run||b.won||b.paused)return;const st=V59S(),t=b.time;
-  if(L5('dugu')){if(p.dashT>0&&!st.dash){v57Do('dugu',5,()=>b.atks.push(A_slash({ang:rand(0,6.28),R:170*S.area,arc:6.28,dmg:55,knock:260,life:.24,col:'rgba(200,224,255,.55)',edge:'rgba(240,250,255,1)'})));sfx('slash');}st.dash=p.dashT>0;}
-  if(L5('yunv')&&b.orbs&&b.orbs.length){st.yv=(st.yv||0)+dt;if(st.yv>=3){st.yv=0;const used=new Set();for(const o of b.orbs){const e=nearest(o.x,o.y,420,used);if(!e)continue;used.add(e);const a=Math.atan2(e.y-o.y,e.x-o.x);
-      v57Do('yunv',5,()=>b.atks.push(A_bolt({x:o.x,y:o.y,vx:Math.cos(a)*700,vy:Math.sin(a)*700,r:7,dmg:30,life:.6,pierce:2,col:'#e8f4ff'})));}sfx('slash');}}
-  if(L5('jiuyang')&&b.v57){const h=b.v57.heat;if(st.heat!=null&&st.heat>=5&&h<1){st.sun.push({x:p.x,y:p.y,t:0,life:6,k:0});addNum(p.x,p.y-70,'烈日当空',true);}st.heat=h;}
-  for(const s of st.sun){s.t+=dt;s.k+=dt;if(s.k>=.5){s.k=0;v57Do('jiuyang',5,()=>{for(const e of b.enemies)if(!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-s.x,e.y-s.y)<150*S.area)dmgEnemy(e,16,0,0,0);});
-      if(Math.hypot(p.x-s.x,p.y-s.y)<150*S.area)run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.012);}}
-  st.sun=st.sun.filter(s=>s.t<s.life);
-  if(L5('lingbo')&&b.v57){const lb=b.v57.lb||[];if(st.lbPrev.length>=7&&lb.length===0){for(const m of st.lbPrev)v57Do('lingbo',5,()=>b.atks.push(A_ring({x:m.x,y:m.y,R:85*S.area,dmg:42,knock:200,delay:.05})));p.inv=Math.max(p.inv||0,1.5);st.ghost=t+1.5;addNum(p.x,p.y-70,'洛神',true);}
-    st.lbPrev=lb.map(m=>({x:m.x,y:m.y}));}
-  if(L5('bangfa')&&b.v57&&b.v57.bfSpin>t){const R0=115*S.area;b.ebul=b.ebul.filter(x=>{if(x.own||Math.hypot(x.x-p.x,x.y-p.y)>R0)return true;
-      v57Do('bangfa',5,()=>b.atks.push(A_bolt({x:x.x,y:x.y,vx:-(x.vx||0)*1.4,vy:-(x.vy||0)*1.4,r:7,dmg:26,life:1,pierce:1,col:'#ffc070'})));return false;});}
-  if(L5('jiuyin')){st.jy=(st.jy||0)+dt;if(st.jy>=7){let best=null,bd=460;for(const e of b.enemies){if(e.dead||e===b.boss||!e.big||e.v59cf>t)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<bd){bd=d;best=e;}}
-      if(best){st.jy=0;best.v59cf=t+2.5;addNum(best.x,best.y-best.r-20,'移魂',true);(b.v59fx=b.v59fx||[]).push({k:'ring',x:best.x,y:best.y,t:0,life:.5,R:90,c:'192,128,255'});}}}
-  for(const e of b.enemies){if(e.dead||!(e.v59cf>t))continue;e.v59k=(e.v59k||0)+dt;if(e.v59k>=.4){e.v59k=0;let o=null,bd=300;for(const q of b.enemies){if(q===e||q.dead||q.charmT>0)continue;const d=Math.hypot(q.x-e.x,q.y-e.y);if(d<bd){bd=d;o=q;}}
-      if(o){v57Do('jiuyin',5,()=>dmgEnemy(o,26+(e.dmg||10),0,0,0));(b.v59fx=b.v59fx||[]).push({k:'line',x:e.x,y:e.y,x2:o.x,y2:o.y,t:0,life:.2,c:'192,128,255'});}}}
-  if(L5('xixing')){st.xx=(st.xx||0)+dt;if(st.xx>=6){st.xx=0;let n=0;const R0=320*S.area;for(const e of b.enemies){if(e.dead||isBig(e)||e.charmT>0)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d>R0||d<20)continue;n++;
-        e.kbx=(e.kbx||0)-(e.x-p.x)/d*560;e.kby=(e.kby||0)-(e.y-p.y)/d*560;v57Do('xixing',5,()=>dmgEnemy(e,25,0,0,0));}
-      if(n){run.hp=Math.min(S.maxHp,run.hp+Math.min(8,n*.5));addNum(p.x,p.y-70,`吞天 ×${n}`,true);(b.v59fx=b.v59fx||[]).push({k:'yin',x:p.x,y:p.y,t:0,life:.5,R:R0});}}}
-  if(L5('anran')&&run.hp<S.maxHp*.3&&t>=(st.anCd||0)){st.anCd=t+20;st.anT=t+5;for(const e of b.enemies)if(!e.dead){e.slowT=Math.max(e.slowT||0,5);}addNum(p.x,p.y-70,'面无人色',true);
-    (b.v59fx=b.v59fx||[]).push({k:'ring',x:p.x,y:p.y,t:0,life:.8,R:600,c:'255,120,100'});}
-  if(b.v59fx){for(const f of b.v59fx)f.t+=dt;b.v59fx=b.v59fx.filter(f=>f.t<f.life);}
- }catch(err){console.error(err);}};}
+
 // 被移魂的强敌：不朝你走，原地乱转（简单处理：减速并染紫）
 {const _de=drawEnemyLo;drawEnemyLo=function(e){const r=_de.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){}return r;};}
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle,p=player;if(!b||!b.v59||!p)return;const st=b.v59;try{ctx.save();

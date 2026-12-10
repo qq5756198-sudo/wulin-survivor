@@ -66,4 +66,4 @@ function reportHtml(full){const R0=rep(),tot=Object.values(R0.dmg).reduce((a,b)=
 {const _r0=runStats0;runStats0=function(){return _r0()+reportHtml(true);};}
 {const _bh=bagHtml;bagHtml=function(){return _bh()+reportHtml(false);};}
 
-{let mt=0;const _ub=updateBattle;updateBattle=function(dt){_ub(dt);mt+=dt;if(mt>.5){mt=0;try{mergeCrowd();}catch(_){}}};}
+
