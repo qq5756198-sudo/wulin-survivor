@@ -150,10 +150,7 @@ const LOW_OUT=[
   {who:'禾二丫',t:'飞雨！我、我还以为这次商队完了……'},
   {who:'历飞雨',t:'晶石的事，我会查清楚。是谁塞进去的，迟早还回去。'},
   {who:'禾二丫',t:'从今天起，商队的东西，你一律八五折！……这次是真的，不是听错。'}];
-{const _sm=showMap;showMap=function(){
-  if(run&&run.pos&&run.pos.f+1>=7&&!run.low19&&state!=='story'){run.low19=1;run.caravanLock=2;state='story';clearUI();return dialog(LOW_IN,()=>_sm());}
-  if(run&&run.caravanLock===0&&!run.low19done){run.low19done=1;run.flags.he19=true;state='story';clearUI();return dialog(LOW_OUT,()=>_sm());}
-  return _sm.apply(this,arguments);};}
+
 {const _w2=winBattle;winBattle=function(){const b=battle,was=b&&b.won;_w2();if(b&&!was&&run.caravanLock>0&&b.kind!=='boss'){run.caravanLock--;setTimeout(()=>{if(battle===b)note(run.caravanLock?`商队还被扣着，再赢 ${run.caravanLock} 场。`:'赎金够了！商队可以回来了。','#7fe8c4');},1200);}};}
 {const _sh2=showShop;showShop=function(){if(run.caravanLock>0){state='event';
   const el=setUI(`<div class="panel" style="max-width:640px"><h2>禾星商队 · 被扣</h2><p style="font-size:24px">商船停在赤鳞族的泊位上，舱门贴着封条。禾二丫隔着舷窗冲你挥手。</p><p style="font-size:24px">再赢 ${run.caravanLock} 场擂台，才能把商队赎回来。</p><div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');

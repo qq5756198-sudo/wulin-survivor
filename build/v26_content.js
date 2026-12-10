@@ -166,10 +166,7 @@ function addScore(n,why){if(!A2())return;run.score2=(run.score2||0)+n;if(battle)
 const RANK_UP={
   1:[{who:'曜衡（主持）',t:'……地球，海选积分 30。按规矩，从垫底组调入普通组。'},{who:'禾二丫',t:'摊位挪出通风口了！飞雨，商队能进四阶的货了！'},{who:'历飞雨',t:'普通组？位子是挪了。离我要坐的地方，还差得远。'},{sys:true,who:'系 统',t:'地位提升：普通组。禾星商队开放「四阶货架」。'}],
   2:[{who:'曜衡（主持）',t:'地球，海选积分 70，进入种子组。……座位调到第三排。'},{t:'看台上，几个四阶的选手默默把脚收了回去，给地球代表团让出了过道。'},{who:'地球代表团长',t:'种子组，前排……飞雨，地球上一次坐到前排，是什么时候？'},{who:'历飞雨',t:'从今天起，每一次。'},{sys:true,who:'系 统',t:'地位提升：种子组。每场战斗开局回复 10% 生命，战斗晶石 +20%，商队上架「冠军货」。'}]};
-{const _sm=showMap;showMap=function(){NT.boss.n=A2()?'海选决赛':'虫巢母舰';
-  if(A2()&&run&&!run.boonDone)run.boonDone=true;
-  if(A2()&&state!=='story'){const r=rankOf(run.score2||0);if(r>(run.rank2||0)){run.rank2=r;state='story';clearUI();return dialog(RANK_UP[r],()=>{state='map';showMap();});}}
-  return _sm.apply(this,arguments);};}
+
 {const _sd=sideHtml;sideHtml=function(){let h=_sd.apply(this,arguments);if(A2()){const s=run.score2||0,r=run.rank2||0,nx=RANK2[r+1];
   h=h.replace('<div class="sec">',`<div class="rank2"><div class="r2h">海选 · ${RANK2[r].n}</div><div class="r2b"><i style="width:${nx&&nx.need<9999?Math.min(100,Math.round(s/nx.need*100)):100}%"></i></div><div class="r2s">积分 <b>${s}</b>${nx&&nx.need<9999?` / ${nx.need} 升入${nx.n}`:''}</div></div><div class="sec">`);}return h;};}
 

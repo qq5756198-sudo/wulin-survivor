@@ -95,7 +95,7 @@ function rvRelicPick(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const poo
     <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:3,seal:relicSeal(r),name:RELICS[r].n,tag:'遗物 · '+(RELICS[r].lore||''),desc:RELICS[r].d})).join('')||'<p>什么也没剩下。</p>'}</div>
     ${pool.length?'':'<button class="btn" data-i="0">继续</button>'}</div>`,'dim');
   bindCards(el,i=>{if(pool[i])gainRelic(pool[i]);clearUI();after();});}
-{const _sm=showMap;showMap=function(...a){if(run&&run.rvRelic>0&&state!=='over'){rvRelicPick(()=>showMap(...a));return;}return _sm.apply(this,a);};}
+
 
 // ---------- 新精英的专属机制 ----------
 function v37Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b.hz||[];

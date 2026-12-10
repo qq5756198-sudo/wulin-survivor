@@ -53,7 +53,7 @@ function rvFinal(after){const v=run.rv,c=RIVALS[v.id];run.rvPending=0;
     else{run.crystals+=150;if(run.q)run.q.shame=1;try{const pool=Object.keys(RELICS).filter(r=>!run.relics.includes(r));if(pool.length)gainRelic(pick(pool));}catch(_){}
       setTimeout(()=>council(c.n,'……地球……是三阶里……最强的。'),300);}
     after();});}
-{const _sm=showMap;showMap=function(...a){if(run&&run.rvPending&&state!=='over'){rvFinal(()=>showMap(...a));return;}return _sm.apply(this,a);};}
+
 // 帮手：跟在身边，每 0.9 秒在敌人身上砍一刀
 function rvAllyUpd(dt){const b=battle,v=run&&run.rv;if(!b||!v||!v.ally||b.won)return;const p=player;
   const A=b.ally||(b.ally={x:p.x-60,y:p.y+20,cd:1,fx:1,an:0});const c=RIVALS[v.id];

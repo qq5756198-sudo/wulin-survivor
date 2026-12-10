@@ -209,7 +209,7 @@ const RANK_UP3={
   1:[{who:'曜衡（主持）',t:'地球，正赛积分 40。……座位调入六阶看台，中席。'},{t:'六阶看台上，有人不情不愿地挪了挪位子。'},{who:'禾二丫',t:'六阶货架对我们开放啦！飞雨，这些东西我连名字都念不出来！'},{who:'历飞雨',t:'中席？还是太靠后，看不清他们的脸。'},{sys:true,who:'系 统',t:'地位提升：正赛中席。禾星商队开放「六阶货架」。'}],
   2:[{who:'曜衡（主持）',t:'历飞雨。……正赛积分 90，列入天骄候补。'},{t:'这是曜衡第一次念他的名字，而不是“三阶”。'},{who:'地球代表团长',t:'飞雨，他叫你名字了……他叫你名字了！'},{who:'历飞雨',t:'记住这个名字。后面，还要念很多次。'},{sys:true,who:'系 统',t:'地位提升：天骄候补。每场战斗开局回复 10% 生命，战斗晶石 +20%，商队上架「天骄货」。'}]};
 function v3Rank(){const src=A3()?RANK3:RANK2_A2;for(let i=0;i<4;i++)Object.assign(RANK2[i],src[i]);RANK_UP[1]=A3()?RANK_UP3[1]:RANK_UP_A2[1];RANK_UP[2]=A3()?RANK_UP3[2]:RANK_UP_A2[2];}
-{const _sm=showMap;showMap=function(){v3Rank();return _sm.apply(this,arguments);};}
+
 {const _sd=sideHtml;sideHtml=function(){v3Rank();let h=_sd.apply(this,arguments);if(A3())h=h.replace('海选 · ','正赛 · ');return h;};}
 {const _n=note;note=function(t,col){if(A3()&&typeof t==='string')t=t.replace('海选积分','正赛积分');return _n(t,col);};}
 

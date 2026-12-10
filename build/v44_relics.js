@@ -44,7 +44,7 @@ function cqPick(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if(!po
     <p class="sub">掌心的玉蝉轻轻振了一下翅膀。几样不属于这一世的东西，落在了你面前。挑一件：</p>
     <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:'春秋蝉遗物 · '+RELICS[r].lore,desc:RELICS[r].d})).join('')}</div></div>`,'dim');
   bindCards(el,i=>{gainRelic(pool[i]);computeStats();run.hp=S.maxHp;clearUI();after();});}
-{const _sm=showMap;showMap=function(...a){if(run&&run.boonDone&&!run.cqDone&&state!=='over'){run.cqDone=true;return cqPick(()=>showMap(...a));}return _sm.apply(this,a);};}
+
 // 每进入新的一幕：前世记忆再 +1；轮回印重置
 for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return f.apply(this,arguments);};}
 

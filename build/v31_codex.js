@@ -39,7 +39,7 @@ function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 {const f=victory;victory=function(){run.a1win=1;run.a1t=Date.now()-run.start;lifeInc('a1win');qCheck();return f.apply(this,arguments);};}
 {const f=boss2Win;boss2Win=function(){run.a2win=1;lifeInc('a2win');qCheck();return f.apply(this,arguments);};}
 {const f=showShop;showShop=function(){run._shopC=run.crystals;return f.apply(this,arguments);};}
-{const f=showMap;showMap=function(...a){if(run&&run._shopC!=null){qInc('spend',Math.max(0,run._shopC-run.crystals));run._shopC=null;}qCheck();seenSync();return f.apply(this,a);};}
+
 {const f=fuseGain;fuseGain=function(o){const r=f(o);if(o.t==='fuse')qInc('fuse');else qInc('dual');qCheck();return r;};}
 {const f=monIntro;monIntro=function(m){CDX.seen.mon[m.k]=1;cdxSave();return f(m);};}
 function seenSync(){if(!run)return;for(const k in run.skills)CDX.seen.sk[k]=1;for(const k of run.relics)CDX.seen.relic[k]=1;for(const k of (run.evs||[]))CDX.seen.ev[k]=1;cdxSave();}

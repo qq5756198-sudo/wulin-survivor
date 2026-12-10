@@ -78,5 +78,4 @@ function drawNotes2(F,Z){const b=battle;if(!b||!b.notes)return;b.notes=b.notes.f
 {const _m=msg;msg=function(t,dur,big){const b=battle;_m.apply(this,arguments);try{if(b&&b.kind!=='boss'&&b.time<2.2){const m=b.msgs[b.msgs.length-1];m.life+=2.2-b.time;m.max+=2.2-b.time;}}catch(_){}};}
 
 // ---------- 地图：手机上侧栏变抽屉 ----------
-{const _sm=showMap;showMap=function(...a){for(const id of ['dm','ni','cn'])document.getElementById(id)?.remove();const r=_sm.apply(this,a);try{const mp=UI.querySelector('.map');if(mp&&!mp.querySelector('#sidebtn')){const bt=document.createElement('div');bt.id='sidebtn';bt.textContent='行囊 ▸';
-  bt.onclick=e=>{e.stopPropagation();mp.classList.toggle('sideopen');bt.textContent=mp.classList.contains('sideopen')?'收起 ◂':'行囊 ▸';};mp.appendChild(bt);}}catch(_){}return r;};}
+

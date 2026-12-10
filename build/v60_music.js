@@ -48,7 +48,6 @@ function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtT
 // 场景标记：商店、篝火、天魔录；回地图或开战时清掉
 {const W=(n,k)=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUZ.scr=k;return f.apply(this,arguments);};};
  W('showShop','shop');W('showRest','rest');W('showCodex','codex');
- const _sm=showMap;showMap=function(){MUZ.scr=null;MUZ.won=false;return _sm.apply(this,arguments);};
  const _v=victory;victory=function(){MUZ.won=true;return _v.apply(this,arguments);};
  const _g=gameOver;gameOver=function(){MUZ.won=false;return _g.apply(this,arguments);};}
 setInterval(()=>{try{if(state==='battle'&&MUZ.scr)MUZ.scr=null;if(state==='title'&&MUZ.scr&&MUZ.scr!=='codex')MUZ.scr=null;}catch(_){}},500);

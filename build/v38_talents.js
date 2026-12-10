@@ -354,7 +354,7 @@ function tStealPick(after){const q=run.tStealQ.shift();const ids=q.ids.filter(k=
     <div class="cards">${ids.map((k,i)=>{const T=TAL[k];return cardHtml({i,rar:{C:1,B:2,A:3,S:4}[T.t]||3,seal:tSeal(k,true),name:T.n,tag:`${T.t} 档 · ${T.k==='p'?'持续型':'一次性 · 攒 '+TNEED[T.t]+' 斩杀'}`,desc:T.pd});}).join('')}</div>
     <div class="row" style="margin-top:14px;justify-content:center"><button class="btn ghost" data-i="${ids.length}">不偷，放弃</button></div></div>`,'dim');
   bindCards(el,i=>{const k=ids[i];if(k){run.tbag.push(k);if(!run.teq)run.teq=k;run.tch=Math.max(run.tch||0,TNEED[TAL[k].t]);note(`偷到天赋：${TAL[k].n}${run.teq===k?'（已装备）':'，在地图上的「天赋囊」里换装'}`,TCOL[TAL[k].t][0]);try{lifeInc('tsteal');}catch(_){}}clearUI();after();});}
-{const _sm=showMap;showMap=function(...a){if(run&&run.tStealQ&&run.tStealQ.length&&state!=='over'){tStealPick(()=>showMap(...a));return;}const r=_sm.apply(this,a);try{tMapBtn();}catch(_){}return r;};}
+
 function tBagHtml(canEq){const bag=run.tbag||[];if(!bag.length)return `<div class="sec">天 赋 囊<em>空</em></div><p class="sub" style="font-size:20px">打败精英、宿敌或首领后，可以从它身上偷一个天赋（宿敌偷不了）。</p>`;
   return `<div class="sec">天 赋 囊<em>${bag.length} 个 · 同时只装一个${canEq?'':' · 战斗中不能换'}</em></div><div class="tbag">${bag.map(k=>{const T=TAL[k],on=run.teq===k;
     return `<div class="tbrow"><button class="tbi${on?' on':''}" data-teq="${k}" ${canEq?'':'disabled'} style="--tc:${TCOL[T.t][0]};--tb:${TCOL[T.t][1]}"><b>${T.t}</b><span><i>${esc(T.n)}${on?' · 已装备':''}</i><small>${esc(T.pd)}（${T.k==='p'?'持续型':'一次性 · '+TNEED[T.t]+' 斩杀'}）</small></span></button>${canEq?`<button class="tdrop" data-tdrop="${k}">丢弃</button>`:''}</div>`;}).join('')}</div>`;}

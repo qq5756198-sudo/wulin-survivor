@@ -10,8 +10,12 @@ def _cut_fn(src,name):
         k+=1
     assert src.count('function '+name+'(')==1,name
     return src[:i]+src[k+1:]
-CORE=['stats','run','gain','title']
+RENAME={'showMap':'mapBase'}
+for _a,_b in RENAME.items():
+    assert L.count('function '+_a+'(')==1,_a
+    L=L.replace('function '+_a+'(','function '+_b+'(',1)
+CORE=['stats','run','gain','title','map']
 for _n in CORE:
-    for _fn in {'stats':['computeStats'],'run':['newRun'],'gain':['gainSkill','gainRelic'],'title':['showTitle']}[_n]:
+    for _fn in {'stats':['computeStats'],'run':['newRun'],'gain':['gainSkill','gainRelic'],'title':['showTitle'],'map':[]}[_n]:
         L=_cut_fn(L,_fn)
     render=render+'\n'+open(W+'build/core/'+_n+'.js').read()

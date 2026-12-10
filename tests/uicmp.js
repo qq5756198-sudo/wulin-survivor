@@ -11,6 +11,19 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
    for(const st of states){localStorage.clear();for(const k in st)localStorage.setItem(k,JSON.stringify(st[k]));
      for(const sv of [0,1]){if(sv){localStorage.setItem('wlxcz_act2','{"x":1}');localStorage.setItem('wlxcz_act3','{"x":1}');}
        __seed(3);showTitle();res.push('title '+JSON.stringify(st)+' '+state+' '+clean(UI.innerHTML));}}
+   // 回地图：各种要先处理的事
+   const M=(tag,setup)=>{localStorage.clear();__seed(9);startRun();clearUI();run.boonDone=1;run.cqDone=1;state='map';setup();__seed(9);try{showMap();}catch(e){res.push('map '+tag+' ERR '+e.message);return;}res.push('map '+tag+' '+state+' '+clean(UI.innerHTML).slice(0,6000)+' |q'+JSON.stringify(run.qev||{})+'|'+run.cqDone+'|'+(run.rvRelic||0)+'|'+(run.rank2||0)+'|'+NT.boss.n);};
+   M('plain',()=>{});
+   M('cq',()=>{run.cqDone=false;});
+   M('boon',()=>{run.boonDone=false;});
+   M('qev',()=>{run.pos={f:9,i:0,next:[0]};});
+   M('steal',()=>{run.tStealQ=[Object.keys(TAL)[0]];});
+   M('rvrelic',()=>{run.rvRelic=1;});
+   M('rvpend',()=>{run.rvPending=1;});
+   M('shop',()=>{run._shopC=run.crystals+40;});
+   M('act2',()=>{run.act=2;run.base=15;NF=10;run.map=genMap();run.score2=999;});
+   M('act3',()=>{run.act=2;run.base=15;startAct3();clearUI();state='map';});
+   M('over',()=>{state='over';run.cqDone=false;});
    return res;});
   out.push(...r.map(x=>(mob?'M ':'D ')+x));await p.close();}
  fs.writeFileSync(process.argv[3],JSON.stringify(out));console.log(out.length,'screens, errs',errs.slice(0,3));await br.close();})();

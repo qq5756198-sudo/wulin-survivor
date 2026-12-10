@@ -72,7 +72,7 @@ function showQEv(){const a=actN(),ev=QEV[a][routeK()];run.qev=run.qev||{};run.qe
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.3em">${a===1?'奇 遇':a===2?'海 选 奇 遇':'正 赛 奇 遇'}</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
     <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),'q'+a);}catch(_){}
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
-{const _sm=showMap;showMap=function(...args){try{if(run&&state!=='over'&&run.boonDone){const a=actN();if(QEV[a]&&!(run.qev&&run.qev[a])&&run.pos&&gF()>=QFL[a]){state='map';return showQEv();}}}catch(err){console.error(err);}return _sm.apply(this,args);};}
+
 
 // ---------- 前后呼应的剧情（战斗中途插入；本层没打仗就留到下一场） ----------
 const QE={
