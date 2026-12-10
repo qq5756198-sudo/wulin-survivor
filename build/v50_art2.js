@@ -178,7 +178,7 @@ function evBg(g,W0,H0,th,seed){const R=i=>hash(i,seed);const sky=(a,b)=>{const g
     g.fillStyle='#1c2438';g.fillRect(0,H0-34,W0,20);g.fillStyle='#2e3a56';for(let x=0;x<W0;x+=30)g.fillRect(x,H0-34,1,20);g.fillStyle='#5ad0ff';g.fillRect(0,H0-34,W0,1);ground('#121826','#5a6a8a');}
   else{const gr=g.createLinearGradient(0,0,0,H0);gr.addColorStop(0,'#0a0618');gr.addColorStop(1,'#24123c');g.fillStyle=gr;g.fillRect(0,0,W0,H0);stars(60);glowC(W0*.8,H0*.4,60,'rgba(180,124,255,.5)',.5);ground('#120c20','#2a1a44');}}
 const EV_NPC=['m_cyclo','m_octo','m_lizard','m_frost','m_owl','m_kappa','m_axo','m_moth','m_racoon','m_mole','m_lamp','m_eel'];
-paintIllus=function(cv,id){if(!cv)return;id=String(id||'x');const g=cv.getContext('2d'),W0=cv.width,H0=cv.height;g.imageSmoothingEnabled=false;
+function paintIllus(cv,id){if(!cv)return;id=String(id||'x');const g=cv.getContext('2d'),W0=cv.width,H0=cv.height;g.imageSmoothingEnabled=false;
   const th=evTheme(id);evBg(g,W0,H0,th,id.length*7+id.charCodeAt(0));
   const put=(k,i,x,flip,sc)=>{const s=SPR[k];if(s)drawSpr(g,s,i,x,H0-12,flip,sc||1);};const hero=x=>put('hero_idle',0,x,false);
   if(id==='yanjia'){hero(40);put('skel_walk',0,150,true);put('gob_run',2,190,true);}

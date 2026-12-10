@@ -83,12 +83,6 @@ const TTOP={jianhun:'a8',queen:'a10',capt:'a11',gesa:'s9',flame:'s5',zero:'s4',
   mujia:'s13',yisela:'s3',chixiao:'s10',yan:'s15',kalong:'s11',ling:'s1'};
 function tByTier(t){return TAL_RAW.filter(r=>r[1]===t).map(r=>r[0]);}
 function tRole(e){const b=battle;return e===b.boss?'boss':e.rival?'rival':'elite';}
-function tSpec(e){const b=battle,a=A2()?2:1,role=tRole(e);
-  let s=a===2?{boss:['S','A','A','A','A','B'],rival:['S','A','A','A','B'],elite:['A','B','B']}[role]:{boss:['A','B','B','B','C'],rival:['A','B','B','C'],elite:['B','C','C']}[role];s=s.slice();
-  const x=typeof xm==='function'?xm():0,early=a===1?b.floor<=5:b.floor<=20;
-  if(role==='elite'){if(early)s.pop();if(x===0&&s.length>1)s.pop();}
-  for(let i=0;i<Math.floor(x/2);i++)s.push(a===2?'B':'C');
-  return s;}
 function tTopId(e){const b=battle;if(e===b.boss)return e.bx||(e.boss2?'gesa':'jianhun');if(e.rival&&run.rv)return run.rv.ids?run.rv.ids[run.rv.cur??run.rv.n]:run.rv.id;return null;}
 function tPick(e){const spec=tSpec(e),got=[],b=battle;const top=TTOP[tTopId(e)];
   const taken=new Set();for(const o of b.enemies)if(o!==e&&!o.dead&&o.tal&&o===b.elite)o.tal.forEach(k=>taken.add(k));
@@ -121,7 +115,7 @@ function tApply(e,ks){const b=battle;e.tal=ks;e.tBroke={};e.tFail={};e.tSince={}
     for(const x of ks)if(TAL[x].br){const tt=TAL[x];setTimeout(()=>{if(battle===b&&!e.dead)note(`破法 · ${tt.n}：${tt.br}`,TCOL.S[0]);},2400);}}},1400);
   if(ks.includes('s3'))tProj(e);if(ks.includes('s5'))tCores(e);if(ks.includes('s12'))tSats(e);}
 // 原来的精英词缀不再单独加，统一走天赋
-giveAfx=function(){};
+function giveAfx(){};
 
 // ---------- 小工具 ----------
 const tHas=(e,k)=>!!(e&&e.tal&&e.tal.includes(k)&&!(e.tBroke&&e.tBroke[k]));

@@ -4,7 +4,7 @@ import re,sys,os,glob
 H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def blocks(src,name):
     out=[]
-    for m in re.finditer(r'\{(?:\s*let \w+=[^;{}]*;)*\s*const (\w+)='+re.escape(name)+r';'+re.escape(name)+r'=function',src):
+    for m in re.finditer(r'\{(?:\s*(?:let|const) \w+=[^;{}]*;)*\s*const (\w+)='+re.escape(name)+r';'+re.escape(name)+r'=function',src):
         a=m.start();d=0;j=a;q=None
         while j<len(src):
             c=src[j]

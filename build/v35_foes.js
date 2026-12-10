@@ -283,5 +283,4 @@ function v35Mul(e){if(!e||!e.afx)return 1;let m=1;const b=battle;
 
 
 // 原版精英词缀只从老的 6 种里抽，强敌增益和专属增益另算
-{const AFX0=['tie','regen','kuang','zhao','ji','fen'];const _g=giveAfx;giveAfx=function(e,n){const hid={};for(const k of Object.keys(AFX))if(!AFX0.includes(k)){hid[k]=AFX[k];delete AFX[k];}
-  try{return _g.call(this,e,n);}finally{Object.assign(AFX,hid);}};}
+

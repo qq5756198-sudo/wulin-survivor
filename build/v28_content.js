@@ -36,7 +36,7 @@ function ultLabel(){const b=battle,need=run.ultNeed||100;
   if(ultK()>=1)return ['按 E · 偷天换日！','#ffe08a'];
   const kn=Math.min(need,b.ult||0),cl=Math.max(0,Math.ceil(ULT_CD-(run.ultClock||0)));
   return [`偷天换日 · 斩杀 ${Math.floor(kn)}/${need}`+(cl>0?` · 运气 ${cl} 秒`:''),'#a8a2c0'];}
-ultFire=function(){const b=battle,p=player;if(!b||b.surge)return;b.ult=0;run.ultSave=0;run.ultClock=0;
+function ultFire(){const b=battle,p=player;if(!b||b.surge)return;b.ult=0;run.ultSave=0;run.ultClock=0;
   b.surge={t:0};computeStats();stampFx('偷天换日');shake(14);b.hitstop=.2;sfx('boom');p.inv=Math.max(p.inv,.6);
   b.parts.push({ring:true,x:p.x,y:p.y,r:20,R:560,life:.6,max:.6,col:'rgba(255,210,90,'});
   for(const e of b.enemies)if(!e.dead&&!e.big&&e.charmT<=0&&Math.hypot(e.x-p.x,e.y-p.y)<260)dmgEnemy(e,60+DF(b.floor)*10,e.x-p.x,e.y-p.y,500);

@@ -51,7 +51,7 @@ body.uiopen #dm,body.uiopen #ni,body.uiopen #cn,body.uiopen #rtq{opacity:0!impor
 
 // ---------- 弹幕：左侧一栏，最多 3 条 ----------
 const DMCOL=[['赤鳞','#ff6a5a'],['岩甲','#d8b888'],['禾星','#7fe8c4'],['赌坊','#ffd23c'],['噬星','#b8ff60'],['菌语','#d0a0ff'],['全场','#ffffff'],['看台','#ffffff'],['星焰','#ff9a4a'],['光翼','#c9a8ff'],['机械','#a0d8ff'],['四阶','#ff8aa0'],['五阶','#ff8aa0'],['六阶','#ff8aa0'],['议会','#ffe08a']];
-dm=function(pool,n){if(!pool||!pool.length)return;let box=document.getElementById('dm');if(!box){box=document.createElement('div');box.id='dm';const u=document.getElementById('ui');document.body.insertBefore(box,u);}
+function dm(pool,n){if(!pool||!pool.length)return;let box=document.getElementById('dm');if(!box){box=document.createElement('div');box.id='dm';const u=document.getElementById('ui');document.body.insertBefore(box,u);}
   shuffle(pool.slice()).slice(0,n||2).forEach((t,i)=>setTimeout(()=>{const s=document.createElement('span');const m=/^【([^】]+)】(.*)$/.exec(t);let col='#e8e2f6';
     if(m){const c=DMCOL.find(([k])=>m[1].includes(k));if(c)col=c[1];s.innerHTML=`<b>【${esc(m[1])}】</b>`;s.appendChild(document.createTextNode(m[2]));}else s.textContent=t;
     s.style.color=col;box.appendChild(s);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>s.remove(),3900);},i*650));};

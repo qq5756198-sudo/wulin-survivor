@@ -82,12 +82,6 @@ elPick=function(){const a=actN(),L=a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter
 
 // ---------- 宿敌掉外星遗物：打完挑一件 ----------
 
-function rvRelicPick(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const pool=relicPick3(),c=RIVALS[run.rv.id]||{n:'宿敌',civ:''};
-  const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 战 利 品</div><h2>${esc(c.n)}留下的外星遗物</h2>
-    <p class="sub">${esc(c.civ)}的${esc(c.n)}走得匆忙，身上几件东西掉在了擂台上。挑一件：</p>
-    <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:3,seal:relicSeal(r),name:RELICS[r].n,tag:'遗物 · '+(RELICS[r].lore||''),desc:RELICS[r].d})).join('')||'<p>什么也没剩下。</p>'}</div>
-    ${pool.length?'':'<button class="btn" data-i="0">继续</button>'}</div>`,'dim');
-  bindCards(el,i=>{if(pool[i])gainRelic(pool[i]);clearUI();after();});}
 
 
 // ---------- 新精英的专属机制 ----------

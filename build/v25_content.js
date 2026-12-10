@@ -11,7 +11,7 @@ const BOON10=[
   {ic:'扳',n:'磨一磨扳手',d:'扳手 +1 重',a:()=>{const lv=gainSkill('wrench',true);return `扳手到了第 ${lv} 重。`;}},
   {ic:'冰',n:'冰洞里带出的冰',d:'每场战斗开局 3 秒无敌，移速 +5%',a:()=>{run.flags.iceGuard=1;run.stat.speed+=.05;return '那块冰一直不化，放在胸口很安心。';}},
 ];
-showBoon=function(){
+function showBoon(){
   if(run&&!run.scrollDone){run.scrollDone=1;return showScroll(()=>showBoon());}
   if(run&&!run.packDone){run.packDone=1;const opts=shuffle(BOON10.slice()).slice(0,3);state='story';
     const el=setUI(`<div class="panel book"><div class="sub" style="letter-spacing:.3em">迫 降 之 后</div><h2>收拾行囊</h2><p>飞船残骸还在冒烟。出发之前，你只来得及带上一样东西。</p>

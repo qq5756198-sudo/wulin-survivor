@@ -73,12 +73,6 @@ const MORPH={xianglong:['乔峰','#ffc040','降龙十八掌 · 亢龙有悔'],du
   yunv:['小龙女','#e8f4ff','玉女素心剑 · 万剑归宗'],qiankun:['张无忌','#c0a0ff','乾坤大挪移 · 第七层'],jiuyang:['觉远大师','#ff9a3c','九阳神功 · 金刚不坏'],lingbo:['无崖子','#9affe0','凌波微步 · 逍遥游'],
   yiyang:['一灯大师','#ffd860','一阳指 · 先天功'],liumai:['段誉','#9affe0','六脉神剑 · 六脉齐发'],taiji:['张三丰','#e8e0ff','太极拳 · 四两拨千斤'],zhemei:['虚竹','#96ffd2','天山折梅手 · 生死符'],
   bangfa:['洪七公','#78dc6e','打狗棒法 · 天下无狗'],jiuyin:['梅超风','#c080ff','九阴白骨爪 · 摧心掌'],xixing:['任我行','#9a6aff','吸星大法 · 吸尽八荒'],anran:['杨过','#ffb070','黯然销魂掌 · 魂断']};
-function ultFire(){const b=battle,p=player;b.ult=0;const id=pick(Object.keys(MORPH)),m=MORPH[id];
-  b.morph={id,t:0,dur:5,fire:0,n:m[0],col:m[1],move:m[2]};stampFx(m[0]);shake(18);b.hitstop=.25;sfx('boom');p.inv=Math.max(p.inv,.6);
-  b.flashes.push({x:p.x,y:p.y,r:900,col:m[1],life:.4,max:.4});b.parts.push({ring:true,x:p.x,y:p.y,r:20,R:620,life:.6,max:.6,col:hexA(m[1])});
-  for(const e of b.enemies)if(!e.dead&&!e.big&&Math.hypot(e.x-p.x,e.y-p.y)<260)dmgEnemy(e,60+DF(b.floor)*10,e.x-p.x,e.y-p.y,500);
-  note(`嗜血变身 · 化身${m[0]}：${m[2]}`,m[1]);dm(['【议长席】……这是谁？','【赤鳞】他变成另一个人了！','【五阶】能量读数爆表','【禾星】大哥又换人了！',`【全场】${m[0]}！${m[0]}！`],4);
-  if(!run.ultSeen){run.ultSeen=true;council('白昼议长','……那不是他。那是地球几百年前的人。查。');}}
 function hexA(h){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},`;}
 function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;if(M.t>=M.dur||b.won){b.morph=null;note('变身结束','#a8a2c0');return;}
   M.fire-=dt;if(Math.random()<.5)b.ghosts.push({x:p.x,y:p.y,fx:p.fx,life:.25});

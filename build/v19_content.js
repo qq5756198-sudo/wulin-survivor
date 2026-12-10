@@ -51,7 +51,7 @@ const SLAP_ECHO=['刚才那二十秒的话，就当我没说过。','星图上�
 const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾读数，直接归零。'],yangguo:['岩甲族观众','那个独臂的影子是谁？我想要签名。'],linghu:['星际赌坊','剑招没有一招重复，赔率算不出来了！'],longnv:['菌语族大婶','好俊的姑娘……等等，那是他变的？'],wuji:['五阶观察员','我们的炮火……被他原样挪回来了？']};
 
 
-{const _f=ultFire;ultFire=function(){const r=_f.apply(this,arguments);const b=battle;if(b&&b.morph)(b.morphIds||(b.morphIds=[])).push(b.morph.id);return r;};}
+
 
 if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩甲】那把扳手我也想要一把');
 

@@ -1,6 +1,5 @@
 // ================= v24：去掉收拾行囊 + 30 处界面与动作优化 =================
 // 开局只选前世残卷，不再有“收拾行囊”
-showBoon=function(){if(run&&!run.scrollDone){run.scrollDone=1;return showScroll(()=>showMap());}return showMap();};
 
 // ---- 界面：面板自适应、数字和状态词高亮、重数进度点、数字滚动 ----
 const KW_COL={'流血':'#ff5a5a','中毒':'#8aff4a','毒':'#8aff4a','灼烧':'#ffa040','火':'#ffa040','寒气':'#9ae8ff','冰冻':'#9ae8ff','冻住':'#9ae8ff','眩晕':'#ffe060','定身':'#ffe060','点穴':'#ffe060','破甲':'#ff80c0','迷乱':'#c8a0ff','恐惧':'#a0a0ff','操控':'#7fe8c4','傀儡':'#7fe8c4','暴击':'#ff9a2a','连锁':'#ff60d0'};
@@ -26,10 +25,7 @@ let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.targe
   const n=performance.now();if(n-_hovT<60)return;_hovT=n;tone(880,1200,.04,.025,'square');});
 
 // ---- 奇遇插图：右侧画奇遇图标和星云光晕 ----
-{const _pi=paintIllus;paintIllus=function(cv,id){_pi(cv,id);try{const ev=EVENTS.find(e=>e.id===id);if(!ev||!cv)return;const g=cv.getContext('2d'),W0=cv.width,H0=cv.height;
-  const gr=g.createRadialGradient(W0*.82,H0*.45,4,W0*.82,H0*.45,H0*.8);gr.addColorStop(0,'rgba(180,124,255,.55)');gr.addColorStop(.5,'rgba(120,60,200,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');
-  g.fillStyle=gr;g.fillRect(0,0,W0,H0);g.font=`${Math.round(H0*.42)}px WLPix,monospace`;g.textAlign='center';g.textBaseline='middle';
-  {const ic=icCanvas(ICG[ev.ic]||'dice-target','relic');if(ic){const q=Math.floor(H0*.5/32)*32||32;g.imageSmoothingEnabled=false;g.drawImage(ic.cv,Math.round(W0*.82-q/2),Math.round(H0*.45-q/2),q,q);}}}catch(e){}};}
+
 
 // ---- 地图：当前位置挂主角头像（CSS），可走连线流动（CSS） ----
 

@@ -15,7 +15,6 @@ L=rep(L,"""  const el=setUI(`<div class="panel" style="max-width:640px"><div cla
 render=render+'\n'+open(W+'build/v11_content.js').read()
 render=rep(render,"c=CHAMPS[b.floor];","c=CHAMPS[sceneIdx(b.floor)+1];")
 render=rep(render,"else if(a.kind==='slash'){light(pq.x,pq.y,40,a.wr?'#ffb070':'#bfe0ff',.6*(1-a.t/a.life));}}","else if(a.kind==='slash'){light(pq.x,pq.y,40,a.wr?'#ffb070':'#bfe0ff',.6*(1-a.t/a.life));}else lightV11(a);}")
-render=rep(render,"  else hero(W0/2);\n}","  else if(!illusX(id,g,W0,H0,put,hero))hero(W0/2);\n}")
 n=render.count("['battle','elite','dream','event','shop','rest','boss']");assert n>=1,n
 render=render.replace("['battle','elite','dream','event','shop','rest','boss']","LEGEND_T")
 css=''.join(f".node.{k}{{--c:{c};background-image:var(--ic-{k});}}" for k,c in [('treasure','#ffb040'),('altar','#ff70c0'),('gamble','#40e0c0'),('black','#9a8aff'),('ambush','#ff6a3a')])

@@ -17,19 +17,6 @@ function showMeta(){const m=metaGet();
   el.querySelector('#back').addEventListener('click',showTitle);uiKey=e=>{if(e.code==='Escape')showTitle();};}
 
 // ---------- 10 开局传承三选一 ----------
-function showBoon(){
-  const all=[
-    {ic:'觉',n:'残存的记忆',d:'随机觉醒一门武功（第 1 重）',a:()=>{const k=pick(SKILL_POOL.filter(x=>!run.skills[x]));gainSkill(k,true);return `你想起了 ${SK[k].n}。`;}},
-    {ic:'遗',n:'舱底的怪东西',d:'获得一件随机外星遗物',a:()=>{const g=gainAlien();return g?`你得到了 ${RELICS[g].n}。`:'';}},
-    {ic:'晶',n:'团长的私房钱',d:'获得 120 晶石，但生命上限 -15',a:()=>{run.crystals+=120;run.maxHpBase-=15;computeStats();run.hp=Math.min(run.hp,S.maxHp);return '团长：“省着点花。”';}},
-    {ic:'骨',n:'雪山里冻出来的筋骨',d:'生命上限 +25',a:()=>{run.maxHpBase+=25;computeStats();run.hp=S.maxHp;return '骨头咯咯作响。';}},
-    {ic:'悟',n:'一夜没睡',d:'多 2 次重新推演，另得 40 晶石',a:()=>{run.rerolls+=2;run.crystals+=40;return '你把记忆里的招式翻来覆去想了一夜。';}},
-  ];
-  const opts=shuffle(all).slice(0,3);
-  const el=setUI(`<div class="panel book"><div class="sub" style="letter-spacing:.3em">迫 降 之 后</div><h2>收拾行囊</h2><p>飞船残骸还在冒烟。出发之前，你只来得及带上一样东西。</p>
-    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:3,seal:sealHtml(o.ic,'gold'),name:o.n,desc:o.d})).join('')}</div></div>`,'dim');
-  bindCards(el,i=>{opts[i].a();computeStats();showMap();});
-}
 
 // ---------- 7 战场词缀 / 8 燃烧精英 / 9 迷雾节点 ----------
 const MODS={xue:{n:'血月',c:'血',d:'敌人血量 +40%，结算晶石翻倍'},chao:{n:'狂潮',c:'潮',d:'敌人多五成，经验 +50%'},kuang:{n:'富矿',c:'矿',d:'敌人掉晶石的几率翻三倍'},
@@ -79,12 +66,6 @@ function perfectDodge(){const b=battle,p=player;if(!b||(b.pdT||0)>b.time)return;
   if(!b.pdOnce){b.pdOnce=true;note('极限闪避！接下来 2.5 秒必定暴击');dm(DM.dodge,2);}}
 
 // ---------- 1 偷天换日（大招） ----------
-function ultFire(){const b=battle,p=player;b.ult=0;stampFx('偷天换日');shake(18);b.hitstop=.28;sfx('boom');
-  b.flashes.push({x:p.x,y:p.y,r:900,col:'#ffe08a',life:.35,max:.35});b.parts.push({ring:true,x:p.x,y:p.y,r:20,R:560,life:.5,max:.5,col:'rgba(255,224,138,'});
-  const dmg=70+DF(b.floor)*12;for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<700)dmgEnemy(e,e.big?dmg*1.5:dmg,e.x-p.x,e.y-p.y,420);
-  for(const bl of b.ebul){bl.own=true;bl.vx*=-1.4;bl.vy*=-1.4;bl.dmg=20;bl.life=1.5;}
-  for(const k in b.skillT)b.skillT[k]=0;
-  dm(DM.ult,4);if(!run.ultSeen){run.ultSeen=true;council('白昼议长','……三阶文明，偷到了我们的东西？查。');}}
 
 // ---------- 6 补给空投 / 18 悬赏 ----------
 function updV12(dt){const b=battle,p=player;if(!b||!b.v12||b.won)return;
@@ -109,9 +90,6 @@ const DM={start:['开播了开播了','飞雨哥今天打几层','前排兜售�
   champ:['那是什么东西','好大一只','这还是一关的怪吗','跑啊！','我赌他打得过'],champKill:['异种被干掉了！','宝箱！宝箱！','这也行？？','三阶打赢了五阶的怪'],
   dodge:['刚才那是什么身法','擦着躲过去了','极限操作','我反应过来他已经躲完了'],ult:['偷！天！换！日！','全屏了全屏了','这是什么招？？','议长们坐不住了','武侠小说是纪录片实锤'],
   bounty:['悬赏到手','赚翻了','禾二丫：记账记账']};
-function dm(pool,n){if(!pool)return;let box=document.getElementById('dm');if(!box){box=document.createElement('div');box.id='dm';const u=document.getElementById('ui');document.body.insertBefore(box,u);}
-  const cols=['#fff','#ffd23c','#7fe8c4','#c9a8ff','#ff8a72'];shuffle(pool.slice()).slice(0,n||2).forEach((t,i)=>{const s=document.createElement('span');s.textContent=t;
-    dm.lane=((dm.lane||0)+1+Math.floor(Math.random()*2))%5;s.style.top=(8+dm.lane*36)+'px';s.style.color=cols[Math.floor(Math.random()*cols.length)];s.style.animationDelay=(i*.45)+'s';box.appendChild(s);setTimeout(()=>s.remove(),8500);});}
 function council(who,t){let c=document.getElementById('cn');if(c)c.remove();c=document.createElement('div');c.id='cn';c.innerHTML=`<div class="cn-h">${esc(who)}</div><div class="cn-t">${esc(t)}</div>`;document.body.appendChild(c);
   setTimeout(()=>c.classList.add('out'),4600);setTimeout(()=>c.remove(),5200);}
 

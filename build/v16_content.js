@@ -9,12 +9,6 @@ const MORPH5={
   linghu:{n:'令狐冲',col:'#8ad0ff',move:'独孤九剑 · 破尽万法',ai:'在敌群里来回穿刺'},
   longnv:{n:'小龙女',col:'#e8f4ff',move:'玉女素心剑 · 万剑归宗',ai:'绕场飘飞，剑网护身'},
   wuji:{n:'张无忌',col:'#c0a0ff',move:'乾坤大挪移 · 九阳护体',ai:'站定吸怪，把弹丸原样挪回去'}};
-function ultFire(){const b=battle,p=player;b.ult=0;const id=pick(Object.keys(MORPH5)),m=MORPH5[id];
-  b.morph={id,t:0,dur:5,fire:0,f2:0,n:m.n,col:m.col,move:m.move,ox:p.x,oy:p.y,ang:0};stampFx('偷天换日');shake(18);b.hitstop=.25;sfx('boom');p.inv=Math.max(p.inv,.6);
-  b.flashes.push({x:p.x,y:p.y,r:900,col:m.col,life:.4,max:.4});b.parts.push({ring:true,x:p.x,y:p.y,r:20,R:620,life:.6,max:.6,col:hexA(m.col)});
-  for(const e of b.enemies)if(!e.dead&&!e.big&&Math.hypot(e.x-p.x,e.y-p.y)<260)dmgEnemy(e,60+DF(b.floor)*10,e.x-p.x,e.y-p.y,500);
-  note(`偷天换日 · 借来${m.n}的武意：${m.move}`,m.col);dm(['偷！天！换！日！','【议长席】……那是谁？',`【赤鳞】他变成${m.n}了！`,'【五阶】能量读数爆表','【禾星】大哥又换人了！',`【全场】${m.n}！${m.n}！`],4);
-  if(!run.ultSeen){run.ultSeen=true;council('白昼议长','……那不是他。那是地球几百年前的人。查。');}}
 function aiMove(M,tx,ty,spd,dt){const p=player;p.x-=p.vx*dt;p.y-=p.vy*dt;const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
   if(d<6){p.vx=p.vy=0;return d;}const s=Math.min(spd,d/dt);p.vx=dx/d*s;p.vy=dy/d*s;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)>8)p.fxT=p.vx>0?1:-1;return d;}
 function densest16(r){const b=battle;let best=null,bc=-1;for(let i=0;i<10;i++){const e=pick(b.enemies);if(!e||e.dead)continue;let c=0;for(const o of b.enemies)if(!o.dead&&Math.abs(o.x-e.x)<r&&Math.abs(o.y-e.y)<r)c++;if(c>bc){bc=c;best=e;}}return best;}

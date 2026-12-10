@@ -52,10 +52,6 @@ function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)r
 // ---------- 4. 精英词缀 ----------
 const AFX={tie:{n:'铁甲',d:'普通伤害减半，破甲或持续伤害能克它'},regen:{n:'再生',d:'每秒回复 2% 生命，流血、中毒、灼烧时停止'},
   kuang:{n:'狂暴',d:'生命掉到一半后更快、更痛'},zhao:{n:'召唤',d:'每 7 秒召来一群小虫'},ji:{n:'疾风',d:'移动快四成'},fen:{n:'裂甲',d:'生命掉到一半时裂出两只重甲虫'}};
-function giveAfx(e,n){const ks=shuffle(Object.keys(AFX)).slice(0,n);e.afx=ks;e.zhT=4;
-  if(ks.includes('ji'))e.spd*=1.4;
-  e.name=(e.name||'')+' · '+ks.map(k=>AFX[k].n).join(' · ');
-  setTimeout(()=>{if(battle&&!e.dead)note('精英词缀 · '+ks.map(k=>`${AFX[k].n}：${AFX[k].d}`).join('；'),'#ff9a8a');},600);}
 function updAfx(e,dt){const b=battle,a=e.afx;
   if(a.includes('regen')&&!(e.blT>0||e.poT>0||e.buT>0)&&e.hp<e.maxHp){e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.02*dt);if(Math.random()<dt*4)puff(e.x,e.y-10,2,'#60ff90',60,2,.4);}
   if(a.includes('kuang')&&!e.kuangOn&&e.hp<e.maxHp*.5){e.kuangOn=1;e.spd*=1.35;e.dmg*=1.3;if(e.adm)e.adm*=1.3;msg((e.cfg?e.cfg.n:'精英')+'狂暴了！',2.2,true);shake(10);}
@@ -150,5 +146,5 @@ function showScroll(next){state='story';const open=SCROLLS.filter(scrollOpen),lo
     <div class="cards">${open.map((s,i)=>cardHtml({i,rar:s.id==='none'?1:3,seal:sealHtml(s.ic,'gold'),name:s.n,desc:s.d})).join('')}</div>
     ${locked.length?`<p class="scrlock">还有 ${locked.length} 卷没找回：${locked.map(s=>`${s.n}（${s.hint}）`).join('、')}</p>`:''}</div>`,'dim');
   bindCards(el,i=>{const s=open[i];if(!s)return;run.scroll=s.id;s.a();if(SK[s.id]){gainSkill(s.id,true);gainSkill(s.id,true);}computeStats();run.hp=S.maxHp;next();});}
-{const _sb=showBoon;showBoon=function(){if(run&&!run.scrollDone){run.scrollDone=1;return showScroll(()=>_sb());}return _sb();};}
+
 

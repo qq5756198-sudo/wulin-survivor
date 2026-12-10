@@ -55,7 +55,7 @@ for(const r of TAL_NEW){TAL_RAW.push(r);TAL[r[0]]={id:r[0],t:r[1],n:r[2],d:r[3],
 
 TBAN.push(['jin','a9'],['n37','jia'],['n9','a9'],['n41','n1'],['n49','n5'],['n33','n44'],['n10','s6']);
 // ---------- 数量：第一幕 3–7 个（首领 7），第二幕 5–9 个（首领 9） ----------
-tSpec=function(e){const b=battle,a=A2()?2:1,role=tRole(e),x=typeof xm==='function'?xm():0,early=a===1?b.floor<=5:b.floor<=20;
+function tSpec(e){const b=battle,a=A2()?2:1,role=tRole(e),x=typeof xm==='function'?xm():0,early=a===1?b.floor<=5:b.floor<=20;
   const lo=a===2?5:3,hi=a===2?9:7;let n=role==='boss'?hi:Math.floor(rand(lo,(early?lo+2:hi)+1));
   if(role!=='boss'&&x===0&&role==='elite')n=Math.max(lo,n-1);n=Math.min(hi,n+Math.floor(x/2));
   const roll=w=>{let r=Math.random();for(const [t,p] of w){if((r-=p)<0)return t;}return w[w.length-1][0];};

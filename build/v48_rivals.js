@@ -68,8 +68,8 @@ const RV_ABX=['ring','orbs','spears','storm','bombs','triple','blink','charge'],
 
 // 打完一场掉的宿敌遗物
 const RVR=[];
-rvRelicPick=function(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const L=run.rvLast||{},c=RIVALS[L.id]||{n:'宿敌',civ:''};
-  let pool=shuffle(RVR.filter(r=>!R(r))).slice(0,3);
+function rvRelicPick(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const L=run.rvLast||{},c=RIVALS[L.id]||{n:'宿敌',civ:''};
+  let pool=shuffle(RVR.filter(r=>!R(r))).slice(0,R('rv_fenzang')?4:3);
   if(pool.length<3){let more=[];try{more=(L.act===3&&typeof relic3Pick==='function')?relic3Pick(3):relicPick3();}catch(_){}for(const r of more)if(pool.length<3&&!pool.includes(r))pool.push(r);}
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 战 利 品</div><h2>${esc(c.n)}留下的东西</h2>
     <p class="sub">${esc(c.civ)}的${esc(c.n)}走的时候，身上掉了几件东西。挑一件：</p>

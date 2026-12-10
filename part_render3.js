@@ -473,20 +473,6 @@ function fadeFx(html){const k=String(html).replace(/\s+/g,'').slice(0,48);if(k==
   let f=document.getElementById('fade');if(!f){f=document.createElement('div');f.id='fade';document.body.appendChild(f);}
   f.classList.remove('on');void f.offsetWidth;f.classList.add('on');}
 // 奇遇插图：用游戏里的像素素材拼一幅小画
-function paintIllus(cv,id){if(!cv)return;const g=cv.getContext('2d'),W0=cv.width,H0=cv.height;g.imageSmoothingEnabled=false;
-  const gr=g.createLinearGradient(0,0,0,H0);gr.addColorStop(0,'#0a0618');gr.addColorStop(1,'#24123c');g.fillStyle=gr;g.fillRect(0,0,W0,H0);
-  for(let i=0;i<60;i++){g.fillStyle=hash(i,id.length)<.2?'#ffd9a0':'#cfd8ff';g.globalAlpha=.3+hash(i,2)*.7;g.fillRect(Math.floor(hash(i,1)*W0),Math.floor(hash(i,3)*H0*.7),1,1);}g.globalAlpha=1;
-  g.fillStyle='#120c20';g.fillRect(0,H0-14,W0,14);g.fillStyle='#2a1a44';g.fillRect(0,H0-14,W0,1);
-  const put=(k,i,x,flip,sc)=>{const s=SPR[k];if(s)drawSpr(g,s,i,x,H0-12,flip,sc||1);};
-  const hero=x=>put('hero_idle',0,x,false);
-  if(id==='yanjia'){hero(40);put('skel_walk',0,150,true);put('gob_run',2,190,true);}
-  else if(id==='wanxiang'){hero(50);put('eye_fly',1,160,true,2);}
-  else if(id==='pod'){hero(50);put('pj_bomb',0,150,false,1.5);}
-  else if(id==='mushroom'){hero(50);put('mush_run',0,160,true,1.5);}
-  else if(id==='fleet'){hero(120);for(let i=0;i<5;i++){g.fillStyle='#05040a';g.fillRect(20+i*44,12+(i%2)*10,26,3);g.fillRect(28+i*44,10+(i%2)*10,10,2);g.fillStyle='#ff6a5a';g.fillRect(45+i*44,13+(i%2)*10,1,1);}}
-  else if(id==='stone'){hero(60);g.fillStyle='#3a2a50';g.beginPath();g.ellipse(160,H0-14,22,10,0,Math.PI,0);g.fill();g.fillStyle='#ff9a3a';g.fillRect(158,H0-40,3,22);g.fillStyle='#dfe8f0';g.fillRect(159,H0-46,1,8);}
-  else hero(W0/2);
-}
 
 // ===== v5 =====
 // 悬停说明框：自动换行，不出屏
