@@ -13,18 +13,6 @@ Object.assign(AFX,{
 Object.assign(AFX_COL,{jin:'#ffd860',ren:'#d8dce8',nu:'#ff7a4a',mian:'#9fe0ff',hui:'#70ff9a',dan:'#d08aff',xi:'#ff4060',ying:'#8a8aff',jia:'#c8a870'});
 const PW_KEYS=['jin','ren','nu','mian','hui','dan','xi','ying','jia'];
 function pwN(f,boss){const n=f>=20?4:f>=14?3:f>=8?2:f>=3?1:0;return n+(boss&&f>=5?1:0);}
-function pwApply(e){const b=battle,f=b.floor||1;e._pw=1;
-  const k=Math.max(0,f-3),isB=e===b.boss,hm=isB?1+.03*k:1+.05*k+.0015*k*k,dm=1+.025*k;
-  e.hp*=hm;e.maxHp*=hm;e.dmg*=dm;if(e.adm)e.adm*=dm;e.spd*=1+.006*k;
-  const boss=e===b.boss,n=Math.max(0,pwN(f,boss)+(e.rival&&f>=3?1:0)-(e===b.elite&&f>=8?1:0));if(!n)return;
-  const have=e.afx||[],ks=shuffle(PW_KEYS.filter(x=>!have.includes(x)&&(x!=='fsh'||(e.cfg&&e.cfg.ab)))).slice(0,n);
-  e.afx=have.concat(ks);if(e.zhT==null)e.zhT=4;
-  if(ks.includes('jia'))e.armor=(e.armor||1)*.75;
-  if(ks.includes('jin')){e.jinT=0;e.jinS=0;}
-  e.danT=3;e.yingT=6;e.nuS=0;
-  e.name=(e.name||'')+' · '+ks.map(x=>AFX[x].n).join(' · ');
-  const who=boss?'首领':e.rival?'宿敌':e.champ?'异种':'精英';
-  setTimeout(()=>{if(battle===b&&!e.dead)note(`第 ${f} 层${who}增益 · `+ks.map(x=>`${AFX[x].n}：${AFX[x].d}`).join('；'),'#ffb070');},1400);}
 function pwUpd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b.hz||[];
   for(const e of b.enemies){if(e.dead||!e.big)continue;if(!e._pw){pwApply(e);continue;}const a=e.afx;if(!a||!a.length)continue;
     if(a.includes('mian')){e.slowT=0;e.stunT=0;e.chT=0;e.frozenT=0;}

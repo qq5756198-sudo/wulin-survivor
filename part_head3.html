@@ -339,7 +339,6 @@ addEventListener('pointerdown',audioInit);
 // 声音（极简合成）
 let AC=null,muted=false,lastHitS=0;
 function audioInit(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch(e){AC=null;}}
-function tone(f1,f2,dur,vol,type){if(!AC||muted)return;try{const t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+0.02);}catch(e){}}
 function sfx(k){
   if(!AC||muted)return;
   if(k==='hit'){const n=performance.now();if(n-lastHitS<45)return;lastHitS=n;tone(320,140,.06,.025,'triangle');}

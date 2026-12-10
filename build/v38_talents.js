@@ -90,7 +90,7 @@ function tPick(e){const spec=tSpec(e),got=[],b=battle;const top=TTOP[tTopId(e)];
   for(const t of spec){if(top&&TAL[top]&&TAL[top].t===t&&!got.includes(top)){got.push(top);continue;}const pool=shuffle(tByTier(t).filter(ok));if(pool.length)got.push(pool[0]);}
   return got;}
 // 取代 v34 的按层数加增益：保留按层数加血加伤，增益改成按档位抽天赋
-pwApply=function(e){const b=battle,f=b.floor||1;e._pw=1;
+function pwApply(e){const b=battle,f=b.floor||1;e._pw=1;
   const k=Math.max(0,f-3),isB=e===b.boss,hm=isB?1+.03*k:1+.05*k+.0015*k*k,dm=1+.025*k;
   e.hp*=hm;e.maxHp*=hm;e.dmg*=dm;if(e.adm)e.adm*=dm;e.spd*=1+.006*k;
   if(isB){const r=A2()?.9:.85;e.hp*=r;e.maxHp*=r;}// 天赋本身已加难度，首领底血略降
@@ -273,14 +273,6 @@ function healAmt(v){run.hp=Math.min(S.maxHp,run.hp+v);}
 // ---------- 天赋方框：血条上方 ----------
 let T_BOX=[];
 
-function tBoxes(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;SC.font=`${Math.round(F*.9)}px ${FP}`;const fs=Math.round(F*.9),pad=8*Z,h=fs*1.5,gap=6*Z;
-  const ws=ks.map(k=>SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2);const tot=ws.reduce((a,c)=>a+c,0)+gap*(ks.length-1);let x=cx-tot/2;const t=battle.time;
-  ks.forEach((k,i)=>{const T=TAL[k],[c1,c2]=TCOL[T.t],brk=e.tBroke&&e.tBroke[k],w=ws[i];
-    SC.fillStyle=brk?'rgba(30,30,34,.85)':c2;SC.fillRect(x,y,w,h);SC.strokeStyle=brk?'#55555c':c1;SC.lineWidth=2;SC.strokeRect(x+1,y+1,w-2,h-2);
-    if(!brk&&(T.t==='S'||T.t==='SS'||T.t==='SSS')){SC.save();SC.globalAlpha=.25+Math.sin(t*4+i)*.15;SC.shadowColor=c1;SC.shadowBlur=12;SC.strokeRect(x+1,y+1,w-2,h-2);SC.restore();}
-    txt(T.t+' '+T.n,x+w/2,y+h*.72,fs,brk?'#6a6a72':c1,'center');
-    if(brk){SC.strokeStyle='#8a8a90';SC.lineWidth=1.5;SC.beginPath();SC.moveTo(x+w*.2,y);SC.lineTo(x+w*.45,y+h*.55);SC.lineTo(x+w*.35,y+h);SC.moveTo(x+w*.45,y+h*.55);SC.lineTo(x+w*.8,y+h*.3);SC.stroke();}
-    T_BOX.push({x,y,w,h,k,e});x+=w+gap;});}
 function tHud(){const b=battle;T_BOX=[];if(!b||state!=='battle')return;const F=hudF(),Z=F/24;
   const big=b.boss||b.elite||(b.champ&&!b.champ.dead?b.champ:null)||(b.rival&&!b.rival.dead?b.rival:null);
   if(big&&!big.dead&&b._bb&&b._bb.big===big)tBoxes(big,W/2,b._bb.y-14*Z-F*1.15-F*1.5,F,Z);

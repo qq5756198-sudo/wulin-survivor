@@ -6,10 +6,10 @@ function rvLineIdx(a){return (run&&run.line&&run.line[a]!=null)?run.line[a]:((ru
 function rvLineRv(a){try{if(a===3)return line3().rv;return (LINES[a][rvLineIdx(a)]||LINES[a][0]).rv;}catch(_){return Object.keys(RIVALS).slice(0,1);}}
 function rvWith(fn){if(typeof A3==='function'&&A3()&&run.rv3){const keep=run.rv,pend=run.rvPending;run.rv=run.rv3;try{return fn();}finally{run.rv3=run.rv;run.rv=keep;run.rvPending=pend;}}return fn();}
 function rvActPlan(){return (typeof A3==='function'&&A3()&&run.rv3)?run.rv3:run.rv;}
-rvPlan=function(){const fl=[...RVF[1],...RVF[2],999];return {id:null,ids:fl.map(()=>null),fl,n:0,done:false,ally:false,mc:{},wc:{},who:{}};};
-rv3Plan=function(){const fl=[...RVF[3],999];return {id:null,ids:fl.map(()=>null),fl,n:0,done:false,ally:false,a3:1,mc:{},wc:{},who:{}};};
+function rvPlan(){const fl=[...RVF[1],...RVF[2],999];return {id:null,ids:fl.map(()=>null),fl,n:0,done:false,ally:false,mc:{},wc:{},who:{}};};
+function rv3Plan(){const fl=[...RVF[3],999];return {id:null,ids:fl.map(()=>null),fl,n:0,done:false,ally:false,a3:1,mc:{},wc:{},who:{}};};
 function rvMeet(v){if(!v||!v.ids)return 0;const id=v.ids[v.n];return (v.mc&&v.mc[id])||0;}
-rvDue=function(){const v=run&&run.rv;if(!v||!v.fl)return false;const b=battle;if(!b||b.kind==='boss')return false;const f=gF();if(f<2)return false;
+function rvDue(){const v=run&&run.rv;if(!v||!v.fl)return false;const b=battle;if(!b||b.kind==='boss')return false;const f=gF();if(f<2)return false;
   const idx=v.fl.indexOf(f);if(idx<0)return false;v.seen=v.seen||{};if(v.seen[f])return false;
   v.who=v.who||{};const a=run.act||1;if(!v.who[a]){const L=rvLineRv(a);v.who[a]=pick(L&&L.length?L:Object.keys(RIVALS));}
   v.ids[idx]=v.who[a];v.n=idx;v.id=v.who[a];return true;};
@@ -83,15 +83,6 @@ function rvWagerText(k,W,c){return {fast:`${W.T} 秒。我闯场之后，你要�
   hp:'我闯场之后，你只要掉了三成血，就算你输。',nodash:'敢不敢站着跟我打？我在场的时候，你冲刺一次就算输。',
   ban:`你的${W.sk&&SK[W.sk]?SK[W.sk].n:'招'}，今天对我没用。不靠它，你赢得了我？`}[k];}
 function rvWagerRule(k,W){return {fast:`他闯场后 ${W.T} 秒内打倒他`,hp:'他在场时掉血不超过三成，并打倒他',nodash:'他在场时不冲刺，并打倒他',ban:`${W.sk&&SK[W.sk]?SK[W.sk].n:'这门武功'}打不动他，用别的打倒他`}[k];}
-function rvWagerAsk(b){const v=rvActPlan(),id=v&&v.id,c=RIVALS[id];if(!c)return;const top=rvTopSkill();const k=pick(rvWagerKinds(top));
-  const left=Math.floor((b.dur||999)-rvAtOf(b)-3);const W={k,T:Math.max(15,Math.min((run.act||1)===1?40:45,left)),sk:k==='ban'?top:null};b.paused=true;
-  const el=setUI(`<div class="panel" style="max-width:880px"><div class="sub" style="letter-spacing:.3em">宿 敌 · 战 书</div><h2>${esc(c.n)}往你脚下扔了一封战书</h2>
-    <p>“${esc(rvWagerText(k,W,c))}”</p><p class="sub">${esc(c.civ)}的${esc(c.n)}站在看台上，过一会儿就闯场。这层时间一到他就走人，全场在等你接不接。</p>
-    <div class="cards">${cardHtml({i:0,rar:4,seal:sealHtml('接','gold'),name:'接下战书',tag:'赌约：'+rvWagerRule(k,W),desc:`赢了：宿敌战利品翻倍（多挑一件宿敌遗物，晶石翻倍）。输了：他当场拿走你一件遗物${R('rv_dupan')?'（赌坊筹码：改成赔晶石）':''}。`})}
-    ${cardHtml({i:1,rar:2,seal:sealHtml('拒','jade'),name:'不接',tag:'不赌',desc:'什么都不押。他照样闯场，只是全场会嘘你一声。'})}</div></div>`,'dim');
-  bindCards(el,i=>{clearUI();b.paused=false;player.needRelease=true;
-    if(i===0){b.wg=W;note(`接下战书：${rvWagerRule(k,W)}`,'#ffd23c');dm(['【赌坊】接了！开盘！','【全场】有胆！'],2);b.hype=Math.min(100,(b.hype||12)+10);}
-    else{b.hype=Math.max(0,(b.hype||12)-10);dm(['【看台】嘘——','【赌坊】没劲'],2);}});}
 function rvWagerFail(b,why){const W=b.wg;if(!W||W.ok!=null)return;W.ok=false;const c=RIVALS[(rvActPlan()||{}).id]||{n:'宿敌',civ:''};
   const can=run.relics.filter(r=>!(typeof CQ!=='undefined'&&CQ.includes(r))&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&!RVR.includes(r));
   let what;if(!R('rv_dupan')&&can.length){const r=pick(can);run.relics.splice(run.relics.indexOf(r),1);computeStats();what=`「${RELICS[r].n}」`;}

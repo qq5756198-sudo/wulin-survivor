@@ -2,7 +2,7 @@
 // ---------- 地图：彩色圆形徽章 ----------
 const MAPIC={battle:'crossed-swords',elite:'horned-skull',boss:'crowned-skull',event:'uncertainty',shop:'shop',rest:'campfire',dream:'moon',treasure:'open-treasure-chest',altar:'sword-altar',gamble:'rolling-dices',black:'hood',ambush:'backstab',fogq:'fog'};
 const MAPCOL={battle:'#e04a4e',elite:'#ffc040',boss:'#ff2a48',event:'#a070ff',shop:'#3fcf7a',rest:'#5ad0ff',dream:'#ffd860',treasure:'#ff9a30',altar:'#ff70c0',gamble:'#30d0b0',black:'#8a7aff',ambush:'#ff6a3a',fogq:'#7a7596'};
-installIcons=function(){const r=document.documentElement.style;for(const k in MAPIC){const c=icCanvas(MAPIC[k],'white');if(c)r.setProperty('--ic-'+k,`url(${c.url})`);}};
+function installIcons(){const r=document.documentElement.style;for(const k in MAPIC){const c=icCanvas(MAPIC[k],'white');if(c)r.setProperty('--ic-'+k,`url(${c.url})`);}};
 
 {const css=document.createElement('style');css.id='v50css';css.textContent=`
 /* 地图节点 */

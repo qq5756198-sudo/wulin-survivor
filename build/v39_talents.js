@@ -214,7 +214,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 
 
 // ---------- 方框：放不下就换行 ----------
-tBoxes=function(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;const fs=Math.round(F*(ks.length>6?.8:.9));SC.font=`${fs}px ${FP}`;const pad=7*Z,h=fs*1.5,gap=6*Z,maxW=Math.min(W-40*Z,1180*Z);
+function tBoxes(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;const fs=Math.round(F*(ks.length>6?.8:.9));SC.font=`${fs}px ${FP}`;const pad=7*Z,h=fs*1.5,gap=6*Z,maxW=Math.min(W-40*Z,1180*Z);
   const ws=ks.map(k=>SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2);const rows=[[]];let cw=0;
   ks.forEach((k,i)=>{if(cw+ws[i]>maxW&&rows[rows.length-1].length){rows.push([]);cw=0;}rows[rows.length-1].push(i);cw+=ws[i]+gap;});
   const t=battle.time;rows.forEach((row,ri)=>{const yy=y-(rows.length-1-ri)*(h+gap);const tot=row.reduce((a,i)=>a+ws[i],0)+gap*(row.length-1);let x=cx-tot/2;

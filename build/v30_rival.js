@@ -17,11 +17,8 @@ const RIVALS={
    mode:['偷袭','乱入','抢怪']}};
 for(const k in RIVALS){const c=RIVALS[k];if(!EVIS[c.k])EVIS[c.k]={w:c.k+'_run',h:c.k+'_hit',d:c.k+'_death',sh:14,col:c.col,fly:0};}
 const HERO_RV=['口气不小。打完再说。','你那叫阶？我那叫一辈子。','拆了一百遍？那你应该知道，我还有一百零一种。','不服？好，下次接着打。我历飞雨从不怕人记仇。'];
-function rvPlan(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,2).sort((x,y)=>x-y),a2=shuffle([17,18,19,20,21,22,23]).slice(0,2).sort((x,y)=>x-y);
-  return {id:pick(Object.keys(RIVALS)),fl:[...a1,...a2],n:0,done:false,ally:false};}
 
 function rvTopSkill(){const R0=run.rep;if(!R0)return null;const e=Object.entries(R0.dmg).filter(([k])=>SK[k]&&k!=='wrench').sort((a,b)=>b[1]-a[1])[0];return e?e[0]:null;}
-function rvDue(){const v=run&&run.rv;if(!v||v.done||v.ally&&v.n>=4)return false;const b=battle;if(!b||b.kind==='boss')return false;const f=gF();return v.n<v.fl.length&&f>=v.fl[v.n];}
 function rvSpawn(){const b=battle,v=run.rv,c=RIVALS[v.id],p=player,i=v.n,f=DF(b.floor);const last=i>=3||(run.act!==2&&i>=1&&gF()>=13&&false);
   const mode=c.mode[i%c.mode.length],a=rand(0,6.28),d=mode==='偷袭'?160:460;
   const hp=Math.round(950*(1+.22*f)*(1+.25*i)*(A2()?1.2:1));

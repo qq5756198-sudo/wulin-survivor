@@ -11,7 +11,7 @@ function osc(type,f1,f2,t,dur,vol,dest,att){const o=AC.createOscillator(),g=AC.c
 function nz(t,dur,vol,ftype,f1,f2,dest,q){const s=AC.createBufferSource();s.buffer=NOISE;const fl=AC.createBiquadFilter();fl.type=ftype;fl.frequency.setValueAtTime(f1,t);if(f2&&f2!==f1)fl.frequency.exponentialRampToValueAtTime(f2,t+dur);fl.Q.value=q||1;
   const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(dest);s.start(t,Math.random()*.5);s.stop(t+dur+.05);}
 // 原有的合成音也走音效音量
-tone=function(f1,f2,dur,vol,type){if(!AC||muted||!audioBus())return;try{osc(type||'sine',f1,f2,AC.currentTime,dur,vol,SFXG);}catch(e){}};
+function tone(f1,f2,dur,vol,type){if(!AC||muted||!audioBus())return;try{osc(type||'sine',f1,f2,AC.currentTime,dur,vol,SFXG);}catch(e){}};
 // ---- 每门武功的出招声 ----
 const SKS={
  wrench:t=>{osc('square',900,700,t,.07,.03,SFXG);osc('square',450,380,t+.02,.08,.02,SFXG);},

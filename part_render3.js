@@ -456,7 +456,6 @@ const ICONS={
  boss:['X...........','XX........XX','.XXXXXXXXXX.','.XXXXXXXXXX.','XX.XXXXXX.XX','X...XXXX...X','X..X.XX.X..X','XXXXXXXXXXXX','.XXX.XX.XXX.','..X.X..X.X..','..XXXXXXXX..','............'],
 };
 function iconURL(k,col){const m=ICONS[k],c=mk(12,12),g=c.getContext('2d');for(let y=0;y<12;y++)for(let x=0;x<12;x++){const ch=m[y][x];if(ch==='X'){g.fillStyle=col;g.fillRect(x,y,1,1);}else if(ch==='O'){g.fillStyle='#8a7a9a';g.fillRect(x,y,1,1);}}return c.toDataURL();}
-function installIcons(){const r=document.documentElement.style,C={battle:'#e8e4f4',elite:'#ff4d5a',dream:'#ffd23c',event:'#b47cff',shop:'#4fe08a',rest:'#7ff8ff',boss:'#ff4d5a'};for(const k in C)r.setProperty('--ic-'+k,`url(${iconURL(k,C[k])})`);}
 // 立绘
 function faceFor(who){if(!who||!SPRITE_DATA._faces)return null;for(const k in SPRITE_DATA._faces)if(who.includes(k))return SPRITE_DATA._faces[k];return null;}
 function faceSeal(L0){if(L0.sys)return sealHtml(L0.ic||'系','alien');if(L0.who&&L0.who.includes('历飞雨'))return sealHtml('历','ink');const f=faceFor(L0.who);
@@ -465,7 +464,6 @@ function faceSeal(L0){if(L0.sys)return sealHtml(L0.ic||'系','alien');if(L0.who&
 const COMBOS=[['xianglong','jiuyang','至刚至阳'],['dugu','lingbo','剑走轻灵'],['tanzhi','yunv','漫天花雨'],['hama','qiankun','逆转乾坤']];
 function comboOf(k){for(const c of COMBOS)if(c[0]===k||c[1]===k)return c;return null;}
 function comboActive(c){return run.skills[c[0]]&&run.skills[c[1]];}
-function applyCombos(){let n=0;for(const c of COMBOS)if(comboActive(c))n++;S.dmg*=1+.12*n;S.combos=n;}
 function cardHtml(o){return `<button class="card rar${o.rar}${o.combo?' combo':''}${o.seal?'':' opt'}" data-i="${o.i}" style="--d:${o.i*.07}s">${o.rar===4?'<i class="shine"></i>':''}${o.seal?`<div class="bigic">${o.seal}</div>`:''}<div class="name">${esc(o.name)}</div>${o.tag?`<div class="tag">${esc(o.tag)}</div>`:''}<div class="desc">${esc(o.desc)}</div>${o.combo?`<div class="combotag">组合技 · ${esc(o.combo)}</div>`:''}<div class="key">${o.i+1}</div></button>`;}
 // 场景切换：快速黑屏淡入淡出
 let _fadeKey='';

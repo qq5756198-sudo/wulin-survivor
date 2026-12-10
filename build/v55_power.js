@@ -1,6 +1,6 @@
 // ================= v55：取消宿敌赌约；每个精英、宿敌、首领多一个看得见、躲得开的强力技能 =================
 // ---------- 1. 战书赌约取消 ----------
-rvWagerAsk=function(b){if(b)b.rvWgAsk=0;};
+function rvWagerAsk(b){if(b)b.rvWgAsk=0;};
 Object.assign(RELICS.rv_zhan,{d:'击败宿敌时，额外 +60 晶石'});
 Object.assign(RELICS.rv_dupan,{d:'击败宿敌时，25% 几率宿敌遗物多挑一件'});
 Object.assign(RELICS.rv_touzi,{d:'宿敌闯场时掷一次骰：1–3 点他生命 -15%，4–6 点你本场伤害 +15%',lore:'六面都是六。赌坊说这不合规矩，你说这是外星规矩。'});

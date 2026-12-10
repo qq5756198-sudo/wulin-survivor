@@ -33,7 +33,7 @@ const V5W=k=>run&&run.v59b?Object.keys(run.v59b).filter(id=>run.v59b[id]===k&&(r
 // 卡面文字
 
 // 五重：5 抽 3
-v57UltPanel=function(id){const b=battle;b.paused=true;const s=SK[id],vs=v59Vars(id);run.v57q=(run.v57q||[]).filter(x=>x!==id);run.v57u=run.v57u||{};run.v57u[id]='v59';
+function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],vs=v59Vars(id);run.v57q=(run.v57q||[]).filter(x=>x!==id);run.v57u=run.v57u||{};run.v57u[id]='v59';
   if(!vs){resume();return;}const ks=shuffle(vs.slice()).slice(0,3);
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">五 重 大 成 · 变 招 三 选 一</div><h2>${esc(s.n)}</h2><p class="sysv">练到五重，招式要变了。五种变化里抽到三种，挑一种，本局定下不改。</p>
     <div class="cards">${ks.map((k,i)=>cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`变招 · ${v59Name(id,k)}`,tag:`${s.n} · 五重`,desc:v59Desc(id,k)})).join('')}</div></div>`,'dim');

@@ -177,7 +177,7 @@ const V58KN=[[,'他压低声音：“删你转播的那道授权……不是四�
 // ---------- 5 天魔录分卷：第一卷 1–13 第一幕，第二卷 14–27 第二幕，第三卷 28–40 第三幕；最后 3 页要三段经历都走完 ----------
 {for(const p of PAGES)p[0]=p[0].replace(/上帝/g,'盘古');}
 function v58PgMax(){const a=run?(run.act||1):1;return a>=3?37:a===2?27:13;}
-pageDrop=function(why){const H=pgHave(),mx=v58PgMax(),all3=qCleared().length>=3;
+function pageDrop(why){const H=pgHave(),mx=v58PgMax(),all3=qCleared().length>=3;
   let left=PAGES.map((_,i)=>i).filter(i=>!H[i]&&i<mx);if(all3&&run&&(run.act||1)>=3)left=left.concat([37,38,39].filter(i=>!H[i]));if(!left.length)return;
   const i=left.length>6?pick(left.slice(0,6)):pick(left);H[i]=1;cdxSave();run.pgRun=(run.pgRun||0)+1;
   const t=`前世残页 · 第 ${i+1} 页（${Object.keys(H).length} / ${PAGES.length}）：${PAGES[i][0]}`;

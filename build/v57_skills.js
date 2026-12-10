@@ -41,10 +41,6 @@ const V57UN={xianglong:['龙战于野','飞龙在天','神龙摆尾','震惊百�
   liumai:['六剑齐出','无形剑气','剑气纵横','天龙','大理'],taiji:['四两拨千斤','云手','揽雀尾','太极生两仪','以柔克刚'],zhemei:['灵鹫','天山折梅','生死不由己','万符','逍遥'],
   bangfa:['天下无狗','缠字诀','转字诀','封字诀','打狗棍'],jiuyin:['白骨爪','摧心掌','九阴白骨','移魂大法','易筋'],xixing:['北冥','化功','吞天','吸干','星宿'],anran:['魂断','心惊肉跳','倒行逆施','拖泥带水','面无人色']};
 
-function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],ks=shuffle(Object.keys(V57ULT)).slice(0,3),nm=V57UN[id]||[];
-  const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">五 重 大 成 · 绝 式 三 选 一</div><h2>${esc(s.n)}</h2><p class="sysv">练到五重，这门武功可以走一条自己的路。选了就定下，本局不能改。</p>
-    <div class="cards">${ks.map((k,i)=>cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`绝式「${V57ULT[k].n}」· ${nm[i]||s.n}`,tag:`${s.n} · 五重绝式`,desc:V57ULT[k].d(id)})).join('')}</div></div>`,'dim');
-  bindCards(el,i=>{run.v57u[id]=ks[i];run.v57q=(run.v57q||[]).filter(x=>x!==id);sfx('lv');note(`${s.n} · 绝式「${V57ULT[ks[i]].n}」`,'#ffd36a');resume();});}
 
 // ---------- 出招：改写或加料 ----------
 

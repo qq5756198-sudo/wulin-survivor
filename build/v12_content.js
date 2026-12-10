@@ -111,7 +111,6 @@ function drawHUD12(){const b=battle;if(!b||!b.v12||state!=='battle')return;const
 
 // ---------- 11 升级：重新推演 / 放弃换晶石；12 武功化境 ----------
 const EVO_D={yunv:'飞剑 +2 柄',jiuyang:'回血翻倍',lingbo:'闪避率 +8%',taiji:'太极圈快 40%'};
-function evoOK(k){if(k==='wrench'||!run.evo||run.evo[k]||run.skills[k]<SK[k].max)return false;const c=comboOf(k);if(!c)return false;const pt=c[0]===k?c[1]:c[0];return !!run.skills[pt];}
 function levelChoices(){
   const opts=[];
   for(const k in run.skills)if(run.skills[k]<SK[k].max)opts.push({t:'up',k,w:k==='wrench'?.5:3});

@@ -1,9 +1,9 @@
 // ================= v59：合招（任意两门合成一门新武功，原来两门保留）+ 每门武功五重变招 =================
 // 取消“两门武功互相加成”：组合技 +12%、化境、双修全部去掉。
 COMBOS.length=0;
-applyCombos=function(){S.combos=0;};
-evoOK=function(){return false;};
-dualOf=function(){return false;};
+function applyCombos(){S.combos=0;};
+function evoOK(){return false;};
+function dualOf(){return false;};
 
 // ---------- 合招 ----------
 const V59PAS={yunv:1,jiuyang:1,lingbo:1,taiji:1};
@@ -28,14 +28,14 @@ function v59Fix(){if(!run||!run.skills)return;for(const k of Object.keys(run.ski
 
 function v59Pair(a,b){return fuseOf(a,b)||null;}
 function v59Fused(){return Object.keys(run.skills).filter(k=>SK[k]&&SK[k].fuse);}
-fuseOptions=function(){if(!run)return [];const fused=v59Fused();if(fused.length>=V59MAXF)return [];
+function fuseOptions(){if(!run)return [];const fused=v59Fused();if(fused.length>=V59MAXF)return [];
   const ok=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&!SK[k].fuse&&run.skills[k]>=3);const out=[];
   for(let i=0;i<ok.length;i++)for(let j=i+1;j<ok.length;j++){const a=ok[i],b=ok[j];
     if(fused.some(f=>{const F=FUSE[f];return F&&((F.a===a&&F.b===b)||(F.a===b&&F.b===a));}))continue;
     out.push({t:'fuse',a,b,k:v59Pair(a,b)});}
   return out;};
-fuseCard=function(o,i){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合招 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合成新武功`,desc:f.d+'\n原来两门照常保留；合招从一重练起，五重有变招'});};
-fuseGain=function(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[id]=1;try{if(battle)stampFx('合招');}catch(_){}note(`合招 · ${f.n}：${f.d}`,f.col||'#ffd23c');
+function fuseCard(o,i){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合招 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合成新武功`,desc:f.d+'\n原来两门照常保留；合招从一重练起，五重有变招'});};
+function fuseGain(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[id]=1;try{if(battle)stampFx('合招');}catch(_){}note(`合招 · ${f.n}：${f.d}`,f.col||'#ffd23c');
   dm([`合招！${f.n}！`,'【五阶】两门功夫……又生出一门？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
   try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[id]=1;metaSet(m);}catch(_){}};
 // 合招出现得更常见一点：可合的时候，升级三选一里 75% 有一张合招卡

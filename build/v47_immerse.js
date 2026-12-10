@@ -58,10 +58,6 @@ const PAGES=[
  ['最后一张残页上什么都没写，只有一枚指印。和你的一模一样。','……一枚指印……'],
  ['（背面）十七条是真的。最后一条，我不后悔。','……背面……']];
 function pgHave(){return CDX.pg||(CDX.pg={});}
-function pageDrop(why){const H=pgHave(),left=PAGES.map((_,i)=>i).filter(i=>!H[i]);if(!left.length)return;
-  const i=left.length>8?pick(left.slice(0,Math.min(left.length,12))):pick(left);H[i]=1;cdxSave();run.pgRun=(run.pgRun||0)+1;
-  const t=`前世残页 · 第 ${i+1} 页（${Object.keys(H).length} / ${PAGES.length}）：${PAGES[i][0]}`;
-  if(state==='battle'&&battle&&!battle.paused)note(t,'#9fffd0');else toast('前世残页 · 第 '+(i+1)+' 页');}
 // 掉落：精英、异种、宿敌 35%；宝箱 30%；首领必掉 2 张；奇遇 25%
 
 

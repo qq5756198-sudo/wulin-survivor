@@ -20,10 +20,12 @@ def end_of(s,a):
     if j<len(s) and s[j]==';':j+=1
     if j<len(s) and s[j]=='\n':j+=1
     return j
-name,final=sys.argv[1],sys.argv[2];dry='--dry' in sys.argv
+name,final=sys.argv[1],sys.argv[2];dry='--dry' in sys.argv;probe='--probe' in sys.argv
 html=open(H+'/../wulin.html').read()
 fs=sorted(glob.glob(H+'/v*.js'))+[H+'/../part_render3.js',H+'/../wulin_v2.html',H+'/../part_head3.html']
 fin=open(H+'/'+final).read();fm=list(re.finditer(r'(?m)^'+re.escape(name)+r'=function\(',fin));assert len(fm)==1,len(fm)
+from chainmerge_depth import depth_at
+assert depth_at(fin,fm[0].start())==0,'最终赋值不在文件顶层'
 ftxt=fin[fm[0].start():end_of(fin,fm[0].start())]
 edits={}
 def hpos(t):
@@ -48,7 +50,9 @@ for f in fs:
         if g:a=g.start()
         elif k=='层' and t.endswith((')','else','=>',':')):sys.exit('!! 前面是条件：'+f)
         print('删',k,os.path.basename(f),s[a:b][:90].replace('\n',' '))
-        s=s[:a]+s[b:]
-    if f.endswith(final):
+        if probe:                                   # 不删，在旧版函数体开头插一句报警，跑测试看旧版有没有被调到
+            q=s.index('{',s.index('function',a) if k=='层' else a)+1;s=s[:q]+"console.error('DEADCALL "+name+"');"+s[q:];continue
+        seg=s[a:b];s=s[:a]+('\n'*seg.count('\n') if f.endswith('wulin_v2.html') else '')+s[b:]   # wulin_v2.html 按行号切片，行数不能变
+    if f.endswith(final) and not probe:
         s=re.sub(r'(?m)^'+re.escape(name)+r'=function\(','function '+name+'(',s,count=1);print('改声明',final)
     if not dry:open(f,'w').write(s)

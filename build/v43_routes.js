@@ -97,12 +97,6 @@ const QE={
     3:{27:[B('历飞雨','黑匣子，裁决者，现在是二丫。……光，你的手越伸越长了。')],
        33:[SY('黑匣子、裁决日志、虫卵封条，三道光印比对完成：同一来源。'),B('历飞雨','证据齐了。剩下的，就是让判的人当众念出来。')],
        34:{c:()=>R('q_box3'),L:[B('历飞雨','墨衡。这三样东西，你先看完再宣判。'),B('渊衡族书记员','（念）护航舰令、裁决优先级、虫卵封条……印记一致。'),SY('墨衡的判决书出现了一道裂痕。首领生命 -10%。')]}}}};
-function qeNext(){const a=actN(),M=(QE[routeK()]||{})[a];if(!M)return null;const st=run.story||(run.story={}),f=gF();
-  const ks=Object.keys(M).map(Number).filter(x=>x<=f&&!st['q'+a+'_'+x]).sort((x,y)=>(x===f?-1:y===f?1:x-y));
-  for(const x of ks){const v=M[x];if(v.c&&!v.c()){if(x<f)st['q'+a+'_'+x]=1;continue;}return {x,L:v.L||v};}return null;}
-function qeUpd(dt){const b=battle;if(!b||b.won||b.paused||b.kind==='boss'||state!=='battle'||!run)return;b._qeT=(b._qeT||0)+dt;const k=b._qeDone||0;if(k>=2||b._qeT<(k?16:6))return;
-  const n=qeNext();b._qeDone=k+1;if(!n)return;run.story['q'+actN()+'_'+n.x]=1;b.paused=true;
-  dialog(n.L,()=>{if(battle===b){b.paused=false;player.needRelease=true;}});}
 // 第三幕首领：信物集齐的路线，首领生命 -10%
 function qBossUpd(){const b=battle;if(!b||!b.boss||!b.boss.b3||b.boss._q3)return;b.boss._q3=1;if(qStage()===2){b.boss.hp*=.9;b.boss.maxHp*=.9;}}
 

@@ -69,12 +69,7 @@ const LINES={1:[
 function curLine(a){a=a||actN();const L=LINES[a],k=run&&run.line?run.line[a]:0;return L[k]||L[0];}
 
 // 宿敌：每幕两位，各不相同，来自本幕故事线
-rvPlan=function(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,2).sort((x,y)=>x-y),a2=shuffle([17,18,19,20,21,22,23]).slice(0,2).sort((x,y)=>x-y);
-  const l1=run&&run.line?LINES[1][run.line[1]]:LINES[1][0],l2=run&&run.line?LINES[2][run.line[2]]:LINES[2][0];
-  const r1=shuffle(l1.rv.slice()),r2=shuffle(l2.rv.slice());return {id:r1[0],ids:[...r1,...r2],fl:[...a1,...a2],n:0,done:false,ally:false};};
 // 精英：只出本幕故事线的 3 种，轮完再重复
-elPick=function(){const a=actN(),L=a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter(c=>ids.includes(c.id));run.elBag=run.elBag||{};let bag=run.elBag[a];
-  if(!bag||!bag.length)bag=run.elBag[a]=shuffle(pool.map(c=>c.id));const id=bag.pop();return pool.find(c=>c.id===id)||pool[0];};
 // 小怪：故事线自己的一批外星人
 
 // 剧情：故事线有自己的节点就替换场景剧情；第一层先报故事线名字

@@ -1,7 +1,6 @@
 
 // ===== v11：随机场景、5 种地图事件、20 个奇遇、15 件外星遗物、8 门新武功 =====
 // ---- 场景每局随机：第 1 层迫降、最后一层母舰核心不变，中间打乱 ----
-function sceneOrder(){const mid=[];for(let i=1;i<SCENES.length-1;i++)mid.push(i);return [0,...shuffle(mid),SCENES.length-1];}
 function sceneIdx(f){f=Math.max(1,f||1);const o=run&&run.scenes;if(o&&o[f-1]!=null)return o[f-1];return ((f-1)%SCENES.length+SCENES.length)%SCENES.length;}
 function sceneOf(f){return SCENES[sceneIdx(f)];}
 
@@ -262,7 +261,6 @@ Object.assign(ICONS,{
 });
 const NODE_COL={battle:'#e8e4f4',elite:'#ff4d5a',dream:'#ffd23c',event:'#b47cff',shop:'#4fe08a',rest:'#7ff8ff',boss:'#ff4d5a',treasure:'#ffb040',altar:'#ff70c0',gamble:'#40e0c0',black:'#9a8aff',ambush:'#ff6a3a'};
 const LEGEND_T=['battle','elite','dream','event','shop','rest','treasure','altar','gamble','black','ambush','boss'];
-function installIcons(){const r=document.documentElement.style;for(const k in NODE_COL)r.setProperty('--ic-'+k,`url(${iconURL(k,NODE_COL[k])})`);}
 function rollType(f){const w=[['battle',40],['dream',15],['event',14]];if(f>=3)w.push(['elite',13]);if(f>=2)w.push(['shop',6]);if(f>=3)w.push(['rest',6]);
   if(f>=2){w.push(['treasure',4]);w.push(['gamble',4]);}if(f>=3){w.push(['altar',4]);w.push(['ambush',6]);}if(f>=4)w.push(['black',4]);return wpick(w);}
 function enterNode(nd){

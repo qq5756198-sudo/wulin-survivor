@@ -1,6 +1,5 @@
 // ================= v35：商店涨价、每幕 6 种精英、宿敌每次不同、每幕 3 位首领 =================
 function regV(k,sh,col,fly){EVIS[k]={w:k+'_run',h:k+'_hit',d:k+'_death',sh:sh||14,col:col||'#ffffff',fly:fly||0};}
-function actN(){return A2()?2:1;}
 
 // ---------- 1. 商店涨价：越往后越贵 ----------
 
@@ -59,8 +58,6 @@ const EL2=[
 for(const c of EL1)if(c.k)regV(c.k,c.sh,c.col);
 for(const c of EL2)if(c.k)regV(c.k,c.sh,c.col);
 for(const c of [...EL1,...EL2])if(c.k&&!ELITE2.includes(c))ELITE2.push(c); // 名册里能看到
-function elPick(){const a=actN(),L=a===2?EL2:EL1;run.elBag=run.elBag||{};let bag=run.elBag[a];
-  if(!bag||!bag.length)bag=run.elBag[a]=shuffle(L.map((_,i)=>i));return L[bag.pop()];}
 
 
 // ---------- 5. 宿敌：每次都是不同的人；第一幕四阶，第二幕五阶 ----------
@@ -84,9 +81,6 @@ Object.assign(RIVALS,{
  kalong:{n:'卡隆',civ:'五阶 · 机械族',act:2,k:'r_kalong',col:'#a0d8ff',sc:2.2,r:30,spd:86,ab:['charge','ring','storm','charge'],d:'机械族的重装试验机，来海选收集“低阶样本”',mode:['乱入','抢怪','偷袭'],
    ...RV_ONE('样本编号：三阶-地球。开始采集：疼痛阈值。','样本……反向采集了我？数据库拒绝写入。')}});
 for(const k in RIVALS){const c=RIVALS[k];if(!EVIS[c.k])regV(c.k,14,c.col);}
-rvPlan=function(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,3).sort((x,y)=>x-y),a2=shuffle([17,18,19,20,21,22,23]).slice(0,3).sort((x,y)=>x-y);
-  const r1=shuffle(Object.keys(RIVALS).filter(k=>RIVALS[k].act===1)).slice(0,3),r2=shuffle(Object.keys(RIVALS).filter(k=>RIVALS[k].act===2)).slice(0,3);
-  return {id:r1[0],ids:[...r1,...r2],fl:[...a1,...a2],n:0,done:false,ally:false};};
 
 
 // ---------- 6. 首领：每幕 3 位，每局随机遇到一位 ----------

@@ -45,18 +45,7 @@ const FUSE={
 const FUSE_IDS=Object.keys(FUSE);
 for(const id of FUSE_IDS){const f=FUSE[id];SK[id]={n:f.n,ic:f.ic,k:'合璧',max:5,seal:'gold',from:`${SK[f.a].n} + ${SK[f.b].n}`,d:[f.d,f.d,f.d,f.d,f.d],fuse:1};ST_D[id]=[null,'','','','',''];}
 function fuseOf(a,b){return FUSE_IDS.find(id=>{const f=FUSE[id];return (f.a===a&&f.b===b)||(f.a===b&&f.b===a);});}
-function fuseOptions(){const mx=Object.keys(run.skills).filter(k=>!SK[k].fuse&&k!=='wrench'&&run.skills[k]>=SK[k].max);const out=[];
-  for(let i=0;i<mx.length;i++)for(let j=i+1;j<mx.length;j++){const a=mx[i],b=mx[j],id=fuseOf(a,b);
-    if(id){if(!run.skills[id])out.push({t:'fuse',k:id});}else{const key=[a,b].sort().join('+');if(!(run.dual||[]).includes(key))out.push({t:'dual',k:key,a,b});}}
-  return out;}
 
-function fuseCard(o,i){if(o.t==='fuse'){const f=FUSE[o.k];return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合璧 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合璧绝学`,desc:f.d+'\n两门武功保留，另多一招合璧绝学'});}
-  return cardHtml({i,rar:3,seal:sealHtml('双','gold'),name:`双修 · ${SK[o.a].n} + ${SK[o.b].n}`,tag:'双修 · 两门都已大成',desc:'两门武功伤害 +20%，出招快 20%'});}
-function fuseGain(o){if(o.t==='fuse'){run.skills[o.k]=5;stampFx('合璧');const f=FUSE[o.k];note(`合璧 · ${f.n}：${f.d}`,f.col);
-    dm([`合璧了！${f.n}！`,'【五阶】两门功夫……融成一门了？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
-    try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[o.k]=1;metaSet(m);}catch(_){}}
-  else{(run.dual||(run.dual=[])).push(o.k);note(`双修：${SK[o.a].n} + ${SK[o.b].n}，伤害 +20%，出招快 20%`,'#ffd23c');}}
-function dualOf(id){return (run.dual||[]).some(k=>k.split('+').includes(id));}
 
 
 

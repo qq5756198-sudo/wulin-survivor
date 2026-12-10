@@ -2,8 +2,8 @@
 // ================= v42：第三幕 · 天穹正赛（第 26–35 层）=================
 // 第三幕沿用第二幕的大部分系统（A2() 在第三幕也为真），用 A3() 区分第三幕自己的东西。
 function A3(){return !!(run&&run.act===3);}
-A2=function(){return !!(run&&run.act>=2);};
-actN=function(){return (run&&run.act)||1;};
+function A2(){return !!(run&&run.act>=2);};
+function actN(){return (run&&run.act)||1;};
 ACTS[3]={n:'第三幕 · 天穹正赛',start:'天穹环码头'};
 
 // ---------- 素材：用现有素材调色，做出六阶文明的新面孔 ----------
@@ -115,7 +115,7 @@ const EL3=[
   {id:'chain',k:'e3_chain',from:'e_siege',flt:'grayscale(.5) brightness(.6) sepia(.8)',n:'渊衡族 · 执刑官',d:'锁链把你拽过去再砸下；拽成功一次回 5% 血',sc:2.2,r:36,spd:70,ab:['charge','slam','charge','slam'],col:'#c09050',armor:.85,sh:18,m3:'chain'},
   {id:'bheng',k:'e3_bheng',from:'e_eng',flt:'hue-rotate(230deg) brightness(.8) saturate(1.5)',n:'渊衡族 · 黑洞工程师',d:'放小黑洞吞你的招式，吞得越多，它的护盾越厚',sc:1.7,r:28,spd:78,ab:['bombs','storm','bombs','spears'],col:'#9070ff',keep:250,sh:12,m3:'bheng'}];
 for(const c of EL3){rc3(c.k,c.from,c.flt);regV(c.k,c.sh,c.col);c.x=null;if(!ELITE2.includes(c))ELITE2.push(c);}
-elPick=function(){const a=actN(),L=a===3?EL3:a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter(c=>ids.includes(c.id));run.elBag=run.elBag||{};let bag=run.elBag[a];
+function elPick(){const a=actN(),L=a===3?EL3:a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter(c=>ids.includes(c.id));run.elBag=run.elBag||{};let bag=run.elBag[a];
   if(!bag||!bag.length)bag=run.elBag[a]=shuffle(pool.map(c=>c.id));const id=bag.pop();return pool.find(c=>c.id===id)||pool[0];};
 
 
@@ -178,8 +178,6 @@ function line3(){return LINES[3][(run&&run.line&&run.line[3])||0]||LINES[3][0];}
 
 
 // ---------- 宿敌：第三幕另起一份记录，不影响前两幕收的帮手 ----------
-function rv3Plan(){const L=line3(),fl=shuffle([27,28,29,30,31,32,33,34]).slice(0,4).sort((x,y)=>x-y),r=shuffle(L.rv.slice());
-  return {id:r[0],ids:[r[0],r[1],r[0],r[1]],fl,n:0,done:false,ally:false,a3:1};}
 
 
 
