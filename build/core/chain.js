@@ -747,3 +747,84 @@ function xGive(e,k){if(!k)return;return xGiveBase(e,k);
 // v35_foes.js
 function xmPrice(){const f=gF();return xmPriceBase()*(1+.07*Math.max(0,f-3));
 }
+// ================= showDream：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：showDream → showDream_v19 → showDreamBase（底稿，留在原处）
+// v42_extra.js
+function showDream(){if(A3()){const seen=run.dreams||(run.dreams=[]),ln=run.line?run.line[3]:0;const pool=DREAMS3.filter(d=>(d.ln===-1||d.ln===ln)&&!seen.includes(d.id));
+    if(pool.length&&Math.random()<.75){const dr=pick(pool);seen.push(dr.id);const opts=dr.o(),fc=faceFor(dr.who);
+      const el=setUI(`<div class="panel book">${fc?`<div class="portrait" style="background-image:url(${fc})"></div>`:''}<div class="sub" style="letter-spacing:.3em">江 湖 旧 梦 · ${esc(dr.place)}</div><h2>${esc(dr.who)}</h2>
+        <p>${esc(dr.text)}</p><p class="sub">【系统】记忆碎片松动。选一个，偷天换日会替你记住。</p>
+        <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:2,seal:null,name:o.t,desc:o.d})).join('')}</div></div>`,'dim');
+      bindCards(el,i=>{const m=opts[i].r();resultPanel(dr.who,m);});return;}}return showDream_v19.apply(this,arguments);
+}
+// v19_content.js
+function showDream_v19(){const args=arguments,self=this;const have=memGet();
+  const r=showDreamBase.apply(self,args);try{const who=(document.querySelector('#ui .panel h2')||{}).textContent||'';
+    const hit=DREAM_MEM.filter(([k])=>who.includes(k)).map(([,id])=>id).filter(id=>!have.includes(id));
+    const id=hit.length?hit[0]:(!have.includes('cqc')&&Math.random()<.4?'cqc':null);
+    if(id){const M=MEMS.find(x=>x.id===id);memAdd(id);dialog(memDialog(M),()=>{});}}catch(e){}
+  return r;
+}
+// ================= slapStart：底稿 + 3 层（core/chainmerge.py）=================
+// 由外到内：slapStart → slapStart_v26 → slapStart_v19 → slapStartBase（底稿，留在原处）
+// v42_extra.js
+function slapStart(){if(!A3())return slapStart_v26();const b=battle;if(!b||b.kind==='boss')return;const used=run.slap3||(run.slap3=[]);
+  const pool=SLAPS3.map((x,i)=>[x,i]).filter(([,i])=>!used.includes(i));if(!pool.length||Math.random()>(b.kind==='elite'?1:.6))return;
+  const [x,i]=pick(pool);used.push(i);b.slap=[2,...x];const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[0],x[1]);};setTimeout(go,2600);
+}
+// v26_content.js
+function slapStart_v26(){if(!A2())return slapStart_v19();const b=battle;if(!b||b.kind==='boss')return;const used=run.slap2||(run.slap2=[]);
+  const pool=SLAPS2.map((x,i)=>[x,i]).filter(([,i])=>!used.includes(i));if(!pool.length||Math.random()>(b.kind==='elite'?1:.6))return;
+  const [x,i]=pick(pool);used.push(i);b.slap=[2,...x];const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[0],x[1]);};setTimeout(go,2600);
+}
+// v19_content.js
+function slapStart_v19(){const b=battle;if(!b)return;b.hp0=run.hp;b.hpMin=run.hp;
+  const f=b.floor;
+  if(f===5&&!run.lc5){run.lc5=1;setTimeout(()=>{if(battle===b)note('会场最高处的光幕，亮了一下。','#f0e6ff');},1500);}
+  if(f===10&&!run.lc10){run.lc10=1;setTimeout(()=>{if(battle===b)note('光幕后面，有人换了个坐姿。','#f0e6ff');},1500);}
+  const sf=run.slapF||(run.slapF={}),ec=run.slapEcho||(run.slapEcho={});
+  const due=Object.keys(sf).filter(i=>!ec[i]&&f-sf[i]>=2&&!(+i===4&&f>=12));
+  if(b.kind!=='boss'&&due.length&&Math.random()<.5){const i=pick(due);ec[i]=1;const x=SLAPS[i];
+    const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[1],SLAP_ECHO[i]);};setTimeout(go,2600);return;}
+  slapStartBase();if(b.slap){const i=SLAPS.indexOf(b.slap);if(i>=0)sf[i]=f;}
+}
+// ================= updateEnemies：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：updateEnemies → updateEnemies_v22 → updateEnemiesBase（底稿，留在原处）
+// v23_content.js
+function updateEnemies(dt){const b=battle,p=player;
+  const was=[];for(const e of b.enemies)if(!e.dead&&e.charmT>0&&e.shBoom)was.push(e);
+  updateEnemies_v22(dt);if(b.won)return;
+  let bn=0;
+  for(const e of b.enemies){if(e.dead)continue;
+    if(e.blT>0&&Math.abs(e.x-p.x)<420&&Math.abs(e.y-p.y)<320)bn++;
+    if(e.poT>0&&e.buT>0&&R('yinyang')){e.yyA=(e.yyA||0)+dt;if(e.yyA>=.5){e.yyA-=.5;puff(e.x,e.y-8,3,'#ff60d0',90,2,.3);rawDmg(e,(4+DF(b.floor)*1.2)*S.dmg,'#ff60d0');if(e.dead)continue;}}
+    if(e.afx)updAfx(e,dt);}
+  b.bleedN=bn;
+  for(const e of was)if(!e.dead&&!(e.charmT>0)){e.shBoom=0;b.parts.push({ring:true,x:e.x,y:e.y,r:8,R:90,life:.3,max:.3,col:'rgba(127,232,196,'});puff(e.x,e.y,14,'#7fe8c4',220,3,.4);
+    for(const o of b.enemies)if(o!==e&&!o.dead&&o.charmT<=0&&Math.hypot(o.x-e.x,o.y-e.y)<90)rawDmg(o,(14+DF(b.floor)*2)*S.dmg,'#7fe8c4');killEnemy(e,false);}
+  updTide(dt);updBossX(dt);
+}
+// v22_content.js
+function updateEnemies_v22(dt){const b=battle,p=player;
+  if(!b.won)for(const e of b.enemies){if(e.dead)continue;
+    for(const k of ['stunT','vulnT','blT','poT','buT','chT','frozenT','confT','fearT'])if(e[k]>0)e[k]-=dt;
+    if(e.charmT>0){e.charmT-=dt;if(e.charmT<=0){e.charmT=0;if(e.puppet){killEnemy(e,true);continue;}}}
+    if(!(e.stunT>0))e.pxV=0;
+    if(e.blT>0||e.poT>0||e.buT>0){e.dotA=(e.dotA||0)+dt;if(e.dotA>=.5){e.dotA-=.5;let d=0,col='#ff6a5a';
+      if(e.blT>0)d+=e.bl*e.blP*.5;if(e.poT>0){d+=e.po*.5;col='#9aff5a';}if(e.buT>0){d+=e.bu*e.buP*.5;col='#ffa040';}
+      if(d>0){puff(e.x,e.y-8,2,col,70,2,.3);rawDmg(e,d*S.dmg,col);}if(e.dead)continue;
+      if(e.ssf&&e.poT>0&&Math.random()<.15)confuse(e,.8);}}}
+  const held=[];
+  for(const e of b.enemies){if(e.dead)continue;const big=isBig(e);
+    if(big?e.stunT>0&&e.type!=='boss':(e.stunT>0||e.charmT>0||e.confT>0||e.fearT>0)){held.push([e,e.x,e.y]);if(!big){e.x+=1e5;e.y+=1e5;}if(e.shootT!=null)e.shootT=Math.max(e.shootT,.4);}}
+  updateEnemiesBase(dt);
+  for(const [e,x,y] of held){if(e.dead)continue;e.x=x;e.y=y;e.vx=0;e.vy=0;if(isBig(e))continue;
+    const sp=e.spd*(e.slowT>0?.7:1);
+    if(e.stunT>0){}
+    else if(e.charmT>0){let t=null,bd=420*420;for(const o of b.enemies){if(o===e||o.dead||o.charmT>0)continue;const d=(o.x-e.x)**2+(o.y-e.y)**2;if(d<bd){bd=d;t=o;}}
+      if(t){const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy)||1;if(d>e.r+t.r+2){const _k=e.ssFast?1.9:1.2;e.vx=dx/d*sp*_k;e.vy=dy/d*sp*_k;e.x+=e.vx*dt;e.y+=e.vy*dt;}
+        e.atkA=(e.atkA||0)-dt;if(d<e.r+t.r+10&&e.atkA<=0){e.atkA=.6;rawDmg(t,Math.max(6,e.dmg*1.6)*e.charmP*(1+DF(b.floor)*.15),'#7fe8c4');ssRaise(e,t);puff(t.x,t.y-6,4,'#7fe8c4',120,2,.25);}}
+      else{const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;if(d>70){e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;}}}
+    else if(e.fearT>0){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;e.vx=dx/d*sp;e.vy=dy/d*sp;e.x+=e.vx*dt;e.y+=e.vy*dt;}
+    else if(e.confT>0){if(Math.random()<dt*2)e.cdir=rand(0,6.28);e.vx=Math.cos(e.cdir)*sp*.6;e.vy=Math.sin(e.cdir)*sp*.6;e.x+=e.vx*dt;e.y+=e.vy*dt;}}
+}

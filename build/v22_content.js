@@ -85,28 +85,7 @@ function onStKill(e,sk,lv){const b=battle;
 function nearest(x,y,maxd,skip){let best=null,bd=maxd*maxd;for(const e of battle.enemies){if(e.dead||e.charmT>0||(skip&&skip.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;best=e;}}return best;}
 
 // 每帧：计时、持续伤害、被控制的敌人怎么走
-{const _u=updateEnemies;updateEnemies=function(dt){const b=battle,p=player;
-  if(!b.won)for(const e of b.enemies){if(e.dead)continue;
-    for(const k of ['stunT','vulnT','blT','poT','buT','chT','frozenT','confT','fearT'])if(e[k]>0)e[k]-=dt;
-    if(e.charmT>0){e.charmT-=dt;if(e.charmT<=0){e.charmT=0;if(e.puppet){killEnemy(e,true);continue;}}}
-    if(!(e.stunT>0))e.pxV=0;
-    if(e.blT>0||e.poT>0||e.buT>0){e.dotA=(e.dotA||0)+dt;if(e.dotA>=.5){e.dotA-=.5;let d=0,col='#ff6a5a';
-      if(e.blT>0)d+=e.bl*e.blP*.5;if(e.poT>0){d+=e.po*.5;col='#9aff5a';}if(e.buT>0){d+=e.bu*e.buP*.5;col='#ffa040';}
-      if(d>0){puff(e.x,e.y-8,2,col,70,2,.3);rawDmg(e,d*S.dmg,col);}if(e.dead)continue;
-      if(e.ssf&&e.poT>0&&Math.random()<.15)confuse(e,.8);}}}
-  const held=[];
-  for(const e of b.enemies){if(e.dead)continue;const big=isBig(e);
-    if(big?e.stunT>0&&e.type!=='boss':(e.stunT>0||e.charmT>0||e.confT>0||e.fearT>0)){held.push([e,e.x,e.y]);if(!big){e.x+=1e5;e.y+=1e5;}if(e.shootT!=null)e.shootT=Math.max(e.shootT,.4);}}
-  _u(dt);
-  for(const [e,x,y] of held){if(e.dead)continue;e.x=x;e.y=y;e.vx=0;e.vy=0;if(isBig(e))continue;
-    const sp=e.spd*(e.slowT>0?.7:1);
-    if(e.stunT>0){}
-    else if(e.charmT>0){let t=null,bd=420*420;for(const o of b.enemies){if(o===e||o.dead||o.charmT>0)continue;const d=(o.x-e.x)**2+(o.y-e.y)**2;if(d<bd){bd=d;t=o;}}
-      if(t){const dx=t.x-e.x,dy=t.y-e.y,d=Math.hypot(dx,dy)||1;if(d>e.r+t.r+2){e.vx=dx/d*sp*1.2;e.vy=dy/d*sp*1.2;e.x+=e.vx*dt;e.y+=e.vy*dt;}
-        e.atkA=(e.atkA||0)-dt;if(d<e.r+t.r+10&&e.atkA<=0){e.atkA=.6;rawDmg(t,Math.max(6,e.dmg*1.6)*e.charmP*(1+DF(b.floor)*.15),'#7fe8c4');puff(t.x,t.y-6,4,'#7fe8c4',120,2,.25);}}
-      else{const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1;if(d>70){e.x+=dx/d*sp*dt;e.y+=dy/d*sp*dt;}}}
-    else if(e.fearT>0){const dx=e.x-p.x,dy=e.y-p.y,d=Math.hypot(dx,dy)||1;e.vx=dx/d*sp;e.vy=dy/d*sp;e.x+=e.vx*dt;e.y+=e.vy*dt;}
-    else if(e.confT>0){if(Math.random()<dt*2)e.cdir=rand(0,6.28);e.vx=Math.cos(e.cdir)*sp*.6;e.vy=Math.sin(e.cdir)*sp*.6;e.x+=e.vx*dt;e.y+=e.vy*dt;}}};}
+
 
 // 画状态：头顶小图标、脚下光圈
 const ST_COL={bl:'#ff4040',po:'#8aff4a',bu:'#ff9a30',ch:'#9ae8ff',stun:'#ffe060',vuln:'#ff80c0',conf:'#c8a0ff',fear:'#a0a0ff'};

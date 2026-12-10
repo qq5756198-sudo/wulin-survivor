@@ -184,7 +184,7 @@ function rv3Plan(){const L=line3(),fl=shuffle([27,28,29,30,31,32,33,34]).slice(0
 
 
 {const _rp=rvRelicPick;rvRelicPick=function(after){if(!A3()||!run.rv3)return _rp(after);run.rvRelic=Math.max(0,(run.rvRelic||0)-1);
-  const c=RIVALS[run.rv3.id]||{n:'宿敌',civ:''},pool=relic3Pick(3);
+  const c=RIVALS[run.rv3.id]||{n:'宿敌',civ:''},pool=v54Rv3Pool();
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 六 阶 遗 物</div><h2>${esc(c.n)}留下的东西</h2>
     <p class="sub">${esc(c.civ)}的${esc(c.n)}走的时候，身上掉了几件六阶的东西。挑一件：</p>
     <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:'六阶遗物 · '+(RELICS[r].lore||''),desc:RELICS[r].d})).join('')||'<p>什么也没剩下。</p>'}</div>

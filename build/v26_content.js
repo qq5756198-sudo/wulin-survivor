@@ -245,9 +245,7 @@ const DM2={start:[['【赤鳞】垫底组也敢上台？','【水族】我押四
   ['【赤鳞】种子组？？三阶？？','【赌坊】地球 1 赔 2','【光翼】我收回土味那句话','【岩甲】恩人坐前排了！！','【五阶】三台记录仪全开','【赤鳞】冠军大人会收拾他的']],
   win:['【赌坊】押四阶的又赔了','【岩甲】下一场还看他','【赤鳞】……他到底是不是三阶','【光翼】把他的比赛录像发我','【禾星】海选积分涨啦！','【菌语】我押对了！！']};
 
-{const _sl=slapStart;slapStart=function(){if(!A2())return _sl();const b=battle;if(!b||b.kind==='boss')return;const used=run.slap2||(run.slap2=[]);
-  const pool=SLAPS2.map((x,i)=>[x,i]).filter(([,i])=>!used.includes(i));if(!pool.length||Math.random()>(b.kind==='elite'?1:.6))return;
-  const [x,i]=pick(pool);used.push(i);b.slap=[2,...x];const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[0],x[1]);};setTimeout(go,2600);};}
+
 
 // ---------- 第二幕的精英：赤鳞族三种，每次随机 ----------
 const ELITE2=[

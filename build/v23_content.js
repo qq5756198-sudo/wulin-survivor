@@ -47,18 +47,7 @@ function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)r
 
 
 // 每帧：流血计数、阴阳蛊、摄魂铃自爆、精英词缀、大虫潮、首领新招式
-{const _u=updateEnemies;updateEnemies=function(dt){const b=battle,p=player;
-  const was=[];for(const e of b.enemies)if(!e.dead&&e.charmT>0&&e.shBoom)was.push(e);
-  _u(dt);if(b.won)return;
-  let bn=0;
-  for(const e of b.enemies){if(e.dead)continue;
-    if(e.blT>0&&Math.abs(e.x-p.x)<420&&Math.abs(e.y-p.y)<320)bn++;
-    if(e.poT>0&&e.buT>0&&R('yinyang')){e.yyA=(e.yyA||0)+dt;if(e.yyA>=.5){e.yyA-=.5;puff(e.x,e.y-8,3,'#ff60d0',90,2,.3);rawDmg(e,(4+DF(b.floor)*1.2)*S.dmg,'#ff60d0');if(e.dead)continue;}}
-    if(e.afx)updAfx(e,dt);}
-  b.bleedN=bn;
-  for(const e of was)if(!e.dead&&!(e.charmT>0)){e.shBoom=0;b.parts.push({ring:true,x:e.x,y:e.y,r:8,R:90,life:.3,max:.3,col:'rgba(127,232,196,'});puff(e.x,e.y,14,'#7fe8c4',220,3,.4);
-    for(const o of b.enemies)if(o!==e&&!o.dead&&o.charmT<=0&&Math.hypot(o.x-e.x,o.y-e.y)<90)rawDmg(o,(14+DF(b.floor)*2)*S.dmg,'#7fe8c4');killEnemy(e,false);}
-  updTide(dt);updBossX(dt);};}
+
 
 // ---------- 4. 精英词缀 ----------
 const AFX={tie:{n:'铁甲',d:'普通伤害减半，破甲或持续伤害能克它'},regen:{n:'再生',d:'每秒回复 2% 生命，流血、中毒、灼烧时停止'},

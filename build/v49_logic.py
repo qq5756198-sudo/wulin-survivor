@@ -2,7 +2,6 @@
 r6("txt(s.ic,x+ss/2,y+ss/2+F*.62,Math.round(F*1.5/12)*12,'#ffffff','center');","if(!icDraw(SC,ICK[k]||ICG[s.ic],x,y,ss,SEALPAL[s.seal]||'relic'))txt(s.ic,x+ss/2,y+ss/2+F*.62,Math.round(F*1.5/12)*12,'#ffffff','center');",1)
 r6("else txt(RELICS[r].ic,x+rs/2,y+rs/2+F*.36,F,'#fff1c0','center');}","else if(!icDraw(SC,ICG[RELICS[r].ic],x,y,rs,'gold'))txt(RELICS[r].ic,x+rs/2,y+rs/2+F*.36,F,'#fff1c0','center');}",1)
 r6("if(b.time<10&&!b.paused){SC.globalAlpha=clamp(10-b.time,0,1);txt('Tab 查看行囊'","if(b.time<10&&!b.paused&&!TOUCH.dev){SC.globalAlpha=clamp(10-b.time,0,1);txt('Tab 查看行囊'",1)
-r6("g.fillStyle='rgba(20,8,40,.9)';g.fillText(ev.ic,W0*.82+2,H0*.45+2);g.fillStyle='#e8d8ff';g.fillText(ev.ic,W0*.82,H0*.45);\n  g.strokeStyle='rgba(232,216,255,.5)';g.lineWidth=1;g.strokeRect(W0*.82-H0*.3,H0*.45-H0*.3,H0*.6,H0*.6);","{const ic=icCanvas(ICG[ev.ic]||'dice-target','relic');if(ic){const q=Math.floor(H0*.5/32)*32||32;g.imageSmoothingEnabled=false;g.drawImage(ic.cv,Math.round(W0*.82-q/2),Math.round(H0*.45-q/2),q,q);}}",1)
 render=render+'\n'+open(W+'build/icons/icdata.js').read()+'\n'+open(W+'build/v49_icons.js').read()
 # 战斗分区
 r6("b.notes.forEach((n,i)=>{SC.globalAlpha=Math.min(1,n.life*2);txt(n.t,W/2,(b.bounty?150:120)*Z+i*30*Z,F,n.col,'center');});SC.globalAlpha=1;}}","0;}drawNotes2(F,Z);}",1)

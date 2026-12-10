@@ -29,8 +29,7 @@ let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.targe
 {const _pi=paintIllus;paintIllus=function(cv,id){_pi(cv,id);try{const ev=EVENTS.find(e=>e.id===id);if(!ev||!cv)return;const g=cv.getContext('2d'),W0=cv.width,H0=cv.height;
   const gr=g.createRadialGradient(W0*.82,H0*.45,4,W0*.82,H0*.45,H0*.8);gr.addColorStop(0,'rgba(180,124,255,.55)');gr.addColorStop(.5,'rgba(120,60,200,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');
   g.fillStyle=gr;g.fillRect(0,0,W0,H0);g.font=`${Math.round(H0*.42)}px WLPix,monospace`;g.textAlign='center';g.textBaseline='middle';
-  g.fillStyle='rgba(20,8,40,.9)';g.fillText(ev.ic,W0*.82+2,H0*.45+2);g.fillStyle='#e8d8ff';g.fillText(ev.ic,W0*.82,H0*.45);
-  g.strokeStyle='rgba(232,216,255,.5)';g.lineWidth=1;g.strokeRect(W0*.82-H0*.3,H0*.45-H0*.3,H0*.6,H0*.6);}catch(e){}};}
+  {const ic=icCanvas(ICG[ev.ic]||'dice-target','relic');if(ic){const q=Math.floor(H0*.5/32)*32||32;g.imageSmoothingEnabled=false;g.drawImage(ic.cv,Math.round(W0*.82-q/2),Math.round(H0*.45-q/2),q,q);}}}catch(e){}};}
 
 // ---- 地图：当前位置挂主角头像（CSS），可走连线流动（CSS） ----
 

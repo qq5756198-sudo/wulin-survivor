@@ -69,3 +69,6 @@ v55Cast
 vuln
 xGive
 xmPrice
+showDream
+slapStart
+updateEnemies

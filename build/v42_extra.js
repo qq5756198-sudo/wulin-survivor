@@ -96,12 +96,7 @@ const DREAMS3=[
  {id:'g3_tm',ln:-1,who:'历飞雨',place:'天魔之名',ic:'魔',text:'梦里有一块碑，碑上刻着十七条罪名，落款处写着两个字：天魔。你认得那笔迹，是你自己的。',
   o:()=>[{t:'把十七条一条一条看完',d:'想起一门武功，并记入「前世」',r:()=>{const n=memAdd('tm3');return newSkillMsg('碑上的字一个一个亮了起来。')+(n?' 前世里多了一段：天魔。':'');}},
     {t:'不看了，醒来打架',d:'获得 60 晶石，回复 20% 生命',r:()=>{run.crystals+=60;healPct(.2);return '你一拳砸碎了那块碑。醒来的时候，拳头还是热的。';}}]}];
-{const _sd=showDream;showDream=function(){if(A3()){const seen=run.dreams||(run.dreams=[]),ln=run.line?run.line[3]:0;const pool=DREAMS3.filter(d=>(d.ln===-1||d.ln===ln)&&!seen.includes(d.id));
-    if(pool.length&&Math.random()<.75){const dr=pick(pool);seen.push(dr.id);const opts=dr.o(),fc=faceFor(dr.who);
-      const el=setUI(`<div class="panel book">${fc?`<div class="portrait" style="background-image:url(${fc})"></div>`:''}<div class="sub" style="letter-spacing:.3em">江 湖 旧 梦 · ${esc(dr.place)}</div><h2>${esc(dr.who)}</h2>
-        <p>${esc(dr.text)}</p><p class="sub">【系统】记忆碎片松动。选一个，偷天换日会替你记住。</p>
-        <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:2,seal:null,name:o.t,desc:o.d})).join('')}</div></div>`,'dim');
-      bindCards(el,i=>{const m=opts[i].r();resultPanel(dr.who,m);});return;}}return _sd.apply(this,arguments);};}
+
 
 // ---------- 打脸片段、弹幕 ----------
 const SLAPS3=[
@@ -115,9 +110,7 @@ const SLAPS3=[
   ['机械族记录员','建模完成。三阶个体的上限，已经锁定。','上限……数值溢出。重新建模。'],
   ['育形族护士','打完这场，记得来抽血。','……他说，下回让我们排队。'],
   ['六阶裁判','三阶选手，你的招式不在规则里。','……规则已更新：他的招式，算规则。']];
-{const _sl=slapStart;slapStart=function(){if(!A3())return _sl();const b=battle;if(!b||b.kind==='boss')return;const used=run.slap3||(run.slap3=[]);
-  const pool=SLAPS3.map((x,i)=>[x,i]).filter(([,i])=>!used.includes(i));if(!pool.length||Math.random()>(b.kind==='elite'?1:.6))return;
-  const [x,i]=pick(pool);used.push(i);b.slap=[2,...x];const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[0],x[1]);};setTimeout(go,2600);};}
+
 const DM3={start:[['【虚灵】三阶也进正赛了？','【渊衡】末席，记录在案','【育形】样本编号已生成','【赌坊】地球 1 赔 300','【岩甲】恩人又上台了！！','【禾星】正赛摊位挂上啦','【星焰】……他就是打赢海选的那个？'],
   ['【虚灵】中席？他怎么挤进来的','【赌坊】地球 1 赔 40','【渊衡】六阶看台为三阶让座，史无前例','【育形】样本估值上调','【岩甲】中席！！中席！！','【机械】开始重新建模'],
   ['【虚灵】天骄候补……三阶？','【赌坊】地球 1 赔 3','【渊衡】请记录员念全名','【育形】……这不是样本','【岩甲】恩人的名字被念出来了！！','【星焰】我押他']],

@@ -53,8 +53,5 @@ r2("'检测到蛊虫：春秋蝉。宿主身死，光阴倒流，记忆保留。
 r2("{t:'被挖出来时，他身上只有两样东西：一把科考队员落在冰洞里的扳手，和一只攥在掌心、谁也掰不开的玉蝉。'},",
    "{t:'被挖出来时，他身上只有两样东西：一把科考队员落在冰洞里的扳手，和一只攥在掌心、谁也掰不开的玉蝉。看样子，他不过二十出头。'},")
 # 10. 护航舰队离开星港后，不再出现“护航舰跟在你后面”的回响
-r2("const due=Object.keys(sf).filter(i=>!ec[i]&&f-sf[i]>=2);","const due=Object.keys(sf).filter(i=>!ec[i]&&f-sf[i]>=2&&!(+i===4&&f>=12));")
 # 11. 江湖旧梦想起的回忆，和梦里的人对上
-r2("const pool=MEMS.filter(M=>!M.need&&M.id!=='qf'&&!have.includes(M.id));\n  if(pool.length&&Math.random()<.8){const M=pick(pool);memAdd(M.id);state='story';clearUI();return dialog(memDialog(M),()=>_sd.apply(self,args));}\n  return _sd.apply(self,args);",
-   "const r=_sd.apply(self,args);try{const who=(document.querySelector('#ui .panel h2')||{}).textContent||'';\n    const hit=DREAM_MEM.filter(([k])=>who.includes(k)).map(([,id])=>id).filter(id=>!have.includes(id));\n    const id=hit.length?hit[0]:(!have.includes('cqc')&&Math.random()<.4?'cqc':null);\n    if(id){const M=MEMS.find(x=>x.id===id);memAdd(id);dialog(memDialog(M),()=>{});}}catch(e){}\n  return r;",1)
 render=render+"\nconst DREAM_MEM=[['乔峰','qf'],['段誉','dy'],['黄药师','hy'],['欧阳锋','hy'],['郭靖','gj'],['小龙女','xln'],['杨过','yg'],['张无忌','zwj'],['风清扬','fqy'],['令狐冲','lhc']];\n"

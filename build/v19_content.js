@@ -49,15 +49,7 @@ function sysVoice(){return pick(SYSV[sysStage()]);}
 const SLAP_ECHO=['刚才那二十秒的话，就当我没说过。','星图上地球那一块，我已经描粗了。描了三遍。','我们的幼虫……拒绝出场。','孩子，饿不饿？大婶给你留了孢子饼。','四阶护航舰申请跟在你后面。保证不挡道。','赌坊宣布：以后地球的场次，不开盘了。',
   '这一场，由我亲自报幕：地球，历飞雨。','……能不能教我那一招？我可以再低一次头。','评估报告写到第十二版了，还在写。','他的数据，我看了一整晚。','岩甲族全体，给地球让出前排。','这层的怪是我们准备的。下一层……不准备了。','……（曜衡这一次，没有说“三阶”两个字。）'];
 const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾读数，直接归零。'],yangguo:['岩甲族观众','那个独臂的影子是谁？我想要签名。'],linghu:['星际赌坊','剑招没有一招重复，赔率算不出来了！'],longnv:['菌语族大婶','好俊的姑娘……等等，那是他变的？'],wuji:['五阶观察员','我们的炮火……被他原样挪回来了？']};
-{const _s=slapStart;slapStart=function(){const b=battle;if(!b)return;b.hp0=run.hp;b.hpMin=run.hp;
-  const f=b.floor;
-  if(f===5&&!run.lc5){run.lc5=1;setTimeout(()=>{if(battle===b)note('会场最高处的光幕，亮了一下。','#f0e6ff');},1500);}
-  if(f===10&&!run.lc10){run.lc10=1;setTimeout(()=>{if(battle===b)note('光幕后面，有人换了个坐姿。','#f0e6ff');},1500);}
-  const sf=run.slapF||(run.slapF={}),ec=run.slapEcho||(run.slapEcho={});
-  const due=Object.keys(sf).filter(i=>!ec[i]&&f-sf[i]>=2);
-  if(b.kind!=='boss'&&due.length&&Math.random()<.5){const i=pick(due);ec[i]=1;const x=SLAPS[i];
-    const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[1],SLAP_ECHO[i]);};setTimeout(go,2600);return;}
-  _s();if(b.slap){const i=SLAPS.indexOf(b.slap);if(i>=0)sf[i]=f;}};}
+
 
 {const _f=ultFire;ultFire=function(){const r=_f.apply(this,arguments);const b=battle;if(b&&b.morph)(b.morphIds||(b.morphIds=[])).push(b.morph.id);return r;};}
 
@@ -133,7 +125,7 @@ const LOW_OUT=[
   {who:'禾二丫',t:'从今天起，商队的东西，你一律八五折！……这次是真的，不是听错。'}];
 
 
-{const _sh2=showShop;showShop=function(){if(run.caravanLock>0){state='event';
+{const _sh2=showShop;showShop=function(){if(false&&run.caravanLock>0){state='event';
   const el=setUI(`<div class="panel" style="max-width:640px"><h2>禾星商队 · 被扣</h2><p style="font-size:24px">商船停在赤鳞族的泊位上，舱门贴着封条。禾二丫隔着舷窗冲你挥手。</p><p style="font-size:24px">再赢 ${run.caravanLock} 场擂台，才能把商队赎回来。</p><div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
   const ok=el.querySelector('#ok');ok.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>ok.focus(),30);return;}
   return _sh2.apply(this,arguments);};}
@@ -155,10 +147,7 @@ const MEMS=[
 function memGet(){const m=metaGet();return m.mem||[];}
 function memAdd(id){const m=metaGet();m.mem=m.mem||[];if(m.mem.includes(id))return false;m.mem.push(id);metaSet(m);return true;}
 function memDialog(M){return [{sys:true,who:'系 统',t:`记忆碎片：${M.era} · ${M.ti}`},...M.L.map(t=>({mem:true,who:M.who==='历飞雨'?'历飞雨（回忆）':M.who+'（回忆）',t}))];}
-{const _sd=showDream;showDream=function(){const args=arguments,self=this;const have=memGet();
-  const pool=MEMS.filter(M=>!M.need&&M.id!=='qf'&&!have.includes(M.id));
-  if(pool.length&&Math.random()<.8){const M=pick(pool);memAdd(M.id);state='story';clearUI();return dialog(memDialog(M),()=>_sd.apply(self,args));}
-  return _sd.apply(self,args);};}
+
 
 function showLife(back){state='story';const have=memGet();
   const rows=MEMS.map(M=>{const on=have.includes(M.id);return `<div class="lifer ${on?'on':''}" ${on?`data-id="${M.id}" role="button" tabindex="0"`:''}><div class="lifee">${M.era}</div><div class="lifet">${on?`${M.ti} · ${M.who}`:'？？？'}</div><div class="lifeh">${on?'点开回看':M.need?('还没想起来 · '+M.need):'还没想起来 · 在江湖旧梦里找'}</div></div>`;}).join('');
