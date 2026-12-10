@@ -40,7 +40,7 @@ const V57UN={xianglong:['龙战于野','飞龙在天','神龙摆尾','震惊百�
   jiuyang:['纯阳','烈日','金刚不坏','九阳回转','生生不息'],lingbo:['逍遥','御风','步步生莲','洛神','神行'],yiyang:['先天功','一指乾坤','南帝','点苍','金刚指'],
   liumai:['六剑齐出','无形剑气','剑气纵横','天龙','大理'],taiji:['四两拨千斤','云手','揽雀尾','太极生两仪','以柔克刚'],zhemei:['灵鹫','天山折梅','生死不由己','万符','逍遥'],
   bangfa:['天下无狗','缠字诀','转字诀','封字诀','打狗棍'],jiuyin:['白骨爪','摧心掌','九阴白骨','移魂大法','易筋'],xixing:['北冥','化功','吞天','吸干','星宿'],anran:['魂断','心惊肉跳','倒行逆施','拖泥带水','面无人色']};
-{const _gs=gainSkill;gainSkill=function(id,silent){const r=_gs.apply(this,arguments);try{if(r>=5&&SK[id]&&SK[id].max>=5&&id!=='wrench'){run.v57u=run.v57u||{};if(!run.v57u[id]){run.v57q=run.v57q||[];if(!run.v57q.includes(id))run.v57q.push(id);}}}catch(err){console.error(err);}return r;};}
+
 function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],ks=shuffle(Object.keys(V57ULT)).slice(0,3),nm=V57UN[id]||[];
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">五 重 大 成 · 绝 式 三 选 一</div><h2>${esc(s.n)}</h2><p class="sysv">练到五重，这门武功可以走一条自己的路。选了就定下，本局不能改。</p>
     <div class="cards">${ks.map((k,i)=>cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`绝式「${V57ULT[k].n}」· ${nm[i]||s.n}`,tag:`${s.n} · 五重绝式`,desc:V57ULT[k].d(id)})).join('')}</div></div>`,'dim');

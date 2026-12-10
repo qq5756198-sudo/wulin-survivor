@@ -21,8 +21,7 @@ function styleFit(r){return (STYLE_FOR[r]||[]).some(k=>run.skills[k]);}
 // 随机拿遗物时，一半几率优先给配得上你武功的流派遗物
 // 流派遗物只有学了对应武功才会进掉落池；学了的话一半几率优先给
 const relicOk=r=>!STYLE_R.includes(r)||styleFit(r);
-{const _g=gainRelic;gainRelic=function(id){if(!id&&run){const c=STYLE_R.filter(r=>!R(r)&&styleFit(r));
-  if(c.length&&Math.random()<.5)id=pick(c);else{const pool=Object.keys(RELICS).filter(r=>!R(r)&&relicOk(r));if(!pool.length){run.crystals+=60;return null;}id=pick(pool);}}return _g(id);};}
+
 // 精英战利品：只出能用上的遗物，三件里至少一件是配得上你武功的流派遗物
 function relicPick3(){const all=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&relicOk(r)));const fit=all.filter(r=>STYLE_R.includes(r));
   const out=all.slice(0,3);if(fit.length&&!out.some(r=>fit.includes(r)))out[out.length>2?2:out.length]=fit[0];return out.filter((r,i)=>r&&out.indexOf(r)===i);}

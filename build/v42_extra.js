@@ -26,7 +26,7 @@ Object.assign(RELICS,{
 const RELICS3=['z3_zhezhi','z3_luopan','z3_cell','z3_canpian','z3_fachui','z3_zhenguan','z3_yijiao','z3_lanjin'];
 function relic3Pick(n){return shuffle(RELICS3.filter(r=>!R(r))).slice(0,n);}
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(RELICS3.includes(r)||r==='beiming')return false;return _ru(r);};}
-{const _gr=gainRelic;gainRelic=function(id){if(!id&&run){const pool=Object.keys(RELICS).filter(r=>!R(r)&&r!=='beiming'&&(A3()||!RELICS3.includes(r)));if(pool.length)id=pick(pool);}return _gr(id);};}
+
 function relic3Choose(tag,txt,after){const pool=relic3Pick(3);if(!pool.length){run.crystals+=120;return after();}
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">${esc(tag)}</div><h2>六阶遗物 · 三选一</h2><p class="sub">${esc(txt)}</p>
     <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:'六阶遗物 · '+RELICS[r].lore,desc:RELICS[r].d})).join('')}</div></div>`,'dim');

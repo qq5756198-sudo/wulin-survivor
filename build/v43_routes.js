@@ -19,7 +19,7 @@ Object.assign(RELICS,{
 const QCH=[['q_ball1','q_ball2','q_ball3'],['q_egg1','q_egg2','q_egg3'],['q_box1','q_box2','q_box3']];
 const QALL=QCH.flat();
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(QALL.includes(r))return false;return _ru(r);};}
-{const _gr=gainRelic;gainRelic=function(id){if(!id&&run){const pool=Object.keys(RELICS).filter(r=>!R(r)&&r!=='beiming'&&!QALL.includes(r)&&(A3()||!RELICS3.includes(r)));if(pool.length)id=pick(pool);else{run.crystals+=60;return null;}}return _gr(id);};}
+
 function qGain(stage){const ch=QCH[routeK()],id=ch[stage];run.relics=run.relics.filter(r=>!ch.includes(r)||r===id);if(R(id))return `${RELICS[id].n}已经在你身上了。`;
   gainRelic(id);return `得到了 ${RELICS[id].n}：${RELICS[id].d}。${RELICS[id].lore}`;}
 function qStage(){const ch=QCH[routeK()];for(let i=2;i>=0;i--)if(R(ch[i]))return i;return -1;}

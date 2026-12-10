@@ -10,8 +10,8 @@ def _cut_fn(src,name):
         k+=1
     assert src.count('function '+name+'(')==1,name
     return src[:i]+src[k+1:]
-CORE=['stats','run']
+CORE=['stats','run','gain']
 for _n in CORE:
-    for _fn in {'stats':['computeStats'],'run':['newRun']}[_n]:
+    for _fn in {'stats':['computeStats'],'run':['newRun'],'gain':['gainSkill','gainRelic']}[_n]:
         L=_cut_fn(L,_fn)
     render=render+'\n'+open(W+'build/core/'+_n+'.js').read()

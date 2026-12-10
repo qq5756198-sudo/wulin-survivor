@@ -26,9 +26,7 @@ Object.assign(RELICS,GU);
 const GUK=Object.keys(GU);
 function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
 {const _rp=relicPick3;relicPick3=function(){const out=_rp.apply(this,arguments);try{if(run&&Math.random()<.35){const left=GUK.filter(r=>!R(r)&&!out.includes(r));if(left.length&&out.length){out[out.length-1]=pick(left);}}}catch(_){}return out;};}
-{const _g=gainRelic;gainRelic=function(id){const n0=guN();const r=_g.apply(this,arguments);try{const n=guN();
-  if(n>n0&&(n===5||n===10))setTimeout(()=>{const t=n===5?'古痕共鸣（5 件）：伤害 +10%。……有一个人，曾经从这里一路打上去。':'古痕共鸣（10 件）：伤害再 +15%。……他打穿的，不止一层。';
-    if(state==='battle'&&battle&&!battle.paused)note(t,'#ffe6a0');else toast(t);},900);}catch(_){}return r;};}
+
 
 let GU_IN=0;
 {const _de=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(!e||e.dead||!run||GU_IN)return _de.apply(this,arguments);const b=battle;let m=1;const c0=S.crit,cm0=S.critMul;

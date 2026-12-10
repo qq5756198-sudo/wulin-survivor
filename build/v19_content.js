@@ -47,9 +47,7 @@ function gameOver(){
 {const _v=victory;victory=function(){const c=cicGet();c.wins=(c.wins||0)+1;c.last=null;cicSet(c);return _v();};}
 
 // ---- 扳手：剑招从扳手上走出来 ----
-{const _g=gainSkill;gainSkill=function(id,silent){const isNew=!run.skills[id];const r=_g(id,silent);
-  if(isNew&&['dugu','yunv','liumai'].includes(id)){const t=`他下意识握紧扳手，${SK[id].n}从扳手上走了出来。`;if(battle)setTimeout(()=>note(t,'#ffd0a0'),300);}
-  return r;};}
+
 
 // ---- 系统口吻：从冷冰冰到他本人 ----
 function sysStage(){const f=battle?battle.floor:(run&&run.pos?run.pos.f+1:1);return f<=5?0:f<=10?1:2;}

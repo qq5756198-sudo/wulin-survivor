@@ -218,8 +218,7 @@ Object.assign(RELICS,{
  rv_yuanheng:{n:'渊衡族的法槌',ic:'槌',d:'对生命高于 50% 的大怪伤害 +25%',lore:'钧的法槌缩小了九十九圈。敲下去照样响。'}});
 RVR.push(...Object.keys(RELICS).filter(k=>k.startsWith('rv_')));
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(RVR.includes(r))return false;return _ru(r);};}
-{const _gr=gainRelic;gainRelic=function(id){if(!id&&run){const pool=Object.keys(RELICS).filter(r=>!R(r)&&relicUnlocked(r)&&r!=='beiming'&&!(typeof CQ!=='undefined'&&CQ.includes(r))&&!RVR.includes(r)&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&(A3()||!RELICS3.includes(r)));
-  if(pool.length)id=pick(pool);else{run.crystals+=60;return null;}}return _gr(id);};}
+
 
 {const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){try{const b=battle;if(b&&e&&!e.dead&&run){const t=b.time||0,isRv=e===b.rival||!!e.rvId;let m=1;
   if(isRv&&e.banSk&&CUR_SK===e.banSk){if(!e._banN||t-e._banN>1){e._banN=t;addNum(e.x,e.y-50,'无效',false);}return _de.call(this,e,0,...rest);}

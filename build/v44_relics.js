@@ -34,8 +34,7 @@ Object.assign(RELICS,{
  v4_yue:{n:'弯月刀',ic:'月',d:'招式范围 +12%',lore:'刀背像一弯新月，扫过去就是一片。'}});
 const CQ=['cq_tui','cq_ying','cq_ji','cq_ming','cq_lou','cq_ni','cq_zhi','cq_lie','cq_tou','cq_lun'];
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(CQ.includes(r))return false;return _ru(r);};}
-{const _gr=gainRelic;gainRelic=function(id){if(!id&&run){const pool=Object.keys(RELICS).filter(r=>!R(r)&&relicUnlocked(r)&&r!=='beiming'&&!CQ.includes(r)&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&(A3()||!RELICS3.includes(r)));
-  if(pool.length)id=pick(pool);else{run.crystals+=60;return null;}}const g=_gr(id);if(g==='cq_ji')cqJi();return g;};}
+
 function cqJi(){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&run.skills[k]<SK[k].max);if(!ks.length)return;ks.sort((a,b)=>run.skills[a]-run.skills[b]);gainSkill(ks[0],true);
   setTimeout(()=>{try{note(`前世记忆：${SK[ks[0]].n} +1 重`,'#ffd23c');}catch(_){}},400);}
 

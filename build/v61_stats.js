@@ -13,8 +13,8 @@ function st61Finish(c,res){if(!c||c.done)return;c.done=1;
   S0.recent.unshift({d:c.t0,f,res,sk:Object.values(c.sk||{}).slice(0,10),rn:Object.keys(c.rl||{}).length,min:Math.round((Date.now()-c.t0)/60000)});S0.recent=S0.recent.slice(0,30);
   try{localStorage.setItem(ST61K,JSON.stringify(S0));localStorage.removeItem(ST61C);}catch(_){ }}
 
-{const _gs=gainSkill;gainSkill=function(id){const r=_gs.apply(this,arguments);try{const c=st61Cur();if(c&&id&&run.skills[id]&&!c.sk[id]&&SK[id])c.sk[id]=SK[id].n;st61Touch();}catch(_){ }return r;};}
-{const _gr=gainRelic;gainRelic=function(){const r=_gr.apply(this,arguments);try{const c=st61Cur();if(c&&r&&RELICS[r])c.rl[r]=RELICS[r].n;st61Touch();}catch(_){ }return r;};}
+
+
 {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);try{st61Touch();}catch(_){ }return r;};}
 {const _go=gameOver;gameOver=function(){try{const c=st61Cur();if(c){c.f=Math.max(c.f||0,st61Floor());st61Finish(c,'die');}}catch(_){ }return _go.apply(this,arguments);};}
 {const _vi=victory;victory=function(){try{const c=st61Cur();if(c){c.f=Math.max(c.f||0,st61Floor());if((run.act||1)>=3){c.act3=1;st61Finish(c,'clear');}else st61Touch();}}catch(_){ }return _vi.apply(this,arguments);};}

@@ -50,7 +50,7 @@ function v54Big(e){const b=battle;return !!(e&&(e.big||e.champ||e.rvId||e===b.el
 function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:life||.4,max:life||.4,col});}
 
 // ---------- 拿到时 ----------
-{const _gr=gainRelic;gainRelic=function(id){const g=_gr.apply(this,arguments);try{if(g==='cq_hun')run.cqHunN=3;if(g==='cq_huang')run.cqHuang=4;if(g==='cq_yong'||g==='cq_hua'||g==='cq_zhong')computeStats();}catch(_){}return g;};}
+
 
 // ---------- 数值 ----------
 
