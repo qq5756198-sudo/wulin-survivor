@@ -7,8 +7,9 @@ items=[]
 for f in glob.glob(H+'/v*.js'):
     s=open(f).read()
     for a,b,blk in blocks(s,name):
-        key=re.sub(r'catch\((\w+)\)\{\}','',blk)[:300]
-        pos=html.find(re.sub(r'catch\((\w+)\)\{\}','',blk)[:120])
+        pre=blk.split('catch(')[0][:120]   # 空 catch 构建时会被改写，只拿它前面的字去找位置
+        pos=html.find(pre)
+        if pos<0 or html.find(pre,pos+1)>=0:print('!! 找不到唯一位置，顺序要手查：',os.path.basename(f),pre[:60])
         items.append((pos,os.path.basename(f),blk))
 m=re.search(r'function '+re.escape(name)+r'\(',html)
 if m:
@@ -24,3 +25,9 @@ if m:
 for pos,f,blk in sorted(items):
     print('=====',f,'pos',pos);print(blk)
 print('包裹层',len(items))
+# 用辅助函数包的层（如 dmgEnemy=tWrapDmg(dmgEnemy)）和 window[名字]= 的动态包裹，上面的列表看不到，这里单独提醒
+for f in sorted(glob.glob(H+'/v*.js')):
+    s=open(f).read()
+    for m in re.finditer(r'(?<![\w.])'+re.escape(name)+r'=\w+\('+re.escape(name)+r'\b',s):print('!! 辅助函数包裹：',os.path.basename(f),m.group(0))
+    for m in re.finditer(r"window\[\w+\]=",s):
+        if "'"+name+"'" in s[max(0,m.start()-400):m.start()+400]:print('!! 动态包裹：',os.path.basename(f))

@@ -40,13 +40,7 @@ function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)r
   b.atks.push(A_line({e,col:'#ffe060',w:2,life:.22}));rawDmg(e,(10+DF(b.floor)*1.8)*S.dmg,'#ffe060');puff(e.x,e.y-6,5,'#ffe060',160,2,.25);}
 
 // 伤害修正：铁甲词缀、穴位铜人、寒玉碎冰
-{const _d=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(!e||e.dead)return _d(e,base,kx,ky,knock);
-  let m=1;if(e.afx&&e.afx.includes('tie')&&!(e.vulnT>0))m*=.5;if(R('tongren')&&e.stunT>0)m*=1.25;
-  const fz=e.frozenT>0;const r=_d(e,base*m,kx,ky,knock);
-  if(fz&&R('hanyu')&&!e.dead&&!e._shat){e._shat=1;setTimeout(()=>{if(e)e._shat=0;},400);const b=battle;
-    b.parts.push({ring:true,x:e.x,y:e.y,r:8,R:80,life:.3,max:.3,col:'rgba(170,230,255,'});puff(e.x,e.y,10,'#bfefff',200,3,.35);
-    for(const o of b.enemies)if(o!==e&&!o.dead&&o.charmT<=0&&Math.hypot(o.x-e.x,o.y-e.y)<80){rawDmg(o,(8+DF(b.floor)*1.5)*S.dmg,'#bfefff');if(!o.dead)o.slowT=Math.max(o.slowT||0,1.5);}}
-  return r;};}
+
 {const _m=dmgMulV12;dmgMulV12=function(){let m=_m();const b=battle;if(b&&R('xueyin')&&b.bleedN)m*=1+Math.min(.25,Math.floor(b.bleedN/3)*.05);return m;};}
 
 // 死亡连锁：烈火跳火、炼尸丹、虫潮计数

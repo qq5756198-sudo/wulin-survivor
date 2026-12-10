@@ -57,25 +57,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 {const _gx=gainXp;gainXp=function(v){if(run&&R('cq_huang'))v*=.75;return _gx.call(this,v);};}
 
 // ---------- 打出去的伤害 ----------
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){const b=battle,p=player;let m=1;const h0=e?e.hp:0;
-  try{if(b&&e&&!e.dead&&run){const t=b.time||0,a=run.act||1,isRv=e===b.rival||!!e.rvId;
-    if(R('cq_hun')&&!(run.cqHunN>0))m*=1.25;
-    if(R('cq_yong'))m*=a<=1?.8:a===2?1.25:1.5;
-    if(R('cq_zui'))m*=b.cqZuiM||1;
-    if(R('cq_ri'))m*=t<15?1.45:t<30?1+.45*(30-t)/15:1;
-    if(R('cq_wu'))m*=1+Math.min(.48,Math.floor((t-(b.cqLastHurt??0))/5)*.08);
-    if(R('cq_gu'))m*=1+Math.min(.4,Math.floor(((run.crystals||0)+(b.crystals||0))/100)*.04);
-    if(R('cq_bai')){const d=Math.hypot(e.x-p.x,e.y-p.y);m*=1+Math.min(.4,Math.max(0,(d-100)/100)*.1);}
-    if(R('cq_tian')&&b.cqTian==='大吉')m*=1.3;
-    if(b.cqHuaT>0)m*=2;
-    if(R('cq_zhe')&&b.cqZheT>t)m*=1.35;
-    if(isRv&&R('rv_ciqing'))m*=1+Math.min(.5,(b.rvCiN||0)*.05);
-    if(R('rv_gepao')&&b.rvGe)m*=1.2;
-    if(R('rv_laoyin')&&(b.rvLy||[]).some(z=>z.t>0&&Math.hypot(p.x-z.x,p.y-z.y)<z.r))m*=1.3;
-    if(R('cq_xiang')&&!b._cqEcho&&Math.random()<.12)(b.cqEcho=b.cqEcho||[]).push({e,base:base*.8,t:t+.3});}}catch(_){}
-  const r=_de.call(this,e,base*m,...rest);
-  try{if(b&&e&&run&&R('rv_qianji')&&!b._rvQj){const rv=b.rival;if(rv&&!rv.dead&&e!==rv&&!v54Big(e)){const d=Math.max(0,h0-(e.hp>0?e.hp:0));if(d>0&&isFinite(d)){b._rvQj=1;try{rawDmg(rv,d*.15,'#d0a0ff');}finally{b._rvQj=0;}}}}}catch(_){}
-  return r;};}
+
 
 // ---------- 受伤 ----------
 {const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&run&&!b.won&&!(p.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){}

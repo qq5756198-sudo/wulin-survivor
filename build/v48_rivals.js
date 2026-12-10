@@ -212,16 +212,7 @@ RVR.push(...Object.keys(RELICS).filter(k=>k.startsWith('rv_')));
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(RVR.includes(r))return false;return _ru(r);};}
 
 
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){try{const b=battle;if(b&&e&&!e.dead&&run){const t=b.time||0,isRv=e===b.rival||!!e.rvId;let m=1;
-  if(isRv&&e.banSk&&CUR_SK===e.banSk){if(!e._banN||t-e._banN>1){e._banN=t;addNum(e.x,e.y-50,'无效',false);}return _de.call(this,e,0,...rest);}
-  if(isRv&&R('rv_bianzi'))m*=1.2;if(isRv&&R('rv_liehen'))m*=1.1;if(isRv&&R('rv_duanjian'))m*=1+.4*(1-e.hp/e.maxHp);
-  if(R('rv_jiaoyin')&&b.rvBorn!=null&&t-b.rvBorn<5)m*=1.4;if(R('rv_xuezhai'))m*=1+Math.min(.3,.02*(run.rvWins||0));
-  if(R('rv_yuanheng')&&e.big&&e.hp>e.maxHp*.5)m*=1.25;if(R('rv_kuang')&&b.rvKuangT>t)m*=1.3;
-  if(R('rv_suijing')&&b.rival&&!b.rival.dead&&Math.random()<.15)m*=S.critMul;
-  if(R('rv_xueguan')&&e.big&&Math.random()<.12&&t-(b.rvXgT||-9)>1){b.rvXgT=t;run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.01);}
-  if(R('rv_rongxin')&&!b._rvRx){b.rvRxN=(b.rvRxN||0)+1;if(b.rvRxN>=25){b.rvRxN=0;b._rvRx=1;try{b.parts.push({ring:true,x:e.x,y:e.y,r:10,R:140,life:.4,max:.4,col:'rgba(255,128,48,'});
-    for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<140)dmgEnemy(o,tPD()*1.2,o.x-e.x,o.y-e.y,200);}finally{b._rvRx=0;}}}
-  base*=m;}}catch(_){}return _de.call(this,e,base,...rest);};}
+
 {const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&!b.won&&run&&!(p.inv>0)){
   if(b._rvSp&&R('rv_yeshi')){addNum(p.x,p.y-30,'看穿',false);return;}
   if(R('rv_lingshi')&&(b.time||0)>=(b.rvLsT||0)){b.rvLsT=(b.time||0)+15;p.inv=Math.max(p.inv,.3);addNum(p.x,p.y-30,'读心',false);return;}}}catch(_){}

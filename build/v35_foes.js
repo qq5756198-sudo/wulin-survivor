@@ -295,7 +295,7 @@ function v35Mul(e){if(!e||!e.afx)return 1;let m=1;const b=battle;
   if(xHas(e,'x_drone')&&e.droneN>0)m*=.4;
   if(xHas(e,'x_calc')&&e.calcSk&&CUR_SK===e.calcSk)m*=.3;
   return m;}
-{const _d=dmgEnemy;dmgEnemy=function(e,base,...r){const m=v35Mul(e);if(m===0)return;return _d.call(this,e,base*m,...r);};}
+
 {const _r=rawDmg;rawDmg=function(e,d,...r){const m=v35Mul(e);if(m===0)return;return _r.call(this,e,d*m,...r);};}
 
 // ---------- 8. 画面：隐身、星环、卵囊连线、无人机护盾、日冕、超新星 ----------

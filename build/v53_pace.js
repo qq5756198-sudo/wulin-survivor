@@ -10,7 +10,7 @@ function paceInit(b){if(b._pace)return;const ph=paceOf(b);run.hpK=run.hpK||1;b._
 // 新刷的普通怪：血量乘 hpK，伤害乘 dmgK
 {const _sp=spawnEnemy;spawnEnemy=function(){const e=_sp.apply(this,arguments);try{const b=battle;if(e&&b&&paceNormal(e)){paceInit(b);const k=run.hpK||1;e.hp*=k;e.maxHp*=k;e.dmg*=b.dmgK||1;e._ps=b.time;b._pace.sp.push(b.time);}}catch(_){}return e;};}
 // 记录输出：普通怪/大怪分开记，用来估“打大怪的实际输出”
-{const _dm=dmgEnemy;dmgEnemy=function(e){const h0=e?e.hp:0;const r=_dm.apply(this,arguments);try{const b=battle;if(e&&b&&b._pace){const d=Math.max(0,Math.min(h0,h0-e.hp));if(isFinite(d)&&d>0){if(e._fh==null)e._fh=b.time;if(paceNormal(e))b._pace.dmgN+=d;else b._pace.dmgB+=d;}}}catch(_){}return r;};}
+
 {const _ke=killEnemy;killEnemy=function(e){try{const b=battle;if(e&&!e.dead&&b&&b._pace&&paceNormal(e)){const P=b._pace,t=e._fh==null?0:b.time-e._fh;P.ttk.push([b.time,t]);P.kl.push(b.time);P.n++;if(t<.05)P.one++;}}catch(_){}return _ke.apply(this,arguments);};}
 {const _h=hurt;hurt=function(){const h0=run.hp;const r=_h.apply(this,arguments);try{const b=battle;if(b&&b._pace){const d=h0-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){}return r;};}
 // 刷怪量乘 rateK

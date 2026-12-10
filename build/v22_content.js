@@ -80,16 +80,7 @@ function onStKill(e,sk,lv){const b=battle;
     for(const o of ns){poison(o,e.po||4,3,false);o.ssf=1;o.ssfSp=1;b.atks.push(A_line({e:o,col:'#bfe8ff',w:2,life:.3}));}}
   if(e.buHeal&&e.buT>0)run.hp=Math.min(S.maxHp,run.hp+1);}
 
-{const _d=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){
-  if(!e||e.dead||e.charmT>0)return;
-  const sk=CUR_SK,lv=CUR_LV;let m=1;
-  if(e.vulnT>0)m*=1+e.vulnS;if(e.frozenT>0&&e.frzV)m*=1.5;if(e.stunT>0&&e.pxV)m*=1+e.pxV;
-  if(sk==='dugu'&&lv>=5&&e.bl>=5&&e.blT>0){const d=e.bl*e.blP*S.dmg*3;e.bl=0;e.blT=0;addNum(e.x,e.y-e.r-16,'破剑式',true);rawDmg(e,d,'#ff6a5a');if(e.dead){onStKill(e,sk,lv);return;}}
-  const c0=S.crit;if(sk==='tanzhi'&&lv>=5&&e.stunT>0)S.crit=1;
-  try{_d(e,base*m,kx,ky,knock);}finally{S.crit=c0;}
-  if(!sk)return;
-  if(e.dead){onStKill(e,sk,lv);return;}
-  applySt(e,sk,lv);};}
+
 {const _k=killEnemy;killEnemy=function(e,noDrop){if(e&&!e.dead&&!e.charmT&&(e.poSp||e.ssfSp||e.buHeal)&&!CUR_SK){_k(e,noDrop);onStKill(e,null,0);return;}return _k(e,noDrop);};}
 function nearest(x,y,maxd,skip){let best=null,bd=maxd*maxd;for(const e of battle.enemies){if(e.dead||e.charmT>0||(skip&&skip.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;best=e;}}return best;}
 

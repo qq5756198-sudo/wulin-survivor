@@ -105,9 +105,7 @@ function v55Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||state!=='bat
         b.v55fx.push({k:'xflash',x:h.x,y:h.y,a:h.a,t:0,life:.3,wd:h.wd,c:V55COL[h.T][1]});}return h.t<h.warn+.25;}
     return false;});}
 // 金身：伤害只剩一成，连打够次数打碎
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){if(e&&e.v55Gold>0&&!e.dead){e.v55GoldN=(e.v55GoldN||0)+1;base*=.1;
-    if(e.v55GoldN>=(e.v55GoldNeed||15)){e.v55Gold=0;e.v54Hold=2;e.stunT=Math.max(e.stunT||0,2);msg('金身破了！',1.8,true);shake(10);puff(e.x,e.y,30,'#ffd860',260,4,.6);}}
-  return _de.call(this,e,base,...rest);};}
+
 {const _ub=updateBattle;updateBattle=function(dt){const r=_ub.apply(this,arguments);try{v55Upd(dt);}catch(err){console.error(err);}return r;};}
 // 画面：预警和特效（预警用正常混合，看得清；光柱、法阵用加法混合，够亮）
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const t=b.time,p=player,gco=ctx.globalCompositeOperation;try{
@@ -150,4 +148,4 @@ function v55Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||state!=='bat
 {const _rd=rvDefeat;rvDefeat=function(e){const b=battle;const r=_rd.apply(this,arguments);try{if(b&&run){if(R('rv_zhan'))b.crystals=(b.crystals||0)+60;if(R('rv_dupan')&&Math.random()<.25){run.rvRelic=(run.rvRelic||0)+1;note('赌坊筹码：宿敌遗物多挑一件','#ffd23c');}}}catch(err){console.error(err);}return r;};}
 {const _rs=rvSpawn;rvSpawn=function(){const r=_rs.apply(this,arguments);const b=battle;try{const e=b&&b.rival;if(e&&R('rv_touzi')&&!e._v55tz){e._v55tz=1;const d=1+Math.floor(Math.random()*6);
   if(d<=3){e.hp*=.85;msg(`赌徒骰子：${d} 点，他掉了一成半血`,2.2,true);}else{b.rvTzK=1;msg(`赌徒骰子：${d} 点，你本场伤害 +15%`,2.2,true);}}}catch(err){console.error(err);}return r;};}
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){const b=battle;if(b&&b.rvTzK)base*=1.15;return _de.call(this,e,base,...rest);};}
+

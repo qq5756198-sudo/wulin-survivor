@@ -107,30 +107,7 @@ const V57CH=[['碎冰','六脉、弹指、一阳、独孤打中被冻住的敌�
   ['掌风入涡','降龙、黯然的掌力打进乾坤漩涡里的敌人，伤害 ×1.5'],['血债','独孤、九阴打在流血 5 层以上的敌人身上，伤害 ×1.3'],['借力引符','太极摔出去的敌人身上有生死符，当场引爆并把符传给撞到的敌人']];
 const V57CHK={'碎冰':[['liumai','yunv'],['tanzhi','yunv'],['yiyang','yunv'],['dugu','yunv']],'冰火':[['jiuyang','yunv']],'毒火':[['hama','jiuyang'],['zhemei','jiuyang']],'掌风入涡':[['xianglong','qiankun'],['anran','qiankun']],'血债':[['dugu','jiuyin']],'借力引符':[['taiji','zhemei']]};
 function v57Chain(fn){const o=CUR_SK,ol=CUR_LV;CUR_SK='chain';CUR_LV=0;try{fn();}finally{CUR_SK=o;CUR_LV=ol;}}
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){const b=battle;if(!b||!e||e.dead||e.charmT>0)return _de.call(this,e,base,...rest);
-  const k=typeof CUR_SK==='string'?CUR_SK:null,lv=CUR_LV||1;if(!k||k==='chain')return _de.call(this,e,base,...rest);const st=V57S();
-  try{
-  if(k==='hama'){}
-  else if(k==='jiuyang'){base*=1+Math.min(st.heat,7)/(lv>=3?12:18);if(e.frozenT>0){base*=2;e.frozenT=0;e.stunT=0;puff(e.x,e.y-10,6,'#ffb070',120,3,.3);}}
-  else if(k==='anran'){const low=1-run.hp/S.maxHp;base*=1+low*.8;}
-  else if(k==='xixing')e.xxT=b.time+3;
-  else if(k==='zhemei')e.fu=Math.min(3,(e.fu||0)+1);
-  else if(k==='dugu'){if(isBig(e)&&e.v57CastT!=null&&b.time-e.v57CastT<2.5&&!e.v57Int)v57Break(e,lv);if(e.bl>=5)base*=1.3;}
-  else if(k==='jiuyin'){e.jyT=b.time+4;if(e.bl>=5)base*=1.3;}
-  else if(k==='yiyang'&&isBig(e)){const need=lv>=5?5:lv>=3?6:7;e.yyN=(e.yyN||0)+1;if(e.yyN>=need){e.yyN=0;v57Seal(e,lv);}else if(e.yyN>=need-2)addNum(e.x,e.y-(e.r||20)-20,`穴 ${e.yyN}/${need}`,false);}
-  else if(k==='tanzhi'&&lv>=5&&e.stunT>0&&!(e.tzSh>b.time)){e.tzSh=b.time+1;const d=base*.5;setTimeout(()=>{if(battle!==b)return;v57Do('tanzhi',lv,()=>{for(let i=0;i<3;i++){const a=rand(0,6.28);b.atks.push(A_bolt({x:e.x,y:e.y,vx:Math.cos(a)*560,vy:Math.sin(a)*560,r:4,dmg:d/lvMul(lv),life:.5,pierce:0,col:'#bfffe8',bn:3}));}});},0);}
-  else if(k==='liumai'&&V57A&&V57A.v57brk)vuln(e,.2,4,.5);
-  if((k==='xianglong'||k==='anran')&&(b.v57vx||[]).some(o=>o.t<o.life&&Math.hypot(e.x-o.x,e.y-o.y)<o.R+e.r))base*=1.5;
-  if((k==='liumai'||k==='tanzhi'||k==='yiyang'||k==='dugu')&&e.frozenT>0&&!(e.v57Sh>b.time)){e.v57Sh=b.time+1.5;const d=base*.8,x=e.x,y=e.y;st.fx.push({k:'ring',x,y,t:0,life:.35,R:80,c:'190,240,255'});puff(x,y-8,10,'#d8f6ff',180,3,.4);
-    v57Chain(()=>{for(const o of V57FOES())if(o!==e&&Math.hypot(o.x-x,o.y-y)<80+o.r)_de(o,d,o.x-x,o.y-y,90);});}
-  // 绝式
-  const u=run.v57u&&run.v57u[k];
-  if(u){if(u==='ji'&&V57PAS[k])base*=1.25;else if(u==='zhong'){base*=V57PAS[k]?1.35:1.6;if(V57PAS[k])e.slowT=Math.max(e.slowT||0,1);else if(!isBig(e))stun(e,.25);}
-    else if(u==='shi'){const t=Math.floor(b.time);if(st.shT!==t){st.shT=t;st.shN=0;}if(st.shN<6){st.shN+=.3;run.hp=Math.min(S.maxHp,run.hp+.3);}}
-    else if(u==='po')vuln(e,.15,3,.15);
-    else if(u==='lian'&&V57PAS[k]&&Math.random()<.15){const r=_de.call(this,e,base,...rest);if(e.dead)return r;}}
-  }catch(err){console.error(err);}
-  return _de.call(this,e,base,...rest);};}
+
 
 function v57Seal(e,lv){const b=battle,dur=lv>=5?7:5;const ks=(e.tal||[]).filter(t=>!(e.tBroke&&e.tBroke[t]));
   if(ks.length){const t=pick(ks);e.tBroke=e.tBroke||{};e.tBroke[t]=1;(b.v57seal=b.v57seal||[]).push({e,t,until:b.time+dur});msg(`一阳指 · 封住了「${(TAL[t]&&TAL[t].n)||'天赋'}」${dur} 秒`,1.8,true);}
@@ -208,7 +185,7 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   run.v57tip=run.v57tip||{};for(const k of ['xianglong','hama','zhemei','lingbo','liumai','yiyang','dugu','xixing']){if(!L(k)||run.v57tip[k])continue;run.v57tip[k]=1;
     const tip={xianglong:'降龙：站定 1 秒，下一掌化龙',hama:'蛤蟆功：别挨打，气越鼓越狠',zhemei:'生死符：中符的敌人会一起自动引爆',lingbo:'凌波微步：跑满 8 个步法印成卦阵',liumai:'六脉神剑：六剑轮换出手',yiyang:'一阳指：点满一个强敌，封它的天赋',dugu:'独孤九剑：强敌放招时砍它，能破招',xixing:'吸星大法：吸过的强敌死了，永久吸走它一点本事'}[k];note(tip,'#9fe8ff');break;}}
 // 打狗棒：被扫中的小怪挑飞（三重），出棒时转字诀（五重）
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){if(e&&!e.dead&&CUR_SK==='bangfa'&&(CUR_LV||0)>=3&&!isBig(e)&&!e.bfUp&&battle&&!(e.charmT>0)&&V57A&&V57A.kind==='slash')e.bfUp=battle.time+.55;return _de.call(this,e,base,...rest);};}
+
 {const _fs=fireSkill;fireSkill=function(id,lv,noRe){const cd=_fs.apply(this,arguments);try{if(id==='bangfa'&&lv>=5&&cd>.4&&battle)V57S().bfSpin=battle.time+2.5;}catch(err){}return cd;};}
 {const _ub=updateBattle;updateBattle=function(dt){const r=_ub.apply(this,arguments);try{v57Upd(dt);}catch(err){console.error(err);}return r;};}
 

@@ -356,21 +356,7 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
   if(e.rvId==='jiangying'&&v3T(e,'_r3',5,2.5)){const g=Math.atan2(p.y-e.y,p.x-e.x);for(const o of [-.25,0,.25])bkLaser(e.x,e.y,g+o,.8,D*.85,22,800);}}
 
 // 伤害、受伤、击杀的钩子
-{const _d=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){const b=battle;if(!A3()||!e||e.dead||!b)return _d(e,base,kx,ky,knock);
-  if(e.tr==='phase'&&e.phased){if(Math.random()<.12)addNum(e.x,e.y-e.r,'虚',false);return;}
-  if(e.fImm>b.time){if(Math.random()<.1)addNum(e.x,e.y-e.r,'免',false);return;}
-  let m=(b.v3dmg||1)*(b.zgT>b.time?1.3:1);
-  if(e.jur>0)m*=.7;
-  if(e.m3==='mirr'&&CUR_SK){e.mh=e.mh||{};const h=e.mh[CUR_SK]=(e.mh[CUR_SK]||0)+1;m*=Math.max(.6,1-.08*Math.floor(h/25));}
-  if(e.c3==='womb'&&e.tents&&e.tents.some(t=>!t.dead))m*=.3;
-  if(e.stl>b.time)m*=.5;if(e.tuiDR>b.time)m*=.6;if(e.dtm)m*=e.dtm;
-  if(!e.big){for(const o of b.enemies)if(o.m3==='stele'&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<260){m*=.7;break;}}
-  const sh=e.sh3>0,h0=e.hp;if(sh)m*=.2;
-  const r=_d(e,base*m,kx,ky,knock);
-  if(sh){e.sh3=Math.max(0,e.sh3-(h0-e.hp)*5);if(e.sh3<=0){msg('护盾碎了！',1.2);puff(e.x,e.y,20,'#c0b0ff',240,3,.5);}}
-  if(e.c3==='beam'&&!e.dead&&!(e.stl>b.time))e.stl=b.time+1.2;
-  if(e.tr==='dsplit'&&!e.dead&&!e.spl){e.spl=1;for(let i=0;i<2;i++){const c=spawnEnemy('swarm',e.x+rand(-18,18),e.y+rand(-14,14));if(c){c.sk='m3_die';c.tr='dsplit';c.spl=1;c.sc=.8;c.hp=c.maxHp=Math.max(1,e.hp*.5);c.xp=1;c.born=-9;}}killEnemy(e,true);}
-  if(CUR_SK&&CUR_SK!=='talent')b.lastSk=CUR_SK;return r;};}
+
 {const _h=hurt;hurt=function(d){const b=battle,p=player;if(!A3()||!b||p.inv>0||b.won)return _h(d);
   if(R('z3_zhezhi')&&b.time>=(b.zz3||0)){b.zz3=b.time+20;addNum(p.x,p.y-30,'折',false);p.inv=.5;puff(p.x,p.y,10,'#e0e0ff',160,2,.4);return;}
   if(R('z3_yijiao')&&Math.random()<.2){addNum(p.x,p.y-30,'影',false);p.inv=.3;return;}

@@ -43,10 +43,7 @@ function showSettings(back){const el=setUI(`<div class="panel glass" style="max-
 // ---- 本局战报 ----
 function rep(){if(!run.rep)run.rep={dmg:{},kill:{},max:null,hurt:{},slap:null};return run.rep;}
 let REP_SK=null;
-{const _d=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(!e||e.dead)return _d(e,base,kx,ky,knock);const h0=e.hp;const r=_d(e,base,kx,ky,knock);
-  const d=Math.max(0,h0-Math.max(0,e.hp));if(d>0&&run){const R0=rep(),k=CUR_SK||'other';R0.dmg[k]=(R0.dmg[k]||0)+d;
-    if(!R0.max||d>R0.max.v)R0.max={v:Math.round(d),sk:k,f:gF(),on:e.big?(e.cfg&&e.cfg.n||'强敌'):'小怪'};}
-  return r;};}
+
 {const _r=rawDmg;rawDmg=function(e,d,col){if(!e||e.dead||e.charmT>0)return _r(e,d,col);const h0=e.hp;const r=_r(e,d,col);const v=Math.max(0,h0-Math.max(0,e.hp));
   if(v>0&&run){const R0=rep(),k=col==='#7fe8c4'?'puppet':(CUR_SK||'status');R0.dmg[k]=(R0.dmg[k]||0)+v;}return r;};}
 {const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&!e.dead;const r=_k(e,noDrop);if(was&&e.dead&&!noDrop&&run){const R0=rep(),k=CUR_SK||'other';R0.kill[k]=(R0.kill[k]||0)+1;}return r;};}

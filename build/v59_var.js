@@ -47,17 +47,7 @@ function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=
  A_slash=BIG(A_slash);A_palm=BIG(A_palm);A_bolt=BIG(A_bolt);A_ring=BIG(A_ring);A_vortex=BIG(A_vortex);A_beam=BIG(A_beam);A_qi=BIG(A_qi);A_bigpalm=BIG(A_bigpalm);if(typeof A_image==='function')A_image=BIG(A_image);}
 // 打中时的变招：化火、寒劲、积印、连锁、分裂、气势
 let V59IN=0;
-{const _de=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){const b=battle;if(!e||e.dead||!run||!b)return _de.apply(this,arguments);const k=CUR_SK;let m=1;
-  try{if(b.v59st&&b.v59st.n>0&&b.time<b.v59st.until)m*=1+.03*b.v59st.n;}catch(_){}
-  const r=_de.call(this,e,base*m,kx,ky,knock);if(!k||V59IN||!run.v59b)return r;
-  try{const v=run.v59b[k];if(!v||(run.skills[k]||0)<5)return r;V59IN=1;
-   if(v==='burn'){burn(e,6,4);e.v59burn=1;}
-   else if(v==='frost'){if(e.frozenT>0&&!e.dead){e.frozenT=0;e.stunT=0;const x=e.x,y=e.y;b.atks.push(A_ring({x,y,R:80*S.area,dmg:34,knock:160,delay:0}));puff(x,y,10,'#bfefff',180,3,.4);}else chill(e,3,1.4);}
-   else if(v==='mark'&&e.big&&!e.dead){e.v59m=(e.v59m||0)+1;if(e.v59m>=12){e.v59m=0;const amt=Math.round(e.maxHp*(e===b.boss?.025:.06));e.hp-=amt;e.flash=.2;addNum(e.x,e.y-e.r-10,amt,true);(b.v59fx=b.v59fx||[]).push({k:'ring',x:e.x,y:e.y,t:0,life:.5,R:e.r+40,c:'255,210,80'});shake(4);if(e.hp<=0)killEnemy(e);}}
-   else if(v==='chain'&&Math.random()<.2){const o=nearest(e.x,e.y,230,new Set([e]));if(o){_de(o,base*.5,0,0,0);(b.v59fx=b.v59fx||[]).push({k:'line',x:e.x,y:e.y,x2:o.x,y2:o.y,t:0,life:.2,c:'255,240,160'});}}
-   else if(v==='split'&&Math.random()<.3&&(b._v59sp=(b._v59sp||0)+1)<=14){const a0=rand(0,6.28);for(const da of [0,Math.PI])b.atks.push(A_bolt({x:e.x,y:e.y-8,vx:Math.cos(a0+da)*520,vy:Math.sin(a0+da)*520,r:6,dmg:Math.max(6,base*.4),life:.45,pierce:1,col:V59COL[k]||'#ffe890'}));}
-   else if(v==='buff'){const st=b.v59st||(b.v59st={n:0,h:0,until:0});st.h++;if(st.h>=6){st.h=0;if(b.time>st.until)st.n=0;st.n=Math.min(10,st.n+1);if(st.n===10)addNum(player.x,player.y-70,'气势已满',true);}st.until=b.time+4;}
-  }catch(err){console.error(err);}finally{V59IN=0;}return r;};}
+
 // 击杀：爆体、化火溅射
 {const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead,k=CUR_SK,brn=e&&e.v59burn&&e.buT>0;const r=_k.apply(this,arguments);try{const b=battle;if(!b||was||!e||!run)return r;
   if(k&&V5H(k,'kill')&&(b._v59kc=(b._v59kc||0)+1)<=8){const x=e.x,y=e.y;b.atks.push(A_ring({x,y,R:85*S.area,dmg:30,knock:200,delay:0}));puff(x,y,8,V59COL[k]||'#ffd23c',200,3,.35);}

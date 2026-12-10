@@ -29,20 +29,7 @@ function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
 
 
 let GU_IN=0;
-{const _de=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(!e||e.dead||!run||GU_IN)return _de.apply(this,arguments);const b=battle;let m=1;const c0=S.crit,cm0=S.critMul;
-  try{if(run.v58pB&&run.v58pB===gF())m*=1.25;if(b&&b.v58wr&&CUR_SK==='wrench')m*=3;
-   if(R('gu_fu')&&e.big&&!e._guFu){e._guFu=1;m*=3;}
-   if(R('gu_ri')&&b&&b.time<20)S.crit+=.2;
-   if(R('gu_yue')&&run.hp<S.maxHp*.4){S.crit+=.2;S.critMul+=.5;}
-   if(R('gu_qi')&&b&&b.time-(b._guDash||-9)<1)m*=1.3;
-   if(R('gu_deng')&&b&&b.time>=7&&b.time<14)m*=1.2;
-   if(R('gu_suo')&&e.big&&e.tal&&e.tal.length)m*=1+.03*e.tal.length;
-   if(R('gu_bei')&&b&&(b._guStill||0)>=1)m*=1.2;
-   if(R('gu_xi')&&e.b3&&B3[e.b3]&&B3[e.b3].b7)m*=1.25;
-   if(R('gu_xiao')&&b&&e===b.boss){if(e._guT0==null)e._guT0=b.time;if(b.time-e._guT0<12)m*=1.35;}
-   if(R('gu_huo')&&e.big){e._guH=(e._guH||0)+1;if(e._guH%6===0){const bb=base*.6;setTimeout(()=>{if(battle===b&&!e.dead){GU_IN=1;try{_de(e,bb,0,0,0);}finally{GU_IN=0;}b.flashes.push({x:e.x,y:e.y,r:46,col:'#ff9040',life:.2,max:.2});}},350);}}
-  }catch(err){console.error(err);}
-  try{return _de.call(this,e,base*m,kx,ky,knock);}finally{S.crit=c0;S.critMul=cm0;}};}
+
 {const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{if(!run||!e||was)return r;const b=battle;
   if(R('gu_xue')&&!noDrop){run.guK=(run.guK||0)+1;if(run.guK%40===0&&(run.guXue||0)<60){run.guXue=(run.guXue||0)+3;computeStats();run.hp=Math.min(S.maxHp,run.hp+3);}}
   if(R('gu_mu')&&b){const s=Math.floor(b.time);if(b._guMuS!==s){b._guMuS=s;b._guMuN=0;}if(b._guMuN<5){b._guMuN++;run.hp=Math.min(S.maxHp,run.hp+1);}}

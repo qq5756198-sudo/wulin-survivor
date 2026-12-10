@@ -40,6 +40,6 @@ function pwGuard(fn){return function(e,...r){if(!e||e.dead||!e.afx||!(e.jinS>0||
   let loss=h0+BIG-e.hp;if(e.jinS>0){const s=Math.min(e.jinS,loss);e.jinS-=s;loss-=s;if(e.jinS<=0)puff(e.x,e.y,10,'#ffd860',180,2,.3);}
   if(e.afx.includes('ren'))loss=Math.min(loss,e.maxHp*.025);
   e.hp=h0-loss;if(e.hp<=0)killEnemy(e);return out;};}
-dmgEnemy=pwGuard(dmgEnemy);rawDmg=pwGuard(rawDmg);
+rawDmg=pwGuard(rawDmg);
 {const _h=hurt;hurt=function(d){const r=_h.apply(this,arguments);const b=battle;if(b&&player)for(const e of b.enemies)
   if(!e.dead&&e.afx&&e.afx.includes('xi')&&Math.hypot(e.x-player.x,e.y-player.y)<e.r*(e.sc||1)+90){e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.03);puff(e.x,e.y,6,'#ff4060',120,2,.3);}return r;};}

@@ -52,16 +52,7 @@ for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='fun
 
 
 // ---------- 打出去的伤害 ----------
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){try{const b=battle,p=player;if(b&&e&&!e.dead&&run){let m=1;const t=b.time||0;
-  if(R('cq_lou'))m*=1+Math.min(.30,Math.floor(t/20)*.06);
-  if(R('cq_lie')&&b.cqLieT>t)m*=2;
-  if(R('v4_jiu')&&run.hp<S.maxHp*.5)m*=1.2;
-  if(R('v4_lian')&&b.v4Lian)m*=1+Math.min(.25,b.v4Lian.filter(x=>x>t-3).length*.01);
-  if(R('v4_kai')&&e.hp>e.maxHp*.8)m*=1.3;
-  if(R('v4_duan')&&e.hp<e.maxHp*.25)m*=1.35;
-  if(R('v4_mi')&&b.v4DashT>t-1)m*=1.25;
-  if(R('v4_tiao')&&b.v4HurtT>t-3&&Math.random()<.3)m*=S.critMul;
-  base*=m;}}catch(_){}return _de.call(this,e,base,...rest);};}
+
 
 // ---------- 受到的伤害 ----------
 {const _h=hurt;hurt=function(d){try{const b=battle,p=player;if(b&&!b.won&&run&&!(p.inv>0)){

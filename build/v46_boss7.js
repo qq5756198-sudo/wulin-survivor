@@ -148,10 +148,4 @@ function subUpd(dt){const b=battle;if(!b)return;for(const e of b.enemies){const 
       ctx.globalAlpha=1;ctx.font=`30px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`替身阵 ${Math.max(0,e.subOn.dur-e.subOn.t).toFixed(0)}`,e.x,e.y-e.r*2.7);}
     if(e.sub7){ctx.globalAlpha=.9;ctx.font=`26px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#fff0b0';ctx.fillText('替身',e.x,e.y-e.r*2.2);}}ctx.restore();};}
 // 本体：替身阵中免伤；七阶的无敌和“规则改写”
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){if(!e||e.dead)return _de.call(this,e,base,...rest);const G=subGates(e);if(!G&&!e.b7)return _de.call(this,e,base,...rest);
-  if(e.inv7>0||e.subOn){if(Math.random()<.3)addNum(e.x,e.y-e.r,e.subOn?'替身':'无效',false);return;}
-  const hp0=e.hp,BIG=1e9;e.hp+=BIG;_de.call(this,e,base,...rest);if(e.dead)return;const lost=Math.max(0,hp0+BIG-e.hp);
-  if(e.rev7>0){e.hp=Math.min(e.maxHp,hp0+lost*.5);if(Math.random()<.2)addNum(e.x,e.y-e.r,'+回血',true);return;}
-  e.hp=hp0-lost;e.gi=e.gi||0;
-  if(G&&e.gi<G.length&&e.hp<=e.maxHp*G[e.gi]){e.hp=Math.max(1,Math.round(e.maxHp*G[e.gi]));e.gi++;subStart(e);return;}
-  if(e.hp<=0){e.hp=0;killEnemy(e);}};}
+

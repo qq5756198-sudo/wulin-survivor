@@ -83,7 +83,7 @@ let V59TJ2=0;
       st.fx=(st.fx||[]);b.v59fx=(b.v59fx||[]);b.v59fx.push({k:'yin',x:p.x,y:p.y,t:0,life:.5,R:R0});return _tp.apply(this,arguments);}
     V59TJ2=1;try{return _tp.apply(this,arguments);}finally{V59TJ2=0;}}
   return _tp.apply(this,arguments);};}
-{const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){if(V59TJ2||(CUR_SK==='taiji'&&battle&&battle._v59y))base*=2;return _de.call(this,e,base,...rest);};}
+
 // 乾坤一掷
 {const _av=A_vortex;A_vortex=function(o){const r=_av(o);try{if(o.sk==='qiankun'&&L5('qiankun')){const u=o.u;o.u=dt=>{const alive=u(dt);if(!alive){const b=battle;if(!b)return alive;
       let n=0;for(const e of b.enemies)if(!e.dead&&!isBig(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R+20)n++;
