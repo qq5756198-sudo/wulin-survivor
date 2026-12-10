@@ -51,5 +51,5 @@ function drawShrHud(){const b=battle;if(!b||!b.shr||state!=='battle')return;cons
 {const _h=drawHUD12;drawHUD12=function(){_h();try{drawShrHud();}catch(_){}};}
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{updShr(dt);}catch(e){console.error(e);}};}
 {const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return battle&&battle.shDmg?m*battle.shDmg:m;};}
-{const _c=computeStats;computeStats=function(){const r=_c.apply(this,arguments);if(battle&&battle.shSpd&&S)S.speed*=1.2;return r;};}
+
 {const _w=winBattle;winBattle=function(){const b=battle;if(b&&!b.won&&b.shBeacon){b.crystals=(b.crystals||0)+60;}return _w.apply(this,arguments);};}

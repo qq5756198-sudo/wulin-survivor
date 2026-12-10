@@ -24,12 +24,7 @@ const QALL=QCH.flat();
 function qGain(stage){const ch=QCH[routeK()],id=ch[stage];run.relics=run.relics.filter(r=>!ch.includes(r)||r===id);if(R(id))return `${RELICS[id].n}已经在你身上了。`;
   gainRelic(id);return `得到了 ${RELICS[id].n}：${RELICS[id].d}。${RELICS[id].lore}`;}
 function qStage(){const ch=QCH[routeK()];for(let i=2;i>=0;i--)if(R(ch[i]))return i;return -1;}
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(!run)return;
-  const add=(dm,cr,bm,hp,ar)=>{S.dmg*=1+dm;S.crit+=cr;S.bossMul*=1+bm;S.maxHp+=hp;S.armor+=ar;};
-  if(R('q_ball1'))add(.06,0,0,0,0);if(R('q_ball2'))add(.10,.04,0,0,0);if(R('q_ball3'))add(.15,.06,0,0,0);
-  if(R('q_egg1'))add(0,0,0,20,0);if(R('q_egg2'))add(0,0,0,35,1);if(R('q_egg3'))add(0,0,0,50,2);
-  if(R('q_box1'))add(0,.04,0,0,0);if(R('q_box2'))add(0,.07,.10,0,0);if(R('q_box3'))add(0,.10,.20,0,0);
-  if(run.hp>S.maxHp)run.hp=S.maxHp;};}
+
 {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);try{if(R('q_egg3')&&run)healPct(.10);}catch(_){}return r;};}
 
 // ---------- 路线奇遇：每幕一个，必定遇到（打完第 9 / 20 / 30 层后，回到地图时） ----------

@@ -50,11 +50,7 @@ function cqPick(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if(!po
 for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='function')continue;window[nm]=function(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return f.apply(this,arguments);};}
 
 // ---------- 数值 ----------
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(!run)return;
-  if(R('cq_lie'))S.maxHp=Math.round(S.maxHp*.85);if(R('cq_tou'))S.maxHp+=10;if(R('v4_bei'))S.maxHp-=30;
-  if(R('v4_zhen'))S.crit+=.08;if(R('v4_tie')){S.armor+=2;S.speed*=.95;}if(R('v4_bei'))S.dmg*=1.18;if(R('v4_pen'))S.crystalMul*=1.25;
-  if(R('v4_xi'))S.magnet*=1.6;if(R('v4_hu'))S.cd=Math.max(.4,S.cd*.92);if(R('v4_yue'))S.area*=1.12;
-  S.maxHp=Math.max(20,S.maxHp);if(run.hp>S.maxHp)run.hp=S.maxHp;};}
+
 
 // ---------- 打出去的伤害 ----------
 {const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){try{const b=battle,p=player;if(b&&e&&!e.dead&&run){let m=1;const t=b.time||0;

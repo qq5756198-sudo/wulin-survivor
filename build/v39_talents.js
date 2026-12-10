@@ -226,9 +226,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
       if(q==='n44'&&!b.n44u&&d>=run.hp&&p.inv<=0){b.n44u=1;d=0;healAmt(S.maxHp*.3);p.inv=1.5;stampFx('不死核心');}}}}catch(_){}
   return _h.call(this,d);};}
 // 玩家：持续型数值、伤害、出招速度
-{const _c=computeStats;computeStats=function(){const r=_c.apply(this,arguments);const b=battle;if(!b||!run||!S)return r;
-  if(b.tOn){const N=TN[run.teq];if(N&&N.ps)N.ps();}
-  if(b.pSpdT>b.time)S.speed*=1.2;return r;};}
+
 {const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);const b=battle;if(b&&b.tOn&&run){const N=TN[run.teq];if(N&&N.pm)m=N.pm(m);}return m;};}
 {const _us=updateSkills;updateSkills=function(dt){const b=battle,p=player;let k=1;
   if(b&&b.tOn&&run.teq==='n30'&&run.hp<S.maxHp*.5)k*=1.25;

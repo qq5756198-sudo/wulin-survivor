@@ -20,7 +20,7 @@ for(const k in NEW_RELICS){const r=NEW_RELICS[k];RELICS[k]={n:r.n,ic:r.ic,d:r.d,
 const RELIC_LOCK={};
 function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 {const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);if(run&&R('r_bixue')&&run.hp<S.maxHp*.3)m*=1.3;return m;};}
-{const _c=computeStats;computeStats=function(){const r=_c.apply(this,arguments);if(run&&S){if(R('r_chunqiu')&&S.dashCd)S.dashCd*=.75;if(R('r_jinzhui'))S.crit+=.08;if(R('r_tiancan'))S.armor+=2;if(R('r_xiangnang')&&S.magnet)S.magnet*=1.4;}return r;};}
+
 {const _d=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(e&&run&&R('r_daoqiao')&&isBig(e))base*=1.25;return _d(e,base,kx,ky,knock);};}
 {const _c=charm;charm=function(e,t,p){if(run&&R('r_tongmu'))t*=1.5;const ok=_c(e,t,p);if(ok)qInc('ch');return ok;};}
 // ---- 记数 ----

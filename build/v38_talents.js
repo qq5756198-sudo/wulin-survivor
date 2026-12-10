@@ -374,14 +374,7 @@ function tUse(){const b=battle;if(!b||b.paused||b.won||!run.teq)return;const T=T
   stampFx('夺天 · '+T.n);sfx('palm');shake(10);tActive(run.teq);
   if(Math.random()<.5)setTimeout(()=>{if(battle===b)dm(['【全场】这是……外星人的招？','【赌坊】他把天赋偷来用了','【五阶】还我天赋！！','【禾星】偷得好！'],3);},300);}
 // 持续型：数值
-{const _c=computeStats;computeStats=function(){const r=_c.apply(this,arguments);const b=battle;if(!b||!b.tOn||!run||!S)return r;const q=run.teq;
-  if(q==='c5')S.maxHp=Math.round(S.maxHp*1.3);if(q==='c10'){S.maxHp=Math.round(S.maxHp*1.2);S.area*=1.1;}
-  if(q==='c6')S.dmg*=1.2;if(q==='b18')S.dmg*=1.12;if(q==='s15')S.dmg*=1.15;
-  if(q==='c7')S.speed*=1.15;if(q==='b14')S.speed*=1.2;
-  if(q==='c12')S.crit+=.06;if(q==='c14')S.crit+=.10;if(q==='c13'||q==='a17')S.area*=1.15;
-  if(q==='b10'){S.magnet*=1.5;S.crystalMul*=1.2;}if(q==='c20')S.crystalMul*=1.5;
-  if(q==='b12')S.dodge+=.12;if(q==='b13')S.armor+=2;if(q==='c11')S.regen+=S.maxHp*.005;
-  return r;};}
+
 function tPersistOn(q){const b=battle;if(q==='c5'||q==='c10')run.hp+=S.maxHp*.2;b.tpT={};}
 // 伤害倍率（越战越勇、先声夺人、濒死狂暴、复仇印记、战争号角）
 {const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);const b=battle;if(!b||!run)return m;

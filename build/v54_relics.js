@@ -53,10 +53,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 {const _gr=gainRelic;gainRelic=function(id){const g=_gr.apply(this,arguments);try{if(g==='cq_hun')run.cqHunN=3;if(g==='cq_huang')run.cqHuang=4;if(g==='cq_yong'||g==='cq_hua'||g==='cq_zhong')computeStats();}catch(_){}return g;};}
 
 // ---------- 数值 ----------
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(!run)return;const a=run.act||1,w=run.rvWins||0;
-  if(R('cq_yong')&&a>=2)S.maxHp+=40;if(R('cq_hua'))S.maxHp=Math.round(S.maxHp*.75);if(R('cq_zhong'))S.maxHp-=20;
-  if(R('rv_yangming'))S.crit+=Math.min(.15,.01*w);
-  S.maxHp=Math.max(20,S.maxHp);if(run.hp>S.maxHp)run.hp=S.maxHp;};}
+
 {const _gx=gainXp;gainXp=function(v){if(run&&R('cq_huang'))v*=.75;return _gx.call(this,v);};}
 
 // ---------- 打出去的伤害 ----------

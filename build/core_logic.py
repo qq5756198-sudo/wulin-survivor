@@ -1,0 +1,17 @@
+# 整理后的核心代码：先把旧的底稿函数从 L 里拿掉，再把 core/*.js 接在最后
+def _cut_fn(src,name):
+    i=src.index('function '+name+'(');j=src.index('{',i);d=0;k=j
+    while True:
+        c=src[k]
+        if c=='{':d+=1
+        elif c=='}':
+            d-=1
+            if d==0:break
+        k+=1
+    assert src.count('function '+name+'(')==1,name
+    return src[:i]+src[k+1:]
+CORE=['stats']
+for _n in CORE:
+    for _fn in {'stats':['computeStats']}[_n]:
+        L=_cut_fn(L,_fn)
+    render=render+'\n'+open(W+'build/core/'+_n+'.js').read()

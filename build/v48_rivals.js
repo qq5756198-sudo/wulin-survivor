@@ -220,10 +220,7 @@ RVR.push(...Object.keys(RELICS).filter(k=>k.startsWith('rv_')));
 {const _ru=relicUnlocked;relicUnlocked=function(r){if(RVR.includes(r))return false;return _ru(r);};}
 {const _gr=gainRelic;gainRelic=function(id){if(!id&&run){const pool=Object.keys(RELICS).filter(r=>!R(r)&&relicUnlocked(r)&&r!=='beiming'&&!(typeof CQ!=='undefined'&&CQ.includes(r))&&!RVR.includes(r)&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&(A3()||!RELICS3.includes(r)));
   if(pool.length)id=pick(pool);else{run.crystals+=60;return null;}}return _gr(id);};}
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(!run)return;const w=run.rvWins||0;
-  if(R('rv_jiapian'))S.armor+=2;if(R('rv_liehen'))S.armor+=1;if(R('rv_xinghuo'))S.critMul+=.25;if(R('rv_guangyu')){S.speed*=1.08;S.magnet*=1.3;}
-  if(R('rv_xuling'))S.dashInv=(S.dashInv||0)+.3;if(R('rv_jixie'))S.cd=Math.max(.4,S.cd*(1-Math.min(.16,.02*w)));
-  if(R('rv_baizhang'))S.maxHp+=Math.min(60,4*w);if(R('rv_jinpai'))S.crystalMul*=1.1;};}
+
 {const _de=dmgEnemy;dmgEnemy=function(e,base,...rest){try{const b=battle;if(b&&e&&!e.dead&&run){const t=b.time||0,isRv=e===b.rival||!!e.rvId;let m=1;
   if(isRv&&e.banSk&&CUR_SK===e.banSk){if(!e._banN||t-e._banN>1){e._banN=t;addNum(e.x,e.y-50,'无效',false);}return _de.call(this,e,0,...rest);}
   if(isRv&&R('rv_bianzi'))m*=1.2;if(isRv&&R('rv_liehen'))m*=1.1;if(isRv&&R('rv_duanjian'))m*=1+.4*(1-e.hp/e.maxHp);

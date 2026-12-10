@@ -120,7 +120,7 @@ for(const ev of EVENTS)if(EV_POOL[ev.id])ev.pool=EV_POOL[ev.id];
 // 每次进奇遇：从这个奇遇的十种选择里，抽三种当前能选的
 {const _se=showEvent;showEvent=function(){for(const ev of EVENTS)if(ev.pool){const ok=ev.pool.filter(o=>!o.need||o.need());ev.o=shuffle(ok.slice()).slice(0,3);}return _se.apply(this,arguments);};}
 // 新选择用到的效果
-{const _cs=computeStats;computeStats=function(){_cs();if(!run)return;if(run.flags.needleCrit)S.critMul+=.3;if(run.flags.bigHunt)S.bossMul*=1.1;};}
+
 {const _sb=startBattle;startBattle=function(kind){const r=_sb(kind);const b=battle;if(!b||!run)return r;
   if(run.flags.bloodSwap)healPct(.1);if(run.flags.iceGuard)player.inv=Math.max(player.inv,3);
   if(run.flags.puppetBuddy&&kind!=='boss')setTimeout(()=>{if(battle!==b)return;const p=player,e=spawnEnemy('shell',p.x+40,p.y);charm(e,8,1.5);e.puppet=1;note('戏班的傀儡跳出来替你打','#7fe8c4');},1500);

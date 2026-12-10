@@ -389,7 +389,7 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
   if(R('beiming')){b.bm3=(b.bm3||0)+1;if(b.bm3%12===0)healPct(.02);}}}catch(_){}return r;};}
 {const _oh=onHit;onHit=function(e,crit){const r=_oh.apply(this,arguments);try{const b=battle;if(A3()&&crit&&R('z3_fachui')&&b&&b.time>(b.fc3||0)){b.fc3=b.time+.8;
   tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){}return r;};}
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(run&&R('z3_yijiao'))S.speed*=1.15;if(run&&R('beiming')){S.maxHp+=20;}};}
+
 // 画：折纸兵、虚灵侍从、光幕守卫的隐身
 {const _de=drawEnemyLo;drawEnemyLo=function(e){const b=battle;let a=1;if(A3()&&e){if(e.tr==='paper')a=Math.hypot(e.vx||0,e.vy||0)>18?.8:.12;if(e.tr==='phase'&&e.phased)a=.3;if(e.stl>b.time)a=.22;}
   if(a>=1)return _de(e);LC.save();LC.globalAlpha=a;try{return _de(e);}finally{LC.restore();}};}

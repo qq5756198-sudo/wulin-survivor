@@ -25,7 +25,7 @@ function v59Gen(a,b){const k=[a,b].sort(),id='g_'+k[0]+'_'+k[1];if(FUSE[id])retu
 let applySt0=applySt;
 // 读档后补登记合招（g_甲_乙）
 function v59Fix(){if(!run||!run.skills)return;for(const k of Object.keys(run.skills)){if(SK[k])continue;const m=/^g_([a-z]+)_([a-z]+)$/.exec(k);if(m&&SK[m[1]]&&SK[m[2]])v59Gen(m[1],m[2]);else delete run.skills[k];}}
-{const _cs=computeStats;computeStats=function(){try{v59Fix();}catch(_){}return _cs.apply(this,arguments);};}
+
 {const _a=applySt;applySt=function(e,sk,lv){if(FUSE[sk]&&FUSE[sk].gen){if(!e.dead)FUSE[sk].st(e);return;}return _a(e,sk,lv);};}
 function v59Pair(a,b){return fuseOf(a,b)||null;}
 function v59Fused(){return Object.keys(run.skills).filter(k=>SK[k]&&SK[k].fuse);}

@@ -152,7 +152,7 @@ function v57Seal(e,lv){const b=battle,dur=lv>=5?7:5;const ks=(e.tal||[]).filter(
         else if(r3===1||run.xx.d>=.6){run.xx.h+=Math.round(12*m);note(`吸星大法 · 吸走它的气血：生命上限 +${Math.round(12*m)}`,'#b08aff');}else{run.xx.s+=.025*m;note(`吸星大法 · 吸走它的身法：移速 +${(2.5*m).toFixed(1)}%`,'#b08aff');}computeStats();}
       else{run.xx.n++;if(run.xx.n%25===0){run.xx.h+=3;run.xx.d=Math.min(.6,run.xx.d+.005);computeStats();addNum(player.x,player.y-60,'吸星 · 涨了',false);}}}
   }catch(err){console.error(err);}return r;};}
-{const _cs=computeStats;computeStats=function(){const r=_cs.apply(this,arguments);try{const x=run&&run.xx;if(x){S.dmg*=1+x.d;S.maxHp+=x.h;S.speed*=1+x.s;}}catch(err){}return r;};}
+
 {const _h=hurt;hurt=function(){const h0=run?run.hp:0;const r=_h.apply(this,arguments);try{if(battle&&battle.v57&&run.hp<h0-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){}return r;};}
 
 // ---------- 生死符引爆 ----------

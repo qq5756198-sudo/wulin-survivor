@@ -132,6 +132,7 @@ exec(open(W+'build/v58_logic.py').read())
 exec(open(W+'build/v59_logic.py').read())
 exec(open(W+'build/v60_logic.py').read())
 exec(open(W+'build/v61_logic.py').read())
+exec(open(W+'build/core_logic.py').read())
 T=tail
 T=rep(T,"requestAnimationFrame(frame);\nshowTitle();","""loadSprites().then(()=>{const r=document.documentElement.style;try{r.setProperty('--hero-face',`url(${heroPortrait().toDataURL()})`);r.setProperty('--shop',`url(${SPRITE_DATA.shop.src})`);installIcons();}catch(e){}
   const go=()=>{const bt=document.getElementById('boot');if(bt)bt.remove();requestAnimationFrame(frame);showTitle();};

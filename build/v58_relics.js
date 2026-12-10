@@ -29,11 +29,7 @@ function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
 {const _g=gainRelic;gainRelic=function(id){const n0=guN();const r=_g.apply(this,arguments);try{const n=guN();
   if(n>n0&&(n===5||n===10))setTimeout(()=>{const t=n===5?'古痕共鸣（5 件）：伤害 +10%。……有一个人，曾经从这里一路打上去。':'古痕共鸣（10 件）：伤害再 +15%。……他打穿的，不止一层。';
     if(state==='battle'&&battle&&!battle.paused)note(t,'#ffe6a0');else toast(t);},900);}catch(_){}return r;};}
-{const _cs=computeStats;computeStats=function(){_cs.apply(this,arguments);if(!run)return;
-  if(R('gu_fu'))S.dmg*=1.12;if(R('gu_gu')){S.armor+=3;S.speed*=.95;}if(R('gu_qi'))S.dashCd*=.75;if(R('gu_ying'))S.dodge=(S.dodge||0)+.08;
-  if(R('gu_yao')){S.dmg*=1.06;S.crit+=.05;S.maxHp+=15;}if(R('gu_xue'))S.maxHp+=Math.min(60,run.guXue||0);
-  if(R('gu_zui'))S.dmg*=1+.04*(run.guRv||0);if(R('gu_xi'))S.bossMul*=1.1;
-  const n=guN();if(n>=5)S.dmg*=1.1;if(n>=10)S.dmg*=1.15;if(run.hp>S.maxHp)run.hp=S.maxHp;};}
+
 let GU_IN=0;
 {const _de=dmgEnemy;dmgEnemy=function(e,base,kx,ky,knock){if(!e||e.dead||!run||GU_IN)return _de.apply(this,arguments);const b=battle;let m=1;const c0=S.crit,cm0=S.critMul;
   try{if(run.v58pB&&run.v58pB===gF())m*=1.25;if(b&&b.v58wr&&CUR_SK==='wrench')m*=3;
