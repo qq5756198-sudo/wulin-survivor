@@ -108,7 +108,7 @@ function b7Upd(dt){const b=battle,p=player;if(!b)return;const e=b.boss;
 {const _dl=drawEnemyLo;drawEnemyLo=function(e,...a){if(e&&e.ghost7>0&&battle&&battle.dark7){ctx.save();ctx.globalAlpha=.12;const r=_dl.call(this,e,...a);ctx.restore();return r;}return _dl.call(this,e,...a);};}
 
 // ---------- 第二阶段：六阶倒下，七阶下场 ----------
-{const _w=winBattle;winBattle=function(){const b=battle;if(b&&!b.won&&A3()&&b.kind==='boss'&&!b.st7&&b.boss&&b.boss.b3&&!B3[b.boss.b3].b7){b.st7=1;try{start7();}catch(err){console.error(err);return _w.apply(this,arguments);}return;}return _w.apply(this,arguments);};}
+
 {const _dc=dropChest;dropChest=function(e,boss){if(A3()&&e&&e.b3&&B3[e.b3]&&!B3[e.b3].b7)return;return _dc.apply(this,arguments);};}
 function start7(){const b=battle,e0=b.boss,id=B7MAP[routeK()]||'yaoheng',D=B3[id];b.t7a=b.t7a||0;const dur=Math.max(20,b.time-(b.t6s||0)),dps=(e0?e0.maxHp:30000)/dur;b.dps6=dps;
   b.hz=[];b.ebul=[];b.lasers=[];b.lock3=null;b.hole3=null;b.scale3=null;b.chain3=null;b.jury3=null;b.flesh3=null;b.gx3=null;b.tz=[];

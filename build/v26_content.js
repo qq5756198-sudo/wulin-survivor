@@ -293,11 +293,7 @@ function upd26(dt){const b=battle;if(!b||b.won||b.paused)return;
   if(b.boss&&b.boss.boss2)upd26Boss(dt);}
 {const _u=updateBattle;updateBattle=function(dt){const b=battle,s18=A2()&&b&&sceneIdx(b.floor)===18&&b.kind!=='boss';const k0=S.knock;if(s18)S.knock=k0*2;try{_u(dt);}finally{if(s18)S.knock=k0;}if(A2()&&battle===b)upd26(dt);};}
 // 积分：胜利时结算
-{const _w=winBattle;winBattle=function(){const b=battle,was=b&&b.won;_w.apply(this,arguments);if(!b||was||!A2()||b.kind==='boss')return;
-  let n=b.kind==='elite'?15:8,why=[];if(b.hpS!=null&&run.hp>=b.hpS-S.maxHp*.12){n+=4;why.push('几乎没受伤');}if(b.champ&&b.champ.dead){n+=5;why.push('打死异种');}
-  run.score2=(run.score2||0)+n;setTimeout(()=>{if(battle===b)note(`海选积分 +${n}${why.length?'（'+why.join('、')+'）':''}`,'#ffd070');},900);
-  if((run.rank2||0)>=2)b.crystals=Math.round(b.crystals*1.2)+6;
-  dm(DM2.win,2);};}
+
 
 // ---------- 第二幕首领：赤鳞族 · 海选冠军 · 戈萨 ----------
 const BOSS2_CFG={k:'kobb',n:'赤鳞族 · 海选冠军 · 戈萨',sc:2.5,r:52,spd:70,ab:[],col:'#ff4a2a',sh:26};

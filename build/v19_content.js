@@ -60,14 +60,7 @@ const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾�
   _s();if(b.slap){const i=SLAPS.indexOf(b.slap);if(i>=0)sf[i]=f;}};}
 {const _u=updV14;updV14=function(){const b=battle;if(b&&!b.won&&b.hpMin!=null&&run.hp<b.hpMin)b.hpMin=run.hp;return _u();};}
 {const _f=ultFire;ultFire=function(){const r=_f.apply(this,arguments);const b=battle;if(b&&b.morph)(b.morphIds||(b.morphIds=[])).push(b.morph.id);return r;};}
-{const _w=winBattle;winBattle=function(){const b=battle;const was=b&&b.won;_w();if(!b||was||b.kind==='boss')return;
-  const delay=b.slap?2400:500;let who=null,t=null;
-  const mids=b.morphIds||[];
-  if(mids.length&&(b.kind==='elite'||(b.champ&&b.champ.dead))){[who,t]=MORPH_REACT[mids[mids.length-1]]||[];}
-  else if(b.hp0!=null&&b.hpMin>=b.hp0-.5&&b.floor>=2){who=HOST19;t=pick(['三阶选手，零损伤。记录员，再核对一遍。','……零损伤。这一场的数据，单独存档。','一滴血都没掉？谁给他评的三阶？']);}
-  else if(b.lowSeen&&b.cbSeen){who='禾二丫';t=pick(['吓死我了！下次别让我看这种！','我刚才连遗书都想好了……你就不能打得轻松点？']);}
-  if(who)setTimeout(()=>council(who,t),delay);
-  if(b.kind==='elite'&&Math.random()<.5)setTimeout(()=>{if(battle===b)note('光幕闪了一下。','#f0e6ff');},900);};}
+
 if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩甲】那把扳手我也想要一把');
 
 // ---- 禾二丫看你身上带了什么 ----
@@ -139,7 +132,7 @@ const LOW_OUT=[
   {who:'历飞雨',t:'晶石的事，我会查清楚。是谁塞进去的，迟早还回去。'},
   {who:'禾二丫',t:'从今天起，商队的东西，你一律八五折！……这次是真的，不是听错。'}];
 
-{const _w2=winBattle;winBattle=function(){const b=battle,was=b&&b.won;_w2();if(b&&!was&&run.caravanLock>0&&b.kind!=='boss'){run.caravanLock--;setTimeout(()=>{if(battle===b)note(run.caravanLock?`商队还被扣着，再赢 ${run.caravanLock} 场。`:'赎金够了！商队可以回来了。','#7fe8c4');},1200);}};}
+
 {const _sh2=showShop;showShop=function(){if(run.caravanLock>0){state='event';
   const el=setUI(`<div class="panel" style="max-width:640px"><h2>禾星商队 · 被扣</h2><p style="font-size:24px">商船停在赤鳞族的泊位上，舱门贴着封条。禾二丫隔着舷窗冲你挥手。</p><p style="font-size:24px">再赢 ${run.caravanLock} 场擂台，才能把商队赎回来。</p><div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
   const ok=el.querySelector('#ok');ok.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>ok.focus(),30);return;}

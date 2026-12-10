@@ -143,10 +143,7 @@ function v48Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   try{if(b&&kind!=='boss'&&rvWith(()=>rvDue())){b.rvDueF=1;b.rvWatch=1;const v=rvActPlan(),m=(v.mc&&v.mc[v.id])||0;if(m>=1&&Math.random()<.55)b.rvWgAsk=1;}
     if(b&&R('rv_yuxing'))healPct(.1);}catch(err){console.error(err);}return r;};}
 // 这层结束时宿敌还站着：他走人，直接进下一层（赌约算输）
-{const _w=winBattle;winBattle=function(){const b=battle;try{if(b&&!b.won&&b.kind!=='boss'&&run){const e=b.rival;
-    if(e&&!e.dead&&!b.rvWin){const c=RIVALS[e.rvId]||{n:'宿敌'};b.rvWin=1;e.dead=true;e.hp=0;puff(e.x,e.y,30,'#aaa',260,4,.6);
-      council(c.n,pick(['时间到了。这层算你运气好。','今天先到这儿。下一层，再算！','别走！……算了，下一层我等你。']));note(`${c.n}没打完就走了，这次没有宿敌战利品`,'#ff9a72');if(b.wg)rvWagerFail(b,'时间到了');}}}catch(err){console.error(err);}
-  return _w.apply(this,arguments);};}
+
 // 提前过关：本层精英（精英擂台的精英、普通层的场景异种）和宿敌都打倒，才马上进下一层，另有通关奖励
 function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)return;const tg=b.kind==='elite'?b.elite:b.champ;
   const eOk=tg&&tg.dead&&!b.eliteFled,rOk=!b.rvDueF||b.rvBeat;
@@ -159,7 +156,7 @@ function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)re
   const r=_k.apply(this,arguments);if(tg)try{rvEarlyCheck(b);}catch(err){console.error(err);}return r;};}
 {const _rd=rvDefeat;rvDefeat=function(e){const b=battle;const r=_rd.apply(this,arguments);try{if(b){b.rvBeat=1;rvEarlyCheck(b);}}catch(err){console.error(err);}return r;};}
 // 精英擂台：精英倒了但宿敌还没打倒，这层不结束（时间到了照常结束）
-{const _w=winBattle;winBattle=function(){const b=battle;if(b&&!b.won&&b.kind==='elite'&&!b.earlyOk&&b.dur&&b.time<b.dur&&b.rvDueF&&!b.rvBeat)return;return _w.apply(this,arguments);};}
+
 // 精英层限时；精英超时跑掉就按普通层结算（没有精英遗物）
 {const _sb2=startBattle;startBattle=function(kind){const r=_sb2.apply(this,arguments);const b=battle;try{if(b&&kind==='elite'&&b.kind==='elite'){b.dur=Math.round(60+DF(b.floor)*2.5);
   setTimeout(()=>{if(battle===b)note(`限时 ${b.dur} 秒：打倒精英提前过关，超时它会跑`,'#ffd23c');},1500);}}catch(err){console.error(err);}return r;};}

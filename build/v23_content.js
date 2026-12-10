@@ -129,7 +129,7 @@ function updBossX(dt){const b=battle,p=player;if(!b.bz||!b.bz.length)return;
       for(const s of z.safe){ctx.beginPath();ctx.ellipse(s.x,s.y,z.r,z.r*.6,0,0,7);ctx.stroke();}
       ctx.strokeStyle='rgba(255,80,220,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(player.x,player.y-70,26,-Math.PI/2,-Math.PI/2+k*6.283);ctx.stroke();ctx.restore();}
     else{const a=1-(z.t-z.warn)/.5;ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.fillStyle='rgba(220,90,255,.45)';ctx.beginPath();ctx.ellipse(z.x,z.y,700,420,0,0,7);ctx.fill();ctx.restore();}}};}
-{const _w=winBattle;winBattle=function(){const b=battle;if(b){b.bz=[];if(b.boss)b.boss.chg=null;}return _w.apply(this,arguments);};}
+
 
 // ---------- 6. 十个新奇遇 ----------
 function styleGive(tag,pre,hp){const c=STYLE_R.filter(r=>!R(r)&&RELICS[r].st===tag);if(hp)hurtRaw(hp);if(!c.length){run.crystals+=60;return pre+'可这一类的宝贝你都有了，换成了 60 晶石。';}

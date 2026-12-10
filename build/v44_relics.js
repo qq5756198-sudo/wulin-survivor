@@ -92,7 +92,7 @@ function cqSaveFx(col){const b=battle,p=player;b.ebul=(b.ebul||[]).filter(q=>Mat
     for(const o of b.enemies)if(!o.dead&&!o.big){o.slowT=3;o.cqSlow=3;dmgEnemy(o,45,0,0,0);}}}}catch(_){}return r;};}
 
 // ---------- 打赢 ----------
-{const _w=winBattle;winBattle=function(){const b=battle,was=b&&b.won;const r=_w.apply(this,arguments);try{if(b&&!was&&R('v4_lu')){run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.08);}}catch(_){}return r;};}
+
 
 // ---------- 每帧 ----------
 function v44Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run)return;const t=b.time||0;

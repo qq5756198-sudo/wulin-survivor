@@ -160,8 +160,7 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
 // ---------- 每帧：慢动作、统计 ----------
 {const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.slow7>0&&!b.paused){b.slow7-=dt;dt*=.25;}_ub(dt);try{const p=player;if(!b||b.paused)return;
   if(p.dashT>0&&!b.d7){b.d7=1;b.dashUsed=1;run.dashN=(run.dashN||0)+1;}else if(p.dashT<=0)b.d7=0;run.crMax=Math.max(run.crMax||0,run.crystals||0);hypeUpd(dt);}catch(err){console.error(err);}};}
-{const _w=winBattle;winBattle=function(){const b=battle,was=b&&b.won;const r=_w.apply(this,arguments);try{if(b&&!was&&b.won){if(b.kind==='elite'){if(!b.hurtAny)run.eliteNoHit=1;if(!b.dashUsed)run.eliteNoDash=1;}
-  if(b.kind==='boss'&&b.time<180)run.bossFast=1;if(b.kind==='boss'&&b.boss&&b.boss.b7)run.b7win=b.boss.b3;if(b.kind==='boss'&&run.act===2)run.a2win=1;xnCheck();}}catch(err){console.error(err);}return r;};}
+
 
 
 // ---------- 11 宝箱期待感 ----------

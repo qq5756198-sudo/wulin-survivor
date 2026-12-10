@@ -96,13 +96,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
   if(R('rv_jigu')&&b.rival&&!b.rival.dead&&!v54Big(e)){b.rvJg=(b.rvJg||0)+1;if(b.rvJg%10===0){const rv=b.rival;rawDmg(rv,rv.maxHp*.04,'#ffd080');addNum(rv.x,rv.y-60,'擂鼓',true);sfx('boom');}}}catch(_){}return r;};}
 
 // ---------- 打赢一场 ----------
-{const _w=winBattle;winBattle=function(){const b=battle;
-  try{if(b&&!b.won&&run){const e=b.rival;if(e&&!e.dead&&b.kind!=='boss'&&R('rv_zhuihun'))run.rvLeft={id:e.rvId,pct:Math.max(.3,e.hp/e.maxHp)};}}catch(_){}
-  const was=b&&b.won;const r=_w.apply(this,arguments);
-  try{if(b&&!was&&b.won&&run){
-    if(run.cqHunN>0&&R('cq_hun')){run.cqHunN--;note(run.cqHunN?`混沌经：还要熬 ${run.cqHunN} 场`:'混沌经：经脉通了，伤害永久 +25%','#c0a0ff');}
-    if(R('cq_li')){const g=Math.min(60,Math.round((run.crystals||0)*.1));if(g>0){run.crystals+=g;note(`利钱袋：利息 +${g} 晶石`,'#ffd23c');}}
-    if(R('cq_tian')&&b.cqTian==='凶'){run.crystals+=100;note('天机签·凶：熬过去了，+100 晶石','#ffd23c');}}}catch(_){}return r;};}
+
 
 // ---------- 开打 ----------
 {const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);const b=battle;try{if(b&&run){
