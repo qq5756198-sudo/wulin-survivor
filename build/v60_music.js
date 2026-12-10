@@ -1,6 +1,6 @@
 
-// ================= v60：25 首武侠电子配乐（离线渲染的 mp3，放在 music/ 文件夹，按场景切换、淡入淡出、无缝循环） =================
-const MU_LOOP={"title": 70.909093, "map1": 62.4, "map2": 60.0, "map3": 65.0, "shop": 38.571429, "event": 51.428571, "story": 60.0, "b1a": 75.0, "b1b": 72.727279, "b2a": 70.588231, "b2b": 68.571429, "b3a": 66.666667, "b3b": 55.813946, "elite": 69.565215, "rival": 67.605624, "boss1": 64.0, "boss2": 61.935488, "boss3": 60.0, "boss7": 68.571429, "surge": 22.588231, "win": 37.241383, "death": 65.454535, "rest": 76.097551, "codex": 56.842109, "ending": 67.826077};
+// ================= v60：25 首配乐（v62 重做成国风史诗/国风器乐）（离线渲染的 mp3，放在 music/ 文件夹，按场景切换、淡入淡出、无缝循环） =================
+const MU_LOOP={"title": 74.285714, "map1": 67.826077, "map2": 65.0, "map3": 70.909093, "shop": 40.0, "event": 56.842109, "story": 61.714286, "death": 67.5, "rest": 78.0, "codex": 60.0, "b1a": 68.571429, "b1b": 66.666667, "b2a": 64.864875, "b2b": 64.0, "b3a": 63.157891, "b3b": 61.538458, "elite": 65.753424, "rival": 64.0, "boss1": 64.0, "boss2": 61.538458, "boss3": 60.0, "boss7": 69.565215, "surge": 23.414626, "win": 38.571429, "ending": 74.285714};
 const MU_NAME={title:'江湖夜雨',map1:'天穹之路',map2:'海选之途',map3:'正赛前夜',shop:'禾二的铺子',event:'奇遇',story:'旧事',b1a:'初入擂台',b1b:'刀光',b2a:'海选厮杀',b2b:'星焰',b3a:'天穹正赛',b3b:'剑雨',elite:'强敌',rival:'宿敌',boss1:'擂主',boss2:'星王',boss3:'天穹之主',boss7:'七阶',surge:'偷天换日',win:'凯旋',death:'春秋蝉',rest:'篝火',codex:'天魔录',ending:'三万年'};
 const MUZ={cur:null,src:null,g:null,buf:{},lru:[],loading:{},fail:0,scr:null,won:false,ok:true};
 function muURL(id){try{return new URL('music/'+id+'.mp3',document.baseURI).href;}catch(_){return 'music/'+id+'.mp3';}}

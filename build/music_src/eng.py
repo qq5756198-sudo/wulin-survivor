@@ -3,18 +3,27 @@ import numpy as np, os, math, random
 from scipy.signal import butter, sosfilt, oaconvolve
 SR=44100
 _S={}; _NORM={}
+_LIVE={}
+def _live(inst):
+    # 有些乐器高音区的采样是空的（低音提琴 58 以上全是静音），当作没有
+    if inst not in _LIVE:
+        ok=[]
+        for f in os.listdir(f'/tmp/mz/s/{inst}'):
+            a=np.load(f'/tmp/mz/s/{inst}/{f}',mmap_mode='r')
+            if len(a) and float(np.abs(a[:SR]).max())>1e-4: ok.append(int(f[:-4]))
+        _LIVE[inst]=sorted(ok)
+    return _LIVE[inst]
 def samp(inst,m):
     k=(inst,m)
     if k in _S: return _S[k]
-    p=f'/tmp/mz/s/{inst}/{m}.npy'
-    if not os.path.exists(p):
-        # 找最近的
-        av=sorted(int(x[:-4]) for x in os.listdir(f'/tmp/mz/s/{inst}'))
+    av=_live(inst)
+    if m not in av:
         n=min(av,key=lambda x:abs(x-m)); a,_=samp(inst,n); _S[k]=(a,n); return _S[k]
-    a=np.load(p).astype(np.float32)
+    a=np.load(f'/tmp/mz/s/{inst}/{m}.npy').astype(np.float32)
     pk=np.abs(a).max()+1e-9; i=np.argmax(np.abs(a)>pk*0.02); a=a[max(0,i-20):]
     if inst not in _NORM:
-        b=np.load(f'/tmp/mz/s/{inst}/60.npy') if os.path.exists(f'/tmp/mz/s/{inst}/60.npy') else a
+        r=min(av,key=lambda x:abs(x-60))
+        b=np.load(f'/tmp/mz/s/{inst}/{r}.npy')
         _NORM[inst]=1/(np.sqrt(np.mean(b[:SR//2]**2))+1e-9)
     a=a*_NORM[inst]*0.1
     _S[k]=(a,m); return _S[k]
@@ -203,3 +212,69 @@ def master(x,target_rms_db=-15.0,ceiling=.95):
     rms=np.sqrt(np.mean(x**2))+1e-9; g=10**(target_rms_db/20)/rms; y=x*g
     y=np.tanh(y/ceiling)*ceiling  # 软限幅
     return y.astype(np.float32)
+
+# ================= v62：音准修正、起音对齐、长音续接 =================
+# 现在配乐听着别扭的几个客观原因（12-10 查出）：
+#  1. 采样音准各差几音分到几十音分（笛子偏高 7、古筝偏低 4、合唱最多差 55 音分），一起奏就发虚发酸；tune.json 是逐个采样测出的偏差，这里反向修正。
+#  2. 笛子、二胡、弦乐、铜管的采样起音慢（100–400 毫秒才到响度），音符听起来总比鼓点晚半拍；这里把采样提前，让“起到一半响”的那一刻落在拍上。
+#  3. 采样只有 3.1 秒，长音超过就被硬切掉（咔一声）；这里用交叉淡化把持续段接长，结尾一定淡出。
+import json as _json
+_TUNE=_json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'tune.json')))
+_ATT={}
+def _att(inst,n0,a):
+    k=(inst,n0)
+    if k not in _ATT:
+        w=int(.005*SR); e=np.sqrt(np.convolve(a[:int(.9*SR)]**2,np.ones(w)/w,'same'))
+        pk=e.max()+1e-9; i50=int(np.argmax(e>pk*.5)); i30=int(np.argmax(e>pk*.3))
+        _ATT[k]=(i30,i50)
+    return _ATT[k]
+def _extend(a,need):
+    # 把采样的持续段（1.0–2.9 秒）交叉淡化接长到 need 个采样点
+    if len(a)>=need: return a
+    s0,s1=int(1.0*SR),min(len(a),int(2.9*SR)); seg=a[s0:s1]; xf=int(.3*SR)
+    if len(seg)<xf*2: return np.concatenate([a,np.zeros(need-len(a),np.float32)])
+    out=a[:s1].copy(); fi=np.sqrt(np.linspace(0,1,xf)); fo=np.sqrt(np.linspace(1,0,xf))
+    while len(out)<need:
+        tail=out[-xf:]*fo+seg[:xf]*fi; out=np.concatenate([out[:-xf],tail,seg[xf:]])
+    return out[:need]
+def note(inst,midi,dur,vel=.8,bend=None,rel=.18,crisp=False,att=0.0):
+    """返回 (信号, 提前量秒)。提前量让音符的“半响点”对齐拍子；crisp=True 把慢起音剪掉，适合快速旋律和顿音。"""
+    a,n0=samp(inst,int(round(midi)))
+    cents=_TUNE.get(inst,{}).get(str(n0),0.0)
+    i30,i50=_att(inst,n0,a)
+    off0=(midi-n0)-cents/100.0; rt=2**(off0/12)          # 变调后起音时间按 1/rt 伸缩
+    if crisp and i50>int(.015*SR):
+        st=max(0,i50-int(.003*SR)); a=a[st:].copy(); f=int(.004*SR); a[:f]*=np.linspace(0,1,f); pre=0.004
+    else:
+        pre=min(i50/rt,.2*SR)/SR
+    total=dur+rel+pre
+    need=int(total*SR*(2**(max(off0,0)/12))*1.05)+64
+    a=_extend(a,need)
+    L=int(total*SR)
+    if bend is None and abs(off0)<1e-4:
+        y=a[:L].copy()
+    else:
+        t=np.arange(L)/SR
+        off=off0+(bend(np.maximum(t-pre,0)) if bend else np.zeros(L))
+        r=np.power(2.0,off/12.0); ph=np.cumsum(r)-r[0]
+        ok=ph<len(a)-2; ph=ph[ok]; y=np.interp(ph,np.arange(len(a)),a).astype(np.float32)
+    L=len(y); e=np.ones(L,np.float32); rs=int((pre+dur)*SR)
+    if rs<L: e[rs:]=np.exp(-np.arange(L-rs)/max(1,rel*SR)*5.0)
+    f=min(L,int(.03*SR)); e[-f:]*=np.linspace(1,0,f)            # 结尾一定淡出，不会咔
+    if att>0:
+        k=min(L,int((att+pre)*SR)); e[:k]*=np.linspace(0,1,k)
+    return (y*e*(vel**1.4)).astype(np.float32),pre
+def limiter(x,ceiling=.89,look=.005,release=.12):
+    # 前瞻限幅：不再用 tanh 硬压（会让大段落发糊发炸）
+    n=len(x); a=np.abs(x).max(1); g=np.minimum(1.0,ceiling/(a+1e-9))
+    w=int(look*SR); from scipy.ndimage import minimum_filter1d
+    g=minimum_filter1d(g,2*w+1); out=np.empty(n,np.float32); c=1.0; rk=math.exp(-1/(release*SR))
+    gg=g.astype(np.float64)
+    # 释放平滑（逐点，numpy 循环太慢，用分块近似）
+    from scipy.signal import lfilter
+    sm,_=lfilter([1-rk],[1,-rk],gg,zi=[gg[0]*rk])
+    sm=np.minimum(sm,gg)
+    return (x*sm[:,None]).astype(np.float32)
+def master2(x,target_rms_db=-18.0,ceiling=.89):
+    rms=np.sqrt(np.mean(x**2))+1e-9; y=x*(10**(target_rms_db/20)/rms)
+    return limiter(y,ceiling)

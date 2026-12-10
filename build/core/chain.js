@@ -298,7 +298,7 @@ function mzTick(){
   if(!AC||!audioBus())return;
   if(!MUZ.ok){if(MUZ.src)muStop();return mzTickBase();}
   const on=!(muted||SET.mus<=0);const want=on?muWant():null;const t0=AC.currentTime;
-  MUSG.gain.setTargetAtTime(on?SET.mus*.62:0,t0,.2);
+  MUSG.gain.setTargetAtTime(on?SET.mus*.55:0,t0,.2);   // v62：配乐整体调小（mp3 本身也比 v60 小约 4.5dB）
   if(!want){return;}
   if(want!==MUZ.cur){MUZ.cur=want;muLoad(want).then(()=>{if(MUZ.cur===want&&MUZ.playing!==want)muPlay(want);}).catch(()=>{});}
   else if(MUZ.playing!==want&&MUZ.buf[want])muPlay(want);

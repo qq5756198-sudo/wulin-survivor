@@ -1,6 +1,6 @@
 // ================= v32：声音（全部在游戏里实时合成：分场景音乐 + 每门武功的出招声） =================
 let SFXG=null,MUSG=null,NOISE=null;
-function audioBus(){if(!AC)return false;if(!SFXG){const C=AC.createDynamicsCompressor();C.threshold.value=-14;C.ratio.value=6;C.connect(AC.destination);SFXG=AC.createGain();SFXG.connect(C);MUSG=AC.createGain();MUSG.gain.value=0;MUSG.connect(C);
+function audioBus(){if(!AC)return false;if(!SFXG){const C=AC.createDynamicsCompressor();C.threshold.value=-14;C.ratio.value=6;C.connect(AC.destination);SFXG=AC.createGain();SFXG.connect(C);MUSG=AC.createGain();MUSG.gain.value=0;MUSG.connect(AC.destination);   /* v62：音乐不走音效的压缩器，打击时不再一抽一抽 */
   const n=AC.sampleRate,buf=AC.createBuffer(1,n,n),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;NOISE=buf;musicVol();}return true;}
 function musicVol(){if(!SFXG)return;SFXG.gain.value=muted?0:SET.vol;}
 addEventListener('pointerdown',()=>{try{audioInit();if(AC&&AC.state==='suspended')AC.resume();audioBus();}catch(_){}},true);
@@ -73,7 +73,7 @@ function mzStart(kind){const T=TRK[kind];MZ.cur=kind;MZ.bpm=T.bpm;MZ.minor=T.min
   MZ.seed=1+si*97+kind.length*13;MZ.motA=Array.from({length:8},()=>mzRand()<.25?null:Math.floor(mzRand()*7));MZ.motB=Array.from({length:8},()=>mzRand()<.3?null:Math.floor(mzRand()*8)-1);
   MZ.next=Math.max(MZ.next,AC.currentTime+.05);}
 function mzTick(){if(!AC||!audioBus())return;const want=muted||SET.mus<=0?null:mzWant();const t0=AC.currentTime;
-  const tv=want?SET.mus*.55:0;MUSG.gain.setTargetAtTime(tv,t0,want===MZ.cur?.3:.15);
+  const tv=want?SET.mus*.42:0;MUSG.gain.setTargetAtTime(tv,t0,want===MZ.cur?.3:.15);
   if(!want){MZ.cur=null;return;}if(want!==MZ.cur)mzStart(want);
   const T=TRK[MZ.cur],sd=60/MZ.bpm/4;
   while(MZ.next<t0+.25){const t=MZ.next,s=MZ.step%16,bar=Math.floor(MZ.step/16);

@@ -9,7 +9,7 @@ def dec(args):
     if os.path.exists(out):return
     p=subprocess.run(['ffmpeg','-v','quiet','-i','-','-f','f32le','-ac','1','-ar','44100','-'],input=base64.b64decode(b64),capture_output=True)
     np.save(out,np.frombuffer(p.stdout,dtype=np.float32))
-INSTS='koto shakuhachi shamisen pan_flute flute dulcimer fiddle taiko_drum woodblock timpani orchestral_harp tubular_bells string_ensemble_1 pizzicato_strings choir_aahs synth_strings_1 pad_2_warm lead_2_sawtooth acoustic_bass synth_bass_1 sitar banjo tinkle_bell reverse_cymbal'.split()
+INSTS="koto shakuhachi shamisen pan_flute flute dulcimer fiddle taiko_drum woodblock timpani orchestral_harp tubular_bells string_ensemble_1 pizzicato_strings choir_aahs synth_strings_1 pad_2_warm lead_2_sawtooth acoustic_bass synth_bass_1 sitar banjo tinkle_bell reverse_cymbal brass_section french_horn tremolo_strings cello contrabass violin trombone string_ensemble_2 synth_strings_2 orchestra_hit".split()
 os.makedirs('/tmp/sf',exist_ok=True)
 for i in INSTS:
     if not os.path.exists(f'/tmp/sf/{i}.js'):

@@ -1,203 +1,114 @@
+# 武林幸存者 配乐 v62：乐理和旋律
+# 原则：所有有音高的声部（旋律、和声、低音、琶音）只用本调的五个音（宫商角徵羽），
+# 五声音阶里没有半音，所以任何两个声部同时响都不会出现小二度/三全音那种“发酸”的撞音。
 import numpy as np, random, math
 from eng import *
-MODE={'gong':(0,[0,2,4,7,9]),'shang':(2,[0,2,5,7,10]),'jue':(4,[0,3,5,8,10]),'zhi':(7,[0,2,5,7,9]),'yu':(9,[0,3,5,7,10])}
-CH={'I':(0,'M'),'ii':(2,'m'),'iii':(4,'m'),'IV':(5,'M'),'V':(7,'M'),'vi':(9,'m'),'bVII':(10,'M'),'V/vi':(4,'M')}
+DEG=[0,2,4,7,9]                      # 1 2 3 5 6（简谱）相对宫音的半音数
+JP={'1':0,'2':1,'3':2,'5':3,'6':4}    # 简谱 → 五声音级序号
+MODE_OFF={'gong':0,'shang':2,'jue':4,'zhi':7,'yu':9}
+MODE_T={'gong':0,'shang':1,'jue':2,'zhi':3,'yu':4}
+# 每个根音上的“和弦音”（都在五声里）：1=宫(大三) 2=挂四 3=角(含羽) 5=挂四 6=羽(小三)
+CT={0:[0,2,3],1:[1,3,4],2:[2,3,4],3:[3,0,1],4:[4,0,2]}
 def m2f(m): return 440*2**((m-69)/12)
-class Theory:
+class Key:
     def __init__(s,tonic,mode):
-        s.tonic=tonic; off,_=MODE[mode]; s.gong=(tonic-off)%12
-        s.pcs=sorted(((s.gong+i)%12) for i in [0,2,4,7,9])
-        s.mode=mode
-    def penta(s,lo,hi): return [m for m in range(lo,hi+1) if m%12 in s.pcs]
-    def chord(s,name):
-        r,q=CH[name]; root=(s.gong+r)%12
-        third=4 if q=='M' else 3
-        return [root,(root+third)%12,(root+7)%12]
-    def root_midi(s,name,near):
-        pc=s.chord(name)[0]; c=[m for m in range(near-6,near+7) if m%12==pc]; return c[0] if c else near
-    def voicing(s,name,center=60):
-        pcs=s.chord(name); out=[]
-        for pc in pcs:
-            c=min((m for m in range(center-6,center+7) if m%12==pc),key=lambda m:abs(m-center)); out.append(c)
-        return sorted(out)
-SLOW=[[(0,6),(6,2),(8,8)],[(0,4),(4,4),(8,4),(12,4)],[(0,3),(3,1),(4,4),(8,8)],[(0,8),(8,4),(12,4)],[(0,2),(2,2),(4,4),(8,2),(10,2),(12,4)],[(0,6),(6,2),(8,6),(14,2)]]
-FAST=[[(0,2),(2,2),(4,2),(6,2),(8,4),(12,4)],[(0,3),(3,3),(6,2),(8,2),(10,2),(12,4)],[(0,1),(1,1),(2,2),(4,2),(6,2),(8,8)],[(0,2),(3,1),(4,2),(6,2),(8,2),(10,1),(11,1),(12,4)],[(0,4),(4,2),(6,2),(8,3),(11,1),(12,2),(14,2)],[(0,3),(3,1),(4,3),(7,1),(8,4),(12,2),(14,2)]]
-ENDC=[[(0,4),(4,12)],[(0,2),(2,2),(4,12)],[(0,16)],[(0,6),(6,10)],[(0,3),(3,1),(4,12)]]
-def gen_phrase(rs,th,prog,cells,cur,lo,hi,end='tonic',ups=(1,1,-1,-1)):
-    pl=th.penta(lo,hi); idx=min(range(len(pl)),key=lambda i:abs(pl[i]-cur)); notes=[]
-    tot=sum(len(c) for c in cells); k=0
-    for b,cell in enumerate(cells):
-        ch=th.chord(prog[b%len(prog)])
-        for (st,ln) in cell:
-            k+=1; last=(k==tot)
-            if last:
-                tgt_pc=th.tonic%12 if end=='tonic' else (th.tonic+7)%12 if end=='fifth' else ch[0]
-                if tgt_pc not in th.pcs: tgt_pc=[p for p in ch if p in th.pcs][0]
-                cand=[i for i in range(len(pl)) if pl[i]%12==tgt_pc]
-                idx=min(cand,key=lambda i:abs(i-idx))
-            elif st in (0,8):
-                cand=[i for i in range(max(0,idx-3),min(len(pl),idx+4)) if pl[i]%12 in ch]
-                if cand:
-                    d=ups[b%4]; cand.sort(key=lambda i:abs(i-(idx+d))+rs.random()*1.2); idx=cand[0]
-                else: idx=max(0,min(len(pl)-1,idx+rs.choice([-1,1])))
-            else:
-                d=ups[b%4]; step=rs.choice([d,d,d,-d,2*d,0,-d,d])
-                idx=max(0,min(len(pl)-1,idx+step))
-            notes.append((b,st,ln,pl[idx]))
-    return notes
-def score_mel(notes):
-    ms=[n[3] for n in notes]; s=0
-    for a,b in zip(ms,ms[1:]):
-        if abs(a-b)>7: s-=3
-        if a==b: s-=.5
-    s-=max(0,(max(ms)-min(ms))-14)*1.5; s+=len(set(m%12 for m in ms))*.8
-    return s
-def gen_melody(seed,th,prog,fast,center,lo,hi,bars=8):
+        s.mode=mode; s.gong=tonic-MODE_OFF[mode]; s.t=MODE_T[mode]
+        while s.gong>tonic: s.gong-=12
+    def pm(s,p):                        # 五声序号 → midi（p 可以跨八度，5 个一组）
+        return s.gong+12*(p//5)+DEG[p%5]
+    def pi(s,midi):                     # midi → 最近的五声序号
+        best=None
+        for p in range(-30,60):
+            d=abs(s.pm(p)-midi)
+            if best is None or d<best[0]: best=(d,p)
+        return best[1]
+    def tonic_p(s,near): return s.near_class(s.t,near)
+    def near_class(s,c,near):           # 离 near 最近、音级是 c 的序号
+        cands=[p for p in range(near-6,near+7) if p%5==c]; return min(cands,key=lambda p:abs(p-near))
+    def chord(s,root): return CT[root]
+def prog(sx):                            # '6 1 5 6 | 6 2 3 3' → [4,0,3,4,4,1,2,2]
+    return [JP[c] for c in sx.replace('|',' ').split()]
+
+# ---------- 节奏型（16 分音符为格，一小节 16 格） ----------
+FAST=[[(0,4),(4,2),(6,2),(8,4),(12,4)],[(0,3),(3,1),(4,4),(8,3),(11,1),(12,4)],[(0,2),(2,2),(4,2),(6,2),(8,4),(12,4)],
+      [(0,6),(6,2),(8,4),(12,2),(14,2)],[(0,2),(2,1),(3,1),(4,4),(8,2),(10,2),(12,4)],[(0,4),(4,4),(8,2),(10,2),(12,2),(14,2)],
+      [(0,3),(3,3),(6,2),(8,4),(12,4)],[(0,4),(4,3),(7,1),(8,4),(12,4)]]
+FCAD=[[(0,4),(4,12)],[(0,8),(8,8)],[(0,2),(2,2),(4,12)],[(0,3),(3,1),(4,12)],[(0,6),(6,2),(8,8)]]
+SLOW=[[(0,8),(8,4),(12,4)],[(0,6),(6,2),(8,8)],[(0,4),(4,4),(8,8)],[(0,4),(4,2),(6,2),(8,8)],[(0,12),(12,2),(14,2)],[(0,6),(6,2),(8,4),(12,4)]]
+SCAD=[[(0,16)],[(0,8),(8,8)],[(0,4),(4,12)],[(0,12),(12,4)]]
+
+def _snap(key,p,root,lo,hi):
+    ct=key.chord(root)
+    if p%5 in ct: return p
+    c=[q for q in (p-1,p+1,p-2,p+2) if q%5 in ct and lo<=q<=hi]
+    return c[0] if c else p
+def _walk(rs,n,trend):
+    st=[];
+    for i in range(n):
+        r=rs.random()
+        if r<.55: d=trend
+        elif r<.78: d=-trend
+        elif r<.9: d=2*trend
+        else: d=0
+        st.append(d)
+        if rs.random()<.3: trend=-trend
+    return st
+def gen_melody(seed,key,pg,fast,center,span=8,bars=8):
+    """8 小节一段：起(1–2)、承(3 模进 + 4 半终止)、再起(5–6 重复 1–2，好记)、转合(7 冲到最高、8 落主音)。"""
+    lo,hi=center-span//2-1,center+span//2+2
     best=None
-    for tr in range(40):
-        rs=random.Random(seed*1000+tr); lib=FAST if fast else SLOW
-        c1=rs.choice(lib); c2=rs.choice(lib); c3=rs.choice(lib); e1=rs.choice(ENDC); e2=rs.choice(ENDC)
-        ups=rs.choice([(1,1,-1,-1),(1,-1,1,-1),(-1,1,1,-1),(1,1,1,-1),(-1,-1,1,1)])
-        p1=gen_phrase(rs,th,prog[:4] if len(prog)>=4 else prog,[c1,c2,c1,e1],center+rs.choice([-3,-2,0,2,3,5]),lo,hi,'fifth',ups)
-        last=p1[-1][3]
-        p2a=[n for n in p1 if n[0]<2]
-        p2b=gen_phrase(rs,th,(prog[6:8] if len(prog)>=8 else prog[2:4]),[c3,e2],p2a[-1][3],lo,hi,'tonic',ups=(-1,-1,1,1))
-        mel=p1+[(b+4,st,ln,m) for (b,st,ln,m) in p2a]+[(b+6,st,ln,m) for (b,st,ln,m) in p2b]
-        sc=score_mel(mel)
+    for tr in range(160):
+        rs=random.Random(seed*7919+tr)
+        L=FAST if fast else SLOW; CD=FCAD if fast else SCAD
+        c1,c2,c3=rs.choice(L),rs.choice(L),rs.choice(L); k1,k2=rs.choice(CD),rs.choice(CD)
+        cells=[c1,c2,c1,k1,c1,c2,c3,k2]
+        trend=rs.choice([1,-1])
+        st1=_walk(rs,len(c1),trend); st2=_walk(rs,len(c2),-trend); st3=_walk(rs,len(c3),1)
+        p0=_snap(key,center+rs.choice([-2,-1,0,1,2]),pg[0],lo,hi)
+        mel=[]
+        def bar_notes(b,cell,steps,start):
+            ps=[];p=start
+            for i,(s0,ln) in enumerate(cell):
+                if i>0: p=p+steps[i]
+                p=max(lo,min(hi,p))
+                if s0 in (0,8): p=_snap(key,p,pg[b%len(pg)],lo,hi)
+                ps.append(p)
+            return ps
+        b1=bar_notes(0,c1,st1,p0)
+        b2=bar_notes(1,c2,st2,b1[-1]+st2[0])
+        seq=rs.choice([1,2,-1,1])
+        b3=bar_notes(2,c1,st1,p0+seq)
+        half=key.near_class((key.t+3)%5 if key.t!=2 else 4,b3[-1])   # 半终止：落在主音上方五度（或四度）
+        b4=bar_notes(3,k1,[0]+[rs.choice([-1,1]) for _ in k1[1:]],b3[-1]+rs.choice([-1,1]))
+        b4[-1]=max(lo,min(hi,half))
+        b5,b6=list(b1),list(b2)
+        top=max(b1+b2+b3+b4)
+        b7=bar_notes(6,c3,st3,b6[-1]+1)
+        b8=bar_notes(7,k2,[0]+[rs.choice([-1,-1,1]) for _ in k2[1:]],b7[-1]-1)
+        b8[-1]=key.near_class(key.t,b8[-1])
+        bs=[b1,b2,b3,b4,b5,b6,b7,b8]
+        for b,(cell,ps) in enumerate(zip(cells,bs)):
+            for (s0,ln),p in zip(cell,ps): mel.append((b,s0,ln,p))
+        sc=score(mel,b7,top,lo,hi)
         if best is None or sc>best[0]: best=(sc,mel)
     mel=best[1]
-    if bars==16: mel=mel+[(b+8,st,ln,m) for (b,st,ln,m) in mel]
+    if bars==16: mel=mel+[(b+8,s0,ln,p) for (b,s0,ln,p) in mel]
     return mel
-# ---------- 演奏法 ----------
-def vib(depth=.25,rate=5.5,delay=.22):
-    return lambda t: depth*np.sin(2*np.pi*rate*t)*np.clip((t-delay)/.25,0,1)
-def play_mel(S,mel,bar0,inst,style,th,gain=1.0,pan=0.0,send=.25,octv=0,bus='lead',vel=.85,legato=.95,tremolo=False):
-    s16=S.spb/4; prev=None; pend=-1
-    for i,(b,st,ln,m) in enumerate(mel):
-        m=m+12*octv; t=S.at(bar0+b,st); dur=ln*s16*legato; v=vel*(1.0 if st in (0,8) else .85)*S.rs.uniform(.92,1.05)
-        gap= prev is None or (t-pend)>s16*1.5
-        if style=='flute':
-            bend=None
-            if dur>.35: bend=vib(.22,5.2,.25)
-            if gap and S.rs.random()<.5:
-                bend0=bend; bend=lambda tt,b0=bend0:(-1.0*np.exp(-tt*25))+(b0(tt) if b0 else 0)
-            if gap and S.rs.random()<.3 and t>.06:
-                pl=th.penta(m-1,m+5); up=[x for x in pl if x>m]
-                if up: S.add(bus,inst_note(inst,up[0],.05,v*.8,rel=.03),t-.055,pan,gain,send)
-            S.add(bus,inst_note(inst,m,dur,v,bend,rel=.12,att=.015),t,pan,gain,send,hum=.004)
-        elif style=='erhu':
-            pm=prev
-            def bend(tt,pm=pm,m=m,d=dur,g=gap):
-                y=np.zeros_like(tt)
-                if pm is not None and not g and abs(pm-m)<=7: y+= (pm-m)*np.exp(-tt*28)
-                if d>.3: y+=vib(.32,5.8,.15)(tt)
-                return y
-            S.add(bus,inst_note(inst,m,dur,v,bend,rel=.15,att=.03),t,pan,gain,send,hum=.004)
-        elif style=='zheng':
-            if tremolo and dur>.45:
-                k=0; tt=0; st32=s16/2
-                while tt<dur:
-                    S.add(bus,inst_note(inst,m,st32*1.6,v*(0.75 if k%2 else .9),rel=.08),t+tt,pan,gain*0.8,send); tt+=st32; k+=1
-            else:
-                bend=None
-                if dur>.5:
-                    if S.rs.random()<.4: bend=lambda tt,d=dur:2*np.clip((tt-d*.45)/.12,0,1)*0  + np.clip((tt-.18)/.1,0,1)*vib(.4,4.5,0)(tt)
-                    else: bend=vib(.35,4.8,.2)
-                if gap and S.rs.random()<.25:  # 上滑
-                    b0=bend; bend=lambda tt,b0=b0:-2*np.exp(-tt*14)+(b0(tt) if b0 else 0)
-                S.add(bus,inst_note(inst,m,dur+.4,v,bend,rel=.5),t,pan,gain,send,hum=.003)
-        elif style=='pipa':
-            if dur>.35:
-                k=0; tt=0; st32=s16/2
-                while tt<dur:
-                    S.add(bus,inst_note(inst,m,st32*1.4,v*(.7+.2*((k%4)==0)),rel=.05),t+tt,pan,gain*.75,send); tt+=st32; k+=1
-            else:
-                S.add(bus,inst_note(inst,m,dur+.2,v,rel=.25),t,pan,gain,send,hum=.003)
-        elif style=='synth':
-            S.add(bus,inst_note(inst,m,dur,v*.9,vib(.12,5,.3) if dur>.4 else None,rel=.1),t,pan,gain,send)
-        else:
-            S.add(bus,inst_note(inst,m,dur,v,rel=.3),t,pan,gain,send,hum=.003)
-        prev=m; pend=t+ln*s16
-def gliss(S,th,t,inst,lo,hi,down=False,sec=.45,gain=.6,pan=0.0,send=.3):
-    pl=th.penta(lo,hi)
-    if down: pl=pl[::-1]
-    n=len(pl)
-    for i,m in enumerate(pl):
-        S.add('inst',inst_note(inst,m,.5,.55+.35*i/n,rel=.4),t+sec*i/n,pan+(-.3+.6*i/n),gain,send)
-def arp(S,th,bar0,bars,prog,inst,pat,center,rate=4,gain=.5,pan=0.0,send=.18,cut=None,bus='arp',vfun=None):
-    for b in range(bars):
-        ch=prog[b%len(prog)]; r=th.root_midi(ch,center)
-        pool=[m for m in th.penta(r,r+19)][:7]
-        for k in range(16//rate*1 if rate==4 else 16//rate):
-            pass
-        steps=16//(4//rate) if rate<4 else 16
-        step_len=4//rate if rate<=4 else 1
-        n=0
-        for s16 in range(0,16,step_len):
-            m=pool[pat[n%len(pat)]%len(pool)]; n+=1
-            v=.8 if s16%4==0 else .62
-            if vfun: v*=vfun(b,s16)
-            sig=inst_note(inst,m,S.spb/4*step_len*1.5,v,rel=.25) if not inst.startswith('syn') else pluck_syn(m2f(m),S.spb/4*step_len,v)
-            if cut: sig=lp(sig,cut(b,s16)).astype(np.float32)
-            S.add(bus,sig,S.at(bar0+b,s16),pan,gain,send,hum=.002)
-def strum(S,th,t,ch,inst,center,gain=.5,pan=0,send=.2,down=True,vel=.8,dur=.6):
-    vs=th.voicing(ch,center); vs=vs+[vs[0]+12]
-    if not down: vs=vs[::-1]
-    for i,m in enumerate(vs): S.add('inst',inst_note(inst,m,dur,vel,rel=.3),t+i*.012,pan,gain,send)
-DR={
- 'house':dict(k='x...x...x...x...',c='....x.......x...',h='..x...x...x...x.',sh='xxxxxxxxxxxxxxxx'),
- 'break':dict(k='x.....x...x...x.',s='....x.......x...',h='x.x.x.x.x.x.x.x.'),
- 'trap':dict(k='x......x..x.....',s='........x.......',h='x.x.x.x.x.x.xxx.'),
- 'dnb':dict(k='x.........x.....',s='....x.......x...',h='x.x.x.x.x.x.x.x.',sh='xxxxxxxxxxxxxxxx'),
- 'march':dict(k='x...x...x...x...',s='....x.......x..x',h='x.x.x.x.x.x.x.x.',t='x..x..x.x.x.x...'),
- 'lofi':dict(k='x......x..x.....',s='....x.......x...',h='x.x.x.x.x.x.x.x.'),
- 'soft':dict(k='x.......x.......',h='..x...x...x...x.',sh='x.x.x.x.x.x.x.x.'),
- 'epic':dict(k='x...x...x...x...',s='....x.......x...',h='xxxxxxxxxxxxxxxx',t='x.x.x...x.x.x.xx'),
- 'taiko':dict(t='x..x..x.x...x.x.',k='x.......x.......'),
- 'halfepic':dict(k='x.......x.x.....',s='........x.......',h='x.x.x.x.x.x.x.x.',t='x...x...x..xx.x.'),
-}
-_K=kick(); _K2=kick(1,45,.45); _SN=snare(); _CL=clap(); _H=hat(); _OH=hat(1,True); _SH=shaker()
-def drums(S,bar0,bars,style,lvl=1.0,fill=True,cut=None,swing=0.0,kick_on=True,hats_only=False):
-    P=DR[style]
-    for b in range(bars):
-        lastb=(b==bars-1) and fill
-        for s in range(16):
-            t=S.at(bar0+b,s)+(swing*S.spb/4 if s%2 else 0)
-            def put(sig,g,pan=0,send=.05):
-                if cut: sig=lp(sig,cut(b,s)).astype(np.float32)
-                S.add('drums',sig,t,pan,g*lvl,send)
-            if kick_on and not hats_only and P.get('k','')[s:s+1]=='x' and not (lastb and s>=12 and style!='taiko'):
-                put(_K if style not in('epic','halfepic','taiko') else _K2,1.0); S.kicks.append(t)
-            if not hats_only:
-                if P.get('s','')[s:s+1]=='x' and not (lastb and s>=8): put(_SN,.55,0,.12)
-                if P.get('c','')[s:s+1]=='x' and not (lastb and s>=8): put(_CL,.6,0,.15)
-                if P.get('t','')[s:s+1]=='x': put(inst_note('taiko_drum',48 if s%8==0 else 52,.5,.9 if s%4==0 else .7,rel=.4),.75,(-.25 if s%2 else .25),.2)
-            if P.get('h','')[s:s+1]=='x': put(_H,.45*(1.0 if s%4==2 else .75),.2)
-            if P.get('sh','')[s:s+1]=='x': put(_SH,.4*(1 if s%2 else .6),-.3)
-            if lastb and not hats_only and s>=8 and style not in('soft','taiko'):
-                put(_SN,.25+.4*(s-8)/8,0,.15)
-            if lastb and style in('taiko','epic','halfepic','march') and s>=12:
-                put(inst_note('taiko_drum',45,.4,.95,rel=.3),.8,(.3 if s%2 else -.3),.25)
-def bassline(S,th,bar0,bars,prog,style,kind='sub',lvl=1.0,cut=600,oct_base=36):
-    pats={'pump':'..x...x...x...x.','root8':'x.x.x.x.x.x.x.x.','sync':'x..x..x...x..x..','long':'x...............','drive':'xxxxxxxxxxxxxxxx','half':'x.......x.......','gallop':'x.xx.xx.x.xx.xx.'}
-    p=pats[style]
-    lvl*= {'long':.3,'half':.55}.get(style,1.0)
-    for b in range(bars):
-        ch=prog[b%len(prog)]; r=th.root_midi(ch,oct_base+6)
-        hits=[i for i,c in enumerate(p) if c=='x']
-        for j,s in enumerate(hits):
-            nx=hits[j+1] if j+1<len(hits) else 16; ln=(nx-s)*S.spb/4*.9
-            m=r+(12 if (style=='drive' and s%4==2) or (style=='gallop' and s%4==3) else 0)
-            S.add('bass',bass_note(m2f(m),ln,1.0,kind,cut),S.at(bar0+b,s),0,lvl*.9,0)
-def pads(S,th,bar0,bars,prog,lvl=1.0,center=60,kind='saw',cut=2200,per=1):
-    b=0
-    while b<bars:
-        ch=prog[b%len(prog)]; vs=th.voicing(ch,center)
-        dur=S.bar*per
-        if kind=='saw': sig=pad_chord([m2f(m) for m in vs+[vs[0]-12]],dur,1.0,cut,seed=b)
-        else:
-            sig=None
-            for m in vs:
-                x=inst_note(kind,m,min(dur,2.9),.7,rel=.6,att=.08)
-                sig=x if sig is None else (sig[:len(x)]+x[:len(sig)]) if len(sig)!=len(x) else sig+x
-        S.add('pad',sig,S.at(bar0+b),0,lvl,.35); b+=per
+def score(mel,b7,top,lo,hi):
+    ps=[m[3] for m in mel]; s=0.0
+    for a,b in zip(ps,ps[1:]):
+        d=abs(a-b)
+        if d>3: s-=4*(d-3)
+        if d==0: s-=.6
+    for a,b,c in zip(ps,ps[1:],ps[2:]):
+        if abs(a-b)>=3 and (c-b)*(b-a)>0: s-=2          # 大跳后要反向级进
+        if a==b==c: s-=2
+    for a,b,c,d in zip(ps,ps[1:],ps[2:],ps[3:]):
+        if a==c and b==d and a!=b: s-=1.5                  # 来回晃（6 5 6 5）少一点
+    rng=max(ps)-min(ps)
+    s-=abs(rng-8)*1.2
+    if max(b7)>=max(ps): s+=4                              # 第 7 小节是全曲最高点
+    if max(b7)>top: s+=2
+    s+=len(set(p%5 for p in ps))*.5
+    if ps[-1]==ps[-2]: s-=1
+    return s
