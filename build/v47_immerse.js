@@ -156,4 +156,4 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
 // ---------- 11 宝箱期待感 ----------
 
 
-{const _ol=openLevelUp;openLevelUp=function(){const r=_ol.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){}return r;};}
+

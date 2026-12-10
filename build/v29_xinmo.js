@@ -8,8 +8,7 @@ const XM_LINE=[null,'心魔？我当魔头那些年，心魔见了我得绕道�
 function xm(){return (run&&run.xm)||0;}
 function xmMax(){return metaGet().xmMax||0;}
 let XM_PICK=null,XM_GO=false;
-{const _sr=startRun;startRun=function(...a){if(xmMax()>0&&!XM_GO){showXmPick();return;}XM_GO=false;const r=_sr.apply(this,a);
-  if(xm())setTimeout(()=>{if(run&&state!=='title'){note(`心魔 ${xm()} 重：${XM.slice(1,xm()+1).map(x=>x[0]).join('；')}`,'#ff6a8a');}},1200);return r;};}
+
 function showXmPick(){const mx=xmMax();if(XM_PICK==null)XM_PICK=Math.min(mx,metaGet().xmLast||0);
   const el=setUI(`<div class="panel glass" style="max-width:820px"><div class="sub" style="letter-spacing:.3em">心 魔</div><h2>压几重心魔上路？</h2>
    <p>每通关一次，就多解锁一重。心魔越重，敌人越狠，武林声望也给得越多（每重 +20%）。</p>

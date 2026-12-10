@@ -114,7 +114,7 @@ function start7(){const b=battle,e0=b.boss,id=B7MAP[routeK()]||'yaoheng',D=B3[id
 function b7HpFix(){const b=battle;if(!b)return;const e=b.boss;if(!e||!e.b7||!e._pw||e._hp7)return;e._hp7=1;
   const want=Math.round(Math.max(e.maxHp,(b.dps6||0)*70));const k=want/e.maxHp;e.maxHp=want;e.hp=Math.round(e.hp*k);}
 
-{const _ts=tSpec;tSpec=function(e){if(e&&e.b7)return ['S','S','S','S','S','S','S','S','A','A'];return _ts(e);};}
+
 
 // 打赢七阶：先放它的台词，再走原来的结局
 

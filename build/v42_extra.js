@@ -5,12 +5,7 @@ for(const r of [
   ['ss_wd','SS','维度锁','绫空：把擂台边界折到四成大小，碰到就被弹回并受伤','','','p','—'],
   ['ss_wx','SS','武学解析','第七号：仿你的招、抽你的武功，改造场每 5 秒随机改写你一次','','','p','—'],
   ['ss_xl','SS','星链束缚','墨衡：星链把你往他身边拽，往反方向跑 3 秒才能挣断','','','p','—']]){TAL_RAW.push(r);TAL[r[0]]={id:r[0],t:r[1],n:r[2],d:r[3],leg:r[4],br:r[5],k:r[6],pd:r[7],ns:1};}
-{const _ts=tSpec;tSpec=function(e){if(!A3())return _ts(e);const b=battle,role=tRole(e),x=typeof xm==='function'?xm():0;
-  if(role==='boss')return ['SS','S','S','S','S','S','A','A','A','B'];
-  const ch=role==='elite'&&e!==b.elite;let n=ch?6:role==='rival'?ri(7,9):ri(6,8);if(role!=='rival'&&x===0&&!ch)n=Math.max(6,n-1);n=Math.min(10,n+Math.floor(x/3));
-  const roll=w=>{let r=Math.random();for(const [t,p] of w){if((r-=p)<0)return t;}return w[w.length-1][0];};
-  const s=['S'];while(s.length<n)s.push(roll(b.floor>=31?[['A',.45],['B',.35],['S',.20]]:[['A',.45],['B',.43],['S',.12]]));
-  return s.sort((p,q)=>'SABC'.indexOf(p)-'SABC'.indexOf(q));};}
+
 
 // ---------- 六阶遗物 ----------
 Object.assign(RELICS,{
@@ -82,7 +77,7 @@ function showEvent3(){const seen=run.evs||(run.evs=[]);const pool=EV3.filter(e=>
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.3em">正 赛 奇 遇</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
     <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:2,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),ev.id);}catch(_){}
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
-{const _se=showEvent;showEvent=function(){if(A3()){const seen=run.evs||(run.evs=[]);if(EV3.some(e=>!seen.includes(e.id))&&Math.random()<.8)return showEvent3();}return _se.apply(this,arguments);};}
+
 
 // ---------- 江湖旧梦（第三幕） ----------
 MEMS.push({id:'tm3',era:'不详 · 四百年前',who:'历飞雨',ti:'天魔',L:['那一年，各派各族给他列了十七条罪名，刻在一块碑上。','偷学、夺宝、闯山门、废武功……十六条，条条属实。','第十七条写着：私放天外来客，祸乱人间。','他看完碑，笑了一声：“前十六条我认。最后一条，我不后悔。”']});

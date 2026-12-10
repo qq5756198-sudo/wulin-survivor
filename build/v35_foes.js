@@ -173,8 +173,7 @@ function setArr(A,L){A.length=0;A.push(...L);}
 // 第二幕：换掉戈萨的开场
 
 
-{const _dl=dialog;dialog=function(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(lines)&&lines.some(l=>l&&/戈萨/.test((l.who||'')+(l.t||'')))){
-    const keep=lines.filter(l=>!/戈萨|降龙十八掌。回去/.test((l.who||'')+(l.t||'')));lines=[...D.win,...keep];}return _dl.call(this,lines,done);};}
+
 // 戈萨：开场后加专属增益和绝招
 
 

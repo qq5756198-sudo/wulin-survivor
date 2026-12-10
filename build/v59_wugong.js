@@ -20,13 +20,12 @@ function v59Gen(a,b){const k=[a,b].sort(),id='g_'+k[0]+'_'+k[1];if(FUSE[id])retu
       else{cd=fireSkillBase(F,Math.max(3,run.skills[F]||3));cd=(cd==null?1.5:cd)*1.1;}
       if(lv>=5&&L5(id)){const O=V59PAS[E]?null:E;setTimeout(()=>{if(battle!==b||b.won)return;if(O)fireSkillBase(O,Math.max(3,run.skills[O]||3));else b.atks.push(A_ring({x:player.x,y:player.y,R:200*S.area,dmg:44,knock:200,delay:.05}));},220);}
       return cd;},
-    st(e){const a2=this.a,b2=this.b;applySt0(e,a2,run.skills[a2]||3);if(!e.dead)applySt0(e,b2,run.skills[b2]||3);}};
+    st(e){const a2=this.a,b2=this.b;applySt_v30fuse(e,a2,run.skills[a2]||3);if(!e.dead)applySt_v30fuse(e,b2,run.skills[b2]||3);}};
   FUSE_IDS.push(id);SK[id]={n,ic:SK[F].ic,k:'合招',max:5,seal:'gold',from:`${SK[F].n} + ${SK[E].n}`,d:[d,d+'，伤害更高',d+'，伤害更高',d+'，伤害更高',d+'。五重 · 合招极意：另一门的招式也一起打出'],fuse:1};ST_D[id]=[null,'','','','',''];return id;}
-let applySt0=applySt;
 // 读档后补登记合招（g_甲_乙）
 function v59Fix(){if(!run||!run.skills)return;for(const k of Object.keys(run.skills)){if(SK[k])continue;const m=/^g_([a-z]+)_([a-z]+)$/.exec(k);if(m&&SK[m[1]]&&SK[m[2]])v59Gen(m[1],m[2]);else delete run.skills[k];}}
 
-{const _a=applySt;applySt=function(e,sk,lv){if(FUSE[sk]&&FUSE[sk].gen){if(!e.dead)FUSE[sk].st(e);return;}return _a(e,sk,lv);};}
+
 function v59Pair(a,b){return fuseOf(a,b)||null;}
 function v59Fused(){return Object.keys(run.skills).filter(k=>SK[k]&&SK[k].fuse);}
 fuseOptions=function(){if(!run)return [];const fused=v59Fused();if(fused.length>=V59MAXF)return [];
@@ -40,8 +39,7 @@ fuseGain=function(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[
   dm([`合招！${f.n}！`,'【五阶】两门功夫……又生出一门？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
   try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[id]=1;metaSet(m);}catch(_){}};
 // 合招出现得更常见一点：可合的时候，升级三选一里 75% 有一张合招卡
-{const _lc=levelChoices;levelChoices=function(){try{v59Fix();}catch(_){}const out=_lc.apply(this,arguments).filter(o=>o.t!=='dual'&&o.t!=='evo');try{if(!out.some(o=>o.t==='fuse')){const fo=fuseOptions();
-  if(fo.length&&Math.random()<.75){const des=fo.filter(o=>o.k);const o=des.length&&Math.random()<.5?pick(des):pick(fo);out[Math.min(out.length,2)]=o;}}}catch(err){console.error(err);}return out;};}
+
 
 for(const id of Object.keys(FUSE)){if(SK[id]){SK[id].k='合招';const d=FUSE[id].d;SK[id].d=[d,d,d,d,d+'。五重 · 合招极意：同一招连出两遍'];}}
 // ---------- 五重变招 ----------

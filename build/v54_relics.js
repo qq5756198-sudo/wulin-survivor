@@ -54,7 +54,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 
 // ---------- 数值 ----------
 
-{const _gx=gainXp;gainXp=function(v){if(run&&R('cq_huang'))v*=.75;return _gx.call(this,v);};}
+
 
 // ---------- 打出去的伤害 ----------
 

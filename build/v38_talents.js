@@ -238,7 +238,7 @@ function tUpdAll(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=
   tPlayerUpd(dt);}
 
 // 嘲讽：武功只找它
-{const _n=nearest;nearest=function(x,y,maxd,skip){const b=battle,e=b&&b.tauntE;if(e&&!e.dead&&b.tauntT>b.time&&Math.hypot(e.x-x,e.y-y)<maxd*1.4)return e;return _n.apply(this,arguments);};}
+
 
 // ---------- 伤害结算：敌人天赋 ----------
 function tDmgMul(e){const b=battle,p=player;let m=1;

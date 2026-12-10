@@ -30,7 +30,7 @@ function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 
 
 
-{const f=ultFire;ultFire=function(){const b=battle;const was=b&&b.surge;const r=f.apply(this,arguments);if(b&&!was&&b.surge)qInc('ult');return r;};}
+
 
 
 

@@ -16,14 +16,7 @@ function shengsiCast(lv){const b=battle,p=player,used=new Set(),n=SS_N[lv]+(lv>=
   if(any){setPose('flick',aimDir(460),.16);sfx('slash');}
   return any?SS_CD[lv]:.4;}
 
-{const _a=applySt;applySt=function(e,sk,lv){if(sk!=='zhemei')return _a(e,sk,lv);const P=lvMul(lv);
-  chill(e,0);
-  if(isBig(e)){rawDmg(e,(6+lv*4)*P*S.dmg,"#bfefff");if(lv>=5){poison(e,6*P,3,false);vuln(e,.15,3,.15);}return;}
-  if(e.dead||e.charmT>0)return;
-  if(ssCount()>=SS_CAP[lv]){poison(e,3*P,3,false);return;}
-  if(charm(e,SS_T[lv],SS_P[lv])){e.ssC=1;if(lv>=3)e.shBoom=1;if(lv>=4)e.ssFast=1;if(lv>=5)e.ssRaise=1;
-    addNum(e.x,e.y-30,'生死符',true);puff(e.x,e.y-8,10,'#bfefff',160,3,.4);
-    if(!run.ssSeen){run.ssSeen=1;setTimeout(()=>{if(battle)dm(['【赤鳞】那只虫子怎么倒戈了？','【五阶】他在指挥我们的兵？','【禾星】大哥连怪都能收编！'],3);},300);}}};}
+
 function ssRaise(e,t){if(t.dead&&e.ssRaise&&ssCount()<10&&!t.puppet&&!t.big&&Math.random()<.35){raisePuppet(t);t.ssC=1;t.shBoom=1;}}
 
 // ---- 偷天换日：不再变身。点一下，已学的全部武功暴涨 8 秒 ----

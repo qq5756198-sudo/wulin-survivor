@@ -911,3 +911,98 @@ function taijiPulse_v22(lv){return withSk('taiji',lv,()=>taijiPulse_v14(lv));
 // v14_content.js
 function taijiPulse_v14(lv){return withLvm(lvMul(lv),()=>taijiPulseBase(lv));
 }
+// ================= dialog：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：dialog → dialog_v35foes → dialogBase（底稿，留在原处）
+// v58_story.js
+function dialog(lines,done){try{if(Array.isArray(lines)&&run){
+    const fx=lines.filter(l=>l&&l.fx);if(fx.length){lines=lines.filter(l=>!(l&&l.fx));for(const f of fx)v58Fx(f.fx);}
+    lines=v58Post(lines);}}catch(err){console.error(err);}return dialog_v35foes.call(this,lines,done);
+}
+// v35_foes.js
+function dialog_v35foes(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(lines)&&lines.some(l=>l&&/戈萨/.test((l.who||'')+(l.t||'')))){
+    const keep=lines.filter(l=>!/戈萨|降龙十八掌。回去/.test((l.who||'')+(l.t||'')));lines=[...D.win,...keep];}return dialogBase.call(this,lines,done);
+}
+// ================= levelChoices：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：levelChoices → levelChoices_v30fuse → levelChoicesBase（底稿，留在原处）
+// v59_wugong.js
+function levelChoices(){try{v59Fix();}catch(_){}const out=levelChoices_v30fuse.apply(this,arguments).filter(o=>o.t!=='dual'&&o.t!=='evo');try{if(!out.some(o=>o.t==='fuse')){const fo=fuseOptions();
+  if(fo.length&&Math.random()<.75){const des=fo.filter(o=>o.k);const o=des.length&&Math.random()<.5?pick(des):pick(fo);out[Math.min(out.length,2)]=o;}}}catch(err){console.error(err);}return out;
+}
+// v30_fuse.js
+function levelChoices_v30fuse(){const out=levelChoicesBase.apply(this,arguments);const fo=fuseOptions();
+  if(fo.length&&Math.random()<.7){const uniq=fo.filter(o=>o.t==='fuse'),o=uniq.length&&Math.random()<.8?pick(uniq):pick(fo);out[out.length-1]=o;}return out;
+}
+// ================= nearest：底稿 + 1 层（core/chainmerge.py）=================
+// 由外到内：nearest → nearestBase（底稿，留在原处）
+// v38_talents.js
+function nearest(x,y,maxd,skip){const b=battle,e=b&&b.tauntE;if(e&&!e.dead&&b.tauntT>b.time&&Math.hypot(e.x-x,e.y-y)<maxd*1.4)return e;return nearestBase.apply(this,arguments);
+}
+// ================= openLevelUp：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：openLevelUp → openLevelUp_v47immerse → openLevelUpBase（底稿，留在原处）
+// v58_story.js
+function openLevelUp(){if(run&&run._v58keep)run.skills=run._v58keep;return openLevelUp_v47immerse.apply(this,arguments);
+}
+// v47_immerse.js
+function openLevelUp_v47immerse(){const r=openLevelUpBase.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){}return r;
+}
+// ================= showEvent：底稿 + 3 层（core/chainmerge.py）=================
+// 由外到内：showEvent → showEvent_v26 → showEvent_v24events → showEventBase（底稿，留在原处）
+// v42_extra.js
+function showEvent(){if(A3()){const seen=run.evs||(run.evs=[]);if(EV3.some(e=>!seen.includes(e.id))&&Math.random()<.8)return showEvent3();}return showEvent_v26.apply(this,arguments);
+}
+// v26_content.js
+function showEvent_v26(){if(A2()){const seen=run.evs||(run.evs=[]);if(EV2.some(e=>!seen.includes(e.id))&&Math.random()<.8)return showEvent2();}return showEvent_v24events.apply(this,arguments);
+}
+// v24_events.js
+function showEvent_v24events(){for(const ev of EVENTS)if(ev.pool){const ok=ev.pool.filter(o=>!o.need||o.need());ev.o=shuffle(ok.slice()).slice(0,3);}return showEventBase.apply(this,arguments);
+}
+// ================= startRun：底稿 + 1 层（core/chainmerge.py）=================
+// 由外到内：startRun → startRunBase（底稿，留在原处）
+// v29_xinmo.js
+function startRun(...a){if(xmMax()>0&&!XM_GO){showXmPick();return;}XM_GO=false;const r=startRunBase.apply(this,a);
+  if(xm())setTimeout(()=>{if(run&&state!=='title'){note(`心魔 ${xm()} 重：${XM.slice(1,xm()+1).map(x=>x[0]).join('；')}`,'#ff6a8a');}},1200);return r;
+}
+// ================= applySt：底稿 + 3 层（core/chainmerge.py）=================
+// 由外到内：applySt → applySt_v30fuse → applySt_v28 → applyStBase（底稿，留在原处）
+// v59_wugong.js
+function applySt(e,sk,lv){if(FUSE[sk]&&FUSE[sk].gen){if(!e.dead)FUSE[sk].st(e);return;}return applySt_v30fuse(e,sk,lv);
+}
+// v30_fuse.js
+function applySt_v30fuse(e,sk,lv){if(FUSE[sk]){if(!e.dead&&FUSE[sk].st)FUSE[sk].st(e);return;}return applySt_v28(e,sk,lv);
+}
+// v28_content.js
+function applySt_v28(e,sk,lv){if(sk!=='zhemei')return applyStBase(e,sk,lv);const P=lvMul(lv);
+  chill(e,0);
+  if(isBig(e)){rawDmg(e,(6+lv*4)*P*S.dmg,"#bfefff");if(lv>=5){poison(e,6*P,3,false);vuln(e,.15,3,.15);}return;}
+  if(e.dead||e.charmT>0)return;
+  if(ssCount()>=SS_CAP[lv]){poison(e,3*P,3,false);return;}
+  if(charm(e,SS_T[lv],SS_P[lv])){e.ssC=1;if(lv>=3)e.shBoom=1;if(lv>=4)e.ssFast=1;if(lv>=5)e.ssRaise=1;
+    addNum(e.x,e.y-30,'生死符',true);puff(e.x,e.y-8,10,'#bfefff',160,3,.4);
+    if(!run.ssSeen){run.ssSeen=1;setTimeout(()=>{if(battle)dm(['【赤鳞】那只虫子怎么倒戈了？','【五阶】他在指挥我们的兵？','【禾星】大哥连怪都能收编！'],3);},300);}}
+}
+// ================= gainXp：底稿 + 1 层（core/chainmerge.py）=================
+// 由外到内：gainXp → gainXpBase（底稿，留在原处）
+// v54_relics.js
+function gainXp(v){if(run&&R('cq_huang'))v*=.75;return gainXpBase.call(this,v);
+}
+// ================= ultFire：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：ultFire → ultFire_v31codex → ultFireBase（底稿，留在原处）
+// v32_audio.js
+function ultFire(){const b=battle,was=b&&b.surge;const r=ultFire_v31codex.apply(this,arguments);if(b&&!was&&b.surge&&AC&&!muted&&audioBus()){const t=AC.currentTime;sGong(t);for(let i=0;i<6;i++)osc('triangle',294*Math.pow(1.122,i*2),294*Math.pow(1.122,i*2),t+.08*i,.25,.03,SFXG);}return r;
+}
+// v31_codex.js
+function ultFire_v31codex(){const b=battle;const was=b&&b.surge;const r=ultFireBase.apply(this,arguments);if(b&&!was&&b.surge)qInc('ult');return r;
+}
+// ================= tSpec：底稿 + 2 层（core/chainmerge.py）=================
+// 由外到内：tSpec → tSpec_v42extra → tSpecBase（底稿，留在原处）
+// v46_boss7.js
+function tSpec(e){if(e&&e.b7)return ['S','S','S','S','S','S','S','S','A','A'];return tSpec_v42extra(e);
+}
+// v42_extra.js
+function tSpec_v42extra(e){if(!A3())return tSpecBase(e);const b=battle,role=tRole(e),x=typeof xm==='function'?xm():0;
+  if(role==='boss')return ['SS','S','S','S','S','S','A','A','A','B'];
+  const ch=role==='elite'&&e!==b.elite;let n=ch?6:role==='rival'?ri(7,9):ri(6,8);if(role!=='rival'&&x===0&&!ch)n=Math.max(6,n-1);n=Math.min(10,n+Math.floor(x/3));
+  const roll=w=>{let r=Math.random();for(const [t,p] of w){if((r-=p)<0)return t;}return w[w.length-1][0];};
+  const s=['S'];while(s.length<n)s.push(roll(b.floor>=31?[['A',.45],['B',.35],['S',.20]]:[['A',.45],['B',.43],['S',.12]]));
+  return s.sort((p,q)=>'SABC'.indexOf(p)-'SABC'.indexOf(q));
+}

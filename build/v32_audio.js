@@ -38,7 +38,7 @@ const _skT={};
 // 击杀、拾取、开宝箱、偷天换日
 let _kt=0;
 function sGong(t){for(const [f,v,d] of [[110,.08,2.4],[165,.05,2],[247,.035,1.6],[371,.02,1.2],[523,.012,.9]])osc('sine',f,f*.995,t,d,v,SFXG,.004);nz(t,.3,.05,'bandpass',2000,800,SFXG,2);}
-{const _u=ultFire;ultFire=function(){const b=battle,was=b&&b.surge;const r=_u.apply(this,arguments);if(b&&!was&&b.surge&&AC&&!muted&&audioBus()){const t=AC.currentTime;sGong(t);for(let i=0;i<6;i++)osc('triangle',294*Math.pow(1.122,i*2),294*Math.pow(1.122,i*2),t+.08*i,.25,.03,SFXG);}return r;};}
+
 
 // ---- 音乐：五声音阶、鼓点和拨弦，按场景换调、换速度 ----
 const MZ={cur:null,next:0,step:0,bar:0,seed:1,root:50,bpm:120,kind:'battle',mot:null,fade:0};

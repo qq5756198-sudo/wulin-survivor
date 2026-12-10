@@ -74,3 +74,13 @@ slapStart
 updateEnemies
 fireSkill
 taijiPulse
+dialog
+levelChoices
+nearest
+openLevelUp
+showEvent
+startRun
+applySt
+gainXp
+ultFire
+tSpec

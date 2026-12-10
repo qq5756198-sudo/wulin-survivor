@@ -219,7 +219,7 @@ function showEvent2(){
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.3em">海 选 奇 遇</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
     <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:2,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');paintIllus(el.querySelector('.illus'),ev.id);
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
-{const _se=showEvent;showEvent=function(){if(A2()){const seen=run.evs||(run.evs=[]);if(EV2.some(e=>!seen.includes(e.id))&&Math.random()<.8)return showEvent2();}return _se.apply(this,arguments);};}
+
 
 // ---------- 商队：四阶货架、冠军货 ----------
 function shopExtra(){if(!A2())return [];const out=[],r=run.rank2||0;

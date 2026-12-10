@@ -118,7 +118,7 @@ const EV_POOL={
 };
 for(const ev of EVENTS)if(EV_POOL[ev.id])ev.pool=EV_POOL[ev.id];
 // 每次进奇遇：从这个奇遇的十种选择里，抽三种当前能选的
-{const _se=showEvent;showEvent=function(){for(const ev of EVENTS)if(ev.pool){const ok=ev.pool.filter(o=>!o.need||o.need());ev.o=shuffle(ok.slice()).slice(0,3);}return _se.apply(this,arguments);};}
+
 // 新选择用到的效果
 
 
