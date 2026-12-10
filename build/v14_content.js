@@ -9,9 +9,8 @@ let LVM=1;
 function withLvm(m,fn){const st=window.setTimeout,o=LVM;LVM=m;
   window.setTimeout=(cb,t)=>st(()=>{const o2=LVM;LVM=m;try{cb();}finally{LVM=o2;}},t);
   try{return fn();}finally{LVM=o;window.setTimeout=st;}}
-let fireSkill0=null,taijiPulse0=null;
-{const _fs=fireSkill;fireSkill0=_fs;fireSkill=function(id,lv){return withLvm(lvMul(lv),()=>_fs(id,lv));};}
-{const _tp=taijiPulse;taijiPulse0=_tp;taijiPulse=function(lv){return withLvm(lvMul(lv),()=>_tp(lv));};}
+
+
 
 // ---- 直播弹幕：外星观众，按进度从看不起到服气 ----
 function dmStage(){const f=battle?battle.floor:1;return f<=4?0:f<=10?1:2;}

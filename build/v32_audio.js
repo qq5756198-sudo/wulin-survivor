@@ -33,7 +33,7 @@ const SKS={
  anran:t=>{osc('sine',65,35,t,.6,.16,SFXG);nz(t,.5,.1,'lowpass',600,120,SFXG);},
  fuse:t=>{osc('sawtooth',98,49,t,.7,.07,SFXG,.02);for(const f of [392,494,587])osc('triangle',f,f,t+.02,.5,.025,SFXG);nz(t,.5,.1,'lowpass',1500,200,SFXG);}};
 const _skT={};
-{const _fs=fireSkill;fireSkill=function(id,lv){const cd=_fs(id,lv);try{if(AC&&!muted&&audioBus()&&cd!=null&&cd>.55){const n=performance.now();if(n-(_skT[id]||0)>110){_skT[id]=n;(SKS[id]||(FUSE[id]?SKS.fuse:SKS.wrench))(AC.currentTime+.005);}}}catch(_){}return cd;};}
+
 
 // 击杀、拾取、开宝箱、偷天换日
 let _kt=0;

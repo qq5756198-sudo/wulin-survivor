@@ -3,8 +3,8 @@ let CUR_SK=null,CUR_LV=0;
 function withSk(id,lv,fn){const st=window.setTimeout,o=CUR_SK,ol=CUR_LV;CUR_SK=id;CUR_LV=lv;
   window.setTimeout=(cb,t)=>st(()=>{const a=CUR_SK,al=CUR_LV;CUR_SK=id;CUR_LV=lv;try{cb();}finally{CUR_SK=a;CUR_LV=al;}},t);
   try{return fn();}finally{CUR_SK=o;CUR_LV=ol;window.setTimeout=st;}}
-{const f=fireSkill;fireSkill=function(id,lv){return withSk(id,lv,()=>f(id,lv));};}
-{const f=taijiPulse;taijiPulse=function(lv){return withSk('taiji',lv,()=>f(lv));};}
+
+
 
 {const T=f=>function(o){if(o&&o.sk===undefined){o.sk=CUR_SK;o.slv=CUR_LV;}return f(o);};
  A_slash=T(A_slash);A_palm=T(A_palm);A_bolt=T(A_bolt);A_ring=T(A_ring);A_vortex=T(A_vortex);A_image=T(A_image);A_beam=T(A_beam);A_qi=T(A_qi);A_bigpalm=T(A_bigpalm);A_taiji=T(A_taiji);A_line=T(A_line);}

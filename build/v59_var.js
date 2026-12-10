@@ -39,9 +39,9 @@ v57UltPanel=function(id){const b=battle;b.paused=true;const s=SK[id],vs=v59Vars(
     <div class="cards">${ks.map((k,i)=>cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`变招 · ${v59Name(id,k)}`,tag:`${s.n} · 五重`,desc:v59Desc(id,k)})).join('')}</div></div>`,'dim');
   try{stampFx('变招');}catch(_){}sfx('lv');
   bindCards(el,i=>{run.v59b=run.v59b||{};run.v59b[id]=ks[i];note(`${s.n} · 变招「${v59Name(id,ks[i])}」`,'#ffd36a');resume();});};
-function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=y;}try{return withSk(id,5,()=>withLvm(lvMul(5)*(mul||1),()=>fireSkill0(id,5)));}finally{p.x=ox;p.y=oy;}}
+function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=y;}try{return withSk(id,5,()=>withLvm(lvMul(5)*(mul||1),()=>fireSkillBase(id,5)));}finally{p.x=ox;p.y=oy;}}
 // 回响
-{const _fs=fireSkill;fireSkill=function(id,lv,noRe){const cd=_fs.apply(this,arguments);try{const b=battle;if(b&&!noRe&&cd>.3&&V5H(id,'echo'))setTimeout(()=>{if(battle===b&&!b.won){b._v59ec=1;try{v59Fire(id,.6);}finally{b._v59ec=0;}}},450);}catch(err){console.error(err);}return cd;};}
+
 // 巨化：招式变大
 {const BIG=f=>function(o){try{if(o&&CUR_SK&&V5H(CUR_SK,'big')&&!o._v59big){o._v59big=1;for(const k of ['r','R','len'])if(typeof o[k]==='number')o[k]*=1.45;if(o.knock)o.knock*=1.4;}}catch(_){}return f(o);};
  A_slash=BIG(A_slash);A_palm=BIG(A_palm);A_bolt=BIG(A_bolt);A_ring=BIG(A_ring);A_vortex=BIG(A_vortex);A_beam=BIG(A_beam);A_qi=BIG(A_qi);A_bigpalm=BIG(A_bigpalm);if(typeof A_image==='function')A_image=BIG(A_image);}

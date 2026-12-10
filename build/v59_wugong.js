@@ -17,8 +17,8 @@ function v59Gen(a,b){const k=[a,b].sort(),id='g_'+k[0]+'_'+k[1];if(FUSE[id])retu
   FUSE[id]={a:F,b:E,n,ic:SK[F].ic,col:V59COL[E]||'#ffd23c',d,gen:1,
     cast(){const lv=run.skills[id]||1,b=battle,p=player;let cd;
       if(both){if(!nearest(p.x,p.y,260))return .4;b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:58,knock:260,delay:.05}));puff(p.x,p.y,18,this.col,240,3,.5);sfx('palm');cd=2.4;}
-      else{cd=fireSkill0(F,Math.max(3,run.skills[F]||3));cd=(cd==null?1.5:cd)*1.1;}
-      if(lv>=5&&L5(id)){const O=V59PAS[E]?null:E;setTimeout(()=>{if(battle!==b||b.won)return;if(O)fireSkill0(O,Math.max(3,run.skills[O]||3));else b.atks.push(A_ring({x:player.x,y:player.y,R:200*S.area,dmg:44,knock:200,delay:.05}));},220);}
+      else{cd=fireSkillBase(F,Math.max(3,run.skills[F]||3));cd=(cd==null?1.5:cd)*1.1;}
+      if(lv>=5&&L5(id)){const O=V59PAS[E]?null:E;setTimeout(()=>{if(battle!==b||b.won)return;if(O)fireSkillBase(O,Math.max(3,run.skills[O]||3));else b.atks.push(A_ring({x:player.x,y:player.y,R:200*S.area,dmg:44,knock:200,delay:.05}));},220);}
       return cd;},
     st(e){const a2=this.a,b2=this.b;applySt0(e,a2,run.skills[a2]||3);if(!e.dead)applySt0(e,b2,run.skills[b2]||3);}};
   FUSE_IDS.push(id);SK[id]={n,ic:SK[F].ic,k:'合招',max:5,seal:'gold',from:`${SK[F].n} + ${SK[E].n}`,d:[d,d+'，伤害更高',d+'，伤害更高',d+'，伤害更高',d+'。五重 · 合招极意：另一门的招式也一起打出'],fuse:1};ST_D[id]=[null,'','','','',''];return id;}
@@ -64,25 +64,12 @@ const V59B={
  anran:['面无人色','生命跌破三成时，全场敌人迟缓 5 秒，黯然掌出得快一倍（20 秒一次）']};
 const L5=k=>run&&(run.skills[k]||0)>=5&&run.v59b&&run.v59b[k]==='sig';
 function V59S(){const b=battle;return b.v59||(b.v59={n:{},sun:[],lbPrev:[],dash:0});}
-{const _fs=fireSkill;fireSkill=function(id,lv,noRe){const cd=_fs.apply(this,arguments);const b=battle,p=player;if(!b||!p||lv<5||!L5(id))return cd;try{const st=V59S();
-  if(id==='xianglong'&&cd>.4){st.n.xl=(st.n.xl||0)+1;if(st.n.xl%3===0){const R0=150*S.area;for(let i=0;i<14;i++)setTimeout(()=>{if(battle!==b||b.won)return;const a=i/14*6.28+b.time*.3;
-      v57Do('xianglong',5,()=>b.atks.push(A_palm({x:player.x+Math.cos(a)*R0,y:player.y-8+Math.sin(a)*R0,vx:Math.cos(a+1.57)*120,vy:Math.sin(a+1.57)*120,r:44*S.area,dmg:40,knock:380,life:.28})));},i*60);
-    addNum(p.x,p.y-60,'飞龙在天',true);shake(3);}}
-  if(id==='tanzhi'&&cd>.2){const a0=rand(0,6.28),R0=240;for(let i=0;i<8;i++){const a=a0+i/8*6.28;v57Do('tanzhi',5,()=>b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*R0/.45,vy:Math.sin(a)*R0/.45,r:6,dmg:22,life:.45,pierce:3,col:'#80e0ff'})));
-      const ex=p.x+Math.cos(a)*R0,ey=p.y-12+Math.sin(a)*R0;setTimeout(()=>{if(battle!==b||b.won)return;const q=player,ang=Math.atan2(q.y-12-ey,q.x-ex),d=Math.hypot(q.x-ex,q.y-12-ey);
-        v57Do('tanzhi',5,()=>b.atks.push(A_bolt({x:ex,y:ey,vx:Math.cos(ang)*d/.45,vy:Math.sin(ang)*d/.45,r:6,dmg:22,life:.45,pierce:3,col:'#c0f4ff'})));},460);}}
-  if(id==='liumai'&&!noRe&&cd>.2){st.n.lm=(st.n.lm||0)+1;if(st.n.lm%6===0){addNum(p.x,p.y-60,'六剑齐出',true);for(let i=1;i<6;i++)setTimeout(()=>{if(battle===b&&!b.won)fireSkill('liumai',5,true);},i*60);}}
-  if(id==='anran'&&b.time<(st.anT||-1))return cd*.5;
- }catch(err){console.error(err);}return cd;};}
+
 // 合招五重（设计好的那 13 招）：同一招连出两遍
 
 // 太极：一阴一阳
 let V59TJ2=0;
-{const _tp=taijiPulse;taijiPulse=function(lv){const b=battle,p=player;if(lv>=5&&L5('taiji')&&b&&p){const st=V59S();st.tj=!st.tj;
-    if(st.tj){const R0=300*S.area;for(const e of b.enemies)if(!e.dead&&!isBig(e)&&!(e.charmT>0)){const d=Math.hypot(e.x-p.x,e.y-p.y);if(d<R0&&d>30){e.kbx=(e.kbx||0)-(e.x-p.x)/d*420;e.kby=(e.kby||0)-(e.y-p.y)/d*420;}}
-      st.fx=(st.fx||[]);b.v59fx=(b.v59fx||[]);b.v59fx.push({k:'yin',x:p.x,y:p.y,t:0,life:.5,R:R0});return _tp.apply(this,arguments);}
-    V59TJ2=1;try{return _tp.apply(this,arguments);}finally{V59TJ2=0;}}
-  return _tp.apply(this,arguments);};}
+
 
 // 乾坤一掷
 {const _av=A_vortex;A_vortex=function(o){const r=_av(o);try{if(o.sk==='qiankun'&&L5('qiankun')){const u=o.u;o.u=dt=>{const alive=u(dt);if(!alive){const b=battle;if(!b)return alive;

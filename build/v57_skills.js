@@ -47,43 +47,7 @@ function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],ks=shuffle(
   bindCards(el,i=>{run.v57u[id]=ks[i];run.v57q=(run.v57q||[]).filter(x=>x!==id);sfx('lv');note(`${s.n} · 绝式「${V57ULT[ks[i]].n}」`,'#ffd36a');resume();});}
 
 // ---------- 出招：改写或加料 ----------
-{const _fs=fireSkill;fireSkill=function(id,lv,noRe){const b=battle,p=player;if(!b||!p)return _fs(id,lv);const st=V57S();let cd;
-  try{
-  if(id==='xianglong'&&st.still>=1){st.still=0;const a=aimDir(500),c={x:p.x+Math.cos(a)*280,y:p.y+Math.sin(a)*280};
-    v57Do(id,lv,()=>{setPose('palm',a,.35);const sz=(26+lv*3)*S.area*1.9,dmg=(24+lv*11+(lv>=5?25:0))*1.8;
-      const shoot=dl=>setTimeout(()=>{if(battle!==b||b.won)return;b.atks.push(A_palm({x:p.x+Math.cos(a)*16,y:p.y-8+Math.sin(a)*16,vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:sz,dmg,knock:420,life:1.1}));sfx('palm');shake(5);},dl);
-      shoot(0);if(lv>=5){shoot(170);shoot(340);setTimeout(()=>{if(battle!==b||b.won)return;for(const e of V57FOES())if(!isBig(e)&&Math.hypot(e.x-c.x,e.y-c.y)<260){e.x+=(c.x-e.x)*.75;e.y+=(c.y-e.y)*.75;}
-        b.atks.push(A_ring({x:c.x,y:c.y,R:150*S.area,dmg:(30+lv*10)*1.6,knock:380,delay:0}));st.fx.push({k:'ring',x:c.x,y:c.y,t:0,life:.5,R:170*S.area,c:'255,200,70'});},800);}});
-    addNum(p.x,p.y-64,lv>=5?'亢龙有悔':'化龙',true);cd=2.5-lv*.2;}
-  else if(id==='hama'){const g=Math.min(st.gas,8),K=1+g/10,full=g>=8,R0=(105+lv*18)*S.area*(lv>=5?1.2:1)*(full?1.6:1);
-    if(!nearest(p.x,p.y,(120+lv*20)*S.area*1.2*(full?1.5:1)))cd=.3;
-    else{v57Do(id,lv,()=>{setPose('toad',p.fxT<0?Math.PI:0,lv>=3?.25:.38);b.atks.push(A_ring({x:p.x,y:p.y,R:R0,dmg:(20+lv*9+(lv>=4?15:0))*K*(full?1.3:1),knock:lv>=5?520:330,delay:lv>=3?.2:.32}));});
-      if(full){st.gas=0;addNum(p.x,p.y-64,'蛤蟆吞天',true);shake(7);st.fx.push({k:'ring',x:p.x,y:p.y,t:0,life:.6,R:R0,c:'120,230,90'});}cd=3.7-lv*.25;}}
-  else if(id==='tanzhi'){const n=(lv>=5?3:lv>=3?2:1)+S.proj,cand=V57FOES().filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<420).sort((x,y)=>x.hp-y.hp).slice(0,n);
-    if(!cand.length)cd=.15;else{v57Do(id,lv,()=>{for(const e of cand){const a=Math.atan2(e.y-(p.y-12),e.x-p.x)+rand(-.03,.03);b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*680,vy:Math.sin(a)*680,r:5+(lv>=4?1.5:0),dmg:9+lv*4,life:.8,pierce:lv>=5?1:0,col:'#7fffd0'}));}setPose('flick',Math.atan2(cand[0].y-p.y,cand[0].x-p.x),.14);});cd=.72-lv*.07;}}
-  else if(id==='liumai'){const e0=nearest(p.x,p.y,480);if(!e0)cd=.3;else{const i=st.lm%6;st.lm=(i+1)%6;const n=[0,3,4,4,5,6][lv],a0=Math.atan2(e0.y-p.y,e0.x-p.x),dm=10+lv*4+(lv>=3?5:0);
-    v57Do(id,lv,()=>{const Q=(a,o)=>{const q=A_qi(Object.assign({x:p.x+Math.cos(a)*14,y:p.y-12+Math.sin(a)*14,vx:Math.cos(a)*720,vy:Math.sin(a)*720,dmg:dm,pierce:1,life:.75},o||{}));b.atks.push(q);return q;};
-      const fan=(m,sp,o)=>{for(let j=0;j<m;j++)Q(a0+(j-(m-1)/2)*sp,o);};
-      if(i===0){const q=Q(a0,{dmg:dm*n*.85,pierce:99,life:1.1});q.lr=26;}
-      else if(i===1){fan(n,.2,{dmg:dm*.62});setTimeout(()=>{if(battle===b&&!b.won)fan(n,.2,{dmg:dm*.62});},130);}
-      else if(i===2){const ts=V57FOES().sort((x,y)=>Math.hypot(x.x-p.x,x.y-p.y)-Math.hypot(y.x-p.x,y.y-p.y)).slice(0,n);for(const t of ts)Q(Math.atan2(t.y-(p.y-12),t.x-p.x),{life:.9});}
-      else if(i===3)fan(n*2,.3,{dmg:dm*.62});
-      else if(i===4)fan(n,.2,{v57brk:1,dmg:dm*1.1});
-      else{fan(n,.2);run.hp=Math.min(S.maxHp,run.hp+2+lv);for(const k in b.skillT)if(k!=='liumai')b.skillT[k]-=.6;}
-      setPose('flick',a0,.16);sfx('slash');});
-    addNum(p.x,p.y-64,LMN[i],false);cd=lv>=5?1.0:1.55-lv*.08;}}
-  else{
-    if(id==='dugu'&&lv>=3){let c=0;const R0=125*S.area;for(const bl of b.ebul)if(!bl.own&&bl.life>0&&Math.hypot(bl.x-p.x,bl.y-p.y)<R0){bl.life=0;c++;puff(bl.x,bl.y,4,'#cfe8ff',90,2,.25);}if(c)addNum(p.x,p.y-60,'破箭',false);}
-    cd=_fs(id,lv);
-    if(id==='jiuyin'&&lv>=3&&cd>.4){const t=V57FOES().filter(e=>!isBig(e)&&Math.hypot(e.x-p.x,e.y-p.y)<320).sort((x,y)=>Math.hypot(x.x-p.x,x.y-p.y)-Math.hypot(y.x-p.x,y.y-p.y))[0];
-      if(t)v57Do('jiuyin',lv,()=>{dmgEnemy(t,(30+lv*12)*.8*lvMul(lv),t.x-p.x,t.y-p.y,60);fxSpr('claw',t.x,t.y-10,1.4,22,t.x<p.x);b.atks.push(A_line({e:t,col:'#c080ff',w:3,life:.25}));});}
-    if(id==='anran'){const low=1-run.hp/S.maxHp;if(lv>=3&&cd>.4)cd*=1-low*.4;
-      if(run.hp<S.maxHp*.4&&cd>.4){for(const e of V57FOES())if(!isBig(e)&&Math.hypot(e.x-p.x,e.y-p.y)<260)fear(e,2);st.fx.push({k:'ring',x:p.x,y:p.y,t:0,life:.6,R:260,c:'60,20,80'});}}}
-  }catch(err){console.error(err);if(cd==null)cd=_fs(id,lv);}
-  // 五重绝式
-  const u=run.v57u&&run.v57u[id];
-  if(u&&cd>.4){if(u==='ji')cd*=.72;else if(u==='zhong')cd*=1.3;else if(u==='lian'&&!noRe&&Math.random()<.35)setTimeout(()=>{if(battle===b&&!b.won)fireSkill(id,lv,true);},250);}
-  return cd;};}
+
 
 // ---------- 乾坤：记下吸走的子弹，结束时反射 ----------
 {const _av=A_vortex;A_vortex=function(o){const r=_av(o);try{if(o.sk==='qiankun'){const u=o.u,lv=o.slv||1;o.abs=0;
@@ -173,7 +137,7 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
     const tip={xianglong:'降龙：站定 1 秒，下一掌化龙',hama:'蛤蟆功：别挨打，气越鼓越狠',zhemei:'生死符：中符的敌人会一起自动引爆',lingbo:'凌波微步：跑满 8 个步法印成卦阵',liumai:'六脉神剑：六剑轮换出手',yiyang:'一阳指：点满一个强敌，封它的天赋',dugu:'独孤九剑：强敌放招时砍它，能破招',xixing:'吸星大法：吸过的强敌死了，永久吸走它一点本事'}[k];note(tip,'#9fe8ff');break;}}
 // 打狗棒：被扫中的小怪挑飞（三重），出棒时转字诀（五重）
 
-{const _fs=fireSkill;fireSkill=function(id,lv,noRe){const cd=_fs.apply(this,arguments);try{if(id==='bangfa'&&lv>=5&&cd>.4&&battle)V57S().bfSpin=battle.time+2.5;}catch(err){}return cd;};}
+
 
 
 // ---------- 画 ----------

@@ -72,3 +72,5 @@ xmPrice
 showDream
 slapStart
 updateEnemies
+fireSkill
+taijiPulse

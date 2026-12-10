@@ -82,8 +82,8 @@ function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;if(
   if(id==='yunv'){M.fire=.22;M.a=(M.a||0)+.35;for(let i=0;i<8;i++){const a=M.a+i/8*6.28;withLvm(W2,()=>b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:7,dmg:30,life:.7,pierce:3,col:'#e8f4ff'})));}sfx('slash');return;}
   if(id==='jiuyang'){M.fire=.4;withLvm(W2,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:46,knock:380,delay:.05})));run.hp=Math.min(S.maxHp,run.hp+2);return;}
   if(id==='lingbo'){M.fire=.12;const e=nearest(p.x,p.y,420);const x=e?e.x:p.x+rand(-120,120),y=e?e.y:p.y+rand(-90,90);withLvm(W2,()=>b.atks.push(A_image({x,y,fx:p.fx,R:70*S.area,dmg:34})));return;}
-  if(id==='taiji'){M.fire=.45;withLvm(W2*1.6,()=>taijiPulse0(5));return;}
-  const cd=withLvm(lvMul(5)*W2,()=>fireSkill0(id,5));M.fire=Math.max(.12,(cd||1)*.22);}
+  if(id==='taiji'){M.fire=.45;withLvm(W2*1.6,()=>taijiPulseBase(5));return;}
+  const cd=withLvm(lvMul(5)*W2,()=>fireSkillBase(id,5));M.fire=Math.max(.12,(cd||1)*.22);}
 function v15Kill(e,noDrop){const b=battle;if(b&&b.morph&&!noDrop){run.hp=Math.min(S.maxHp,run.hp+1);if(Math.random()<.3)addNum(player.x,player.y-44,'+1',false);}}
 function drawMorphGlow(){const b=battle,M=b&&b.morph;if(!M)return;const q=w2l(player.x,player.y),k=1-Math.max(0,M.t-M.dur+.6)/.6;
   glow(q.x,q.y-12,(46+Math.sin(b.time*10)*6)*k,M.col,.75*k);glow(q.x,q.y-12,16*k,'#ffffff',.6*k);}
