@@ -139,8 +139,7 @@ const SCROLLS=[
   {id:'xixing',ic:'吸',n:'吸星残卷',d:'开局 吸星大法 2 重；生命上限 -20',a:()=>{run.maxHpBase-=20;},need:['lhc'],hint:'想起令狐冲'},
   {id:'jiuyin',ic:'阴',n:'九阴残卷',d:'开局 九阴白骨爪 2 重；每场战斗开始失去 5% 生命',a:()=>{run.flags.jyScroll=1;},wins:1,hint:'通关一次'},
 ];
-function scrollOpen(s){if(!s.need&&!s.wins)return true;let m={};try{m=metaGet()||{};}catch(e){}const mem=m.mem||[];
-  if(s.need&&s.need.some(x=>mem.includes(x)))return true;let w=0;try{w=cicGet().wins||0;}catch(e){}return s.wins&&w>=s.wins;}
+function scrollOpen(){return true;}   // v40 起残卷开局全部能选（原来按记忆碎片/通关次数解锁）
 function showScroll(next){state='story';const open=SCROLLS.filter(scrollOpen),locked=SCROLLS.filter(s=>!scrollOpen(s));
   const el=setUI(`<div class="panel book scrollp"><div class="sub" style="letter-spacing:.3em">前 世 残 卷</div><h2>带哪一卷上路</h2><p>冰洞里醒来时，你脑子里还剩几卷残缺的武功。挑一卷，先练熟它。</p>
     <div class="cards">${open.map((s,i)=>cardHtml({i,rar:s.id==='none'?1:3,seal:sealHtml(s.ic,'gold'),name:s.n,desc:s.d})).join('')}</div>

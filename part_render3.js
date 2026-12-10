@@ -92,7 +92,7 @@ function heroFrame(){const p=player,b=battle;
   if(p.dashT>0)return [SPR.hero_jump,1];
   if(Math.hypot(p.vx,p.vy)>25)return [SPR.hero_run,Math.floor(p.phase/(Math.PI*2)*8)%8];
   return [SPR.hero_idle,Math.floor(b.time*9)%8];}
-function drawHeroLo(){
+function drawHeroLoBase(){
   const p=player,b=battle,[s,i,ci]=heroFrame(),flip=p.fxT<0;let q=w2l(p.x,p.y+30);
   LC.drawImage(shadowTex(10),q.x-10,q.y-2);
   // 第三段：前冲斩

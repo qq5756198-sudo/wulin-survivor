@@ -25,12 +25,14 @@ function scarfDraw(S){const g=LC;
 function ghostsDraw(p,dt){const G=p._ghosts||(p._ghosts=[]);for(const g of G)g.life-=dt;while(G.length&&G[0].life<=0)G.shift();
   for(const g of G){LC.globalAlpha=Math.max(0,g.life/.28)*.55;drawSpr(LC,g.s,g.i,g.x,g.y,g.flip,1,g.img);}LC.globalAlpha=1;}
 const _ghostTint={};function ghostImg(s,i){const k=s.k+'|'+i;if(!_ghostTint[k])_ghostTint[k]=tint(s.fr[i],'#7ff8ff');return _ghostTint[k];}
-{const _dh=drawHeroLo;let lastT=0;drawHeroLo=function(){const p=player,b=battle;try{if(p&&b&&!b.dead){const now=b.time,dt=Math.min(.05,Math.max(0,now-lastT));lastT=now;
+// 主角拖影和发带（原来是包在 drawHeroLo 外面的一层；底稿改名 drawHeroLoBase）
+let heroLastT=0;
+function drawHeroLo(){const p=player,b=battle;try{if(p&&b&&!b.dead){const now=b.time,dt=Math.min(.05,Math.max(0,now-heroLastT));heroLastT=now;
     const [s,i]=heroFrame(),flip=p.fxT<0,q=w2l(p.x,p.y+30);if(!s.k)for(const k in SPR)if(SPR[k]===s){s.k=k;break;}
     if(p.dashT>0&&(!p._gT||now-p._gT>.035)){p._gT=now;(p._ghosts||(p._ghosts=[])).push({s,i,x:q.x,y:q.y,flip,img:ghostImg(s,Math.floor(i)%s.n),life:.28});}
     ghostsDraw(p,dt);
     const kn=s._knot&&s._knot[Math.floor(i)%s.n];if(kn){const rx=flip?q.x+s.ax-kn.x-1:q.x-s.ax+kn.x,ry=q.y-s.ay+kn.y+1;scarfDraw(scarfStep(p,rx,ry,flip,dt));}}}catch(e){}
-  return _dh.apply(this,arguments);};}
+  return drawHeroLoBase.apply(this,arguments);}
 
 // ---------- 体型偏小的首领放大（只放大画面，判定不变） ----------
 const BOSS_MINSC={boss:1.6,b_zero:3.4};
