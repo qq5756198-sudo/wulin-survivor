@@ -69,8 +69,4 @@ function bkSuns(dt){const b=battle,p=player,s=b.bkSuns;if(!s)return;s.t+=dt;s.a+
 function bkFmt(dt){const b=battle,p=player,N=b.bkFmt;if(!N)return;N.t+=dt;if(N.t>=N.dur&&!N.done){N.done=1;const inS=N.safe.some(s=>Math.hypot(p.x-s.x,(p.y-s.y)/.75)<N.r);
     b.flashes.push({x:p.x,y:p.y,r:1400,col:'#60e0ff',life:.4,max:.4});shake(18);if(!inS&&!(p.dashT>0)){hurtRaw(Math.min(N.D,Math.max(0,run.hp-1)));msg('被格式化了！',1.5,true);}else msg('躲过格式化！',1.5);}
   if(N.t>N.dur+.6)b.bkFmt=null;}
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const p=player,t=b.time;
-  const s=b.bkSuns;if(s)for(const o of [0,Math.PI]){const x=p.x+Math.cos(s.a+o)*320,y=p.y+Math.sin(s.a+o)*240;ctx.save();ctx.globalAlpha=.35;ctx.fillStyle='#ff7a20';ctx.beginPath();ctx.arc(x,y,46,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.arc(x,y,22,0,7);ctx.fill();ctx.restore();}
-  const N=b.bkFmt;if(N){const k=Math.min(1,N.t/N.dur);ctx.save();ctx.globalAlpha=.08+k*.22;ctx.fillStyle='#103040';ctx.fillRect(p.x-2000,p.y-2000,4000,4000);
-    for(const q of N.safe){ctx.globalAlpha=.85;ctx.strokeStyle='#60e0ff';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(q.x,q.y,N.r,N.r*.75,0,0,7);ctx.stroke();ctx.globalAlpha=.25;ctx.fillStyle='#60e0ff';ctx.fill();}
-    ctx.globalAlpha=1;ctx.font=`40px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#bff6ff';ctx.fillText(Math.max(0,N.dur-N.t).toFixed(1),p.x,p.y-90);ctx.restore();}};}
+

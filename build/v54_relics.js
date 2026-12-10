@@ -139,13 +139,7 @@ function v54Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 
 
 // ---------- 画面 ----------
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;try{const t=b.time||0;
-  for(const s of b.cqShells||[]){ctx.globalAlpha=.85;ctx.fillStyle='#e8c060';ctx.beginPath();ctx.ellipse(s.x,s.y-14,9,15,0,0,6.28);ctx.fill();ctx.globalAlpha=.25+.2*Math.sin(t*20);ctx.strokeStyle='#ffd890';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,260*(s.t/1.2),0,6.28);ctx.stroke();}
-  for(const s of b.cqSouls||[]){if(s.x==null)continue;ctx.globalAlpha=.75;ctx.fillStyle='#b0a0ff';ctx.beginPath();ctx.arc(s.x,s.y-20,9+2*Math.sin(t*8+s.a),0,6.28);ctx.fill();ctx.globalAlpha=.25;ctx.beginPath();ctx.arc(s.x,s.y-20,20,0,6.28);ctx.fill();}
-  if(R('cq_yu')&&b.cqYuX!=null){ctx.globalAlpha=.95;ctx.fillStyle='#9fffd0';ctx.beginPath();ctx.ellipse(b.cqYuX,b.cqYuY,6,9,0,0,6.28);ctx.fill();ctx.globalAlpha=.5;ctx.fillStyle='#e0fff0';const w=4+3*Math.abs(Math.sin(t*30));ctx.beginPath();ctx.ellipse(b.cqYuX-7,b.cqYuY-3,w,3,-.5,0,6.28);ctx.ellipse(b.cqYuX+7,b.cqYuY-3,w,3,.5,0,6.28);ctx.fill();}
-  for(const q of b.cqBeams||[]){ctx.globalAlpha=Math.min(1,q.life*6);ctx.strokeStyle='#9fffd0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q.x,q.y);ctx.lineTo(q.tx,q.ty-14);ctx.stroke();}
-  for(const z of b.rvLy||[]){ctx.globalAlpha=.18+.06*Math.sin(t*4);ctx.fillStyle='#ff9a40';ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.72,0,0,6.28);ctx.fill();ctx.globalAlpha=.6;ctx.strokeStyle='#ffb060';ctx.lineWidth=2;ctx.stroke();}
-  ctx.globalAlpha=1;}catch(_){ctx.globalAlpha=1;}};}
+
 // 第三幕宿敌：六阶遗物两件 + 宿敌遗物一件（分赃契再多一件六阶）
 function v54Rv3Pool(){const a=relic3Pick(R('rv_fenzang')?3:2);const rv=shuffle(RVR.filter(r=>!R(r)&&!a.includes(r)));if(rv.length)a.push(rv[0]);return a;}
 

@@ -364,17 +364,7 @@ function kneelPalm(e){const b=battle,p=player;e.charge=0;b.msgs=[];e.palms++;con
     dm(['【全场】出界！！！','【赤鳞】冠军……被拍出擂台了','【赌坊】庄家破产','【岩甲】恩人！！！','【光翼】把录像给我，现在','【禾星】跪下的是谁啊？？'],6);
     setTimeout(()=>{if(battle===b&&!e.dead){council('曜衡（主持）','……戈萨，出界。按规矩，比赛继续。');note('戈萨爬回擂台，发狂了！','#ff5a5a');}},1600);}
   if(e.hp<=0)killEnemy(e);}
-{const _dk=drawChampFx;drawChampFx=function(){_dk.apply(this,arguments);const b=battle;if(!b)return;const t=b.time;
-  for(const e of [b.elite,b.boss]){if(!e||e.dead||!e.champ||e===b.champ)continue;
-    if(e.act==='wind'&&(e.ab==='charge'||e.ab==='triple'||e.claw)){const a=Math.atan2(e.ay,e.ax);ctx.save();ctx.translate(e.x,e.y);ctx.rotate(a);ctx.fillStyle=`rgba(255,60,60,${.12+Math.sin(t*30)*.05})`;ctx.fillRect(0,-e.r,e.ab==='charge'?330:220,e.r*2);ctx.strokeStyle='rgba(255,90,70,.7)';ctx.lineWidth=2;ctx.strokeRect(0,-e.r,e.ab==='charge'?330:220,e.r*2);ctx.restore();}
-    if(e.act==='wind'&&e.ab==='slam'&&!e.boss2){const k=1-e.actT/CH_WIND.slam;ctx.strokeStyle=`rgba(255,80,80,${.3+k*.5})`;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(e.x,e.y+10,60+k*40,(60+k*40)*.55,0,0,7);ctx.stroke();}
-    if(e.boss2&&e.warp&&e.warp.t<e.warp.wind){const w=e.warp,a=Math.atan2(w.y1-w.y0,w.x1-w.x0),L0=Math.hypot(w.x1-w.x0,w.y1-w.y0);ctx.save();ctx.translate(w.x0,w.y0);ctx.rotate(a);ctx.fillStyle=`rgba(255,80,40,${.15+Math.sin(t*34)*.06})`;ctx.fillRect(0,-e.r*.8,L0,e.r*1.6);ctx.strokeStyle='rgba(255,150,80,.85)';ctx.lineWidth=2;ctx.strokeRect(0,-e.r*.8,L0,e.r*1.6);ctx.restore();}
-    if(e.boss2&&e.kneel){const R0=340;ctx.save();ctx.globalAlpha=.16+Math.sin(t*3)*.04;ctx.fillStyle='#6a1a8a';ctx.beginPath();ctx.ellipse(e.x,e.y,R0,R0*.55,0,0,7);ctx.fill();ctx.globalAlpha=.7;ctx.strokeStyle='#c060ff';ctx.lineWidth=3;ctx.setLineDash([14,10]);ctx.lineDashOffset=-t*40;ctx.stroke();ctx.setLineDash([]);
-      for(let i=0;i<10;i++){const a=i/10*6.28+t*.4,rr=R0*(1-((t*.5+i*.1)%1));ctx.globalAlpha=.5;ctx.fillStyle='#e0a0ff';ctx.fillRect(e.x+Math.cos(a)*rr-2,e.y+Math.sin(a)*rr*.55-2,4,4);}ctx.restore();}}
-  for(const bl of b.ebul)if(bl.sun){ctx.save();ctx.globalAlpha=.3;ctx.fillStyle='#ff7a20';ctx.beginPath();ctx.arc(bl.x,bl.y,bl.r*2.2,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#ffe070';ctx.beginPath();ctx.arc(bl.x,bl.y,bl.r,0,7);ctx.fill();ctx.fillStyle='#ffffff';ctx.beginPath();ctx.arc(bl.x,bl.y,bl.r*.45,0,7);ctx.fill();ctx.restore();}
-  // 蓄力圈
-  const e=b.boss;if(e&&e.boss2&&e.kneel&&!e.dead){const p=player,k=e.charge;ctx.save();ctx.lineWidth=6;ctx.strokeStyle='rgba(20,10,30,.7)';ctx.beginPath();ctx.arc(p.x,p.y-30,46,0,7);ctx.stroke();
-    ctx.strokeStyle=k>=.98?'#ffffff':'#ffd070';ctx.beginPath();ctx.arc(p.x,p.y-30,46,-Math.PI/2,-Math.PI/2+k*Math.PI*2);ctx.stroke();ctx.restore();}};}
+
 function drawArena26(b){const q=w2l(0,0),t=b.time,R=ARENA_R/WU;LC.save();LC.translate(q.x,q.y);LC.scale(1,.55);
   LC.strokeStyle='rgba(255,120,60,.55)';LC.lineWidth=2;LC.beginPath();LC.arc(0,0,R,0,7);LC.stroke();
   LC.strokeStyle='rgba(255,200,120,.25)';LC.lineWidth=1;LC.beginPath();LC.arc(0,0,R-6,0,7);LC.stroke();LC.beginPath();LC.arc(0,0,R*.35,0,7);LC.stroke();

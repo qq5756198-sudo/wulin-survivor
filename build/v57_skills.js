@@ -177,23 +177,7 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 
 
 // ---------- 画 ----------
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle,p=player;if(!b||!b.v57||!p)return;const st=b.v57,t=b.time||0;
-  ctx.save();ctx.globalCompositeOperation='source-over';try{
-  if(L('xianglong')&&st.still>=1){ctx.globalAlpha=.55+.3*Math.sin(t*10);ctx.strokeStyle='#ffc840';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y+18,34,12,0,0,6.28);ctx.stroke();ctx.globalAlpha=.25;ctx.fillStyle='#ffd870';ctx.beginPath();ctx.ellipse(p.x,p.y+18,34,12,0,0,6.28);ctx.fill();}
-  if(L('hama')&&st.gas>1){const g=Math.min(st.gas,8),r=4+g*1.6;ctx.globalAlpha=g>=8?.85+.15*Math.sin(t*14):.55;ctx.fillStyle=g>=8?'#9cff60':'#6ac04a';ctx.beginPath();ctx.arc(p.x+16,p.y-68,r,0,6.28);ctx.fill();ctx.globalAlpha=.8;ctx.fillStyle='#e8ffd8';ctx.beginPath();ctx.arc(p.x+16-r*.35,p.y-68-r*.35,r*.25,0,6.28);ctx.fill();}
-  if(L('yunv')&&st.ysx!=null){ctx.globalAlpha=.35;ctx.strokeStyle=L('yunv')>=5?'#e8fbff':'#a8e8ff';ctx.lineWidth=L('yunv')>=5?5:3;ctx.beginPath();ctx.moveTo(p.x,p.y-6);ctx.lineTo(st.ysx,st.ysy);ctx.stroke();
-    ctx.globalAlpha=.9;ctx.save();ctx.translate(st.ysx,st.ysy);ctx.rotate(t*6);ctx.fillStyle='#dff6ff';ctx.fillRect(-2,-14,4,28);ctx.fillStyle='#8fd8ff';ctx.fillRect(-6,6,12,3);ctx.restore();}
-  if(L('jiuyang')&&st.heat>.3){const k=Math.min(1,st.heat/7);ctx.globalAlpha=.25+.4*k;ctx.strokeStyle=k>.85?'#ffe070':'#ff8a30';ctx.lineWidth=2+4*k;ctx.beginPath();ctx.arc(p.x,p.y-4,26,-1.57,-1.57+6.28*k);ctx.stroke();}
-  if(st.lb.length){ctx.globalAlpha=.6;ctx.strokeStyle='#a8f0ff';ctx.lineWidth=2;ctx.beginPath();st.lb.forEach((m,i)=>i?ctx.lineTo(m.x,m.y):ctx.moveTo(m.x,m.y));ctx.stroke();
-    for(const m of st.lb){ctx.globalAlpha=.7*(1-(t-m.t)/8);ctx.fillStyle='#c8f8ff';ctx.beginPath();ctx.ellipse(m.x,m.y,9,4,0,0,6.28);ctx.fill();}}
-  if(L('zhemei')){ctx.globalAlpha=.9;for(const e of b.enemies){if(e.dead||!(e.fu>0)||e.charmT>0)continue;for(let i=0;i<e.fu;i++){ctx.fillStyle='#e8f6ff';ctx.fillRect(e.x-7+i*6,e.y-(e.r||14)-22,4,9);ctx.fillStyle='#4aa8ff';ctx.fillRect(e.x-7+i*6,e.y-(e.r||14)-19,4,2);}}}
-  if(st.bfSpin>t){const R0=100*S.area,a=st.bfA||0;ctx.globalAlpha=.85;ctx.strokeStyle='#8be070';ctx.lineWidth=6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(p.x,p.y-6);ctx.lineTo(p.x+Math.cos(a)*R0,p.y-6+Math.sin(a)*R0*.85);ctx.stroke();
-    ctx.globalAlpha=.2;ctx.beginPath();ctx.ellipse(p.x,p.y-6,R0,R0*.85,0,0,6.28);ctx.stroke();}
-  if(L('anran')&&run.hp<S.maxHp*.4){ctx.globalAlpha=.25+.1*Math.sin(t*5);ctx.fillStyle='#2a0a3a';ctx.beginPath();ctx.ellipse(p.x,p.y,48,30,0,0,6.28);ctx.fill();}
-  for(const f of st.fx){const k=f.t/f.life;if(f.k==='ring'){ctx.globalAlpha=(1-k)*.8;ctx.strokeStyle=`rgba(${f.c},1)`;ctx.lineWidth=4*(1-k)+1;ctx.beginPath();ctx.arc(f.x,f.y,f.R*(.3+.7*k),0,6.28);ctx.stroke();}
-    else if(f.k==='bagua'){ctx.globalAlpha=(1-k)*.85;ctx.strokeStyle='#a8f0ff';ctx.lineWidth=3;ctx.beginPath();for(let i=0;i<=8;i++){const a=i/8*6.28+k;const x=f.x+Math.cos(a)*f.R,y=f.y+Math.sin(a)*f.R*.75;i?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();
-      ctx.globalAlpha=(1-k)*.18;ctx.fillStyle='#a8f0ff';ctx.fill();ctx.globalAlpha=(1-k)*.8;ctx.beginPath();ctx.arc(f.x,f.y,f.R*.2,0,6.28);ctx.stroke();}}
-  }catch(err){}ctx.restore();};}
+
 
 // ---------- 被操控的敌人整只染青（生死符、乾坤挪移、白骨傀儡等都算），一眼看出是你的兵 ----------
 var V57TINT=0;

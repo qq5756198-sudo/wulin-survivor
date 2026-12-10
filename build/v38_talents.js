@@ -275,24 +275,7 @@ rawDmg=tWrapDmg(rawDmg);
 
 
 // ---------- 画面：预警区域、零件、光环 ----------
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const t=b.time,p=player;
-  for(const z of b.tz||[]){ctx.save();const k=z.warn>0?Math.min(1,z.t/z.warn):1;
-    if(!z.land&&z.warn>0){ctx.globalAlpha=.14+k*.28;ctx.fillStyle=z.col;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r*k,z.r*k*.75,0,0,7);ctx.fill();ctx.globalAlpha=.9;ctx.strokeStyle=z.col;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.75,0,0,7);ctx.stroke();}
-    else if(z.life>0){const a=Math.min(1,(z.warn+z.life-z.t)/.6);ctx.globalAlpha=(z.kind==='slime'?.28:.32)*a;ctx.fillStyle=z.col;ctx.beginPath();ctx.ellipse(z.x,z.y,z.r,z.r*.75,0,0,7);ctx.fill();}
-    ctx.restore();}
-  for(const e of b.enemies){if(e.dead)continue;
-    if(e.hole){ctx.save();ctx.globalAlpha=.35;ctx.fillStyle='#1a0030';ctx.beginPath();ctx.ellipse(e.x,e.y,120,90,0,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#b070ff';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.lineDashOffset=t*80;ctx.beginPath();ctx.ellipse(e.x,e.y,330,250,0,0,7);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
-    if(e.core||e.pillar||e.egg){ctx.save();ctx.strokeStyle=e.core?'#ff5a10':e.pillar?'#9fe0ff':'#d0ff40';ctx.globalAlpha=.6+Math.sin(t*8)*.3;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(e.x,e.y,34,26,0,0,7);ctx.stroke();ctx.restore();}
-    if(!e.tal)continue;
-    if(tHas(e,'s13')){ctx.save();ctx.globalAlpha=.12+Math.sin(t*4)*.04;ctx.fillStyle='#b070ff';ctx.beginPath();ctx.ellipse(e.x,e.y,230,230*.75,0,0,7);ctx.fill();ctx.globalAlpha=.7;ctx.strokeStyle='#b070ff';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
-    if(tHas(e,'a13')){ctx.save();ctx.globalAlpha=.18;ctx.strokeStyle='#4aa0ff';ctx.lineWidth=2;ctx.setLineDash([6,8]);ctx.beginPath();ctx.ellipse(e.x,e.y,210,210*.75,0,0,7);ctx.stroke();ctx.setLineDash([]);ctx.restore();}
-    if(e.horn){ctx.save();ctx.strokeStyle='#b070ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(e.x,e.y-e.r*2,26,-Math.PI/2,-Math.PI/2+Math.min(1,e.horn.t/1.5)*6.283);ctx.stroke();ctx.restore();}
-    if(e.eat){ctx.save();ctx.globalAlpha=.3+Math.sin(t*20)*.1;ctx.fillStyle='#b070ff';ctx.beginPath();ctx.ellipse(e.x,e.y,e.r*2.4,e.r*1.8,0,0,7);ctx.fill();ctx.restore();}
-    if(e.blink&&!e.blink.done){ctx.save();ctx.globalAlpha=.5;ctx.fillStyle='#b070ff';ctx.beginPath();ctx.ellipse(e.blink.x,e.blink.y,40,30,0,0,7);ctx.fill();ctx.restore();}
-    if(e._chg&&e._chg.t<.9){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e._chg.g);ctx.fillStyle='rgba(74,160,255,.18)';ctx.fillRect(0,-e.r,460,e.r*2);ctx.strokeStyle='rgba(74,160,255,.8)';ctx.lineWidth=2;ctx.strokeRect(0,-e.r,460,e.r*2);ctx.restore();}}
-  if(b.coldT>b.time){ctx.save();ctx.globalAlpha=.10;ctx.fillStyle='#9fe0ff';ctx.fillRect(p.x-2000,p.y-2000,4000,4000);ctx.restore();}
-  if(p._frz){ctx.save();ctx.globalAlpha=.6;ctx.strokeStyle='#bff0ff';ctx.lineWidth=4;ctx.strokeRect(p.x-20,p.y-56,40,60);ctx.restore();}
-  tPlayerDraw();};}
+
 
 // ---------- 天赋方框：血条上方 ----------
 let T_BOX=[];

@@ -52,11 +52,4 @@ let V59IN=0;
 
 // 每帧：随身、护身、足迹、法相、化龙
 
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b||!b.v59)return;const st=b.v59;try{ctx.save();
-  for(const o of (st.orbs||[])){ctx.fillStyle=o.c;ctx.globalAlpha=.9;ctx.beginPath();ctx.arc(o.x,o.y,9,0,6.28);ctx.fill();ctx.globalAlpha=.3;ctx.beginPath();ctx.arc(o.x,o.y,16,0,6.28);ctx.fill();}
-  for(const q of (st.tr||[])){ctx.globalAlpha=.35*(1-q.t/2.5);ctx.fillStyle=V59COL[q.id]||'#ffe890';ctx.beginPath();ctx.ellipse(q.x,q.y+4,26,12,0,0,6.28);ctx.fill();}
-  for(const q of (st.tot||[])){const a=Math.min(1,(6-q.t)*2);ctx.globalAlpha=.85*a;ctx.fillStyle='#2a2238';ctx.fillRect(q.x-12,q.y-58,24,58);ctx.strokeStyle=V59COL[q.id]||'#ffd23c';ctx.lineWidth=3;ctx.strokeRect(q.x-12,q.y-58,24,58);
-    ctx.fillStyle=V59COL[q.id]||'#ffd23c';ctx.beginPath();ctx.arc(q.x,q.y-66,9+Math.sin(b.time*6),0,6.28);ctx.fill();}
-  for(const d of (st.drg||[])){const P=d.path||[];ctx.globalAlpha=.9;for(let i=0;i<P.length;i++){const w=4+i*1.6;ctx.fillStyle=i===P.length-1?'#fff2c0':(V59COL[d.id]||'#ffb040');ctx.beginPath();ctx.arc(P[i][0],P[i][1],w,0,6.28);ctx.fill();}}
-  if(b.v59st&&b.v59st.n>0&&b.time<b.v59st.until){const p=player;ctx.globalAlpha=.25+.05*b.v59st.n;ctx.strokeStyle='#ff6a3c';ctx.lineWidth=2+b.v59st.n*.4;ctx.beginPath();ctx.arc(p.x,p.y-12,30+b.v59st.n,0,6.28);ctx.stroke();}
-  ctx.restore();}catch(_){ctx.restore();}};}
+

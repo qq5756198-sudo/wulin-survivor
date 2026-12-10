@@ -102,11 +102,4 @@ let V59TJ2=0;
 
 // 被移魂的强敌：不朝你走，原地乱转（简单处理：减速并染紫）
 {const _de=drawEnemyLo;drawEnemyLo=function(e){const r=_de.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){}return r;};}
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle,p=player;if(!b||!b.v59||!p)return;const st=b.v59;try{ctx.save();
-  for(const s of st.sun){const k=s.t/s.life,R0=150*S.area,a=Math.min(1,(1-k)*2);const g=ctx.createRadialGradient(s.x,s.y,4,s.x,s.y,R0);g.addColorStop(0,`rgba(255,230,140,${.55*a})`);g.addColorStop(.5,`rgba(255,150,40,${.25*a})`);g.addColorStop(1,'rgba(255,120,20,0)');
-    ctx.fillStyle=g;ctx.beginPath();ctx.arc(s.x,s.y,R0,0,6.28);ctx.fill();ctx.fillStyle=`rgba(255,250,210,${.9*a})`;ctx.beginPath();ctx.arc(s.x,s.y-6,14+Math.sin(b.time*8)*2,0,6.28);ctx.fill();}
-  if(st.ghost>b.time){ctx.globalAlpha=.35;ctx.fillStyle='#8ad0ff';ctx.beginPath();ctx.arc(p.x,p.y-14,26,0,6.28);ctx.fill();ctx.globalAlpha=1;}
-  for(const f of (b.v59fx||[])){const k=f.t/f.life;if(f.k==='line'){ctx.strokeStyle=`rgba(${f.c},${1-k})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(f.x,f.y-10);ctx.lineTo(f.x2,f.y2-10);ctx.stroke();}
-    else if(f.k==='ring'){ctx.strokeStyle=`rgba(${f.c},${(1-k)*.8})`;ctx.lineWidth=4;ctx.beginPath();ctx.arc(f.x,f.y,f.R*(.4+k*.6),0,6.28);ctx.stroke();}
-    else if(f.k==='yin'){ctx.strokeStyle=`rgba(160,140,255,${(1-k)*.8})`;ctx.lineWidth=5;ctx.beginPath();ctx.arc(f.x,f.y,f.R*(1-k*.8),0,6.28);ctx.stroke();}}
-  ctx.restore();}catch(_){ctx.restore();}};}
+

@@ -108,16 +108,7 @@ function updBossX(dt){const b=battle,p=player;if(!b.bz||!b.bz.length)return;
 // 冲锋第二段（狂化时连冲两次）
 {const _b2=bossAI;bossAI=function(e,dt,d,ux,uy){const c=e.chg;const r=_b2(e,dt,d,ux,uy);
   if(c&&!e.chg&&c.left>0){e.chg={t:0,warn:.45,dur:.5,v:c.v,ang:Math.atan2(player.y-e.y,player.x-e.x),left:c.left-1};}return r;};}
-{const _df=drawChampFx;drawChampFx=function(){_df();const b=battle,t=b.time,e=b.boss;
-  if(e&&!e.dead&&e.chg&&e.chg.t<e.chg.warn){const c=e.chg,k=c.t/c.warn,L0=c.v*c.dur;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(c.ang);
-    ctx.fillStyle=`rgba(255,50,50,${.12+k*.18+Math.sin(t*30)*.05})`;ctx.fillRect(0,-e.r*.8,L0,e.r*1.6);ctx.strokeStyle='rgba(255,90,70,.85)';ctx.lineWidth=3;ctx.strokeRect(0,-e.r*.8,L0,e.r*1.6);ctx.restore();}
-  for(const z of b.bz||[]){if(z.k!=='tide')continue;const k=Math.min(1,z.t/z.warn);
-    if(!z.done){ctx.save();ctx.fillStyle=`rgba(150,40,220,${.10+k*.22+Math.sin(t*24)*.04})`;ctx.beginPath();ctx.ellipse(z.x,z.y,700,700*.6,0,0,7);ctx.fill();
-      ctx.fillStyle=`rgba(255,255,255,${.16+Math.sin(t*12)*.06})`;for(const s of z.safe){ctx.beginPath();ctx.ellipse(s.x,s.y,z.r,z.r*.6,0,0,7);ctx.fill();}
-      ctx.strokeStyle=`rgba(255,255,255,${.7+Math.sin(t*12)*.25})`;ctx.lineWidth=4;
-      for(const s of z.safe){ctx.beginPath();ctx.ellipse(s.x,s.y,z.r,z.r*.6,0,0,7);ctx.stroke();}
-      ctx.strokeStyle='rgba(255,80,220,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(player.x,player.y-70,26,-Math.PI/2,-Math.PI/2+k*6.283);ctx.stroke();ctx.restore();}
-    else{const a=1-(z.t-z.warn)/.5;ctx.save();ctx.globalAlpha=Math.max(0,a);ctx.fillStyle='rgba(220,90,255,.45)';ctx.beginPath();ctx.ellipse(z.x,z.y,700,420,0,0,7);ctx.fill();ctx.restore();}}};}
+
 
 
 // ---------- 6. 十个新奇遇 ----------

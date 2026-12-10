@@ -300,22 +300,7 @@ function v35Mul(e){if(!e||!e.afx)return 1;let m=1;const b=battle;
 
 // ---------- 8. 画面：隐身、星环、卵囊连线、无人机护盾、日冕、超新星 ----------
 {const _de=drawEnemyLo;drawEnemyLo=function(e){if(e&&e.invis>0){LC.save();LC.globalAlpha=.16;try{_de(e);}finally{LC.restore();}return;}return _de.apply(this,arguments);};}
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const t=b.time;
-  for(const e of b.enemies){if(e.dead||!e.afx)continue;
-    if(e.afx.includes('xing'))for(let i=0;i<2;i++){const g=(e.xgA||0)+i*Math.PI,ox=e.x+Math.cos(g)*130,oy=e.y+Math.sin(g)*95;ctx.save();ctx.globalAlpha=.35;ctx.fillStyle='#ffb020';ctx.beginPath();ctx.arc(ox,oy,30,0,7);ctx.fill();ctx.globalAlpha=1;ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.arc(ox,oy,14,0,7);ctx.fill();ctx.restore();}
-    if(e.afx.includes('x_corona')){ctx.save();ctx.globalAlpha=.18+Math.sin(t*8)*.06;ctx.fillStyle='#ff6a10';ctx.beginPath();ctx.ellipse(e.x,e.y,170,170*.6,0,0,7);ctx.fill();ctx.globalAlpha=.6;ctx.strokeStyle='#ffb040';ctx.lineWidth=2;ctx.setLineDash([10,8]);ctx.lineDashOffset=-t*30;ctx.stroke();ctx.setLineDash([]);ctx.restore();}
-    if(e.afx.includes('x_wall')&&e.act==='walk'){const a=Math.atan2(player.y-e.y,player.x-e.x);ctx.save();ctx.strokeStyle='rgba(220,220,240,.75)';ctx.lineWidth=6;ctx.beginPath();ctx.arc(e.x,e.y,e.r*1.6,a-.8,a+.8);ctx.stroke();ctx.restore();}
-    if(e.parry){ctx.save();ctx.globalAlpha=.6+Math.sin(t*14)*.3;ctx.strokeStyle='#ffe0b0';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r,10,0,7);ctx.stroke();ctx.restore();}
-    if(e.pullT>0){ctx.save();ctx.strokeStyle='rgba(176,128,255,.6)';ctx.lineWidth=4;ctx.setLineDash([8,8]);ctx.lineDashOffset=t*60;ctx.beginPath();ctx.moveTo(e.x,e.y);ctx.lineTo(player.x,player.y);ctx.stroke();ctx.setLineDash([]);ctx.restore();}}
-  const e=b.boss;if(e&&!e.dead){
-    if(e.sacN>0){ctx.save();ctx.strokeStyle=`rgba(200,255,60,${.35+Math.sin(t*6)*.15})`;ctx.lineWidth=3;for(const o of b.enemies)if(!o.dead&&o.sac===e){ctx.beginPath();ctx.moveTo(o.x,o.y);ctx.lineTo(e.x,e.y);ctx.stroke();}ctx.restore();}
-    if(e.droneN>0){ctx.save();ctx.globalAlpha=.2+Math.sin(t*5)*.06;ctx.fillStyle='#60a0ff';ctx.beginPath();ctx.ellipse(e.x,e.y-e.r*.6,e.r*2.2,e.r*2.2*.8,0,0,7);ctx.fill();ctx.globalAlpha=.8;ctx.strokeStyle='#a0d0ff';ctx.lineWidth=2;ctx.stroke();ctx.restore();}}
-  const N=b.nova;if(N){const k=Math.min(1,N.t/N.dur);ctx.save();
-    if(!N.done){ctx.globalAlpha=.10+k*.22;ctx.fillStyle='#ff7010';ctx.beginPath();ctx.ellipse(N.x,N.y,900*k,900*k*.6,0,0,7);ctx.fill();
-      for(const s of N.safe){ctx.globalAlpha=.35+Math.sin(t*10)*.1;ctx.fillStyle='#2050c0';ctx.beginPath();ctx.ellipse(s.x,s.y,N.r,N.r*.75,0,0,7);ctx.fill();ctx.globalAlpha=.9;ctx.strokeStyle='#a0d8ff';ctx.lineWidth=4;ctx.stroke();}
-      ctx.globalAlpha=1;ctx.strokeStyle='#ffd040';ctx.lineWidth=5;ctx.beginPath();ctx.arc(player.x,player.y-70,26,-Math.PI/2,-Math.PI/2+k*6.283);ctx.stroke();}
-    else{ctx.globalAlpha=Math.max(0,1-(N.t-N.dur)/.6);ctx.fillStyle='#fff0c0';ctx.fillRect(player.x-2000,player.y-2000,4000,4000);}
-    ctx.restore();}};}
+
 // 原版精英词缀只从老的 6 种里抽，强敌增益和专属增益另算
 {const AFX0=['tie','regen','kuang','zhao','ji','fen'];const _g=giveAfx;giveAfx=function(e,n){const hid={};for(const k of Object.keys(AFX))if(!AFX0.includes(k)){hid[k]=AFX[k];delete AFX[k];}
   try{return _g.call(this,e,n);}finally{Object.assign(AFX,hid);}};}

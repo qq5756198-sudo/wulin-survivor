@@ -364,15 +364,4 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
 // 画：折纸兵、虚灵侍从、光幕守卫的隐身
 {const _de=drawEnemyLo;drawEnemyLo=function(e){const b=battle;let a=1;if(A3()&&e){if(e.tr==='paper')a=Math.hypot(e.vx||0,e.vy||0)>18?.8:.12;if(e.tr==='phase'&&e.phased)a=.3;if(e.stl>b.time)a=.22;}
   if(a>=1)return _de(e);LC.save();LC.globalAlpha=a;try{return _de(e);}finally{LC.restore();}};}
-{const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b||!A3())return;const p=player,t=b.time;ctx.save();
-  if(b.bh3){const H=b.bh3;ctx.globalAlpha=.25;ctx.fillStyle='#3a2a10';ctx.beginPath();ctx.arc(H.x,H.y,380,0,7);ctx.fill();ctx.globalAlpha=.9;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(H.x,H.y,H.r,0,7);ctx.fill();
-    ctx.strokeStyle='#ffd080';ctx.lineWidth=3;for(let i=0;i<3;i++){ctx.globalAlpha=.6-i*.15;ctx.beginPath();ctx.ellipse(H.x,H.y,H.r+14+i*10,(H.r+14+i*10)*.4,t*(.6+i*.2),0,7);ctx.stroke();}}
-  if(b.edge3){const E=b.edge3;ctx.globalAlpha=.5+.2*Math.sin(t*4);ctx.strokeStyle='#a0a8ff';ctx.lineWidth=6;ctx.beginPath();ctx.arc(E.x,E.y,E.R,0,7);ctx.stroke();}
-  if(b.air3&&b.air3.t<b.air3.warn+b.air3.dur){const A=b.air3;ctx.globalAlpha=.7;ctx.strokeStyle='#c0d0ff';ctx.lineWidth=5;for(let i=0;i<3;i++){const x=p.x+Math.cos(A.a)*(60+i*40),y=p.y+Math.sin(A.a)*(60+i*40);ctx.beginPath();ctx.moveTo(x-Math.cos(A.a-.5)*24,y-Math.sin(A.a-.5)*24);ctx.lineTo(x,y);ctx.lineTo(x-Math.cos(A.a+.5)*24,y-Math.sin(A.a+.5)*24);ctx.stroke();}}
-  for(const H of b.v3holes||[]){ctx.globalAlpha=.85;ctx.fillStyle='#0a0410';ctx.beginPath();ctx.arc(H.x,H.y,34,0,7);ctx.fill();ctx.strokeStyle='#9070ff';ctx.lineWidth=3;ctx.beginPath();ctx.arc(H.x,H.y,40+6*Math.sin(t*8),0,7);ctx.stroke();}
-  for(const e of b.enemies){if(e.dead)continue;
-    if(e.c3==='exec'){ctx.globalAlpha=.7;ctx.strokeStyle='#d0b070';ctx.lineWidth=3;ctx.setLineDash([10,8]);ctx.beginPath();ctx.moveTo(e.x,e.y-20);ctx.lineTo(p.x,p.y-20);ctx.stroke();ctx.setLineDash([]);}
-    if(e.sh3>0){ctx.globalAlpha=.35+.3*(e.sh3/(e.maxHp*.3));ctx.strokeStyle='#c0b0ff';ctx.lineWidth=5;ctx.beginPath();ctx.arc(e.x,e.y-20,e.r*1.6,0,7);ctx.stroke();}
-    if(e.afuOf&&!e.afuOf.dead){ctx.globalAlpha=.5;ctx.strokeStyle='#a0ff80';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(e.x,e.y-10);ctx.lineTo(e.afuOf.x,e.afuOf.y-30);ctx.stroke();}
-    if(e.tr==='juror'){ctx.globalAlpha=.25;ctx.strokeStyle='#b0b0b8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(e.x,e.y,180,0,7);ctx.stroke();}}
-  ctx.restore();try{b3Draw();}catch(err){console.error(err);}};}
+
