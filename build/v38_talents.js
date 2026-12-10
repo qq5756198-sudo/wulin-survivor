@@ -261,8 +261,7 @@ function tAfterHit(e,lost){const b=battle,p=player;if(lost<=0)return;e._hits=(e.
   if(b.tOn&&run.teq==='xi')healAmt(Math.min(lost*.02,S.maxHp*.01));
   if(b.tOn&&run.teq==='s7'&&b.time-(b._ps7||-9)>1.2&&Math.random()<S.crit){b._ps7=b.time;tAoE(e.x,e.y,90,tPD()*1.2,'#9fd8ff');}}
 function healAmt(v){run.hp=Math.min(S.maxHp,run.hp+v);}
-function tWrapDmg(fn){return function(e,d,...r){if(!e||e.dead)return fn.call(this,e,d,...r);const m=tDmgMul(e);if(m===0)return;const h0=e.hp;const out=fn.call(this,e,d*m,...r);tAfterHit(e,h0-e.hp);return out;};}
-rawDmg=tWrapDmg(rawDmg);
+
 // 击杀：贪财、肥羊、复仇印记、毒雾破法、卵、夺天值
 
 // 敌人打你：斩首本能、会心、噬血（旧）在 v34

@@ -42,8 +42,7 @@ function showSettings(back){const el=setUI(`<div class="panel glass" style="max-
 function rep(){if(!run.rep)run.rep={dmg:{},kill:{},max:null,hurt:{},slap:null};return run.rep;}
 let REP_SK=null;
 
-{const _r=rawDmg;rawDmg=function(e,d,col){if(!e||e.dead||e.charmT>0)return _r(e,d,col);const h0=e.hp;const r=_r(e,d,col);const v=Math.max(0,h0-Math.max(0,e.hp));
-  if(v>0&&run){const R0=rep(),k=col==='#7fe8c4'?'puppet':(CUR_SK||'status');R0.dmg[k]=(R0.dmg[k]||0)+v;}return r;};}
+
 
 
 

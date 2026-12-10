@@ -35,10 +35,5 @@ function pwUpd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b.
     if(a.includes('ying')){e.yingT-=dt;if(e.yingT<=0){e.yingT=8;if(Math.hypot(e.x-p.x,e.y-p.y)>340){puff(e.x,e.y,20,'#8a8aff',220,3,.5);const g=rand(0,6.28);e.x=p.x+Math.cos(g)*180;e.y=p.y+Math.sin(g)*140;puff(e.x,e.y,20,'#8a8aff',220,3,.5);}}}}}
 
 // 金身挡伤 + 坚韧封顶：包住两种伤害入口
-function pwGuard(fn){return function(e,...r){if(!e||e.dead||!e.afx||!(e.jinS>0||e.afx.includes('ren')))return fn.call(this,e,...r);
-  const h0=e.hp,BIG=1e9;e.hp+=BIG;const out=fn.call(this,e,...r);if(e.dead)return out;
-  let loss=h0+BIG-e.hp;if(e.jinS>0){const s=Math.min(e.jinS,loss);e.jinS-=s;loss-=s;if(e.jinS<=0)puff(e.x,e.y,10,'#ffd860',180,2,.3);}
-  if(e.afx.includes('ren'))loss=Math.min(loss,e.maxHp*.025);
-  e.hp=h0-loss;if(e.hp<=0)killEnemy(e);return out;};}
-rawDmg=pwGuard(rawDmg);
+
 

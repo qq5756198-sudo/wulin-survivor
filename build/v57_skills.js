@@ -50,11 +50,7 @@ function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],ks=shuffle(
 
 
 // ---------- 乾坤：记下吸走的子弹，结束时反射 ----------
-{const _av=A_vortex;A_vortex=function(o){const r=_av(o);try{if(o.sk==='qiankun'){const u=o.u,lv=o.slv||1;o.abs=0;
-  o.u=dt=>{const b=battle;for(const bl of b.ebul){if(bl.own||bl.life<=0)continue;if(Math.hypot(bl.x-o.x,bl.y-o.y)<o.R||Math.hypot(bl.x-player.x,bl.y-player.y)<70)o.abs++;}
-    const k=u(dt);if(!k&&!o.v57done){o.v57done=1;const n=Math.min(o.abs,24);if(n>0){v57Do('qiankun',lv,()=>{for(let i=0;i<n;i++){const t=pick(V57FOES());const a=t?Math.atan2(t.y-o.y,t.x-o.x)+rand(-.25,.25):i/n*6.28;
-        b.atks.push(A_bolt({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:6,dmg:14+lv*5,life:1,pierce:1,col:'#c9a0ff'}));}});
-      addNum(o.x,o.y-30,`挪移 · 奉还 ×${n}`,true);sfx('palm');}}return k;};}}catch(err){console.error(err);}return r;};}
+
 
 // ---------- 独孤九剑：给强敌的招式打上主人，便于破招 ----------
 

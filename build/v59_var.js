@@ -43,8 +43,7 @@ function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=
 // 回响
 
 // 巨化：招式变大
-{const BIG=f=>function(o){try{if(o&&CUR_SK&&V5H(CUR_SK,'big')&&!o._v59big){o._v59big=1;for(const k of ['r','R','len'])if(typeof o[k]==='number')o[k]*=1.45;if(o.knock)o.knock*=1.4;}}catch(_){}return f(o);};
- A_slash=BIG(A_slash);A_palm=BIG(A_palm);A_bolt=BIG(A_bolt);A_ring=BIG(A_ring);A_vortex=BIG(A_vortex);A_beam=BIG(A_beam);A_qi=BIG(A_qi);A_bigpalm=BIG(A_bigpalm);if(typeof A_image==='function')A_image=BIG(A_image);}
+// （巨化的预处理搬到 core/atk.js 的 atkBig）
 // 打中时的变招：化火、寒劲、积印、连锁、分裂、气势
 let V59IN=0;
 

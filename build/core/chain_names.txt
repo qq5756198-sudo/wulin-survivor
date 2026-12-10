@@ -89,3 +89,4 @@ showRest
 showCodex
 startAct2
 startAct3
+rawDmg

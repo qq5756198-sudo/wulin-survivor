@@ -4,8 +4,6 @@ const LVPOW=[0,.5,.72,.95,1.25,1.6];
 function lvMul(lv){return LVPOW[Math.max(0,Math.min(5,lv|0))];}
 function powTxt(lv,isNew){const a=Math.round(lvMul(lv)*100),c=Math.round(lvMul(lv+1)*100);return isNew?`\n威力 ${c}%，五重 160%`:`\n威力 ${a}% → ${c}%`;}
 let LVM=1;
-{const W=f=>function(o){if(o&&typeof o.dmg==='number'&&LVM!==1)o.dmg*=LVM;return f(o);};
- A_slash=W(A_slash);A_palm=W(A_palm);A_bolt=W(A_bolt);A_ring=W(A_ring);A_vortex=W(A_vortex);A_image=W(A_image);A_beam=W(A_beam);A_qi=W(A_qi);A_bigpalm=W(A_bigpalm);}
 function withLvm(m,fn){const st=window.setTimeout,o=LVM;LVM=m;
   window.setTimeout=(cb,t)=>st(()=>{const o2=LVM;LVM=m;try{cb();}finally{LVM=o2;}},t);
   try{return fn();}finally{LVM=o;window.setTimeout=st;}}

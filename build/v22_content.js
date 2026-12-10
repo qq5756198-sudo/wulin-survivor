@@ -6,8 +6,6 @@ function withSk(id,lv,fn){const st=window.setTimeout,o=CUR_SK,ol=CUR_LV;CUR_SK=i
 
 
 
-{const T=f=>function(o){if(o&&o.sk===undefined){o.sk=CUR_SK;o.slv=CUR_LV;}return f(o);};
- A_slash=T(A_slash);A_palm=T(A_palm);A_bolt=T(A_bolt);A_ring=T(A_ring);A_vortex=T(A_vortex);A_image=T(A_image);A_beam=T(A_beam);A_qi=T(A_qi);A_bigpalm=T(A_bigpalm);A_taiji=T(A_taiji);A_line=T(A_line);}
 
 // 每门武功的状态说明：下标 = 练到第几重（1..5）
 const ST_D={

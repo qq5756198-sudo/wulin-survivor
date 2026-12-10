@@ -1092,3 +1092,22 @@ function startAct3_v44relics(){if(run){run.cqLun=0;if(R('cq_ji'))cqJi();}return 
 // v43_routes.js
 function startAct3_v43routes(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return startAct3Base.apply(this,arguments);
 }
+// ================= rawDmg：底稿 + 4 层（core/chainmerge.py）=================
+// 由外到内：rawDmg → rawDmg_v35foes → rawDmg_v34power → rawDmg_v29report → rawDmgBase（底稿，留在原处）
+// v38_talents.js
+function rawDmg(e,d,...r){if(!e||e.dead)return rawDmg_v35foes.call(this,e,d,...r);const m=tDmgMul(e);if(m===0)return;const h0=e.hp;const out=rawDmg_v35foes.call(this,e,d*m,...r);tAfterHit(e,h0-e.hp);return out;
+}
+// v35_foes.js
+function rawDmg_v35foes(e,d,...r){const m=v35Mul(e);if(m===0)return;return rawDmg_v34power.call(this,e,d*m,...r);
+}
+// v34_power.js
+function rawDmg_v34power(e,...r){if(!e||e.dead||!e.afx||!(e.jinS>0||e.afx.includes('ren')))return rawDmg_v29report.call(this,e,...r);
+  const h0=e.hp,BIG=1e9;e.hp+=BIG;const out=rawDmg_v29report.call(this,e,...r);if(e.dead)return out;
+  let loss=h0+BIG-e.hp;if(e.jinS>0){const s=Math.min(e.jinS,loss);e.jinS-=s;loss-=s;if(e.jinS<=0)puff(e.x,e.y,10,'#ffd860',180,2,.3);}
+  if(e.afx.includes('ren'))loss=Math.min(loss,e.maxHp*.025);
+  e.hp=h0-loss;if(e.hp<=0)killEnemy(e);return out;
+}
+// v29_report.js
+function rawDmg_v29report(e,d,col){if(!e||e.dead||e.charmT>0)return rawDmgBase(e,d,col);const h0=e.hp;const r=rawDmgBase(e,d,col);const v=Math.max(0,h0-Math.max(0,e.hp));
+  if(v>0&&run){const R0=rep(),k=col==='#7fe8c4'?'puppet':(CUR_SK||'status');R0.dmg[k]=(R0.dmg[k]||0)+v;}return r;
+}

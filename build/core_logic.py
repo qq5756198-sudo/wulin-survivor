@@ -27,14 +27,14 @@ for _a in [_n.strip() for _n in open(W+'build/core/dup_names.txt') if _n.strip()
         if _k in head:head=_cut_at(head,head.index(_k))
         elif _k in L:L=_cut_at(L,L.index(_k))
         else:render=_cut_at(render,render.index(_k))
-RENAME={**{_n.strip():_n.strip()+'Base' for _n in open(W+'build/core/chain_names.txt') if _n.strip()},**{_n.strip():_n.strip()+'Base' for _n in open(W+'build/core/auto_names.txt') if _n.strip()},'showMap':'mapBase','victory':'victoryAct1','updateBattle':'ubBase','drawChampFx':'drawChampFxBase'}
+RENAME={**{_n.strip():_n.strip()+'Base' for _n in open(W+'build/core/chain_names.txt') if _n.strip()},**{_n.strip():_n.strip()+'Base' for _n in open(W+'build/core/auto_names.txt') if _n.strip()},**{_n.strip():_n.strip()+'Base' for _n in open(W+'build/core/atk_names.txt') if _n.strip()},'showMap':'mapBase','victory':'victoryAct1','updateBattle':'ubBase','drawChampFx':'drawChampFxBase'}
 for _a,_b in RENAME.items():
     _k='function '+_a+'(';assert L.count(_k)+render.count(_k)+head.count(_k)==1,_a
     if _k in L:L=L.replace(_k,'function '+_b+'(',1)
     elif _k in render:render=render.replace(_k,'function '+_b+'(',1)
     else:head=head.replace(_k,'function '+_b+'(',1)
-CORE=['stats','run','gain','title','map','end','win','battle_start','dmg','kill','hurt','frame','fx','auto','chain']
+CORE=['stats','run','gain','title','map','end','win','battle_start','dmg','kill','hurt','frame','fx','auto','chain','atk']
 for _n in CORE:
-    for _fn in {'stats':['computeStats'],'run':['newRun'],'gain':['gainSkill','gainRelic'],'title':['showTitle'],'map':[],'end':['gameOver'],'win':['winBattle'],'battle_start':['startBattle'],'dmg':['dmgEnemy'],'kill':['killEnemy'],'hurt':['hurt'],'frame':[],'fx':[],'auto':[],'chain':[]}[_n]:
+    for _fn in {'stats':['computeStats'],'run':['newRun'],'gain':['gainSkill','gainRelic'],'title':['showTitle'],'map':[],'end':['gameOver'],'win':['winBattle'],'battle_start':['startBattle'],'dmg':['dmgEnemy'],'kill':['killEnemy'],'hurt':['hurt'],'frame':[],'fx':[],'auto':[],'chain':[],'atk':[]}[_n]:
         L=_cut_fn(L,_fn)
     render=render+'\n'+open(W+'build/core/'+_n+'.js').read()

@@ -1,0 +1,11 @@
+A_slash
+A_palm
+A_bolt
+A_ring
+A_image
+A_beam
+A_qi
+A_bigpalm
+A_taiji
+A_line
+A_vortex

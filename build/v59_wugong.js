@@ -70,11 +70,7 @@ let V59TJ2=0;
 
 
 // 乾坤一掷
-{const _av=A_vortex;A_vortex=function(o){const r=_av(o);try{if(o.sk==='qiankun'&&L5('qiankun')){const u=o.u;o.u=dt=>{const alive=u(dt);if(!alive){const b=battle;if(!b)return alive;
-      let n=0;for(const e of b.enemies)if(!e.dead&&!isBig(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R+20)n++;
-      let t=null,bd=640;for(const e of b.enemies){if(e.dead||!isBig(e))continue;const d=Math.hypot(e.x-o.x,e.y-o.y);if(d<bd){bd=d;t=e;}}if(!t)t=nearest(o.x,o.y,520);
-      if(t&&n){const a=Math.atan2(t.y-o.y,t.x-o.x);v57Do('qiankun',5,()=>b.atks.push(A_palm({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:(30+n*3)*S.area,dmg:30+n*16,knock:500,life:1})));addNum(o.x,o.y-30,`乾坤一掷 ×${n}`,true);}}
-    return alive;};}}catch(err){console.error(err);}return r;};}
+
 // 一指乾坤
 
 // 生死不由己
