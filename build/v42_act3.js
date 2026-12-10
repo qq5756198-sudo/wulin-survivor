@@ -173,7 +173,7 @@ LINES[3]=[
    31:[SY('恢复一条被删除的庭审记录：“危险星球：地球。危险源代号：天魔。删除权限：光。”'),B('历飞雨','原来不是二丫犯了什么事。他们怕的，是我。')],
    32:[B('渊衡族书记员','（压低声音）墨衡大人接到了上面的命令。这个案子……判决书早就写好了。'),B('历飞雨','写好了？那我去帮他改两个字。')],
    34:[B('墨衡（光幕）','本庭不审三阶。本庭只宣判。'),B('历飞雨','巧了。我也不打算听。')]}}];
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);run.line[3]=ri(0,2);run.bossPick[3]=LINES[3][run.line[3]].boss;return r;};}
+
 function line3(){return LINES[3][(run&&run.line&&run.line[3])||0]||LINES[3][0];}
 // 小怪皮肤：第三幕只出本线的六阶小怪
 {const _sk=skinEnemy;skinEnemy=function(e){if(!A3())return _sk.apply(this,arguments);const b=battle;if(!b||e.big||e.champ)return;

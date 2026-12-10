@@ -1,7 +1,6 @@
 // ================= v43：三条贯穿路线（第一幕抽到哪条，二、三幕跟着走；游戏里不点名） =================
 // 路线 k：第一幕 LINES[1][k] → 第二幕 LINES[2][k] → 第三幕 LINES[3][k]
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);const k=ri(0,2);run.route=k;run.line={1:k,2:k,3:k};
-  run.bossPick={1:LINES[1][k].boss,2:LINES[2][k].boss,3:LINES[3][k].boss};run.rv=rvPlan();run.elBag={};return r;};}
+
 function routeK(){if(!run)return 0;if(run.route==null)run.route=(run.line&&run.line[1])||0;return run.route;}
 // 旧存档进第三幕时也跟着第一幕的路线走
 {const _s3=startAct3;startAct3=function(){if(run){if(!run.line)run.line={};run.line[3]=routeK();}return _s3.apply(this,arguments);};}
@@ -169,9 +168,7 @@ const QHOOK=[
 // ---------- 三条路线的结局记录：三条都打通，第四幕开启 ----------
 function qCleared(){const bs=bestGet();return Array.isArray(bs.routes)?bs.routes:[];}
 // 新开一局优先抽还没打通的路线
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);try{const done=qCleared(),left=[0,1,2].filter(k=>!done.includes(k));
-  if(left.length&&left.length<3&&!left.includes(run.route)){const k=pick(left);run.route=k;run.line={1:k,2:k,3:k};
-    run.bossPick={1:LINES[1][k].boss,2:LINES[2][k].boss,3:LINES[3][k].boss};run.rv=rvPlan();run.elBag={};}}catch(_){}return r;};}
+
 {const _bw=boss3Win;boss3Win=function(){try{const bs=bestGet(),k=routeK();bs.routes=Array.isArray(bs.routes)?bs.routes:[];run.qNew=!bs.routes.includes(k);
   if(run.qNew)bs.routes.push(k);if(bs.routes.length>=3)bs.act4=1;bestSet(bs);}catch(_){}return _bw.apply(this,arguments);};}
 function qEndSub(){const n=qCleared().length,marks=[0,1,2].map(i=>`<span style="display:inline-block;width:26px;height:26px;margin:0 6px;border-radius:50%;border:2px solid #ffd23c;background:${i<n?'#ffd23c':'transparent'}"></span>`).join('');

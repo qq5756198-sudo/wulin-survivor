@@ -112,7 +112,7 @@ function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):''
 {const _dl=dialog;dialog=function(lines,done){try{if(Array.isArray(lines)&&run){
     const fx=lines.filter(l=>l&&l.fx);if(fx.length){lines=lines.filter(l=>!(l&&l.fx));for(const f of fx)v58Fx(f.fx);}
     lines=v58Post(lines);}}catch(err){console.error(err);}return _dl.call(this,lines,done);};}
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);if(run){run._v58a1=0;run._v58a2=0;}return r;};}
+
 
 // ---------- 8 持续一层的大压力 ----------
 function v58Fx(k){if(!run)return;const f=gF();

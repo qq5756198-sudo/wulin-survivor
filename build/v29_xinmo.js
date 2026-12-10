@@ -20,7 +20,7 @@ function showXmPick(){const mx=xmMax();if(XM_PICK==null)XM_PICK=Math.min(mx,meta
   el.querySelectorAll('.xmb').forEach(b=>b.addEventListener('click',()=>{XM_PICK=+b.dataset.i;showXmPick();}));
   el.querySelector('#xmgo').addEventListener('click',()=>{const m=metaGet();m.xmLast=XM_PICK;metaSet(m);XM_GO=true;startRun();});
   el.querySelector('#xmback').addEventListener('click',()=>showTitle());uiKey=e=>{if(e.code==='Enter'){XM_GO=true;startRun();}if(e.code==='Escape')showTitle();};fitPanel(el);}
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);run.xm=XM_PICK||0;if(xm()>=6)run.crystals=Math.max(0,run.crystals-30);return r;};}
+
 {const _g=giveAfx;giveAfx=function(e,n){const x=xm();n+=(x>=1?1:0)+(x>=9?1:0);if(x>=9){e.hp*=1.2;e.maxHp*=1.2;}return _g(e,Math.min(n,Object.keys(AFX).length));};}
 {const _s=spawnEnemy;spawnEnemy=function(type,x,y){const e=_s(type,x,y);const v=xm();if(e&&v){if(v>=2){e.hp*=1.15;e.maxHp*=1.15;}if(v>=7)e.spd*=1.1;if(v>=8)e.dmg*=1.15;if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}return e;};}
 function xmBig(){const b=battle,v=xm();if(!b||!v)return;for(const e of b.enemies){if(e._xm||e.dead||!(e.big||e.champ))continue;e._xm=1;

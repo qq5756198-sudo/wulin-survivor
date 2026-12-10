@@ -67,8 +67,7 @@ const LINES={1:[
    22:[B('禾二丫','飞雨，它们把你的录像拿去喂裁决者了……它在学你！'),B('历飞雨','学我？我教了几百年徒弟，没一个学全的。')],
    24:[B('零式（光幕）','演算完成。决赛，是你的出局仪式。'),B('历飞雨','仪式？好，我给你办得热闹点。')]}}]};
 function curLine(a){a=a||actN();const L=LINES[a],k=run&&run.line?run.line[a]:0;return L[k]||L[0];}
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);run.line={1:ri(0,2),2:ri(0,2)};
-  run.bossPick={1:LINES[1][run.line[1]].boss,2:LINES[2][run.line[2]].boss};run.rv=rvPlan();run.elBag={};return r;};}
+
 // 宿敌：每幕两位，各不相同，来自本幕故事线
 rvPlan=function(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,2).sort((x,y)=>x-y),a2=shuffle([17,18,19,20,21,22,23]).slice(0,2).sort((x,y)=>x-y);
   const l1=run&&run.line?LINES[1][run.line[1]]:LINES[1][0],l2=run&&run.line?LINES[2][run.line[2]]:LINES[2][0];

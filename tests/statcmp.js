@@ -2,9 +2,9 @@
 // 用法：node statcmp.js 游戏.html 输出.json
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
 (async()=>{const br=await chromium.launch();const p=await (await br.newContext()).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{let s=7;Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647;};});
+ await p.addInitScript(()=>{let s=7;window.__seed=n=>{s=n;};Math.random=()=>{s=(s*16807)%2147483647;return s/2147483647;};});
  await p.goto('file://'+path.resolve(process.argv[2]));await p.waitForTimeout(1500);
- const out=await p.evaluate(()=>{const res=[];const snap=()=>JSON.stringify(S,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v)+'|hp'+run.hp;
+ const out=await p.evaluate(()=>{const res=[];__seed(7);const snap=()=>JSON.stringify(S,(k,v)=>typeof v==='number'?Math.round(v*1e6)/1e6:v)+'|hp'+run.hp;
   const fresh=()=>{startRun();clearUI();run.boonDone=1;run.cqDone=1;};
   fresh();res.push('base '+snap());
   for(const id of Object.keys(RELICS)){fresh();run.relics.push(id);run.act=2;run.rvWins=5;run.guXue=30;run.guRv=2;run.hp=999;try{computeStats();res.push(id+' '+snap());}catch(e){res.push(id+' ERR '+e.message);}}

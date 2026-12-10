@@ -171,7 +171,7 @@ const BX={
    dmWin:['【全场】裁决者……宕机了？？','【机械】演算错误演算错误','【赌坊】这盘没人押中','【光翼】把录像给我，现在']}};
 for(const id in BX){BX[id].id=id;regV(BX[id].k,BX[id].cfg.sh,BX[id].cfg.col);ELITE2.push({n:BX[id].n,d:'首领 · '+BX[id].sub});}
 ELITE2.push({n:'噬星族 · 虫巢母舰 · 舰魂',d:'首领 · 第一幕'},{n:'赤鳞族 · 海选冠军 · 戈萨',d:'首领 · 第二幕'});
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);run.bossPick={1:pick(['jianhun','queen','capt']),2:pick(['gesa','flame','zero'])};return r;};}
+
 function bPick(a){return run&&run.bossPick?run.bossPick[a]:(a===2?'gesa':'jianhun');}
 const BOSS_PRE0=BOSS_PRE.slice(),VIC_PRE0=VICTORY_PRE.slice();
 function setArr(A,L){A.length=0;A.push(...L);}

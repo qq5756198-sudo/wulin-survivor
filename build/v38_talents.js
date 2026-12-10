@@ -346,7 +346,7 @@ addEventListener('mousemove',e=>{if(state!=='battle'){TTIP.style.display='none';
   addEventListener('pointerup',()=>{clearTimeout(lp);setTimeout(()=>{if(TTIP.style.display==='block'&&!matchMedia('(hover:hover)').matches)TTIP.style.display='none';},1500);},true);}
 
 // ================= 夺天：偷天赋、天赋囊、按 Q =================
-{const _nr=newRun;newRun=function(){const r=_nr.apply(this,arguments);run.tbag=[];run.teq=null;run.tch=0;run.tStealQ=[];return r;};}
+
 function tSeal(k,big){const T=TAL[k],[c1,c2]=TCOL[T.t];return `<div class="seal tseal" style="background:${c2};border-color:${c1};color:${c1}${big?'':';width:44px;height:44px;font-size:20px'}">${esc(T.t)}</div>`;}
 function tStealPick(after){const q=run.tStealQ.shift();const ids=q.ids.filter(k=>!run.tbag.includes(k));if(!ids.length)return after();
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">偷 天 换 日 · 夺 天</div><h2>从${esc(q.from.split(' · 精英')[0].replace(/^宿敌 · /,''))}身上偷一个天赋</h2>

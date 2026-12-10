@@ -12,12 +12,7 @@ function st61Finish(c,res){if(!c||c.done)return;c.done=1;
   for(const [id,nm] of Object.entries(c.rl||{}))bump(S0.rl,id,nm);
   S0.recent.unshift({d:c.t0,f,res,sk:Object.values(c.sk||{}).slice(0,10),rn:Object.keys(c.rl||{}).length,min:Math.round((Date.now()-c.t0)/60000)});S0.recent=S0.recent.slice(0,30);
   try{localStorage.setItem(ST61K,JSON.stringify(S0));localStorage.removeItem(ST61C);}catch(_){ }}
-{const _nr=newRun;newRun=function(){
-  // 上一局没打完就开了新局：按“中途结束”记一笔
-  try{const old=JSON.parse(localStorage.getItem(ST61C)||'null');if(old&&!old.done&&(old.f||0)>=1)st61Finish(old,old.act3?'clear':'quit');localStorage.removeItem(ST61C);}catch(_){ }
-  const r=_nr.apply(this,arguments);
-  try{run.st61={t0:Date.now(),f:0,sk:{},rl:{}};for(const k of Object.keys(run.skills||{}))if(SK[k]&&k!=='wrench')run.st61.sk[k]=SK[k].n;}catch(_){ }
-  return r;};}
+
 {const _gs=gainSkill;gainSkill=function(id){const r=_gs.apply(this,arguments);try{const c=st61Cur();if(c&&id&&run.skills[id]&&!c.sk[id]&&SK[id])c.sk[id]=SK[id].n;st61Touch();}catch(_){ }return r;};}
 {const _gr=gainRelic;gainRelic=function(){const r=_gr.apply(this,arguments);try{const c=st61Cur();if(c&&r&&RELICS[r])c.rl[r]=RELICS[r].n;st61Touch();}catch(_){ }return r;};}
 {const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);try{st61Touch();}catch(_){ }return r;};}

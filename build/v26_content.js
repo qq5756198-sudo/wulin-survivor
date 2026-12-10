@@ -6,7 +6,7 @@ function gF(){return (run&&run.base||0)+(run&&run.pos?run.pos.f+1:1);}
 function actName(){return ACTS[(run&&run.act)||1].n;}
 function actStart(){return ACTS[(run&&run.act)||1].start;}
 function A2(){return !!(run&&run.act===2);}
-{const _n=newRun;newRun=function(){NF=15;_n();run.act=1;run.base=0;};}
+
 sceneOrder=function(){const mid=[];for(let i=1;i<14;i++)mid.push(i);return [0,...shuffle(mid),14];};
 
 // ---------- 地面：三种新地砖 ----------
