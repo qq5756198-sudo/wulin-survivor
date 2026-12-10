@@ -1,0 +1,10 @@
+const {chromium}=require('playwright');
+(async()=>{const br=await chromium.launch();const p=await (await br.newContext({viewport:{width:1280,height:720}})).newPage();
+await p.goto('file://'+process.cwd()+'/g.html');await p.waitForTimeout(1500);
+await p.evaluate(()=>{localStorage.clear();startRun();clearUI();run.boonDone=1;run.cqDone=1;run.systemOn=true;run.skills={jiuyin:2};run.level=10;state='map';run.pos={f:8,i:0,next:[0]};computeStats();run.hp=S.maxHp;startBattle('battle');clearUI();battle.paused=false;battle.pendingLv=1;});
+await p.waitForTimeout(1500);console.log(await p.evaluate(()=>[!!UI.querySelector('.panel'),typeof uiKey,document.activeElement&&document.activeElement.className]));
+await p.keyboard.press('Digit1');await p.waitForTimeout(300);console.log(await p.evaluate(()=>[!!UI.querySelector('.panel'),JSON.stringify(run.skills)]));
+await p.evaluate(()=>{clearUI();battle.paused=false;run.skills.jiuyin=4;gainSkill('jiuyin');});await p.waitForTimeout(800);
+console.log(await p.evaluate(()=>[!!UI.querySelector('.panel'),typeof uiKey,document.activeElement&&document.activeElement.className]));
+await p.keyboard.press('Digit1');await p.waitForTimeout(300);console.log(await p.evaluate(()=>[!!UI.querySelector('.panel'),JSON.stringify(run.v57u)]));
+await br.close();})();

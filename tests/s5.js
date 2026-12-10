@@ -1,0 +1,16 @@
+const {chromium}=require('playwright');
+const W=+process.argv[2]||1280,H=+process.argv[3]||720,tag=process.argv[4]||'x';
+(async()=>{const br=await chromium.launch();const ctx=await br.newContext({viewport:{width:W,height:H},isMobile:W<900,hasTouch:W<900});const p=await ctx.newPage();const errs=[];
+ p.on('pageerror',e=>errs.push(e.message+' '+(e.stack||'').split('\n').slice(1,3).join('|')));
+ await p.goto('file://'+process.cwd()+'/g.html');await p.waitForTimeout(1500);
+ const shot=async n=>{await p.waitForTimeout(900);await p.screenshot({path:`v_${tag}_${n}.png`});};
+ await p.evaluate(()=>{localStorage.clear();showTitle();});await shot('title');
+ await p.evaluate(()=>{clearUI();startRun();clearUI();run.boonDone=1;run.cqDone=1;run.route=0;run.line={1:0,2:0,3:0};
+   dialog([{who:'历飞雨',t:'三阶？你们排位的时候，问过地球的意见吗？'},{who:'禾二丫',t:'又见面了。我怎么觉得，我们见过很多次了？'},{t:'万星大会，每一百年开一次。一到七阶的文明都来参赛。'},{sys:1,who:'系统',t:'偷天换日 · 记忆库已解锁第一页。'}],()=>{});});
+ await shot('dlg1');await p.evaluate(()=>{const d=document.querySelector('.dlg');d.click();document.querySelector('.dlg').click();});await shot('dlg2');
+ await p.evaluate(()=>{document.querySelector('.dlg').click();document.querySelector('.dlg').click();});await shot('dlg3');
+ await p.evaluate(()=>{document.querySelector('.dlg').click();document.querySelector('.dlg').click();});await shot('dlg4');
+ await p.evaluate(()=>{clearUI();run.pos={f:3,i:0,next:[0]};showEvent();});await shot('event');
+ await p.evaluate(()=>{clearUI();showCodex();});await shot('codex');
+ await p.evaluate(()=>{const t=[...document.querySelectorAll('#ui button, #ui .tab')].find(b=>/外星人/.test(b.textContent));t&&t.click();});await shot('codex2');
+ console.log(errs.slice(0,5));await br.close();})();

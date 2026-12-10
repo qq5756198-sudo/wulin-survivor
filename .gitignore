@@ -1,0 +1,6 @@
+tests/g.html
+tests/*.png
+tests/*.log
+build/standalone.html
+__pycache__/
+*.pyc
