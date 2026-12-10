@@ -31,6 +31,6 @@ function xmPrice(){return xm()>=3?1.25:1;}
 {const _ma=metaAward;metaAward=function(){if(!run)return '';const fresh=run.metaGot==null;_ma();if(fresh&&xm()&&!run.xmPaid){run.xmPaid=1;const ex=Math.round(run.metaGot*.2*xm());const m=metaGet();m.rep+=ex;metaSet(m);run.metaGot+=ex;}
   return _ma()+(xm()?`<p class="sub" style="color:#ff8aa0">心魔 ${xm()} 重：声望额外 +${Math.round(20*xm())}%</p>`:'');};}
 function xmUnlock(){const m=metaGet(),nx=Math.min(10,xm()+1);if(nx>(m.xmMax||0)){m.xmMax=nx;metaSet(m);setTimeout(()=>toast&&toast(`解锁心魔 ${nx} 重！下次启程时可以选择`),1500);}}
-{const _v=victory;victory=function(){xmUnlock();return _v.apply(this,arguments);};}
+
 {const _bw=boss2Win;boss2Win=function(){xmUnlock();return _bw.apply(this,arguments);};}
 {const _sh=sideHtml;sideHtml=function(){const h=_sh.apply(this,arguments);return xm()?h+`<div class="xmside">心魔 ${xm()} 重</div>`:h;};}

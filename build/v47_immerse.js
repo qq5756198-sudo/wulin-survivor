@@ -119,16 +119,7 @@ function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div 
 {const _r0=runStats0;runStats0=function(){let pre='';try{xnCheck();pre=newsHtml();}catch(err){console.error(err);}let post='';try{post=xnHtml('还 没 了 结 的 江 湖 悬 念');}catch(_){}return pre+_r0()+post;};}
 
 // ---------- 5 每幕在最高点收尾 / 死亡时春秋蝉倒流 ----------
-{const _go=gameOver;gameOver=function(){const b=battle;let hint='';try{
-    const big=b&&(b.boss&&!b.boss.dead?b.boss:b.elite&&!b.elite.dead?b.elite:null);if(big)hint+=`${esc(String(big.title||big.name||(big.cfg&&big.cfg.n)||'对手').split(' · 精英')[0])}只剩 <b>${Math.max(1,Math.round(big.hp/big.maxHp*100))}%</b> 的血。`;
-    else if(b){const n=b.enemies.filter(e=>!e.dead).length;if(n)hint+=`场上还剩 ${n} 个外星人。`;}
-    if(run.map&&run.pos&&run.map[run.pos.f+1]){const ty=[...new Set(run.map[run.pos.f+1].map(nd=>NT[nd.type]&&NT[nd.type].n).filter(Boolean))];if(ty.length)hint+=` 下一层原本有：${ty.map(esc).join('、')}。`;}
-    else if(run.pos)hint+=' 再往前一步，就是这一幕的首领。';
-    const d=document.createElement('div');d.id='rewind7';d.innerHTML='<b>光 阴 倒 流</b>';document.body.appendChild(d);setTimeout(()=>d.remove(),2400);
-    document.querySelectorAll('canvas').forEach(c=>c.style.filter='sepia(.8) hue-rotate(90deg) saturate(.7)');setTimeout(()=>document.querySelectorAll('canvas').forEach(c=>c.style.filter=''),2400);sfx('lv');
-  }catch(err){console.error(err);}const r=_go.apply(this,arguments);
-  if(hint)setTimeout(()=>{try{if(battle!==b)return;const pn=document.querySelector('#ui .panel');if(pn&&!pn.querySelector('.hint7')){const p=document.createElement('p');p.className='hint7';p.innerHTML='差一点：'+hint;const h=pn.querySelector('h2');h?h.after(p):pn.prepend(p);}}catch(_){}},2350);
-  return r;};}
+
 const SEAT7={1:['……地球？','让那颗星的选手，上来。'],2:['……三阶，到正赛了？','三万年了。'],3:['……像。太像了。','把天骄战的位子，给他留着。']};
 function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(b.tz)b.tz=[];b.flashes.push({x:e.x,y:e.y,r:1400,col:'#ffffff',life:.5,max:.5});stampFx('胜');shake(26);vib([60,40,140]);sfx('boom');
   dm(['【全场】倒了！！！','【全场】首领倒了！！','【赌坊】全部赔光','【地球】赢了！！！','【全场】三阶！三阶！三阶！'],6);
@@ -171,7 +162,7 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
   if(p.dashT>0&&!b.d7){b.d7=1;b.dashUsed=1;run.dashN=(run.dashN||0)+1;}else if(p.dashT<=0)b.d7=0;run.crMax=Math.max(run.crMax||0,run.crystals||0);hypeUpd(dt);}catch(err){console.error(err);}};}
 {const _w=winBattle;winBattle=function(){const b=battle,was=b&&b.won;const r=_w.apply(this,arguments);try{if(b&&!was&&b.won){if(b.kind==='elite'){if(!b.hurtAny)run.eliteNoHit=1;if(!b.dashUsed)run.eliteNoDash=1;}
   if(b.kind==='boss'&&b.time<180)run.bossFast=1;if(b.kind==='boss'&&b.boss&&b.boss.b7)run.b7win=b.boss.b3;if(b.kind==='boss'&&run.act===2)run.a2win=1;xnCheck();}}catch(err){console.error(err);}return r;};}
-{const _go=gameOver;gameOver=function(){try{xnCheck();}catch(_){}return _go.apply(this,arguments);};}
+
 
 // ---------- 11 宝箱期待感 ----------
 {const _cr=chestRewards;chestRewards=function(boss){run.chestN=(run.chestN||0)+1;const rich=run.chestN<=2;const out=_cr.call(this,rich?true:boss);

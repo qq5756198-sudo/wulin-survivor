@@ -48,7 +48,7 @@ Object.assign(TTOP,{lingkong:'ss_wd',tianmo:'ss_wx',moheng:'ss_xl'});
 {const _bi=bkId;bkId=function(e){if(e&&(e.b3||e.mir3))return 'none';return _bi(e);};}
 {const _ca=champAI;champAI=function(e,dt,d,ux,uy){if(e.b3)return b3AI(e,dt,d,ux,uy);if(e.mir3)return b3Mini(e,dt,d,ux,uy);return _ca(e,dt,d,ux,uy);};}
 {const _dc=dropChest;dropChest=function(e,boss){if(e&&e.mir3)return;const r=_dc.apply(this,arguments);if(e&&e.b3&&battle&&battle.chest)battle.chest.from=B3[e.b3].cfg.n;return r;};}
-{const _v=victory;victory=function(){if(A3())return boss3Win();return _v.apply(this,arguments);};}
+
 
 function boss3Start(){const b=battle,id=bPick(3)||line3().boss,D=B3[id]||B3.lingkong;b.paused=true;b.hz=b.hz||[];run.boss3Seen=(run.boss3Seen||0)+1;
   if(id==='lingkong')run.foldTorn=true;

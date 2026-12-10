@@ -25,5 +25,16 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
    M('act3',()=>{run.act=2;run.base=15;startAct3();clearUI();state='map';});
    M('over',()=>{state='over';run.cqDone=false;});
    return res;});
-  out.push(...r.map(x=>(mob?'M ':'D ')+x));await p.close();}
+  out.push(...r.map(x=>(mob?'M ':'D ')+x));
+  // 阵亡、通关：等计时器走完再看画面
+  for(const [tag,act,save,fn] of [['die1',1,0,'gameOver'],['die2',2,1,'gameOver'],['die3',3,1,'gameOver'],['win1',1,0,'victory'],['win1b',1,1,'victory'],['win2',2,0,'victory'],['win3',3,0,'victory']]){
+   const r2=await p.evaluate(async([tag,act,save,fn])=>{localStorage.clear();if(save){localStorage.setItem('wlxcz_act2','{"x":1}');localStorage.setItem('wlxcz_act3','{"x":1}');localStorage.setItem('wlxcz_cic','{"wins":3,"n":2}');}
+     __seed(4);startRun();clearUI();run.boonDone=1;run.cqDone=1;
+     if(act===2){run.act=2;run.base=15;NF=10;run.map=genMap();}if(act===3){run.act=2;run.base=15;startAct3();clearUI();}
+     state='map';run.pos={f:3,i:0,next:[0]};computeStats();startBattle(act===1&&fn==='victory'?'boss':'battle');for(let i=0;i<30;i++)updateBattle(1/60);
+     __seed(5);let err='';try{window[fn]();}catch(e){err=e.message;}
+     await new Promise(r=>setTimeout(r,2700));
+     const clean=h=>h.replace(/data:image[^"')]+/g,'IMG');
+     return tag+' '+err+' '+state+' '+clean(UI.innerHTML).slice(0,5000)+'|'+localStorage.getItem('wlxcz_cic')+'|'+localStorage.getItem('wlxcz_best')+'|'+JSON.stringify({a1:run.a1win,ln:run.st61&&run.st61.done})+'|'+(document.getElementById('rewind7')?'rw':'');},[tag,act,save,fn]);
+   out.push((mob?'M ':'D ')+r2);}await p.close();}
  fs.writeFileSync(process.argv[3],JSON.stringify(out));console.log(out.length,'screens, errs',errs.slice(0,3));await br.close();})();

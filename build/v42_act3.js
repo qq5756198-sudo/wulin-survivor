@@ -240,9 +240,7 @@ function saveAct3(){try{localStorage.setItem('wlxcz_act3',JSON.stringify(run));}
 function loadAct3(){try{const s=localStorage.getItem('wlxcz_act3');return s?JSON.parse(s):null;}catch(e){return null;}}
 function resumeAct3(){const r=loadAct3();if(!r)return startRun();run=r;NF=10;battle=null;computeStats();run.hp=S.maxHp;run.start=Date.now();run.metaGot=null;
   clearUI();state='story';v3Rank();dialog(ACT3_RE,()=>{state='map';showMap();});}
-{const _go=gameOver;gameOver=function(){const a3=A3();const r=_go.apply(this,arguments);if(a3&&loadAct3()){const b=battle;setTimeout(()=>{if(battle!==b)return;const row=document.querySelector('#ui .panel .row');if(!row||row.querySelector('#re3'))return;
-    const o=row.querySelector('#re2');if(o)o.remove();const bt=document.createElement('button');bt.className='btn';bt.id='re3';bt.textContent='春秋蝉 · 回到第三幕开头';row.prepend(bt);bt.addEventListener('click',resumeAct3);
-    const ag=row.querySelector('#again');if(ag){ag.classList.add('ghost');ag.textContent='从第一层重来';}uiKey=e=>{if(e.code==='Enter')resumeAct3();};setTimeout(()=>bt.focus(),30);},2450);}return r;};}
+
 
 
 // ---------- 场景机关（第三幕） ----------

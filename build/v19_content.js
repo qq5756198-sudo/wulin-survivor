@@ -32,19 +32,7 @@ function startRun(){
   const c=cicGet();
   dialog(c.n||c.wins?rebirthLines(c):PROLOGUE,()=>showMap());
 }
-function gameOver(){
-  const b=battle;b.paused=true;b.dead=true;state='over';
-  const c=cicGet();c.n=(c.n||0)+1;c.last={f:run.pos.f+1,kind:b.kind};cicSet(c);
-  setTimeout(()=>{if(battle!==b)return;
-    const first=c.n===1;
-    const el=setUI(`<div class="panel" style="max-width:680px"><div class="sub" style="letter-spacing:.3em">春 秋 蝉 · 第 ${c.n} 次</div><h2>你倒在了第 ${run.pos.f+1} 层</h2>
-      <p>${first?'掌心那只谁也掰不开的玉蝉，忽然振了一下翅膀。虫群、星港、迫降的飞船，像退潮一样往回流。耳边只剩一个声音：“春秋蝉。光阴倒流，记忆保留。”':'春秋蝉又振了一次翅膀。光阴倒流，回到迫降之前。打过的仗、认过的路，全都还记得。'}</p>${runStats()}
-      <div class="row" style="margin-top:18px"><button class="btn" id="again">春秋蝉 · 重来</button><button class="btn ghost" id="home">回到标题</button></div></div>`,'dim');
-    el.querySelector('#again').addEventListener('click',startRun);el.querySelector('#home').addEventListener('click',showTitle);
-    uiKey=e=>{if(e.code==='Enter')startRun();};setTimeout(()=>el.querySelector('#again').focus(),30);
-  },2200);
-}
-{const _v=victory;victory=function(){const c=cicGet();c.wins=(c.wins||0)+1;c.last=null;cicSet(c);return _v();};}
+
 
 // ---- 扳手：剑招从扳手上走出来 ----
 
@@ -178,7 +166,7 @@ function memDialog(M){return [{sys:true,who:'系 统',t:`记忆碎片：${M.era}
   const pool=MEMS.filter(M=>!M.need&&M.id!=='qf'&&!have.includes(M.id));
   if(pool.length&&Math.random()<.8){const M=pick(pool);memAdd(M.id);state='story';clearUI();return dialog(memDialog(M),()=>_sd.apply(self,args));}
   return _sd.apply(self,args);};}
-{const _v2=victory;victory=function(){memAdd('qf');if((cicGet().wins||0)>=3)memAdd('ice');return _v2();};}
+
 function showLife(back){state='story';const have=memGet();
   const rows=MEMS.map(M=>{const on=have.includes(M.id);return `<div class="lifer ${on?'on':''}" ${on?`data-id="${M.id}" role="button" tabindex="0"`:''}><div class="lifee">${M.era}</div><div class="lifet">${on?`${M.ti} · ${M.who}`:'？？？'}</div><div class="lifeh">${on?'点开回看':M.need?('还没想起来 · '+M.need):'还没想起来 · 在江湖旧梦里找'}</div></div>`;}).join('');
   const el=setUI(`<div class="panel" style="max-width:820px"><div class="sub" style="letter-spacing:.3em">已 想 起 ${have.length} / ${MEMS.length}</div><h2>历飞雨生平</h2><div class="lifel">${rows}</div><div class="row" style="justify-content:center;margin-top:14px"><button class="btn" id="bk">返回</button></div></div>`,'dim');

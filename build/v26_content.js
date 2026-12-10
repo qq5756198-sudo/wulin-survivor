@@ -418,7 +418,7 @@ function boss2Win(){const b=battle;state='story';b.paused=true;run.floorsDone=25
       <p class="sub">下一幕：正赛。五阶机械族的天才蓝金，已经在擂台对面等着了。（第三幕还没做，这一版到此为止）</p>
       ${runStats()}<div class="row" style="margin-top:18px"><button class="btn" id="again">再来一局</button><button class="btn ghost" id="home">回到标题</button></div></div>`,'dim');
     el.querySelector('#again').addEventListener('click',startRun);el.querySelector('#home').addEventListener('click',showTitle);});}
-{const _v=victory;victory=function(){if(A2())return boss2Win();return _v.apply(this,arguments);};}
+
 
 // ---------- 进入第二幕 / 春秋蝉回到第二幕开头 ----------
 function startAct2(){if(!run)return;
@@ -429,7 +429,5 @@ function saveAct2(){try{localStorage.setItem('wlxcz_act2',JSON.stringify(run));}
 function loadAct2(){try{const s=localStorage.getItem('wlxcz_act2');return s?JSON.parse(s):null;}catch(e){return null;}}
 function resumeAct2(){const r=loadAct2();if(!r)return startRun();run=r;NF=10;battle=null;computeStats();run.hp=S.maxHp;run.start=Date.now();run.metaGot=null;
   clearUI();state='story';dialog(ACT2_RE,()=>{state='map';showMap();});}
-{const _go=gameOver;gameOver=function(){const a2=A2();const r=_go.apply(this,arguments);if(a2&&loadAct2()){const b=battle;setTimeout(()=>{if(battle!==b)return;const row=document.querySelector('#ui .panel .row');if(!row||row.querySelector('#re2'))return;
-    const bt=document.createElement('button');bt.className='btn';bt.id='re2';bt.textContent='春秋蝉 · 回到第二幕开头';row.prepend(bt);bt.addEventListener('click',resumeAct2);
-    const ag=row.querySelector('#again');if(ag){ag.classList.add('ghost');ag.textContent='从第一层重来';}uiKey=e=>{if(e.code==='Enter')resumeAct2();};setTimeout(()=>bt.focus(),30);},2350);}return r;};}
+
 
