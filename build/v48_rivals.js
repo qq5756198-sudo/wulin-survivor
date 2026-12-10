@@ -60,35 +60,12 @@ function rvEvolve(st,a,m){const ks=st.ks;const up=m%2===1||ks.length>=RV_TCAP[a]
   if(ks.length<RV_TCAP[a]){const t=a===1?(m>=8?'A':'B'):a===2?'A':(m>=4?'S':'A');const pool=shuffle(tByTier(t).filter(k=>rvTalOk(ks,k)));
     if(pool.length){ks.push(pool[0]);return `新天赋「${TAL[pool[0]].n}」（${t}）`;}}
   return null;}
-{const _tp=tPick;tPick=function(e){if(!e||!e.rival||e.b7||!run)return _tp(e);const a=run.act||1,m=e.rvM||0;run.rvT=run.rvT||{};let st=run.rvT[a];
-  if(!st||st.id!==e.rvId){const base=_tp(e).sort((p,q)=>TORD.indexOf(TAL[p].t)-TORD.indexOf(TAL[q].t)).slice(0,RV_T0[a]);st=run.rvT[a]={id:e.rvId,ks:base,m:0};}
-  const log=[];while(st.m<m){st.m++;const r=rvEvolve(st,a,st.m);if(r)log.push(r);}
-  if(log.length)setTimeout(()=>{try{note(`${RIVALS[e.rvId].n}这一层更强了：${log.join('；')}`,'#ff9a72');}catch(_){}},2200);
-  return st.ks.slice();};}
+
 
 // ---------- 逐层变强：血、出手、新招 ----------
 const RV_ABX=['ring','orbs','spears','storm','bombs','triple','blink','charge'],RV_ABN={ring:'环爆',orbs:'星珠',spears:'飞矛',storm:'雷暴',bombs:'轰炸',triple:'三连冲',blink:'瞬身',charge:'冲锋'};
-{const _rs=rvSpawn;rvSpawn=function(){const b=battle,v=run.rv;b._rvSp=1;try{_rs.apply(this,arguments);}finally{b._rvSp=0;}const e=b.rival;if(!e||e._v48)return;e._v48=1;
-  const id=v.id,c=RIVALS[id],a=run.act||1;v.mc=v.mc||{};const m=v.mc[id]||0;v.mc[id]=m+1;(v.seen=v.seen||{})[gF()]=1;e.rvM=m;e.rvId=id;
-  e.adm=(e.adm||18)*(1+.045*m);e.dmg*=1+.03*m;e.spd*=1+.012*m;
-  run.rvAb=run.rvAb||{};const ax=run.rvAb[a]&&run.rvAb[a].id===id?run.rvAb[a]:(run.rvAb[a]={id,x:[]});let newMove=null;
-  while(ax.x.length<Math.floor(m/3)){const pool=RV_ABX.filter(k=>!c.ab.includes(k)&&!ax.x.includes(k));const k=pool.length?pick(pool):pick(RV_ABX);ax.x.push(k);newMove=k;}
-  if(ax.x.length)e.cfg={...e.cfg,ab:[...c.ab,...ax.x]};
-  e.title=e.name=`宿敌 · ${c.n} · 第${m+1}回`;b.rvBorn=b.time;
-  // 闯场
-  shake(12);b.flashes.push({x:e.x,y:e.y,r:520,col:c.col||'#ffd23c',life:.35,max:.35});b.parts.push({ring:true,x:e.x,y:e.y,r:10,R:300,life:.5,max:.5,col:'rgba(255,210,60,'});
-  b.hype=Math.min(100,(b.hype==null?12:b.hype)+25);msg(`宿敌闯场：${c.n}踩着弹幕杀进来了！`,3,true);
-  dm([`【全场】${c.n}闯进来了！`,'【赌坊】重新开盘！','【看台】踩着弹幕下来的！',`【看台】第 ${m+1} 回合！`,`【${(c.civ||'').slice(5)||'外星'}】这层他要翻盘`],4);
-  if(m>0)setTimeout(()=>{if(battle===b)note(`${c.n}第 ${m+1} 回来了：血更厚、出手更重${newMove?`，还新练了一招「${RV_ABN[newMove]}」`:''}`,'#ff9a72');},1500);
-  if(R('rv_huizhang')){for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-player.x,o.y-player.y)<520){o.slowT=Math.max(o.slowT||0,2);dmgEnemy(o,tPD()*1.5,0,0,0);}healPct(.05);note('闯场锣：一声锣响，小怪全被震住','#ffd23c');}
-  if(R('rv_tieyu'))player.dashCd=0;
-  const W=b.wg;if(W&&W.k==='ban'&&W.sk)e.banSk=W.sk;if(W){W.t0=b.time;W.hp0=run.hp;W.lost=0;}};}
-{const _rd=rvDefeat;rvDefeat=function(e){const b=battle,v=run.rv,id=v.id,c=RIVALS[id],i=v.cur||0;const r=_rd.apply(this,arguments);v.done=false;
-  try{v.wc=v.wc||{};v.wc[id]=(v.wc[id]||0)+1;run.rvWins=(run.rvWins||0)+1;run.rvLast={id,act:run.act||1};
-    if(R('rv_jinpai'))b.crystals=(b.crystals||0)+40;if(R('rv_baizhang')||R('rv_jixie'))computeStats();
-    const W=b.wg;if(W&&W.ok==null){W.ok=true;const g=40+Math.min(i,8)*10;b.crystals=(b.crystals||0)+g+(R('rv_zhan')?80:0);run.rvRelic=(run.rvRelic||0)+1;
-      msg('赌约赢了：战利品翻倍！',3,true);setTimeout(()=>{if(battle===b)council(`${c.n}（${c.civ}）`,'……愿赌服输。');},2400);dm(['【赌坊】庄家赔穿了！','【全场】赢了赌约！'],2);}
-  }catch(err){console.error(err);}return r;};}
+
+
 // 打完一场掉的宿敌遗物
 const RVR=[];
 rvRelicPick=function(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const L=run.rvLast||{},c=RIVALS[L.id]||{n:'宿敌',civ:''};
@@ -149,12 +126,12 @@ function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)re
   setTimeout(()=>{if(battle===b)msg(`提前过关！通关奖励 +${g} 晶石，回复 10% 生命`,3.2,true);},300);dm(['【全场】这么快？！','【赌坊】提前收盘！'],2);
   try{winBattle();}catch(err){console.error(err);}}
 
-{const _rd=rvDefeat;rvDefeat=function(e){const b=battle;const r=_rd.apply(this,arguments);try{if(b){b.rvBeat=1;rvEarlyCheck(b);}}catch(err){console.error(err);}return r;};}
+
 // 精英擂台：精英倒了但宿敌还没打倒，这层不结束（时间到了照常结束）
 
 // 精英层限时；精英超时跑掉就按普通层结算（没有精英遗物）
 
-{const _eb=endBattle;endBattle=function(){const b=battle;if(b&&b.kind==='elite'&&b.eliteFled)b.kind='battle';return _eb.apply(this,arguments);};}
+
 
 
 // ---------- 5 打服：每一幕首领战前，宿敌来认输 ----------
@@ -208,10 +185,10 @@ Object.assign(RELICS,{
  rv_yuxing:{n:'育形族的新皮',ic:'皮',d:'每场战斗开始时回复 10% 生命',lore:'蜕换下来的皮。贴在伤口上，长得比原来还结实。'},
  rv_yuanheng:{n:'渊衡族的法槌',ic:'槌',d:'对生命高于 50% 的大怪伤害 +25%',lore:'钧的法槌缩小了九十九圈。敲下去照样响。'}});
 RVR.push(...Object.keys(RELICS).filter(k=>k.startsWith('rv_')));
-{const _ru=relicUnlocked;relicUnlocked=function(r){if(RVR.includes(r))return false;return _ru(r);};}
+
 
 
 
 
 // 六阶遗物不够三件时，用普通外星遗物补齐
-{const _r3=relic3Pick;relic3Pick=function(n){const a=_r3(n);if(a.length>=n||!run||!run.rv3)return a;try{for(const r of relicPick3())if(a.length<n&&!a.includes(r))a.push(r);}catch(_){}return a;};}
+

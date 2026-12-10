@@ -3,8 +3,8 @@ function regV(k,sh,col,fly){EVIS[k]={w:k+'_run',h:k+'_hit',d:k+'_death',sh:sh||1
 function actN(){return A2()?2:1;}
 
 // ---------- 1. 商店涨价：越往后越贵 ----------
-{const _xp=xmPrice;xmPrice=function(){const f=gF();return _xp()*(1+.07*Math.max(0,f-3));};}
-{const _rr=shopRerollCost;shopRerollCost=function(){return Math.round(_rr()*(1+.05*Math.max(0,gF()-3)));};}
+
+
 
 // ---------- 2. 新的强敌增益（宿敌、精英、首领都可能带） ----------
 Object.assign(AFX,{
@@ -61,17 +61,7 @@ for(const c of EL2)if(c.k)regV(c.k,c.sh,c.col);
 for(const c of [...EL1,...EL2])if(c.k&&!ELITE2.includes(c))ELITE2.push(c); // 名册里能看到
 function elPick(){const a=actN(),L=a===2?EL2:EL1;run.elBag=run.elBag||{};let bag=run.elBag[a];
   if(!bag||!bag.length)bag=run.elBag[a]=shuffle(L.map((_,i)=>i));return L[bag.pop()];}
-{const _se=spawnElite;spawnElite=function(){const b=battle,c=elPick();
-  if(c.id==='mantis'||c.base!=null){ // 原有精英：照旧生成，再加专属增益
-    if(c.base!=null){const k0=ELITE2[c.base],save=ELITE2.slice();ELITE2.length=0;ELITE2.push(k0);try{_se();}finally{ELITE2.length=0;ELITE2.push(...save);}}
-    else _se();
-    const e=b.elite;if(e){e.title=e.name;xGive(e,c.x);}return;}
-  const f=DF(b.floor),p=spawnPos(420);
-  const hp=A2()?Math.round(2200*(1+.2*(f-10))*(b.mod==='burn'?1.5:1)):Math.round(950*(1+.16*(f-4))*(b.mod==='burn'?1.6:1));
-  const e=mkChampLike(c,hp,p.x,p.y,{dmg:(A2()?16+f*1.6:14+f*1.4),adm:(A2()?18+f*2:16+f*1.8),noChest:true,name:`${c.n} · 精英`});
-  b.enemies.push(e);b.elite=e;try{giveAfx(e,f>=(A2()?12:8)?2:1);}catch(_){}xGive(e,c.x);
-  fxSpr('ring',e.x,e.y,3,16);puff(e.x,e.y,30,c.col,260,4,.6);b.msgs=b.msgs.filter(m=>!/精英擂台/.test(m.t));msg(`精英擂台：${c.n}`,3);
-  dm([`【全场】${c.n.split(' · ')[1]}上台了`,'【赌坊】精英场，开盘','【禾星】大哥稳住！'],2);};}
+
 
 // ---------- 5. 宿敌：每次都是不同的人；第一幕四阶，第二幕五阶 ----------
 const RV_ONE=(h,l)=>({hi:[h,h,h,h],lose:[l,l,l,l]});
@@ -97,8 +87,7 @@ for(const k in RIVALS){const c=RIVALS[k];if(!EVIS[c.k])regV(c.k,14,c.col);}
 rvPlan=function(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,3).sort((x,y)=>x-y),a2=shuffle([17,18,19,20,21,22,23]).slice(0,3).sort((x,y)=>x-y);
   const r1=shuffle(Object.keys(RIVALS).filter(k=>RIVALS[k].act===1)).slice(0,3),r2=shuffle(Object.keys(RIVALS).filter(k=>RIVALS[k].act===2)).slice(0,3);
   return {id:r1[0],ids:[...r1,...r2],fl:[...a1,...a2],n:0,done:false,ally:false};};
-{const _rs=rvSpawn;rvSpawn=function(){const v=run.rv;if(v&&v.ids&&v.ids[v.n])v.id=v.ids[v.n];_rs.apply(this,arguments);const e=battle&&battle.rival;
-  if(e&&!e._v35){e._v35=1;const c=RIVALS[v.id];if(c.act===2){e.hp*=1.15;e.maxHp*=1.15;}e.title=`宿敌 · ${c.n}`;}};}
+
 
 // ---------- 6. 首领：每幕 3 位，每局随机遇到一位 ----------
 const BX={
@@ -178,30 +167,24 @@ function setArr(A,L){A.length=0;A.push(...L);}
 // 第一幕：开场对话、生成首领、胜利对话
 
 
-{const _m=msg;msg=function(t,d,big){if(typeof t==='string'&&battle&&battle.boss&&battle.boss.bx&&/^首领：(虫巢母舰|赤鳞族)/.test(t))return;return _m(t,d,big);};}
 
-{const _su=setUI;setUI=function(html,cls){const el=_su(html,cls);try{if(el&&run&&typeof html==='string'){
-    const D=html.indexOf('第 一 幕 · 启 程 · 完')>=0?BX[bPick(1)]:html.indexOf('第 二 幕 · 海 选 · 完')>=0?BX[bPick(2)]:null;
-    if(D){const h=el.querySelector('h2'),p=el.querySelector('h2+p');if(h)h.textContent=D.h2;if(p)p.textContent=D.p;}}}catch(_){}return el;};}
+
+
 // 第二幕：换掉戈萨的开场
-{const _bs=boss2Start;boss2Start=function(){const k=bPick(2),D=BX[k];if(!D){const r=_bs.apply(this,arguments);run._gesa=1;return r;}
-  const b=battle;b.paused=true;b.hz=b.hz||[];run.boss2Seen=(run.boss2Seen||0)+1;
-  dialog(D.pre,()=>{b.paused=false;player.needRelease=true;const p=spawnPos(380);
-    const hp=Math.round(19000*(1+.03*Math.max(0,run.level-30)));bxSpawn(D,hp,p.x,p.y);});};}
-{const _bw=boss2Win;boss2Win=function(){const D=BX[bPick(2)];run._b2alt=D||null;try{return _bw.apply(this,arguments);}finally{run._b2alt=null;}};}
+
+
 {const _dl=dialog;dialog=function(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(lines)&&lines.some(l=>l&&/戈萨/.test((l.who||'')+(l.t||'')))){
     const keep=lines.filter(l=>!/戈萨|降龙十八掌。回去/.test((l.who||'')+(l.t||'')));lines=[...D.win,...keep];}return _dl.call(this,lines,done);};}
 // 戈萨：开场后加专属增益和绝招
-{const _u=upd26Boss;upd26Boss=function(dt){const e=battle.boss;if(e&&e.boss2&&!e._v35){e._v35=1;e.title='赤鳞族 · 海选冠军 · 戈萨';e.sub='四阶 · 赤鳞族冠军';xGive(e,'x_champ');e.ultAt=[.3];e.ultT=28;e.xcT=8;
-    dm(['【赤鳞】冠军！冠军！','【四阶】三阶的，跪着下台吧','【赌坊】冠军赔率 1 赔 1.03'],3);}return _u.apply(this,arguments);};}
+
 
 function bxSpawn(D,hp,x,y){const b=battle,c={...D.cfg},f=DF(b.floor);
   const e=mkChampLike(c,hp,x,y,{bx:D.id,mass:99,dmg:A2()?26:20,adm:A2()?30+f*1.2:22+f*1.4,xp:0,name:D.n,title:D.n,sub:D.sub,ultAt:[.66,.33],ultT:30,noChest:false});
   b.enemies.push(e);b.boss=e;xGive(e,D.x);shake(16);fxSpr('ring',e.x,e.y,4,14);puff(e.x,e.y,40,c.col,300,5,.7);sfx('boom');
   if(D.id==='queen')bxSacs(e,3);if(D.id==='capt')bxDrones(e,3);if(D.id==='zero')bxCalc(e,true);
   msg('首领：'+D.n,3);dm(D.dm,4);return e;}
-{const _dc=dropChest;dropChest=function(e,boss){if(e&&e.bx&&!boss)return;const r=_dc.apply(this,arguments);if(e&&e.bx&&battle&&battle.chest&&BX[e.bx])battle.chest.from=BX[e.bx].cfg.n;return r;};}
-{const _ca=champAI;champAI=function(e,dt,d,ux,uy){if(e.busy>0){e.busy-=dt;e.vx*=.85;e.vy*=.85;e.act='walk';return;}return _ca(e,dt,d,ux,uy);};}
+
+
 
 // 首领小零件：卵囊、无人机、演算
 function bxSacs(e,n){const b=battle;for(let i=0;i<n;i++){const a=i/n*6.28+rand(0,1),R0=rand(260,340),m=spawnEnemy('shell',e.x+Math.cos(a)*R0,e.y+Math.sin(a)*R0*.7);
@@ -297,7 +280,7 @@ function v35Mul(e){if(!e||!e.afx)return 1;let m=1;const b=battle;
 {const _r=rawDmg;rawDmg=function(e,d,...r){const m=v35Mul(e);if(m===0)return;return _r.call(this,e,d*m,...r);};}
 
 // ---------- 8. 画面：隐身、星环、卵囊连线、无人机护盾、日冕、超新星 ----------
-{const _de=drawEnemyLo;drawEnemyLo=function(e){if(e&&e.invis>0){LC.save();LC.globalAlpha=.16;try{_de(e);}finally{LC.restore();}return;}return _de.apply(this,arguments);};}
+
 
 // 原版精英词缀只从老的 6 种里抽，强敌增益和专属增益另算
 {const AFX0=['tie','regen','kuang','zhao','ji','fen'];const _g=giveAfx;giveAfx=function(e,n){const hid={};for(const k of Object.keys(AFX))if(!AFX0.includes(k)){hid[k]=AFX[k];delete AFX[k];}

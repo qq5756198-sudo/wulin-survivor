@@ -96,11 +96,11 @@ function b7Upd(dt){const b=battle,p=player;if(!b)return;const e=b.boss;
     const d=Math.hypot(p.x-E.x,p.y-E.y);if(d>150&&!(p.dashT>0)){for(const o of W.two?[0,Math.PI]:[0]){if(b3OnLine(E.x,E.y,W.a+o,p.x,p.y,46)&&b.time>(W.hT||0)){W.hT=b.time+.35;hurt(W.D*(W.two?.9:1.6));}}}}}
 
 
-{const _dl=drawEnemyLo;drawEnemyLo=function(e,...a){if(e&&e.ghost7>0&&battle&&battle.dark7){ctx.save();ctx.globalAlpha=.12;const r=_dl.call(this,e,...a);ctx.restore();return r;}return _dl.call(this,e,...a);};}
+
 
 // ---------- 第二阶段：六阶倒下，七阶下场 ----------
 
-{const _dc=dropChest;dropChest=function(e,boss){if(A3()&&e&&e.b3&&B3[e.b3]&&!B3[e.b3].b7)return;return _dc.apply(this,arguments);};}
+
 function start7(){const b=battle,e0=b.boss,id=B7MAP[routeK()]||'yaoheng',D=B3[id];b.t7a=b.t7a||0;const dur=Math.max(20,b.time-(b.t6s||0)),dps=(e0?e0.maxHp:30000)/dur;b.dps6=dps;
   b.hz=[];b.ebul=[];b.lasers=[];b.lock3=null;b.hole3=null;b.scale3=null;b.chain3=null;b.jury3=null;b.flesh3=null;b.gx3=null;b.tz=[];
   for(const o of b.enemies)if(!o.dead&&o!==e0)killEnemy(o,true);b.paused=true;
@@ -115,9 +115,9 @@ function b7HpFix(){const b=battle;if(!b)return;const e=b.boss;if(!e||!e.b7||!e._
   const want=Math.round(Math.max(e.maxHp,(b.dps6||0)*70));const k=want/e.maxHp;e.maxHp=want;e.hp=Math.round(e.hp*k);}
 
 {const _ts=tSpec;tSpec=function(e){if(e&&e.b7)return ['S','S','S','S','S','S','S','S','A','A'];return _ts(e);};}
-{const _tt=tTopId;tTopId=function(e){if(e&&e.b7)return null;return _tt(e);};}
+
 // 打赢七阶：先放它的台词，再走原来的结局
-{const _bw=boss3Win;boss3Win=function(){const b=battle,e=b&&b.boss;if(e&&e.b7&&!b._w7){b._w7=1;state='story';b.paused=true;const D=B3[e.b3];return dialog(D.win,()=>_bw.apply(this,arguments));}return _bw.apply(this,arguments);};}
+
 
 // ---------- 替身阵：首领每掉一段血，就躲进替身里；先打掉替身才能继续伤它本体（多出来的伤害不会溢出） ----------
 function subGates(e){const b=battle;if(!b||!e||e.mir3||e.sub7)return null;if(e.b7)return [.8,.6,.4,.2];if(e===b.boss)return [.66,.33];return null;}

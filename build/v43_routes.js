@@ -18,7 +18,7 @@ Object.assign(RELICS,{
   q_box3:{n:'光印证词',ic:'匣',d:'暴击率 +10%，对首领伤害 +20%',lore:'黑匣子、裁决日志、虫卵封条，三道光印，同一个来源。'}});
 const QCH=[['q_ball1','q_ball2','q_ball3'],['q_egg1','q_egg2','q_egg3'],['q_box1','q_box2','q_box3']];
 const QALL=QCH.flat();
-{const _ru=relicUnlocked;relicUnlocked=function(r){if(QALL.includes(r))return false;return _ru(r);};}
+
 
 function qGain(stage){const ch=QCH[routeK()],id=ch[stage];run.relics=run.relics.filter(r=>!ch.includes(r)||r===id);if(R(id))return `${RELICS[id].n}已经在你身上了。`;
   gainRelic(id);return `得到了 ${RELICS[id].n}：${RELICS[id].d}。${RELICS[id].lore}`;}
@@ -169,8 +169,7 @@ const QHOOK=[
 function qCleared(){const bs=bestGet();return Array.isArray(bs.routes)?bs.routes:[];}
 // 新开一局优先抽还没打通的路线
 
-{const _bw=boss3Win;boss3Win=function(){try{const bs=bestGet(),k=routeK();bs.routes=Array.isArray(bs.routes)?bs.routes:[];run.qNew=!bs.routes.includes(k);
-  if(run.qNew)bs.routes.push(k);if(bs.routes.length>=3)bs.act4=1;bestSet(bs);}catch(_){}return _bw.apply(this,arguments);};}
+
 function qEndSub(){const n=qCleared().length,marks=[0,1,2].map(i=>`<span style="display:inline-block;width:26px;height:26px;margin:0 6px;border-radius:50%;border:2px solid #ffd23c;background:${i<n?'#ffd23c':'transparent'}"></span>`).join('');
   const t=n>=3?'三段结局都已走完。第四幕「天骄战」开启了。（第四幕还在制作中，做好后从这里接着打。）'
     :`这一段经历走完了。${run&&run.qNew?'新的结局已记下。':'这段结局你走过了。'}江湖上还有 ${3-n} 段不一样的经历在等你。三段结局都走完，第四幕「天骄战」才会开启。`;

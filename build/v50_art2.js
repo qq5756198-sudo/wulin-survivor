@@ -125,9 +125,7 @@ function vnHolo(wrap){const h=wrap.querySelector('.holo-ic');if(!h)return;const 
 // ---------- 标题 ----------
 const TAGLINE='三阶文明？那是你们没见过地球。';
 
-{const _s=settingsHtml;settingsHtml=function(){const h=_s.apply(this,arguments);if(TOUCH.dev)return h;
-  const help=`<div class="sub" style="margin-top:14px">操作</div><div class="sethelp"><span class="kbd">WASD</span> 或方向键走位 · <span class="kbd">空格</span> 冲刺闪避 · <span class="kbd">E</span> 偷天换日 · <span class="kbd">Q</span> 夺天<br><span class="kbd">Esc</span>/<span class="kbd">Tab</span> 暂停与行囊 · <span class="kbd">M</span> 静音 · 选项可按数字键 · 武功自动出招</div>`;
-  return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',help+'<div class="row" style="margin-top:12px"><button class="btn" id="sback">');};}
+
 
 // ---------- 商店 ----------
 {const _sh=showShop;showShop=function(){const r=_sh.apply(this,arguments);try{shopDeco();}catch(e){}return r;};}

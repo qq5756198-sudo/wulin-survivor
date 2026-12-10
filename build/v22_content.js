@@ -5,7 +5,7 @@ function withSk(id,lv,fn){const st=window.setTimeout,o=CUR_SK,ol=CUR_LV;CUR_SK=i
   try{return fn();}finally{CUR_SK=o;CUR_LV=ol;window.setTimeout=st;}}
 {const f=fireSkill;fireSkill=function(id,lv){return withSk(id,lv,()=>f(id,lv));};}
 {const f=taijiPulse;taijiPulse=function(lv){return withSk('taiji',lv,()=>f(lv));};}
-{const u=updateSkills;updateSkills=function(dt){CUR_SK=null;try{return u(dt);}finally{CUR_SK=null;}};}
+
 {const T=f=>function(o){if(o&&o.sk===undefined){o.sk=CUR_SK;o.slv=CUR_LV;}return f(o);};
  A_slash=T(A_slash);A_palm=T(A_palm);A_bolt=T(A_bolt);A_ring=T(A_ring);A_vortex=T(A_vortex);A_image=T(A_image);A_beam=T(A_beam);A_qi=T(A_qi);A_bigpalm=T(A_bigpalm);A_taiji=T(A_taiji);A_line=T(A_line);}
 
@@ -110,12 +110,4 @@ function nearest(x,y,maxd,skip){let best=null,bd=maxd*maxd;for(const e of battle
 
 // 画状态：头顶小图标、脚下光圈
 const ST_COL={bl:'#ff4040',po:'#8aff4a',bu:'#ff9a30',ch:'#9ae8ff',stun:'#ffe060',vuln:'#ff80c0',conf:'#c8a0ff',fear:'#a0a0ff'};
-{const _de=drawEnemyLo;drawEnemyLo=function(e){_de(e);try{
-  const pips=[];if(e.blT>0)pips.push('bl');if(e.poT>0)pips.push('po');if(e.buT>0)pips.push('bu');if(e.chT>0||e.frozenT>0)pips.push('ch');
-  if(e.stunT>0)pips.push('stun');if(e.vulnT>0)pips.push('vuln');if(e.confT>0)pips.push('conf');if(e.fearT>0)pips.push('fear');
-  if(e.charmT>0){const q=w2l(e.x,e.y+e.r*.75);LC.strokeStyle='#7fe8c4';LC.globalAlpha=.9;LC.beginPath();LC.ellipse(Math.round(q.x),Math.round(q.y),Math.max(4,e.r/WU*1.1),Math.max(2,e.r/WU*.45),0,0,6.283);LC.stroke();LC.globalAlpha=1;}
-  if(e.frozenT>0){const q=w2l(e.x,e.y);LC.fillStyle='rgba(160,230,255,.35)';const r=Math.max(3,e.r/WU);LC.fillRect(Math.round(q.x-r),Math.round(q.y-r*1.4),Math.round(r*2),Math.round(r*2));}
-  if(!pips.length)return;const q=w2l(e.x,e.y-e.r*1.7-(e.big?10:0));const w=pips.length*4-2;let x=Math.round(q.x-w/2),y=Math.round(q.y);
-  for(const k of pips){LC.fillStyle='#05040a';LC.fillRect(x-1,y-1,4,4);LC.fillStyle=ST_COL[k];LC.fillRect(x,y,2,2);x+=4;}
-  if(e.stunT>0){const a=battle.time*8;LC.fillStyle='#ffe060';LC.fillRect(Math.round(q.x+Math.cos(a)*4),y-3,1,1);LC.fillRect(Math.round(q.x+Math.cos(a+3.14)*4),y-3,1,1);}
-}catch(err){}};}
+

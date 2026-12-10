@@ -64,7 +64,7 @@ function pageDrop(why){const H=pgHave(),left=PAGES.map((_,i)=>i).filter(i=>!H[i]
   if(state==='battle'&&battle&&!battle.paused)note(t,'#9fffd0');else toast('前世残页 · 第 '+(i+1)+' 页');}
 // 掉落：精英、异种、宿敌 35%；宝箱 30%；首领必掉 2 张；奇遇 25%
 
-{const _rp=resultPanel;resultPanel=function(t,m){try{if(Math.random()<.25)setTimeout(()=>pageDrop(),400);}catch(_){}return _rp.apply(this,arguments);};}
+
 // 名册里加「天魔录」
 {const _sc=showCodex;showCodex=function(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';_sc.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
   const bt=document.createElement('button');bt.className='btn ct'+(tm?'':' ghost');bt.textContent='天魔录';bar.appendChild(bt);bt.addEventListener('click',()=>{CDX_TAB='tm';showCodex();});
@@ -114,7 +114,7 @@ function xnCheck(){if(!run)return;const X=xnState();let any=0;for(const id of X.
 function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div class="xh">${head||'江 湖 悬 念'}</div>${X.on.map(id=>{const x=XN.find(q=>q[0]===id);let pr='';try{pr=x[3]&&run?x[3]():'';}catch(_){}
   return `<div>◇ ${esc(x[1])}${pr?`<small>${esc(pr)}</small>`:''}</div>`;}).join('')}</div>`;}
 
-{const _r0=runStats0;runStats0=function(){let pre='';try{xnCheck();pre=newsHtml();}catch(err){console.error(err);}let post='';try{post=xnHtml('还 没 了 结 的 江 湖 悬 念');}catch(_){}return pre+_r0()+post;};}
+
 
 // ---------- 5 每幕在最高点收尾 / 死亡时春秋蝉倒流 ----------
 
@@ -124,12 +124,10 @@ function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(
   setTimeout(()=>{if(battle===b)try{council('最高处的一道光幕',pick(SEAT7[run.act]||SEAT7[1]));}catch(_){}},1500);}
 
 // ---------- 6 打击感分四档 ----------
-{const _oh=onHit;onHit=function(e,crit){const b=battle;b._tier=crit?(e.big?2:1):0;if(crit&&e.big&&b.hitstop<=0&&b.time-(b._t2||-9)>.35){b._t2=b.time;b.hitstop=.07;b.flashes.push({x:e.x,y:e.y,r:90,col:'#ffffff',life:.08,max:.08});vib(12);}
-  return _oh.apply(this,arguments);};}
 
 
-{const _ms=msg;msg=function(t){try{const b=battle,s=String(t);if(s.includes('替身全灭')){run.subClear=(run.subClear||0)+1;b.hitstop=.15;vib(70);shake(18);b.flashes.push({x:player.x,y:player.y,r:900,col:'#ffe080',life:.3,max:.3});run.hypeAdd=(run.hypeAdd||0)+20;}
-  if(/蝉蜕|轮回印/.test(s))run.cqSaved=1;}catch(_){}return _ms.apply(this,arguments);};}
+
+
 
 // ---------- 8 观众气氛条 ----------
 const HYPE=[[0,'嘘 声','#8a7f9e',['【四阶】三阶也配上台？','【赌坊】押他撑不过这层','【全场】嘘——']],[20,'窃 窃 私 语','#9ab0d0',['【五阶】他刚才那下……','【全场】咦？','【赌坊】赔率在动']],
@@ -156,9 +154,6 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
 
 
 // ---------- 11 宝箱期待感 ----------
-{const _cr=chestRewards;chestRewards=function(boss){run.chestN=(run.chestN||0)+1;const rich=run.chestN<=2;const out=_cr.call(this,rich?true:boss);
-  if(rich){const up=Object.keys(run.skills).filter(x=>x!=='wrench'&&SK[x]&&run.skills[x]<SK[x].max);if(up.length){const x=pick(up),lv=gainSkill(x,true);out.push({seal:icoSeal('shop_book','jade',SK[x].ic),name:`秘籍残页 · ${SK[x].n}`,desc:`开局福箱：${SK[x].n} 通到了第 ${lv} 重`,rar:3});}}
-  if(Math.random()<.3){setTimeout(()=>pageDrop(),900);}
-  run._chestTop=Math.max(...out.map(o=>o.rar||1))+(out.length>=5?1:0);return out;};}
+
 
 {const _ol=openLevelUp;openLevelUp=function(){const r=_ol.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){}return r;};}

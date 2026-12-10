@@ -73,9 +73,9 @@ function drawNotes2(F,Z){const b=battle;if(!b||!b.notes)return;b.notes=b.notes.f
     lines.forEach((l,i)=>txt(l,x1-12*Z,y+F*1.12+i*F*1.3,F,n.col,'right'));y+=h+6*Z;}
   SC.globalAlpha=1;}
 // 通知多活一会儿（同屏只显示最新两条）
-{const _n=note;note=function(t,col){const r=_n.apply(this,arguments);const b=battle;if(b&&b.notes&&b.notes.length){const x=b.notes[b.notes.length-1];if(x.t===t){x.life=Math.max(x.life,3.6);}}return r;};}
+
 // 开场：场景名先出，其他大字等它淡出再说
-{const _m=msg;msg=function(t,dur,big){const b=battle;_m.apply(this,arguments);try{if(b&&b.kind!=='boss'&&b.time<2.2){const m=b.msgs[b.msgs.length-1];m.life+=2.2-b.time;m.max+=2.2-b.time;}}catch(_){}};}
+
 
 // ---------- 地图：手机上侧栏变抽屉 ----------
 

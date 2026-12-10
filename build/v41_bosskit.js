@@ -58,10 +58,7 @@ function bkUpd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;const e
     note(`技能 · ${s.n}`,K.c);bkSay(e,s.L);try{s.f(e,D);}catch(err){console.error(err);}break;}}}
 
 // 绝技：第二幕第二次放的是第二个绝技
-{const _u=bxUlt;bxUlt=function(e){const K=BK[bkId(e)];e._ultN=(e._ultN||0)+1;if(A2()&&K&&K.ult2&&e._ultN%2===0){const b=battle;stampFx(K.ult2.n);shake(20);sfx('boom');msg(`绝技 · ${K.ult2.n}！`,2.6,true);bkSay(e,K.ult2.L);
-    setTimeout(()=>{if(battle===b)council('历飞雨',pick(['第二招？比第一招还吵。','留着压箱底的，就这？','好，这一招我记下了。']));},2600);
-    try{K.ult2.f(e,(e.adm||30)*1.1);}catch(err){console.error(err);}dm(['【全场】第二个绝技！！','【五阶】这下真结束了','【赌坊】追加下注','【禾星】大哥！！'],3);return;}
-  return _u(e);};}
+
 // 双子太阳
 function bkSuns(dt){const b=battle,p=player,s=b.bkSuns;if(!s)return;s.t+=dt;s.a+=dt*1.1;if(s.t>s.dur||s.e.dead){b.bkSuns=null;return;}
   s.k=(s.k||0)-dt;if(s.k<=0){s.k=.55;for(const o of [0,Math.PI]){const x=p.x+Math.cos(s.a+o)*320,y=p.y+Math.sin(s.a+o)*240,g=Math.atan2(p.y-y,p.x-x);for(const d of [-.25,0,.25])b.ebul.push({x,y,vx:Math.cos(g+d)*190,vy:Math.sin(g+d)*190,r:9,dmg:s.D*.45,life:4,cb:'#ffb040'});}}}

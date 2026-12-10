@@ -58,8 +58,8 @@ function fuseGain(o){if(o.t==='fuse'){run.skills[o.k]=5;stampFx('合璧');const 
     try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[o.k]=1;metaSet(m);}catch(_){}}
   else{(run.dual||(run.dual=[])).push(o.k);note(`双修：${SK[o.a].n} + ${SK[o.b].n}，伤害 +20%，出招快 20%`,'#ffd23c');}}
 function dualOf(id){return (run.dual||[]).some(k=>k.split('+').includes(id));}
-{const _f2=fireSkill2;fireSkill2=function(id,lv){if(FUSE[id])return FUSE[id].cast();return _f2(id,lv);};}
+
 {const _a=applySt;applySt=function(e,sk,lv){if(FUSE[sk]){if(!e.dead&&FUSE[sk].st)FUSE[sk].st(e);return;}return _a(e,sk,lv);};}
-{const _e=evoCd;evoCd=function(id){return _e(id)*(dualOf(id)?.8:1);};}
-{const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return CUR_SK&&run&&run.dual&&dualOf(CUR_SK)?m*1.2:m;};}
-{const _sc=skillCount;skillCount=function(){return _sc()-Object.keys(run.skills).filter(k=>SK[k]&&SK[k].fuse).length;};}
+
+
+

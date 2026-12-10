@@ -21,8 +21,8 @@ addEventListener('orientationchange',()=>setTimeout(()=>{resize();mobPX();applyM
 
 // 触屏时把“按键”字样换成按钮名
 function touchText(s){return typeof s==='string'&&s.indexOf('按')>=0?s.replace(/按空格/g,'点「闪」').replace(/按 ?E/g,'点「偷」'):s;}
-{const _m=msg;msg=function(t,d,b){return _m(TOUCH.dev?touchText(t):t,d,b);};}
-{const _t=txt;txt=function(t,...a){return _t(TOUCH.dev?touchText(t):t,...a);};}
+
+
 
 // ---------- 触屏操作层 ----------
 const TC=document.createElement('div');TC.id='tc';
@@ -75,7 +75,6 @@ function goFull(){const d=document.documentElement;try{const r=(d.requestFullscr
 
 // ---------- 小屏排版：面板不再缩到看不清，改成可以上下滑 ----------
 
-{const _su=setUI;setUI=function(html,cls){const el=_su(html,cls);if(el&&(TOUCH.dev||mobSmall()))requestAnimationFrame(()=>{
-    if(el.scrollHeight>el.clientHeight+4)el.classList.add('scrolly');});return el;};}
+
 
 applyMob();mobPX();

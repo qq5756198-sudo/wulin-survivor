@@ -122,6 +122,6 @@ for(const ev of EVENTS)if(EV_POOL[ev.id])ev.pool=EV_POOL[ev.id];
 // 新选择用到的效果
 
 
-{const _se2=spawnElite;spawnElite=function(){_se2();const e=battle.elite;if(e&&run.flags.scoutBuff){e.hp*=1.2;e.maxHp*=1.2;}};}
-{const f=poison;poison=function(e,p,t,sp){return f(e,p*(run&&run.flags.guSleeve?1.2:1),t,sp);};}
-{const f=burn;burn=function(e,p,mx){return f(e,p*(run&&run.flags.guSleeve?1.2:1),mx);};}
+
+
+

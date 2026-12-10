@@ -34,14 +34,12 @@ const SKS={
  fuse:t=>{osc('sawtooth',98,49,t,.7,.07,SFXG,.02);for(const f of [392,494,587])osc('triangle',f,f,t+.02,.5,.025,SFXG);nz(t,.5,.1,'lowpass',1500,200,SFXG);}};
 const _skT={};
 {const _fs=fireSkill;fireSkill=function(id,lv){const cd=_fs(id,lv);try{if(AC&&!muted&&audioBus()&&cd!=null&&cd>.55){const n=performance.now();if(n-(_skT[id]||0)>110){_skT[id]=n;(SKS[id]||(FUSE[id]?SKS.fuse:SKS.wrench))(AC.currentTime+.005);}}}catch(_){}return cd;};}
-{const _s=sfx;sfx=function(k){if(CUR_SK&&(k==='slash'||k==='palm'))return;return _s(k);};}
+
 // 击杀、拾取、开宝箱、偷天换日
 let _kt=0;
 function sGong(t){for(const [f,v,d] of [[110,.08,2.4],[165,.05,2],[247,.035,1.6],[371,.02,1.2],[523,.012,.9]])osc('sine',f,f*.995,t,d,v,SFXG,.004);nz(t,.3,.05,'bandpass',2000,800,SFXG,2);}
 {const _u=ultFire;ultFire=function(){const b=battle,was=b&&b.surge;const r=_u.apply(this,arguments);if(b&&!was&&b.surge&&AC&&!muted&&audioBus()){const t=AC.currentTime;sGong(t);for(let i=0;i<6;i++)osc('triangle',294*Math.pow(1.122,i*2),294*Math.pow(1.122,i*2),t+.08*i,.25,.03,SFXG);}return r;};}
-{const _s=sfx;sfx=function(k){if(k==='lv'&&AC&&!muted&&audioBus()){const t=AC.currentTime;[587,698,880,1175].forEach((f,i)=>osc('triangle',f,f,t+i*.07,.3,.035,SFXG));return;}
-  if(k==='gem'&&AC&&!muted&&audioBus()){const n=performance.now();if(n-(sfx._g2||0)<45)return;sfx._g2=n;const t=AC.currentTime;osc('sine',1320,1760,t,.06,.018,SFXG);return;}
-  return _s(k);};}
+
 // ---- 音乐：五声音阶、鼓点和拨弦，按场景换调、换速度 ----
 const MZ={cur:null,next:0,step:0,bar:0,seed:1,root:50,bpm:120,kind:'battle',mot:null,fade:0};
 function mzRand(){MZ.seed=(MZ.seed*16807)%2147483647;return MZ.seed/2147483647;}

@@ -75,7 +75,7 @@ function V59S(){const b=battle;return b.v59||(b.v59={n:{},sun:[],lbPrev:[],dash:
   if(id==='anran'&&b.time<(st.anT||-1))return cd*.5;
  }catch(err){console.error(err);}return cd;};}
 // 合招五重（设计好的那 13 招）：同一招连出两遍
-{const _f2=fireSkill2;fireSkill2=function(id,lv){const cd=_f2.apply(this,arguments);try{const F=FUSE[id];if(F&&!F.gen&&lv>=5&&L5(id)&&cd>.45){const b=battle;setTimeout(()=>{if(battle===b&&!b.won)F.cast();},350);}}catch(err){console.error(err);}return cd;};}
+
 // 太极：一阴一阳
 let V59TJ2=0;
 {const _tp=taijiPulse;taijiPulse=function(lv){const b=battle,p=player;if(lv>=5&&L5('taiji')&&b&&p){const st=V59S();st.tj=!st.tj;
@@ -99,5 +99,5 @@ let V59TJ2=0;
 // 每帧：独孤冲刺剑、飞剑出鞘、烈日、洛神、打狗反弹、移魂、吞天、黯然
 
 // 被移魂的强敌：不朝你走，原地乱转（简单处理：减速并染紫）
-{const _de=drawEnemyLo;drawEnemyLo=function(e){const r=_de.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){}return r;};}
+
 

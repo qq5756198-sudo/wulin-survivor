@@ -50,6 +50,6 @@ function drawShrHud(){const b=battle;if(!b||!b.shr||state!=='battle')return;cons
 
 
 
-{const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return battle&&battle.shDmg?m*battle.shDmg:m;};}
+
 
 

@@ -12,7 +12,7 @@ function v3Recolor(){for(const [nk,bk,flt] of RC3)for(const suf of ['_run','_hit
     const fr=s.fr.map(c=>{const o=mk(c.width,c.height),g=o.getContext('2d');g.filter=flt;g.drawImage(c,0,0);return o;});
     SPR[nk+suf]={...s,fr,_w:null,_g:null};
     if(suf==='_run'&&SPRITE_DATA[bk+suf]){try{const st=mk(s.fw*s.n,s.fh),g=st.getContext('2d');fr.forEach((c,i)=>g.drawImage(c,i*s.fw,0));SPRITE_DATA[nk+suf]={...SPRITE_DATA[bk+suf],src:st.toDataURL()};}catch(_){}}}}
-{const _ls=loadSprites;loadSprites=function(){return _ls.apply(this,arguments).then(r=>{try{v3Recolor();}catch(e){console.error(e);}return r;});};}
+
 function rk3(k,base,flt,sh,col,fly){rc3(k,base,flt);regV(k,sh,col,fly);}
 
 // ---------- 地面：三种新地砖 ----------
@@ -117,10 +117,8 @@ const EL3=[
 for(const c of EL3){rc3(c.k,c.from,c.flt);regV(c.k,c.sh,c.col);c.x=null;if(!ELITE2.includes(c))ELITE2.push(c);}
 elPick=function(){const a=actN(),L=a===3?EL3:a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter(c=>ids.includes(c.id));run.elBag=run.elBag||{};let bag=run.elBag[a];
   if(!bag||!bag.length)bag=run.elBag[a]=shuffle(pool.map(c=>c.id));const id=bag.pop();return pool.find(c=>c.id===id)||pool[0];};
-{const _xg=xGive;xGive=function(e,k){if(!k)return;return _xg(e,k);};}
-{const _se=spawnElite;spawnElite=function(){const r=_se.apply(this,arguments);const b=battle,e=b&&b.elite;if(A3()&&e&&!e._a3){e._a3=1;e.adm*=1.08;e.m3=e.cfg&&e.cfg.m3;
-  if(e.m3)setTimeout(()=>{if(battle===b&&!e.dead)note(`${e.cfg.n.split(' · ')[1]}：${e.cfg.d}`,e.cfg.col);},2200);
-  b.msgs=b.msgs.filter(m=>!/精英擂台/.test(m.t));msg(`正赛精英：${e.cfg.n}`,3);}return r;};}
+
+
 
 // ---------- 第三幕宿敌：每条线 2 位，共见 4 次 ----------
 const RV4=(h,l)=>({hi:h,lose:l});
@@ -175,24 +173,16 @@ LINES[3]=[
 
 function line3(){return LINES[3][(run&&run.line&&run.line[3])||0]||LINES[3][0];}
 // 小怪皮肤：第三幕只出本线的六阶小怪
-{const _sk=skinEnemy;skinEnemy=function(e){if(!A3())return _sk.apply(this,arguments);const b=battle;if(!b||e.big||e.champ)return;
-  const ks=(line3().skin||{})[e.type]||[];if(!ks.length||Math.random()>.85)return;const m=MONK[pick(ks)];if(!m||!EVIS[m.k])return;
-  e.sk=m.k;e.tr=m.tr;e.tT=rand(1,3);e.ph=rand(0,6.28);if(m.tr==='armor')e.armor=3;if(m.base==='shell')e.sc=1.15;
-  if(m.tr==='juror'){e.spd*=.25;e.hp*=1.5;e.maxHp*=1.5;}if(m.tr==='egg'){e.spd*=.3;e.eggT=rand(5,7);}if(m.tr==='bhole')e.spd*=1.25;
-  const seen=run.seenM||(run.seenM={});if(!seen[m.k]){seen[m.k]=1;monIntro(m);}};}
+
 // 剧情：本层没打仗错过的节点，下一场战斗补上
-{const _ss=sceneStory;sceneStory=function(){const b=battle;if(!A3()||!b||b.kind==='boss'||!run)return _ss.apply(this,arguments);
-  const Ln=line3(),st=run.story||(run.story={});const ks=Object.keys(Ln.beats).map(Number).filter(f=>f<=b.floor&&!st['b3_'+f]).sort((x,y)=>x-y);if(!ks.length)return;
-  const f=ks[0];st['b3_'+f]=1;const L0=Ln.beats[f];b.paused=true;setTimeout(()=>{if(battle!==b)return;dialog(L0,()=>{if(battle===b){b.paused=false;player.needRelease=true;}});},60);};}
+
 
 // ---------- 宿敌：第三幕另起一份记录，不影响前两幕收的帮手 ----------
 function rv3Plan(){const L=line3(),fl=shuffle([27,28,29,30,31,32,33,34]).slice(0,4).sort((x,y)=>x-y),r=shuffle(L.rv.slice());
   return {id:r[0],ids:[r[0],r[1],r[0],r[1]],fl,n:0,done:false,ally:false,a3:1};}
-{const _ru=rvUpd;rvUpd=function(dt){if(!A3()||!run.rv3)return _ru(dt);const keep=run.rv,pend=run.rvPending;run.rv=run.rv3;
-  try{_ru(dt);}finally{run.rv3=run.rv;run.rv=keep;run.rvPending=pend;}if(keep&&keep.ally)try{rvAllyUpd(dt);}catch(_){}};}
-{const _rs=rvSpawn;rvSpawn=function(){const r=_rs.apply(this,arguments);const e=battle&&battle.rival;if(A3()&&e&&!e._a3){e._a3=1;e.hp*=1.1;e.maxHp*=1.1;e.adm*=1.08;e.rvI=run.rv.cur||0;
-  if(e.rvId==='afu')afuDrone(e);}return r;};}
-{const _tt=tTopId;tTopId=function(e){if(e&&e.rival&&e.rvId)return e.rvId;if(e&&e.b3)return e.b3;return _tt(e);};}
+
+
+
 {const _rp=rvRelicPick;rvRelicPick=function(after){if(!A3()||!run.rv3)return _rp(after);run.rvRelic=Math.max(0,(run.rvRelic||0)-1);
   const c=RIVALS[run.rv3.id]||{n:'宿敌',civ:''},pool=relic3Pick(3);
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 六 阶 遗 物</div><h2>${esc(c.n)}留下的东西</h2>
@@ -209,8 +199,8 @@ const RANK_UP3={
   2:[{who:'曜衡（主持）',t:'历飞雨。……正赛积分 90，列入天骄候补。'},{t:'这是曜衡第一次念他的名字，而不是“三阶”。'},{who:'地球代表团长',t:'飞雨，他叫你名字了……他叫你名字了！'},{who:'历飞雨',t:'记住这个名字。后面，还要念很多次。'},{sys:true,who:'系 统',t:'地位提升：天骄候补。每场战斗开局回复 10% 生命，战斗晶石 +20%，商队上架「天骄货」。'}]};
 function v3Rank(){const src=A3()?RANK3:RANK2_A2;for(let i=0;i<4;i++)Object.assign(RANK2[i],src[i]);RANK_UP[1]=A3()?RANK_UP3[1]:RANK_UP_A2[1];RANK_UP[2]=A3()?RANK_UP3[2]:RANK_UP_A2[2];}
 
-{const _sd=sideHtml;sideHtml=function(){v3Rank();let h=_sd.apply(this,arguments);if(A3())h=h.replace('海选 · ','正赛 · ');return h;};}
-{const _n=note;note=function(t,col){if(A3()&&typeof t==='string')t=t.replace('海选积分','正赛积分');return _n(t,col);};}
+
+
 
 // ---------- 剧情：第二幕通关 → 第三幕 ----------
 const ACT3_PRO=[
@@ -357,10 +347,8 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
 
 
 
-{const _oh=onHit;onHit=function(e,crit){const r=_oh.apply(this,arguments);try{const b=battle;if(A3()&&crit&&R('z3_fachui')&&b&&b.time>(b.fc3||0)){b.fc3=b.time+.8;
-  tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){}return r;};}
+
 
 // 画：折纸兵、虚灵侍从、光幕守卫的隐身
-{const _de=drawEnemyLo;drawEnemyLo=function(e){const b=battle;let a=1;if(A3()&&e){if(e.tr==='paper')a=Math.hypot(e.vx||0,e.vy||0)>18?.8:.12;if(e.tr==='phase'&&e.phased)a=.3;if(e.stl>b.time)a=.22;}
-  if(a>=1)return _de(e);LC.save();LC.globalAlpha=a;try{return _de(e);}finally{LC.restore();}};}
+
 

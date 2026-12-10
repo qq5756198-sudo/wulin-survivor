@@ -19,28 +19,28 @@ const NEW_RELICS={
 for(const k in NEW_RELICS){const r=NEW_RELICS[k];RELICS[k]={n:r.n,ic:r.ic,d:r.d,lore:r.lore};if(SPRITE_DATA['ico_'+r.ico]&&!SPRITE_DATA['ico_'+k])SPRITE_DATA['ico_'+k]=SPRITE_DATA['ico_'+r.ico];}
 const RELIC_LOCK={};
 function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
-{const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);if(run&&R('r_bixue')&&run.hp<S.maxHp*.3)m*=1.3;return m;};}
 
 
-{const _c=charm;charm=function(e,t,p){if(run&&R('r_tongmu'))t*=1.5;const ok=_c(e,t,p);if(ok)qInc('ch');return ok;};}
+
+
 // ---- 记数 ----
-{const f=poison;poison=function(e,p,t,sp){qInc('po');return f(e,p,t,sp);};}
-{const f=bleed;bleed=function(e,n,p,mx){qInc('bl');return f(e,n,p,mx);};}
-{const f=burn;burn=function(e,p,mx){qInc('bu');return f(e,p,mx);};}
-{const f=stun;stun=function(e,t){qInc('stn');return f(e,t);};}
-{const f=chill;chill=function(e,need,ft,vf){const was=e.frozenT>0;const r=f(e,need,ft,vf);if(!was&&e.frozenT>0)qInc('fz');return r;};}
-{const f=perfectDodge;perfectDodge=function(){qInc('pd');return f.apply(this,arguments);};}
+
+
+
+
+
+
 {const f=ultFire;ultFire=function(){const b=battle;const was=b&&b.surge;const r=f.apply(this,arguments);if(b&&!was&&b.surge)qInc('ult');return r;};}
 
-{const f=slapWin;slapWin=function(){const b=battle;if(b&&b.slap&&b.kind!=='boss')qInc('slap');return f();};}
 
 
 
-{const f=boss2Win;boss2Win=function(){run.a2win=1;lifeInc('a2win');qCheck();return f.apply(this,arguments);};}
+
+
 {const f=showShop;showShop=function(){run._shopC=run.crystals;return f.apply(this,arguments);};}
 
 
-{const f=monIntro;monIntro=function(m){CDX.seen.mon[m.k]=1;cdxSave();return f(m);};}
+
 function seenSync(){if(!run)return;for(const k in run.skills)CDX.seen.sk[k]=1;for(const k of run.relics)CDX.seen.relic[k]=1;for(const k of (run.evs||[]))CDX.seen.ev[k]=1;cdxSave();}
 
 

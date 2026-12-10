@@ -9,7 +9,7 @@ function outlineFrame(c){const w=c.width,h=c.height;if(!w||!h)return;const g=c.g
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(M[i]||a[i*4+3]>40)continue;
     if((x>0&&M[i-1])||(x<w-1&&M[i+1])||(y>0&&M[i-w])||(y<h-1&&M[i+w])){a[i*4]=10;a[i*4+1]=6;a[i*4+2]=18;a[i*4+3]=235;}}
   g.putImageData(d,0,0);}
-{const _ls=loadSprites;loadSprites=function(){return _ls.apply(this,arguments).then(r=>{try{for(const k in SPR){if(!OUTLINE_RE.test(k))continue;const s=SPR[k];if(!s||!s.fr||s._ol)continue;s._ol=1;s.fr.forEach(outlineFrame);s._w=null;}}catch(e){}return r;});};}
+
 
 // ---------- 地面大块贴花（裂缝、焦痕、冰纹、菌毯）和边缘场景雾 ----------
 const DECAL_K={core:'vein',flesh:'vein',ice:'ice',snow:'ice',lava:'scorch',scorch:'scorch',obsid:'scorch',moss:'moss',roots:'moss'};

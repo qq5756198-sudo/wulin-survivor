@@ -26,7 +26,7 @@ const V57D={
   jiuyin:{1:'白骨军：三重起，抓死的小兵会爬起来替你打',3:'三重：每爪顺手再抓一个身边小兵；抓死的小兵变傀儡（同时最多 3 个），傀儡死时爆一团血雾',5:'五重：同时最多 8 个傀儡'},
   xixing:{1:'吸取：被吸过的精英、宿敌、首领死时，永久吸走它一点力道、气血或身法（本局有效）；吸死 25 个小兵也涨一点',5:'五重：吸得更多'},
   anran:{1:'越惨越强：血越少掌力越大（最多约 ×3）',3:'三重：血越少出掌越快；血量低于四成时掌风带恐惧，吓跑身边小怪'}};
-{const _st=stTxt;stTxt=function(k,lv){let s=_st(k,lv);const d=V57D[k];if(d){const n=lv+1;const t=d[n]||(lv===0?d[1]:null);if(t)s+=`\n【新】${t}`;}return s;};}
+
 
 // ---------- 五重绝式 ----------
 const V57ULT={
@@ -93,7 +93,7 @@ function v57UltPanel(id){const b=battle;b.paused=true;const s=SK[id],ks=shuffle(
       addNum(o.x,o.y-30,`挪移 · 奉还 ×${n}`,true);sfx('palm');}}return k;};}}catch(err){console.error(err);}return r;};}
 
 // ---------- 独孤九剑：给强敌的招式打上主人，便于破招 ----------
-{const _vc=v55Cast;v55Cast=function(e){const b=battle;b.v55=b.v55||[];const n0=b.v55.length;const out=_vc.apply(this,arguments);try{for(let i=n0;i<b.v55.length;i++)b.v55[i].own=e;e.v57CastT=b.time;e.v57Int=0;}catch(err){}return out;};}
+
 function v57Break(e,lv){const b=battle,p=player;e.v57Int=1;const n0=(b.v55||[]).length;b.v55=(b.v55||[]).filter(h=>h.own!==e);b.v55q=(b.v55q||[]).filter(q=>q.e!==e);
   if(e.v55Gold>0)e.v55Gold=.01,e.v55GoldN=0;if(e.v55Rage>0)e.v55Rage=.01;e.v54Hold=lv>=5?2:0;if(lv>=5&&e.v55T!=null)e.v55T+=3;
   msg(lv>=5?'独孤九剑 · 破气式！招式被打断':'独孤九剑 · 破招！招式被打断',1.8,true);sfx('boom');shake(5);if(b.slowT!=null)b.slowT=Math.max(b.slowT||0,.25);
@@ -182,5 +182,5 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 // ---------- 被操控的敌人整只染青（生死符、乾坤挪移、白骨傀儡等都算），一眼看出是你的兵 ----------
 var V57TINT=0;
 function cyanOf(s,i){if(!s._cy)s._cy=[];if(!s.fr[i])i=0;return s._cy[i]||(s._cy[i]=tint(s.fr[i],'#35f0d2'));}
-{const _sp=drawSpr;drawSpr=function(g,s,i,x,y,flip,sc,img){_sp.apply(this,arguments);if(!V57TINT||img||!s||!s.fr)return;try{const n=s.n||s.fr.length,k=(((Math.floor(i)||0)%n)+n)%n;const a=g.globalAlpha;g.globalAlpha=a*(.5+.12*Math.sin((battle?battle.time:0)*6));_sp.call(this,g,s,k,x,y,flip,sc,cyanOf(s,k));g.globalAlpha=a;}catch(err){}};}
-{const _de=drawEnemyLo;drawEnemyLo=function(e){if(e&&e.charmT>0&&!e.dead){V57TINT=1;try{return _de.apply(this,arguments);}finally{V57TINT=0;}}return _de.apply(this,arguments);};}
+
+

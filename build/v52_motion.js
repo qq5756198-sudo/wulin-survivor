@@ -6,7 +6,7 @@ function scarfKnots(s){if(!s||s._knot)return;s._knot=[];for(let i=0;i<s.n;i++){c
     const d0=Math.abs(r-140)+Math.abs(g-14)+Math.abs(bl-44),d1=Math.abs(r-214)+Math.abs(g-36)+Math.abs(bl-58);if(Math.min(d0,d1)>40)continue;
     if(!best||x<best.x||(x===best.x&&d0<d1))best={x,y};}
   s._knot[i]=best;}}
-{const _ls=loadSprites;loadSprites=function(){return _ls.apply(this,arguments).then(r=>{try{for(const k of ['hero_idle','hero_run','hero_a1','hero_a2','hero_hit','hero_jump'])scarfKnots(SPR[k]);}catch(e){}return r;});};}
+
 const SCARF_N=8,SCARF_L=2.2;
 function scarfStep(p,rx,ry,flip,dt){let S=p._scarf;if(!S||Math.abs(S[0].x-rx)>40||Math.abs(S[0].y-ry)>40){S=p._scarf=Array.from({length:SCARF_N},(_,i)=>({x:rx+(flip?i:-i)*SCARF_L,y:ry+i*.3,px:rx+(flip?i:-i)*SCARF_L,py:ry+i*.3}));}
   const t=battle?battle.time:tt,back=flip?1:-1,sp=Math.hypot(p.vx||0,p.vy||0);
@@ -34,11 +34,10 @@ const _ghostTint={};function ghostImg(s,i){const k=s.k+'|'+i;if(!_ghostTint[k])_
 
 // ---------- 体型偏小的首领放大（只放大画面，判定不变） ----------
 const BOSS_MINSC={boss:1.6,b_zero:3.4};
-{const _de=drawEnemyLo;drawEnemyLo=function(e){try{if(e&&!e._scFix&&battle&&e===battle.boss){e._scFix=1;const k=e.sk||e.type,m=BOSS_MINSC[k];if(m)e.sc=Math.max(e.sc||1,m);}}catch(_){}return _de.apply(this,arguments);};}
+
 
 // ---------- 首领绝招：横幅切入演出（压暗 + 斜切横条 + 招式名） ----------
-{const _m=msg;msg=function(t,d,big){try{const s=String(t),m=/^(绝招|绝技) · (.+?)！?$/.exec(s);if(big&&battle&&m){const e=battle.boss,v=e&&EVIS[e.sk||e.type];
-  battle.cutin={t:0,k:m[1],n:m[2],who:e?(e.name||'').split(' · ').slice(-1)[0]:'',col:(v&&v.col)||'#ff4d5a',spr:e&&v?SPR[v.w]:null};battle.hitstop=Math.max(battle.hitstop||0,.12);return;}}catch(_){}return _m.apply(this,arguments);};}
+
 function drawCutin(F,Z){const b=battle;const on=!!(b&&b.cutin);document.body.classList.toggle('cutin',on);if(!on)return;const c=b.cutin;c.t+=1/60;const T=1.7;if(c.t>T){b.cutin=null;return;}
   const k=c.t,inK=Math.min(1,k/.18),outK=k>T-.3?(T-k)/.3:1,a=Math.min(inK,outK);
   SC.save();SC.globalAlpha=.45*a;SC.fillStyle='#000';SC.fillRect(0,0,W,H);

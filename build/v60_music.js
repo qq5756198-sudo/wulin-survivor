@@ -36,15 +36,7 @@ function muPlay(id){const buf=MUZ.buf[id];if(!buf)return;const t=AC.currentTime;
   s.loopStart=.3;s.loopEnd=Math.min(buf.duration-.05,.3+L);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+(MUZ.src?1.1:.6));
   s.connect(g);g.connect(MUSG);s.start(t+.02,0);MUZ.src=s;MUZ.g=g;MUZ.playing=id;}
 function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtTime(0,t,.25);MUZ.src.stop(t+1.5);}catch(_){}MUZ.src=null;MUZ.playing=null;}}
-{const _mt=mzTick;mzTick=function(){
-  if(!AC||!audioBus())return;
-  if(!MUZ.ok){if(MUZ.src)muStop();return _mt();}
-  const on=!(muted||SET.mus<=0);const want=on?muWant():null;const t0=AC.currentTime;
-  MUSG.gain.setTargetAtTime(on?SET.mus*.62:0,t0,.2);
-  if(!want){return;}
-  if(want!==MUZ.cur){MUZ.cur=want;muLoad(want).then(()=>{if(MUZ.cur===want&&MUZ.playing!==want)muPlay(want);}).catch(()=>{});}
-  else if(MUZ.playing!==want&&MUZ.buf[want])muPlay(want);
-};}
+
 // 场景标记：商店、篝火、天魔录；回地图或开战时清掉
 {const W=(n,k)=>{const f=window[n];if(typeof f!=='function')return;window[n]=function(){MUZ.scr=k;return f.apply(this,arguments);};};
  W('showShop','shop');W('showRest','rest');W('showCodex','codex');

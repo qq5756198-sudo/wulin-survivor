@@ -54,7 +54,7 @@ function civExec(e,sk){const b=battle,p=player,D=e.adm||e.dmg||16;b.cv=b.cv||[];
   case '虫后之卵':for(let i=0;i<4;i++){const a=i/4*6.28+.4,m=spawnEnemy('shell',e.x+Math.cos(a)*90,e.y+Math.sin(a)*90);m.spd=0;m.hp=m.maxHp=60+DF(b.floor)*14;m.egg=true;m.xp=1;m._h15=1;m.sc=1.3;b.cv.push({k:'egg',e:m,x:m.x,y:m.y,t:0});}break;
   }}
 // 电磁脉冲：武功停摆
-{const _us=updateSkills;updateSkills=function(dt){const b=battle;if(b&&b.empT>b.time)return;return _us(dt);};}
+
 function drawCiv(){const b=battle,t=b.time;if(!b.cv)return;
   for(const z of b.cv){const c=w2l(z.x,z.y),R=(z.r||40)/WU;
     const ring=(col,a,rr)=>{EC.strokeStyle=col;EC.globalAlpha=a;EC.lineWidth=1;EC.beginPath();EC.ellipse(c.x+.5,c.y+.5,rr,rr*.55,0,0,7);EC.stroke();EC.globalAlpha=1;};

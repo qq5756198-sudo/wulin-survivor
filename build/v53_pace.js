@@ -8,7 +8,7 @@ const HPK_MIN=.65,HPK_MAX=1.7,RATEK_MIN=.6,RATEK_MAX=1.7;
 function paceNormal(e){return e&&!e.big&&!e.champ&&!e.rvId&&!e.boss2&&e.type!=='boss'&&(!battle||(e!==battle.boss&&e!==battle.elite));}
 function paceInit(b){if(b._pace)return;const ph=paceOf(b);run.hpK=run.hpK||1;b._pace={ph,ttk:[],sp:[],kl:[],acc:0,dmgN:0,dmgB:0,bigT:0,one:0,n:0,hist:[]};b.rateK=b.rateK||1;b.dmgK=Math.max(.75,Math.min(1.25,1.1/ph.ratio));}
 // 新刷的普通怪：血量乘 hpK，伤害乘 dmgK
-{const _sp=spawnEnemy;spawnEnemy=function(){const e=_sp.apply(this,arguments);try{const b=battle;if(e&&b&&paceNormal(e)){paceInit(b);const k=run.hpK||1;e.hp*=k;e.maxHp*=k;e.dmg*=b.dmgK||1;e._ps=b.time;b._pace.sp.push(b.time);}}catch(_){}return e;};}
+
 // 记录输出：普通怪/大怪分开记，用来估“打大怪的实际输出”
 
 
@@ -37,7 +37,7 @@ function paceUpdate(dt){const b=battle;if(!b||b.paused||b.won||state!=='battle')
 // 每层结束：更新“打大怪的单体输出”估计（指数平均）
 function paceEnd(b){try{const P=b&&b._pace;if(!P)return;if(P.bigT>6&&P.dmgB>0){const d=P.dmgB/P.bigT;run.bigDps=run.bigDps?run.bigDps*.55+d*.45:d;}
   else if(P.dmgN>0&&b.time>10){const d=P.dmgN/b.time*.35;run.bigDps=run.bigDps?Math.max(run.bigDps,run.bigDps*.8+d*.2):d;}}catch(_){}}
-{const _eb=endBattle;endBattle=function(){paceEnd(battle);return _eb.apply(this,arguments);};}
+
 // 大怪出场时按实测输出把血量压进目标区间：首领 30–52 秒的量（加上替身阵等机制约 35–68 秒），精英 10–24 秒，场景异种 7–18 秒，宿敌 6–16 秒（越往后越高一点）
 function paceBig(e){const b=battle;if(!e||e._paced||!b||!run.bigDps||e.dead)return;if(e.hp<e.maxHp*.999)return;e._paced=1;if(b.no7pace&&e===b.boss)return;
   const d=run.bigDps;let lo,hi;
@@ -68,5 +68,5 @@ function paceMon(F,Z){if(!SET.paceMon)return;const b=battle;if(!b||!b._pace||sta
   const f=Math.max(12,Math.round(F*.75)),w=Math.max(...rows.map(r=>[...r].reduce((a,c)=>a+(c.charCodeAt(0)>255?f:f*.62),0)))+24*Z,h=(rows.length*f*1.4+12*Z),x=W-w-16*Z,y=H-h-150*Z;SC.fillStyle='rgba(6,5,12,.72)';SC.fillRect(x,y,w,h);
   rows.forEach((s,i)=>txt(s,x+10*Z,y+f*1.2+i*f*1.4,f,i===0?'#ffd890':'#c8f0c8','left'));}
 
-{const _s=settingsHtml;settingsHtml=function(){const h=_s.apply(this,arguments);return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',`<div class="setrow"><span>数值监控</span><button class="btn ${SET.paceMon?'':'ghost'}" id="spmon">${SET.paceMon?'开':'关'}</button></div><div class="row" style="margin-top:12px"><button class="btn" id="sback">`);};}
+
 

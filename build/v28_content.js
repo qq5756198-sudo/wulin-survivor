@@ -15,7 +15,7 @@ function shengsiCast(lv){const b=battle,p=player,used=new Set(),n=SS_N[lv]+(lv>=
     b.atks.push(A_qi({x:p.x+Math.cos(a)*12,y:p.y-12+Math.sin(a)*12,vx:Math.cos(a)*620,vy:Math.sin(a)*620,dmg:1,pierce:0,life:.8}));}
   if(any){setPose('flick',aimDir(460),.16);sfx('slash');}
   return any?SS_CD[lv]:.4;}
-{const _f2=fireSkill2;fireSkill2=function(id,lv){if(id==='zhemei')return shengsiCast(lv);return _f2(id,lv);};}
+
 {const _a=applySt;applySt=function(e,sk,lv){if(sk!=='zhemei')return _a(e,sk,lv);const P=lvMul(lv);
   chill(e,0);
   if(isBig(e)){rawDmg(e,(6+lv*4)*P*S.dmg,"#bfefff");if(lv>=5){poison(e,6*P,3,false);vuln(e,.15,3,.15);}return;}
@@ -45,8 +45,8 @@ ultFire=function(){const b=battle,p=player;if(!b||b.surge)return;b.ult=0;run.ult
   if(!run.ultSeen){run.ultSeen=true;council('曜衡（主持）','……这出力不对。三阶的经脉撑不住这种量，调他的档案。');}};
 function updSurge(dt){const b=battle;if(!b||!b.surge)return;b.surge.t+=dt;
   if(b.surge.t>=ultDur()||b.won){b.surge=null;computeStats();if(!b.won)note('武功恢复如常','#a8a2c0');}}
-{const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return battle&&battle.surge?m*2.5:m;};}
-{const _u=updateSkills;updateSkills=function(dt){return _u(battle&&battle.surge?dt*2.5:dt);};}
+
+
 
 
 

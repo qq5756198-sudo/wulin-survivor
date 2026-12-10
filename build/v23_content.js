@@ -27,13 +27,13 @@ function relicPick3(){const all=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&rel
   const out=all.slice(0,3);if(fit.length&&!out.some(r=>fit.includes(r)))out[out.length>2?2:out.length]=fit[0];return out.filter((r,i)=>r&&out.indexOf(r)===i);}
 
 // 状态加成
-{const f=poison;poison=function(e,p,t,sp){if(R('duxin')){p*=1.3;sp=true;}return f(e,p,t,sp);};}
-{const f=bleed;bleed=function(e,n,p,mx){return f(e,n,p,mx+(R('xueyin')?3:0));};}
-{const f=burn;burn=function(e,p,mx){if(R('liehuo'))p*=1.4;const r=f(e,p,mx);if(R('liehuo'))e.fireSp=1;return r;};}
-{const f=chill;chill=function(e,need,ft,vf){return f(e,need,(ft||0)*(R('hanyu')?1.5:1),vf);};}
-{const f=stun;stun=function(e,t){const was=e.stunT>0;f(e,t*(R('tongren')?1.4:1));if(!was&&e.stunT>0)chainShot(e);};}
-{const f=vuln;vuln=function(e,s,t,mx){if(R('chuanxin')){s*=1.5;mx*=1.5;}return f(e,s,t,mx);};}
-{const f=charm;charm=function(e,t,p){if(R('shehun')){t*=1.5;p=(p||1)*2;}const ok=f(e,t,p);if(ok&&R('shehun'))e.shBoom=1;return ok;};}
+
+
+
+
+
+
+
 
 // 连锁：暗器匣
 function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)return;if((b.chainCd||0)>b.time)return;b.chainCd=b.time+.18;
@@ -41,7 +41,7 @@ function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)r
 
 // 伤害修正：铁甲词缀、穴位铜人、寒玉碎冰
 
-{const _m=dmgMulV12;dmgMulV12=function(){let m=_m();const b=battle;if(b&&R('xueyin')&&b.bleedN)m*=1+Math.min(.25,Math.floor(b.bleedN/3)*.05);return m;};}
+
 
 // 死亡连锁：烈火跳火、炼尸丹、虫潮计数
 
@@ -72,7 +72,7 @@ function updAfx(e,dt){const b=battle,a=e.afx;
   if(a.includes('kuang')&&!e.kuangOn&&e.hp<e.maxHp*.5){e.kuangOn=1;e.spd*=1.35;e.dmg*=1.3;if(e.adm)e.adm*=1.3;msg((e.cfg?e.cfg.n:'精英')+'狂暴了！',2.2,true);shake(10);}
   if(a.includes('zhao')){e.zhT-=dt;if(e.zhT<=0){e.zhT=7;const n=5+Math.min(5,Math.floor(DF(b.floor)/2));for(let i=0;i<n;i++){const g=rand(0,6.28);spawnEnemy('swarm',e.x+Math.cos(g)*(e.r+20),e.y+Math.sin(g)*(e.r+20));}puff(e.x,e.y,16,'#b070ff',200,3,.4);}}
   if(a.includes('fen')&&!e.fenOn&&e.hp<e.maxHp*.5){e.fenOn=1;msg('裂甲！甩出两只重甲虫',2.2);for(let i=0;i<2;i++){const s=spawnEnemy('shell',e.x+(i?40:-40),e.y);s.hp*=3;s.maxHp*=3;s.sc=1.3;s.dmg*=1.3;}shake(8);}}
-{const f=spawnElite;spawnElite=function(){f();const e=battle.elite;if(e)giveAfx(e,battle.floor>=8?2:1);};}
+
 
 
 // ---------- 4. 大虫潮 ----------
@@ -86,15 +86,7 @@ function updTide(dt){const b=battle,T=b.tide;if(!T||T.done)return;const el=b.tim
   else if(el>16){T.done=true;}}
 
 // ---------- 5. 首领新招式：蓄力冲锋、潮汐安全区、虫巢陨星 ----------
-{const _b=bossAI;bossAI=function(e,dt,d,ux,uy){const b=battle;
-  if(e.chg){const c=e.chg;c.t+=dt;
-    if(c.t<c.warn){e.vx*=.8;e.vy*=.8;return;}
-    if(c.t<c.warn+c.dur){e.vx=Math.cos(c.ang)*c.v;e.vy=Math.sin(c.ang)*c.v;if(Math.random()<.7)b.ghosts.push({x:e.x,y:e.y,mantis:false,ang:c.ang,life:.2});return;}
-    e.chg=null;e.vx*=.2;e.vy*=.2;shake(8);return _b(e,dt,d,ux,uy);}
-  if(e.stun>0||e.shield||(e.phase===1&&e.hp<e.maxHp*.5))return _b(e,dt,d,ux,uy);
-  if(e.patT-dt<=0){e.nx=(e.nx||0)+1;if(e.nx%2===0){e.patT=bossPer(e);
-      const pool=e.p3?['charge','tide','meteor']:e.phase===2?['charge','tide']:['charge'];let m=pick(pool);if(m===e.lastX&&pool.length>1)m=pick(pool.filter(x=>x!==m));e.lastX=m;bossMove(e,m);return;}}
-  return _b(e,dt,d,ux,uy);};}
+
 function bossMove(e,m){const b=battle,p=player;
   if(m==='charge'){const n=e.p3?2:1;e.chg={t:0,warn:e.p3?.7:.95,dur:.55,v:e.p3?980:860,ang:Math.atan2(p.y-e.y,p.x-e.x),left:n-1};msg('舰魂蓄力冲锋！闪开红线',1.6);sfx('boom');}
   else if(m==='tide'){const safe=[];const n=e.p3?2:3;for(let i=0;i<n;i++){const a=rand(0,6.28),r=rand(150,280);safe.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r});}
@@ -106,8 +98,7 @@ function updBossX(dt){const b=battle,p=player;if(!b.bz||!b.bz.length)return;
         for(const o of b.enemies)if(!o.dead&&!isBig(o)&&!z.safe.some(s=>Math.hypot(o.x-s.x,o.y-s.y)<z.r)&&Math.hypot(o.x-z.x,o.y-z.y)<700)rawDmg(o,9999,'#c060ff');}
       return z.t<z.warn+.5;}return false;});}
 // 冲锋第二段（狂化时连冲两次）
-{const _b2=bossAI;bossAI=function(e,dt,d,ux,uy){const c=e.chg;const r=_b2(e,dt,d,ux,uy);
-  if(c&&!e.chg&&c.left>0){e.chg={t:0,warn:.45,dur:.5,v:c.v,ang:Math.atan2(player.y-e.y,player.x-e.x),left:c.left-1};}return r;};}
+
 
 
 
@@ -148,7 +139,7 @@ EVENTS.push(
     o:[{t:'让他打磨扳手',d:'扳手 +1 重（满了则得 60 晶石）',r:()=>{if(run.skills.wrench>=SK.wrench.max){run.crystals+=60;return '老铁匠摸了半天，说没什么可磨的了，倒找你 60 晶石。';}const lv=gainSkill('wrench',true);return `老铁匠磨了一夜，扳手亮得能照人。扳手到了第 ${lv} 重。`;}},
        {t:'花 80 晶石打一支锥子',d:'获得遗物 穿心锥',r:()=>{if(R('chuanxin'))return '你已经有一支了。老铁匠请你喝了杯石头茶。';return payOr(80,()=>{gainRelic('chuanxin');return '锥子打好了，尖得能扎穿四阶战舰的装甲。得到了 穿心锥。';});}}]},
 );
-{const _rp=resultPanel;resultPanel=function(title,m){if(m===false)return;return _rp(title,m);};}
+
 
 // ---------- 7. 前世残卷 ----------
 const SCROLLS=[

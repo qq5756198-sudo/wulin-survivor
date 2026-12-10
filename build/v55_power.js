@@ -112,7 +112,6 @@ function v55Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||state!=='bat
 
 
 // ---------- 3. 三件赌约遗物的新效果 ----------
-{const _rd=rvDefeat;rvDefeat=function(e){const b=battle;const r=_rd.apply(this,arguments);try{if(b&&run){if(R('rv_zhan'))b.crystals=(b.crystals||0)+60;if(R('rv_dupan')&&Math.random()<.25){run.rvRelic=(run.rvRelic||0)+1;note('赌坊筹码：宿敌遗物多挑一件','#ffd23c');}}}catch(err){console.error(err);}return r;};}
-{const _rs=rvSpawn;rvSpawn=function(){const r=_rs.apply(this,arguments);const b=battle;try{const e=b&&b.rival;if(e&&R('rv_touzi')&&!e._v55tz){e._v55tz=1;const d=1+Math.floor(Math.random()*6);
-  if(d<=3){e.hp*=.85;msg(`赌徒骰子：${d} 点，他掉了一成半血`,2.2,true);}else{b.rvTzK=1;msg(`赌徒骰子：${d} 点，你本场伤害 +15%`,2.2,true);}}}catch(err){console.error(err);}return r;};}
+
+
 

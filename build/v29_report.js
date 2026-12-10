@@ -6,8 +6,7 @@ function setSave(){try{localStorage.setItem('wlxcz_set',JSON.stringify(SET));}ca
 function qualDPR(){if(QUAL==='low'&&DPR>1){DPR=1;cv.width=Math.round(W);cv.height=Math.round(H);vignette=null;}}
 addEventListener('resize',()=>qualDPR());setTimeout(qualDPR,0);
 const QK={high:1,mid:.6,low:.32},QCAP={high:700,mid:420,low:220},ECAP={high:420,mid:260,low:170};
-{const _p=puff;puff=function(x,y,n,col,spd,size,life){const k=QK[QUAL]||1;if(k<1){n=n*k;n=Math.floor(n)+(Math.random()<n%1?1:0);if(!n)return;}
-  const P=battle&&battle.parts;if(P&&P.length>QCAP[QUAL])P.splice(0,P.length-QCAP[QUAL]);return _p(x,y,n,col,spd,size,life);};}
+
 // 同屏敌人太多：两只同类小怪合成一只（生命相加，体型略大）
 function mergeCrowd(){const b=battle;if(!b||b.won)return;const live=b.enemies.filter(e=>!e.dead&&!e.big&&!e.champ&&!(e.charmT>0)&&e!==b.elite&&e!==b.boss);
   const cap=ECAP[QUAL]||420;if(live.length<=cap)return;let need=Math.min(40,live.length-cap);const p=player;
@@ -47,7 +46,7 @@ let REP_SK=null;
   if(v>0&&run){const R0=rep(),k=col==='#7fe8c4'?'puppet':(CUR_SK||'status');R0.dmg[k]=(R0.dmg[k]||0)+v;}return r;};}
 
 
-{const _s=slapWin;slapWin=function(){const b=battle;if(b&&b.slap&&b.kind!=='boss'&&run){const x=b.slap;const R0=rep();R0.slap={who:x[1],a:x[2],b:x[3],f:gF()};}return _s();};}
+
 const REP_NAME={ally:'宿敌帮手',other:'其他（遗物 / 冲刺 / 爆炸）',status:'状态伤害（流血 / 中毒 / 灼烧）',puppet:'倒戈的小兵'};
 function repName(k){return SK[k]?SK[k].n:REP_NAME[k]||k;}
 function repIc(k){return SK[k]?SK[k].ic:k==='ally'?'敌':k==='puppet'?'兵':k==='status'?'毒':'杂';}
@@ -62,7 +61,7 @@ function reportHtml(full){const R0=rep(),tot=Object.values(R0.dmg).reduce((a,b)=
    <div><small>挨打最多</small>${hurt.length?hurt.map(([k,v])=>`<em>${esc(k)}：-${Math.round(v)}</em>`).join(''):'<em>一滴血没掉</em>'}</div>
    <div><small>本局最打脸</small>${R0.slap?`<em>第 ${R0.slap.f} 层 · ${esc(R0.slap.who)}</em><em>赛前：“${esc(R0.slap.a)}”</em><em>赛后：“${esc(R0.slap.b)}”</em>`:'<em>还没人敢开口。</em>'}</div>
   </div></div>`;}
-{const _r0=runStats0;runStats0=function(){return _r0()+reportHtml(true);};}
-{const _bh=bagHtml;bagHtml=function(){return _bh()+reportHtml(false);};}
+
+
 
 

@@ -31,7 +31,7 @@ function v59Desc(id,k){const s=SK[id].n;if(k==='sig')return V59B[id]?V59B[id][1]
 const V5H=(id,k)=>run&&run.v59b&&run.v59b[id]===k&&(run.skills[id]||0)>=5;
 const V5W=k=>run&&run.v59b?Object.keys(run.v59b).filter(id=>run.v59b[id]===k&&(run.skills[id]||0)>=5):[];
 // 卡面文字
-{const _st=stTxt;stTxt=function(k,lv){let s=_st(k,lv);try{if(lv+1===5&&v59Vars(k))s+='\n【五重变招】练到五重，从 5 种变招里抽 3 种挑一种';}catch(_){}return s;};}
+
 // 五重：5 抽 3
 v57UltPanel=function(id){const b=battle;b.paused=true;const s=SK[id],vs=v59Vars(id);run.v57q=(run.v57q||[]).filter(x=>x!==id);run.v57u=run.v57u||{};run.v57u[id]='v59';
   if(!vs){resume();return;}const ks=shuffle(vs.slice()).slice(0,3);

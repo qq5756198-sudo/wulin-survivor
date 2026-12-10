@@ -33,7 +33,7 @@ Object.assign(RELICS,{
  v4_qin:{n:'焦尾琴',ic:'琴',d:'每 10 秒奏响一声：回复 2% 生命，震退身边的敌人',lore:'琴尾烧焦了一截，声音反而更透。'},
  v4_yue:{n:'弯月刀',ic:'月',d:'招式范围 +12%',lore:'刀背像一弯新月，扫过去就是一片。'}});
 const CQ=['cq_tui','cq_ying','cq_ji','cq_ming','cq_lou','cq_ni','cq_zhi','cq_lie','cq_tou','cq_lun'];
-{const _ru=relicUnlocked;relicUnlocked=function(r){if(CQ.includes(r))return false;return _ru(r);};}
+
 
 function cqJi(){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&run.skills[k]<SK[k].max);if(!ks.length)return;ks.sort((a,b)=>run.skills[a]-run.skills[b]);gainSkill(ks[0],true);
   setTimeout(()=>{try{note(`前世记忆：${SK[ks[0]].n} +1 重`,'#ffd23c');}catch(_){}},400);}
@@ -61,12 +61,7 @@ function cqSaveFx(col){const b=battle,p=player;b.ebul=(b.ebul||[]).filter(q=>Mat
   for(const o of b.enemies)if(!o.dead){const d=Math.hypot(o.x-p.x,o.y-p.y)||1;if(d<300&&!o.big){o.kbx=(o.kbx||0)+(o.x-p.x)/d*900/(o.mass||1);o.kby=(o.kby||0)+(o.y-p.y)/d*900/(o.mass||1);o.stunT=Math.max(o.stunT||0,1);}}
   b.flashes.push({x:p.x,y:p.y,r:1200,col,life:.5,max:.5});b.parts.push({ring:true,x:p.x,y:p.y,r:10,R:300,life:.6,max:.6,col:'rgba(160,255,210,'});b.slowT=Math.max(b.slowT||0,.5);shake(12);try{vib([60,40,60]);}catch(_){}}
 // 致命伤：蝉蜕倒流 / 轮回印
-{const _ns=nitaiSave;nitaiSave=function(){if(_ns())return true;const b=battle;
-  if(R('cq_tui')&&!b.cqTui){b.cqTui=1;const h=(b.cqHist||[]).find(x=>x.t>=b.time-3.2);run.hp=Math.max(Math.round(S.maxHp*.5),h?h.hp:0);player.inv=2.5;if(h){player.x=h.x;player.y=h.y;}cqSaveFx('#9fffd0');
-    msg('蝉蜕：光阴倒流三秒',2.5,true);puff(player.x,player.y-10,30,'#9fffd0',240,3,.7);return true;}
-  if(R('cq_lun')&&!run.cqLun){run.cqLun=1;run.hp=S.maxHp;player.inv=3;cqSaveFx('#ffd23c');msg('轮回印：这一幕的死，已经记过账了',3,true);shake(10);
-    b.parts.push({ring:true,x:player.x,y:player.y,r:10,R:220,life:.5,max:.5,col:'rgba(255,210,60,'});return true;}
-  return false;};}
+
 
 // ---------- 击杀 ----------
 

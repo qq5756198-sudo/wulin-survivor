@@ -62,9 +62,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 // ---------- 受伤 ----------
 
 // 化蝶：每场第一次倒下
-{const _ns=nitaiSave;nitaiSave=function(){if(_ns())return true;const b=battle;
-  if(b&&R('cq_hua')&&!b.cqHua){b.cqHua=1;b.cqHuaT=4;run.hp=1;player.inv=4.2;try{cqSaveFx('#ffb0e8');}catch(_){}msg('化蝶！',2.5,true);shake(10);v54Ring(player.x,player.y,260,'rgba(255,170,230,',.6);return true;}
-  return false;};}
+
 
 // ---------- 击杀 ----------
 
@@ -75,24 +73,11 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 // ---------- 开打 ----------
 
 // 凶签：本层新刷的小怪血 +20%
-{const _sp=spawnEnemy;spawnEnemy=function(){const e=_sp.apply(this,arguments);try{const b=battle;if(e&&b&&b.cqTian==='凶'&&!v54Big(e)){e.hp*=1.2;e.maxHp*=1.2;}}catch(_){}return e;};}
+
 
 // ---------- 宿敌出场 / 倒下 ----------
-{const _rs=rvSpawn;rvSpawn=function(){const r=_rs.apply(this,arguments);const b=battle,p=player;try{const e=b&&b.rival;if(e&&!e._v54){e._v54=1;const a=run.act||1;
-  if(R('rv_zhuihun')&&run.rvLeft&&run.rvLeft.id===e.rvId){e.hp=e.maxHp*run.rvLeft.pct;note(`追魂令：${(RIVALS[e.rvId]||{}).n||'宿敌'}带着上回的伤来了`,'#ff9a72');}
-  run.rvLeft=null;
-  if(R('rv_jijiang')){e.hp*=.85;}
-  if(R('rv_banma'))e.spd*=.75;
-  if(R('rv_huanming')){run.rvHm=run.rvHm||{};const pc=run.hp/S.maxHp;if(!run.rvHm[a]&&pc<.7){run.rvHm[a]=1;const ep=e.hp/e.maxHp;e.hp=e.maxHp*pc;run.hp=Math.round(S.maxHp*ep);msg('换命帖：命，换过来了',2.6,true);v54Ring(p.x,p.y,200,'rgba(255,80,80,',.5);}}
-  if(R('rv_jingxiang'))b.rvJxT=(b.time||0)+3;}}catch(err){console.error(err);}return r;};}
-{const _rd=rvDefeat;rvDefeat=function(e){const b=battle,W=b&&b.wg,ok0=W&&W.ok;const r=_rd.apply(this,arguments);try{if(!b||!run)return r;const a=run.act||1;
-  if(R('rv_touzi')&&W&&ok0==null&&W.ok===true)b.crystals=(b.crystals||0)+60;
-  if(R('rv_toushi')){run.rvTs=run.rvTs||{};if((run.rvTs[a]||0)<2){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&run.skills[k]<SK[k].max);if(ks.length){run.rvTs[a]=(run.rvTs[a]||0)+1;const k=pick(ks);gainSkill(k,true);setTimeout(()=>note(`偷师谱：${SK[k].n} +1 重`,'#ffd23c'),500);}}}
-  if(R('rv_kouya')&&Math.random()<.35){b.crystals=(b.crystals||0)+120;msg('扣押令：+120 晶石',2.2,true);}
-  if(R('rv_mianzi')&&!(b.standT>0))b.hype=100;
-  if(R('rv_taozhai')&&b.rvTz)b.crystals=(b.crystals||0)+Math.round(b.rvTz*.5);
-  if(R('rv_gepao'))b.rvGe=1;
-  {const E=e||b.rival;if(R('rv_laoyin')&&E)(b.rvLy=b.rvLy||[]).push({x:E.x,y:E.y,r:110,t:20});}}catch(err){console.error(err);}return r;};}
+
+
 
 
 // ---------- 每帧 ----------

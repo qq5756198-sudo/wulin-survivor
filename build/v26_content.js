@@ -28,7 +28,7 @@ const T26={
     g.fillStyle='#3a8ab0';for(let x=0;x<S;x+=2)g.fillRect(x,63,1,1);for(let y=0;y<S;y+=2)g.fillRect(127,y,1,1);
     g.fillStyle='#7ae0ff';g.fillRect(126,62,3,3);
     for(let k=0;k<220;k++){g.fillStyle=pick(['#20283a','#0c0f16']);g.fillRect(ri(0,S-1),ri(0,S-1),1,1);}return c;}};
-{const _st=sceneTile;sceneTile=function(k){if(!TILES2[k]&&T26[k])TILES2[k]=T26[k]();return _st(k);};}
+
 
 // ---------- 程序画的新道具 ----------
 Object.assign(D2,{
@@ -167,8 +167,7 @@ const RANK_UP={
   1:[{who:'曜衡（主持）',t:'……地球，海选积分 30。按规矩，从垫底组调入普通组。'},{who:'禾二丫',t:'摊位挪出通风口了！飞雨，商队能进四阶的货了！'},{who:'历飞雨',t:'普通组？位子是挪了。离我要坐的地方，还差得远。'},{sys:true,who:'系 统',t:'地位提升：普通组。禾星商队开放「四阶货架」。'}],
   2:[{who:'曜衡（主持）',t:'地球，海选积分 70，进入种子组。……座位调到第三排。'},{t:'看台上，几个四阶的选手默默把脚收了回去，给地球代表团让出了过道。'},{who:'地球代表团长',t:'种子组，前排……飞雨，地球上一次坐到前排，是什么时候？'},{who:'历飞雨',t:'从今天起，每一次。'},{sys:true,who:'系 统',t:'地位提升：种子组。每场战斗开局回复 10% 生命，战斗晶石 +20%，商队上架「冠军货」。'}]};
 
-{const _sd=sideHtml;sideHtml=function(){let h=_sd.apply(this,arguments);if(A2()){const s=run.score2||0,r=run.rank2||0,nx=RANK2[r+1];
-  h=h.replace('<div class="sec">',`<div class="rank2"><div class="r2h">海选 · ${RANK2[r].n}</div><div class="r2b"><i style="width:${nx&&nx.need<9999?Math.min(100,Math.round(s/nx.need*100)):100}%"></i></div><div class="r2s">积分 <b>${s}</b>${nx&&nx.need<9999?` / ${nx.need} 升入${nx.n}`:''}</div></div><div class="sec">`);}return h;};}
+
 
 // ---------- 第二幕的星海奇遇（每个奇遇从选项池里抽 3 个）----------
 const pickUp=()=>{const ks=Object.keys(run.skills).filter(k=>run.skills[k]<SK[k].max);if(!ks.length){run.crystals+=50;return '武功都已大成，换成了 50 晶石。';}const k=pick(ks),lv=gainSkill(k,true);return `${SK[k].n} 通到了第 ${lv} 重。`;};
@@ -258,16 +257,12 @@ const ELITE2=[
 for(const c of ELITE2)EVIS[c.k]={w:c.k+'_run',h:c.k+'_hit',d:c.k+'_death',sh:c.sh,col:c.col,fly:0};
 function mkChampLike(c,hp,x,y,extra){return Object.assign({type:c.k,champ:true,cfg:c,big:true,x,y,vx:0,vy:0,kbx:0,kby:0,r:c.r,hp,maxHp:hp,spd:c.spd,dmg:16,adm:18,xp:30,mass:20,anim:0,flash:0,slowT:0,ang:0,
   act:'walk',actT:2.2,abi:0,sc:c.sc,armor:c.armor,born:battle.time,orbCd:0,auraCd:0,dead:false,name:c.n},extra||{});}
-{const _se=spawnElite;spawnElite=function(){if(!A2())return _se();const b=battle,f=DF(b.floor),p=spawnPos(420),c=pick(ELITE2);
-  const hp=Math.round(2200*(1+.2*(f-10))*(b.mod==='burn'?1.5:1)*(run.flags.pressHard?1.25:1));if(run.flags.pressHard)run.flags.pressHard=0;
-  const e=mkChampLike(c,hp,p.x,p.y,{dmg:16+f*1.6,adm:18+f*2,noChest:true,name:`${c.n} · 精英`});b.enemies.push(e);b.elite=e;
-  try{giveAfx(e,f>=12?2:1);}catch(_){}
-  fxSpr('ring',e.x,e.y,3,16);puff(e.x,e.y,30,c.col,260,4,.6);msg(`精英擂台：${c.n}`,3);};}
 
-{const _dc=dropChest;dropChest=function(e,boss){if(e&&e.noChest)return;if(e&&e.boss2&&!boss)return;const r=_dc(e,boss);if(e&&e.boss2&&battle&&battle.chest)battle.chest.from='海选冠军戈萨';return r;};}
+
+
 const STEALS2=[{n:'曲速 · 移速 +8%',ic:'速',a:()=>run.stat.speed+=.08},{n:'基因铠甲 · 护甲 +2',ic:'甲',a:()=>run.stat.armor+=2},{n:'恒星核 · 伤害 +10%',ic:'核',a:()=>run.stat.dmg+=.10},
   {n:'赤鳞 · 生命上限 +30',ic:'鳞',a:()=>{run.stat.maxhp+=30;run.hp+=30;}},{n:'竖瞳 · 暴击 +6%',ic:'瞳',a:()=>run.stat.crit+=.06},{n:'尾刃 · 范围 +10%',ic:'尾',a:()=>run.stat.area+=.10},{n:'战吼 · 冷却 -6%',ic:'吼',a:()=>run.stat.cd+=.06}];
-{const _cs=chooseSteal;chooseSteal=function(b){if(!A2())return _cs(b);const keep=STEALS.slice();STEALS.length=0;STEALS.push(...STEALS2);try{return _cs(b);}finally{STEALS.length=0;STEALS.push(...keep);}};}
+
 
 // ---------- 场景机关 ----------
 const HAZ2={
@@ -281,7 +276,7 @@ const HAZ2={
   22:{n:'控制台会放电',t:7,f:b=>{for(let i=0;i<4;i++){const a=rand(0,6.28),r=i?rand(70,180):0;b.hz.push({k:'storm',x:player.x+Math.cos(a)*r,y:player.y+Math.sin(a)*r,r:46,t:-i*.12,land:1.0,dmg:12+DF(b.floor)});}}},
   23:{n:'笼子会一排排打开',t:11,f:b=>{const a=rand(0,6.28),n=8+Math.floor(DF(b.floor)/2);msg('笼门开了！',1.6);for(let i=0;i<n;i++){const m=spawnEnemy(i%3?'swarm':'shell',player.x+Math.cos(a)*440+rand(-60,60),player.y+Math.sin(a)*440+rand(-60,60));m.sk=i%3?'m_grub':'m_hound';m.tr=i%3?'fast':'charge';m.tT=rand(1,3);}}}};
 
-{const _sp=spawnEnemy;spawnEnemy=function(type,x,y){const b=battle,e=_sp(type,x,y);if(b&&b.weld&&x===undefined&&Math.random()<.25&&b.enemies[b.enemies.length-1]===e){b.enemies.pop();e.dead=true;}return e;};}
+
 function upd26(dt){const b=battle;if(!b||b.won||b.paused)return;
   if(b.haz&&b.haz.f){b.hazT-=dt;if(b.hazT<=0){b.hazT=b.haz.t*rand(.85,1.15);b.hz=b.hz||[];b.haz.f(b);}}
   if(b.boss&&b.boss.boss2)upd26Boss(dt);}
@@ -312,7 +307,7 @@ function boss2Start(){const b=battle;b.paused=true;b.hz=b.hz||[];run.boss2Seen=(
     const hp=Math.round(12000*(1+.04*Math.max(0,run.level-30)));
     const e=mkChampLike(BOSS2_CFG,hp,p.x,p.y,{boss2:true,mass:99,r:52,dmg:24,adm:24,xp:0,phase:1,patT:2.2,pat:0,stun:0,kneel:false,palms:0,charge:0,name:BOSS2_CFG.n});
     b.enemies.push(e);b.boss=e;msg('首领：'+BOSS2_CFG.n,3);shake(16);fxSpr('ring',e.x,e.y,4,14);puff(e.x,e.y,40,'#ff6a3a',300,5,.7);});}
-{const _ca=champAI;champAI=function(e,dt,d,ux,uy){if(e.boss2)return boss2AI(e,dt,d,ux,uy);return _ca(e,dt,d,ux,uy);};}
+
 function boss2AI(e,dt,d,ux,uy){const b=battle,p=player;
   if(e.stun>0){e.stun-=dt;e.vx*=.9;e.vy*=.9;e.act='walk';e.dmg=0;return;}e.dmg=24;
   if(e.claw)return;
@@ -371,10 +366,7 @@ function drawArena26(b){const q=w2l(0,0),t=b.time,R=ARENA_R/WU;LC.save();LC.tran
   for(let i=0;i<24;i++){const a=i/24*Math.PI*2+t*.03;LC.fillStyle=i%2?'rgba(255,90,40,.7)':'rgba(255,210,120,.7)';LC.fillRect(Math.round(Math.cos(a)*R)-1,Math.round(Math.sin(a)*R)-1,3,3);}
   LC.restore();}
 // 出界动画：首领沿弧线飞出去，落地再爬回来
-{const _de=drawEnemyLo;drawEnemyLo=function(e){const b=battle;if(e&&e.boss2&&b.ringOut&&b.ringOut.t<1.4){const r=b.ringOut;r.t+=1/60;const k=Math.min(1,r.t/.9);
-    const x=lerp(r.x0,r.x1,k),y=lerp(r.y0,r.y1,k)-Math.sin(k*Math.PI)*260;const sx=e.x,sy=e.y;e.x=x;e.y=y;_de(e);e.x=sx;e.y=sy;
-    if(k>=1&&!r.land){r.land=true;shake(22);fxSpr('dust',e.x,e.y+20,3,16);puff(e.x,e.y,40,'#8a7a5a',300,5,.6);sfx('boom');}return;}
-  return _de.apply(this,arguments);};}
+
 function boss2Win(){const b=battle;state='story';b.paused=true;run.floorsDone=25;run.rank2=3;
   const bs=bestGet();bs.act2=(bs.act2||0)+1;bs.floor=Math.max(bs.floor||0,25);bestSet(bs);
   const M=MEMS.find(m=>m.id==='hy');const newMem=memAdd('hy');

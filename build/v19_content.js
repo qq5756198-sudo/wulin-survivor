@@ -58,7 +58,7 @@ const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾�
   if(b.kind!=='boss'&&due.length&&Math.random()<.5){const i=pick(due);ec[i]=1;const x=SLAPS[i];
     const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[1],SLAP_ECHO[i]);};setTimeout(go,2600);return;}
   _s();if(b.slap){const i=SLAPS.indexOf(b.slap);if(i>=0)sf[i]=f;}};}
-{const _u=updV14;updV14=function(){const b=battle;if(b&&!b.won&&b.hpMin!=null&&run.hp<b.hpMin)b.hpMin=run.hp;return _u();};}
+
 {const _f=ultFire;ultFire=function(){const r=_f.apply(this,arguments);const b=battle;if(b&&b.morph)(b.morphIds||(b.morphIds=[])).push(b.morph.id);return r;};}
 
 if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩甲】那把扳手我也想要一把');

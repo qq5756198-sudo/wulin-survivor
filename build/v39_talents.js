@@ -193,16 +193,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 
 
 // 敌人受伤倍率
-{const _dm=tDmgMul;tDmgMul=function(e){let m=_dm(e);if(m===0)return 0;const b=battle,p=player;
-  if(e._n33inv>b.time)return 0;
-  if(tHas(e,'n1'))m*=1-.03*Math.min(10,Math.floor((1-e.hp/e.maxHp)*10));
-  if(tHas(e,'n5'))m*=1-.03*Math.min(10,tnSmalls(e.x,e.y,260).length);
-  if(e.n41)m*=.1;
-  if(tHas(e,'n49')){let n=0;for(const o of b.enemies)if(!o.dead&&!o.big)n++;m*=1-Math.min(.4,.01*n);}
-  if(e._lockT>b.time)m*=1.4;
-  if(tHas(e,'n37')&&e.n37&&!e.n37.dead)m*=.6;
-  if(b.tOn&&run.teq==='n36'&&Math.hypot(p.x-e.x,p.y-e.y)<260)m*=1.12;
-  return m;};}
+
 
 // 击杀：不屈、不死核心、寄生（玩家）、小怪爆炸、群体意识
 
@@ -210,16 +201,11 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 
 // 玩家：持续型数值、伤害、出招速度
 
-{const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);const b=battle;if(b&&b.tOn&&run){const N=TN[run.teq];if(N&&N.pm)m=N.pm(m);}return m;};}
-{const _us=updateSkills;updateSkills=function(dt){const b=battle,p=player;let k=1;
-  if(b&&b.tOn&&run.teq==='n30'&&run.hp<S.maxHp*.5)k*=1.25;
-  if(b&&(b.tz||[]).some(z=>z.kind==='time'&&z.land&&tnInZ(z)))k*=.7;
-  if(b&&b.pStop>b.time)k=0;
-  return _us(dt*k);};}
 
-{const _pu=tPlayerUpd;tPlayerUpd=function(dt){_pu(dt);const b=battle;if(!b.tOn)return;const N=TN[run.teq];if(!N||!N.pu)return;b.tpT=b.tpT||{};
-  const T=(k,cd,first)=>{b.tpT[k]=(b.tpT[k]??(first??0))-dt;if(b.tpT[k]<=0){b.tpT[k]=cd;return true;}return false;};N.pu(dt,T);};}
-{const _ac=tActive;tActive=function(q){const N=TN[q];if(N&&N.pa)return N.pa();return _ac(q);};}
+
+
+
+
 
 // ---------- 每帧：裂隙出怪、虹吸、重力井、闪光、混乱、双生、小怪爆炸 ----------
 

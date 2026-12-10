@@ -323,7 +323,7 @@ function tStealPick(after){const q=run.tStealQ.shift();const ids=q.ids.filter(k=
 function tBagHtml(canEq){const bag=run.tbag||[];if(!bag.length)return `<div class="sec">天 赋 囊<em>空</em></div><p class="sub" style="font-size:20px">打败精英、宿敌或首领后，可以从它身上偷一个天赋（宿敌偷不了）。</p>`;
   return `<div class="sec">天 赋 囊<em>${bag.length} 个 · 同时只装一个${canEq?'':' · 战斗中不能换'}</em></div><div class="tbag">${bag.map(k=>{const T=TAL[k],on=run.teq===k;
     return `<div class="tbrow"><button class="tbi${on?' on':''}" data-teq="${k}" ${canEq?'':'disabled'} style="--tc:${TCOL[T.t][0]};--tb:${TCOL[T.t][1]}"><b>${T.t}</b><span><i>${esc(T.n)}${on?' · 已装备':''}</i><small>${esc(T.pd)}（${T.k==='p'?'持续型':'一次性 · '+TNEED[T.t]+' 斩杀'}）</small></span></button>${canEq?`<button class="tdrop" data-tdrop="${k}">丢弃</button>`:''}</div>`;}).join('')}</div>`;}
-{const _bh=bagHtml;bagHtml=function(){return _bh.apply(this,arguments)+`<div style="margin-top:16px">${tBagHtml(false)}</div>`;};}
+
 document.addEventListener('click',e=>{const d=e.target.closest&&e.target.closest('[data-tdrop]');if(d){const k=d.dataset.tdrop;run.tbag=run.tbag.filter(x=>x!==k);if(run.teq===k)run.teq=run.tbag[0]||null;const el=document.querySelector('#ui .tbagwrap');if(el)el.innerHTML=tBagHtml(true);return;}
   const t=e.target.closest&&e.target.closest('[data-teq]');if(!t||t.disabled)return;run.teq=t.dataset.teq;const el=document.querySelector('#ui .tbagwrap');if(el)el.innerHTML=tBagHtml(true);});
 function tMapBtn(){if(!run||!run.tbag||!run.tbag.length||state==='battle')return;const ui=document.getElementById('ui');if(!ui||ui.querySelector('#tbagbtn'))return;
@@ -342,11 +342,9 @@ function tUse(){const b=battle;if(!b||b.paused||b.won||!run.teq)return;const T=T
 
 function tPersistOn(q){const b=battle;if(q==='c5'||q==='c10')run.hp+=S.maxHp*.2;b.tpT={};}
 // 伤害倍率（越战越勇、先声夺人、濒死狂暴、复仇印记、战争号角）
-{const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);const b=battle;if(!b||!run)return m;
-  if(b.tOn){const q=run.teq,lo=1-run.hp/S.maxHp;if(q==='nu')m*=1+.08*Math.floor(lo/.2);if(q==='c18'&&b.time<10)m*=1.3;if(q==='a6'&&run.hp<S.maxHp*.3)m*=1.4;if(q==='a16')m*=1+.03*Math.min(10,Math.floor((b.a16||0)/10));}
-  if(b.pWar>b.time)m*=1.4;return m;};}
+
 // 出招速度（急速）
-{const _us=updateSkills;updateSkills=function(dt){const b=battle;return _us((b&&b.tOn&&run.teq==='c9'?1.15:1)*dt);};}
+
 function tOnHurt(lost){const b=battle,p=player;if(!b.tOn)return;const q=run.teq;
   if(q==='b11'&&!b.b11u&&run.hp<S.maxHp*.5){b.b11u=1;healAmt(S.maxHp*.2);note('急救针剂！','#5ad070');}
   if(q==='hui'&&!b.huiu&&run.hp<S.maxHp*.3){b.huiu=1;healAmt(S.maxHp*.25);note('回光！','#4aa0ff');}
@@ -398,4 +396,4 @@ function tActive(q){const b=battle,p=player,D=tPD(),c=TCOL[TAL[q].t][0];
   case 's14':near(8,460).filter(e=>!e.big).forEach(e=>{try{charm(e,8,1.2);}catch(_){}});break;}}
 
 // ---------- 宿敌被打倒时记录本命，图鉴 ----------
-{const _rs=rvSpawn;rvSpawn=function(){const r=_rs.apply(this,arguments);try{const e=battle&&battle.rival;if(e)e.rvId=run.rv.id;}catch(_){}return r;};}
+

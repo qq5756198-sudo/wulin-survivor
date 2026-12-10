@@ -76,19 +76,12 @@ rvPlan=function(){const a1=shuffle([3,4,5,6,7,8,9,10,11,12,13]).slice(0,2).sort(
 elPick=function(){const a=actN(),L=a===2?EL2:EL1,ids=curLine(a).el,pool=L.filter(c=>ids.includes(c.id));run.elBag=run.elBag||{};let bag=run.elBag[a];
   if(!bag||!bag.length)bag=run.elBag[a]=shuffle(pool.map(c=>c.id));const id=bag.pop();return pool.find(c=>c.id===id)||pool[0];};
 // 小怪：故事线自己的一批外星人
-{const _sk=skinEnemy;skinEnemy=function(e){const r=_sk.apply(this,arguments);try{const b=battle;if(!b||e.big||e.champ)return r;const S0=curLine().skin;
-  if(S0&&S0[e.type]&&Math.random()<.55){const k=pick(S0[e.type]),m=MONS.find(x=>x.k===k&&x.base===e.type)||MONS.find(x=>x.k===k);if(!m||!EVIS[m.k])return r;
-    if(e.sk!==m.k){if(e.tr==='armor')e.armor=null;e.sk=m.k;e.tr=m.tr;e.tT=rand(1,3);e.ph=rand(0,6.28);if(m.tr==='fast'&&e._fast!==1){e._fast=1;e.spd*=1.35;e.hp*=.75;e.maxHp*=.75;}
-      if(m.tr==='armor')e.armor=3;if(m.base==='shell')e.sc=1.15;const seen=run.seenM||(run.seenM={});if(!seen[m.k]){seen[m.k]=1;monIntro(m);}}}}catch(_){}return r;};}
+
 // 剧情：故事线有自己的节点就替换场景剧情；第一层先报故事线名字
-{const _ss=sceneStory;sceneStory=function(){const b=battle;if(!b||b.kind==='boss'||!run)return _ss.apply(this,arguments);const Ln=curLine(),st=run.story||(run.story={});
-  if(!Ln.beats){const f0=A2()?16:1;if(b.floor===f0&&!st['L'+f0]){st['L'+f0]=1;}return _ss.apply(this,arguments);}
-  const L0=Ln.beats[b.floor],key='b'+b.floor;if(!L0||st[key])return;st[key]=1;b.paused=true;
-  setTimeout(()=>{if(battle!==b)return;dialog(L0,()=>{if(battle===b){b.paused=false;player.needRelease=true;}});},60);};}
+
 
 // ---------- 宿敌掉外星遗物：打完挑一件 ----------
-{const _rd=rvDefeat;rvDefeat=function(e){const r=_rd.apply(this,arguments);run.rvRelic=(run.rvRelic||0)+1;
-  setTimeout(()=>note('宿敌掉了几件外星遗物，这场打完挑一件','#ffd23c'),1800);return r;};}
+
 function rvRelicPick(after){run.rvRelic=Math.max(0,(run.rvRelic||0)-1);const pool=relicPick3(),c=RIVALS[run.rv.id]||{n:'宿敌',civ:''};
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">宿 敌 · 战 利 品</div><h2>${esc(c.n)}留下的外星遗物</h2>
     <p class="sub">${esc(c.civ)}的${esc(c.n)}走得匆忙，身上几件东西掉在了擂台上。挑一件：</p>

@@ -25,7 +25,7 @@ Object.assign(RELICS,{
   beiming:{n:'北冥真气',ic:'冥',d:'生命上限 +20；每击杀 12 个敌人回复 2% 生命',lore:'无量山的石洞里，玉像脚下刻着四个字：百川归海。'}});
 const RELICS3=['z3_zhezhi','z3_luopan','z3_cell','z3_canpian','z3_fachui','z3_zhenguan','z3_yijiao','z3_lanjin'];
 function relic3Pick(n){return shuffle(RELICS3.filter(r=>!R(r))).slice(0,n);}
-{const _ru=relicUnlocked;relicUnlocked=function(r){if(RELICS3.includes(r)||r==='beiming')return false;return _ru(r);};}
+
 
 function relic3Choose(tag,txt,after){const pool=relic3Pick(3);if(!pool.length){run.crystals+=120;return after();}
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.3em">${esc(tag)}</div><h2>六阶遗物 · 三选一</h2><p class="sub">${esc(txt)}</p>
@@ -127,12 +127,7 @@ const DM3={start:[['【虚灵】三阶也进正赛了？','【渊衡】末席，
     if(run.line&&run.line[3]===0&&!run.foldTorn){pool=pool.filter(s=>!/【(禾星|岩甲|地球)】/.test(s));if(!pool.length||Math.random()<.25)pool=pool.concat(['【系统】地球频道：信号中断']);}}return _dm(pool,n);};}
 
 // ---------- 商队：六阶货架、天骄货 ----------
-{const _sx=shopExtra;shopExtra=function(){if(!A3())return _sx();const out=[],r=run.rank2||0;
-  out.push({n:'六阶货 · 维度口袋',ic:'袋',ik:'shop_page',d:'随机一件六阶遗物',p:280,a:()=>{const g=relic3Pick(1)[0];if(g)gainRelic(g);else run.crystals+=120;}});
-  if(r>=1){out.push({n:'六阶货 · 维度推进器',ic:'速',ik:'shop_salve',d:'移动速度 +10%，冷却 -4%',p:170,a:()=>{run.stat.speed+=.10;run.stat.cd+=.04;}});
-    out.push({n:'六阶货 · 再生凝胶',ic:'胶',ik:'shop_pill',d:'生命上限 +40，并回复 40',p:160,a:()=>{run.maxHpBase+=40;computeStats();run.hp+=40;}});}
-  if(r>=2)out.push({n:'天骄货 · 黑洞核心',ic:'核',ik:'shop_page',d:'伤害 +12%，暴击 +5%',p:240,a:()=>{run.stat.dmg+=.12;run.stat.crit+=.05;}});
-  return out;};}
+
 
 // ---------- 首领战胜利 → 第三幕结尾 ----------
 function boss3Win(){const b=battle;state='story';if(b)b.paused=true;run.floorsDone=35;run.rank2=3;

@@ -15,15 +15,11 @@ function polishUI(el){if(!el)return;
     const st=()=>{const k=Math.min(1,(performance.now()-t0)/600);b.textContent=Math.round(v*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st);};b.textContent='0';requestAnimationFrame(st);});
   fitPanel(el);}
 function fitPanel(el){const p=el&&el.querySelector('.panel');if(!p)return;p.style.zoom='';p.style.maxHeight='none';p.style.overflow='visible';requestAnimationFrame(()=>{const h=Math.max(p.offsetHeight,p.scrollHeight),w=p.offsetWidth,k=Math.min(1,(innerHeight*.96)/h,(innerWidth*.98)/w);if(k<1)p.style.zoom=k.toFixed(3);});}
-{const _s=setUI;setUI=function(html,cls){const el=_s(html,cls);try{polishUI(el);}catch(e){}return el;};}
+
 addEventListener('resize',()=>{try{fitPanel(UI.firstElementChild);}catch(e){}});
 
 // ---- 选卡反馈：选中的放大闪光，其余下沉淡出，0.28 秒后生效 ----
-{const _bc=bindCards;bindCards=function(root,h){let done=false;
-  return _bc(root,i=>{if(done)return;const cards=[...root.querySelectorAll('[data-i]')],c=cards.find(x=>+x.dataset.i===i);
-    if(!c||c.classList.contains('dis')){return h(i);}
-    done=true;root.classList.add('picking');c.classList.add('picked');tone(520,1040,.12,.06,'triangle');
-    setTimeout(()=>{done=false;h(i);},280);});};}
+
 
 // ---- 悬停轻点音 ----
 let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.target.closest('.card,.btn,.node.avail,.shopitem button');if(!t||t===window._lastHov)return;window._lastHov=t;

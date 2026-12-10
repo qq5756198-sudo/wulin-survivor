@@ -22,15 +22,14 @@ function showXmPick(){const mx=xmMax();if(XM_PICK==null)XM_PICK=Math.min(mx,meta
   el.querySelector('#xmback').addEventListener('click',()=>showTitle());uiKey=e=>{if(e.code==='Enter'){XM_GO=true;startRun();}if(e.code==='Escape')showTitle();};fitPanel(el);}
 
 {const _g=giveAfx;giveAfx=function(e,n){const x=xm();n+=(x>=1?1:0)+(x>=9?1:0);if(x>=9){e.hp*=1.2;e.maxHp*=1.2;}return _g(e,Math.min(n,Object.keys(AFX).length));};}
-{const _s=spawnEnemy;spawnEnemy=function(type,x,y){const e=_s(type,x,y);const v=xm();if(e&&v){if(v>=2){e.hp*=1.15;e.maxHp*=1.15;}if(v>=7)e.spd*=1.1;if(v>=8)e.dmg*=1.15;if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}return e;};}
+
 function xmBig(){const b=battle,v=xm();if(!b||!v)return;for(const e of b.enemies){if(e._xm||e.dead||!(e.big||e.champ))continue;e._xm=1;
   if(v>=5&&(e===b.boss||e.champ)){e.hp*=1.2;e.maxHp*=1.2;e.dmg*=1.15;if(e.adm)e.adm*=1.15;}if(v>=10){e.hp*=1.2;e.maxHp*=1.2;}}}
 
 function xmPrice(){return xm()>=3?1.25:1;}
-{const _h=healPct;healPct=function(p){return _h(xm()>=4?p*.7:p);};}
-{const _ma=metaAward;metaAward=function(){if(!run)return '';const fresh=run.metaGot==null;_ma();if(fresh&&xm()&&!run.xmPaid){run.xmPaid=1;const ex=Math.round(run.metaGot*.2*xm());const m=metaGet();m.rep+=ex;metaSet(m);run.metaGot+=ex;}
-  return _ma()+(xm()?`<p class="sub" style="color:#ff8aa0">心魔 ${xm()} 重：声望额外 +${Math.round(20*xm())}%</p>`:'');};}
+
+
 function xmUnlock(){const m=metaGet(),nx=Math.min(10,xm()+1);if(nx>(m.xmMax||0)){m.xmMax=nx;metaSet(m);setTimeout(()=>toast&&toast(`解锁心魔 ${nx} 重！下次启程时可以选择`),1500);}}
 
-{const _bw=boss2Win;boss2Win=function(){xmUnlock();return _bw.apply(this,arguments);};}
-{const _sh=sideHtml;sideHtml=function(){const h=_sh.apply(this,arguments);return xm()?h+`<div class="xmside">心魔 ${xm()} 重</div>`:h;};}
+
+

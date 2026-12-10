@@ -25,7 +25,7 @@ for(const k in GU){GU[k].d='古痕 · '+GU[k].d;}
 Object.assign(RELICS,GU);
 const GUK=Object.keys(GU);
 function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
-{const _rp=relicPick3;relicPick3=function(){const out=_rp.apply(this,arguments);try{if(run&&Math.random()<.35){const left=GUK.filter(r=>!R(r)&&!out.includes(r));if(left.length&&out.length){out[out.length-1]=pick(left);}}}catch(_){}return out;};}
+
 
 
 let GU_IN=0;
