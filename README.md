@@ -46,6 +46,15 @@ NODE_PATH=$(npm root -g) node t9.js     # 精英/宿敌提前过关
 NODE_PATH=$(npm root -g) node sime.js 9 1 7 run1   # 机器人三幕连打，结尾打印被记下的程序错误
 ```
 
+### 对比测试（整理代码用）
+
+固定随机数和虚拟时钟，机器人按固定剧本打三幕，每秒记一次状态。同一份代码每次结果完全一样，改了 1% 伤害也能查出来。
+
+```bash
+RP_K=0.2 NODE_PATH=$(npm root -g) node replay.js g.html /tmp/old.json   # RP_K 越大打得越久，1 约 7 分钟
+python3 rpcmp.py /tmp/old.json /tmp/new.json
+```
+
 ## 发布
 
 在线版是一个多文件网页：`index.html` = `wulin.html`，外加 `music/*.mp3` 这 25 个文件。直接双击本地的 `wulin.html` 也能玩，但浏览器不让本地网页读取 `music/`，配乐会退回到旧的实时合成音乐。
