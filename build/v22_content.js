@@ -81,7 +81,7 @@ function onStKill(e,sk,lv){const b=battle;
   if(e.buHeal&&e.buT>0)run.hp=Math.min(S.maxHp,run.hp+1);}
 
 
-{const _k=killEnemy;killEnemy=function(e,noDrop){if(e&&!e.dead&&!e.charmT&&(e.poSp||e.ssfSp||e.buHeal)&&!CUR_SK){_k(e,noDrop);onStKill(e,null,0);return;}return _k(e,noDrop);};}
+
 function nearest(x,y,maxd,skip){let best=null,bd=maxd*maxd;for(const e of battle.enemies){if(e.dead||e.charmT>0||(skip&&skip.has(e)))continue;const d=(e.x-x)**2+(e.y-y)**2;if(d<bd){bd=d;best=e;}}return best;}
 
 // 每帧：计时、持续伤害、被控制的敌人怎么走

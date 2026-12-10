@@ -113,5 +113,4 @@ function v37Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b
     const ng=cur+Math.max(-1.6*dt,Math.min(1.6*dt,d)),sp=Math.min(260,Math.hypot(bl.vx,bl.vy)+40*dt);bl.vx=Math.cos(ng)*sp;bl.vy=Math.sin(ng)*sp;}}
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{v37Upd(dt);}catch(err){console.error(err);}};}
 // 爆囊工兵死时炸一圈
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{if(e&&!was&&e.afx&&e.afx.includes('x_bomb')&&battle){const b=battle;
-  for(let i=0;i<8;i++){const g=i/8*6.28;b.hz.push({k:'bomb',sx:e.x,sy:e.y-30,x:e.x+Math.cos(g)*130,y:e.y+Math.sin(g)*130*.75,r:50,t:-.1,land:.9,dmg:(e.adm||16)*.8});}}}catch(_){}return r;};}
+

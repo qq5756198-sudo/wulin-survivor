@@ -30,10 +30,7 @@ function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
 
 let GU_IN=0;
 
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{if(!run||!e||was)return r;const b=battle;
-  if(R('gu_xue')&&!noDrop){run.guK=(run.guK||0)+1;if(run.guK%40===0&&(run.guXue||0)<60){run.guXue=(run.guXue||0)+3;computeStats();run.hp=Math.min(S.maxHp,run.hp+3);}}
-  if(R('gu_mu')&&b){const s=Math.floor(b.time);if(b._guMuS!==s){b._guMuS=s;b._guMuN=0;}if(b._guMuN<5){b._guMuN++;run.hp=Math.min(S.maxHp,run.hp+1);}}
-  if(e.rvId){run.guRv=(run.guRv||0)+1;if(R('gu_zui'))computeStats();}}catch(err){console.error(err);}return r;};}
+
 {const _h=hurt;hurt=function(d){const r=_h.apply(this,arguments);try{const b=battle;if(run&&b&&R('gu_lian')&&!b._guLian&&run.hp>0&&run.hp<S.maxHp*.3){b._guLian=1;healPct(.25);const p=player;
   for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<160){if(!e.big)stun(e,1);const l=Math.hypot(e.x-p.x,e.y-p.y)||1;e.kbx=(e.kbx||0)+(e.x-p.x)/l*500;e.kby=(e.kby||0)+(e.y-p.y)/l*500;}
   b.flashes.push({x:p.x,y:p.y,r:200,col:'#ffe6a0',life:.3,max:.3});shake(10);note('挣断的封印链：锁链断了！','#ffe6a0');}}catch(err){console.error(err);}return r;};}

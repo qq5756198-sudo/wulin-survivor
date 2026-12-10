@@ -72,10 +72,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
   return false;};}
 
 // ---------- 击杀 ----------
-{const _k=killEnemy;killEnemy=function(e,noDrop){const b=battle,was=e&&e.dead;const r=_k.apply(this,arguments);try{if(!b||!e||was||noDrop)return r;
-  if(R('cq_suo')&&e!==b.boss&&(e.champ||e===b.elite||e.rvId||e.big)){(b.cqSouls=b.cqSouls||[]).push({t:20,a:rand(0,6.28),k:0});note('锁魂铃：收了一个魂','#c0b0ff');}
-  if(R('cq_zhong')&&e===b.elite&&!b.cqZhong){b.cqZhong=1;setTimeout(()=>{try{const g=gainRelic();if(g)note(`旧冢：挖出「${RELICS[g].n}」`,'#e0c080');}catch(_){}},600);}
-  if(R('rv_jigu')&&b.rival&&!b.rival.dead&&!v54Big(e)){b.rvJg=(b.rvJg||0)+1;if(b.rvJg%10===0){const rv=b.rival;rawDmg(rv,rv.maxHp*.04,'#ffd080');addNum(rv.x,rv.y-60,'擂鼓',true);sfx('boom');}}}catch(_){}return r;};}
+
 
 // ---------- 打赢一场 ----------
 

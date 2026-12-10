@@ -31,7 +31,7 @@ function relicUnlocked(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
 {const f=chill;chill=function(e,need,ft,vf){const was=e.frozenT>0;const r=f(e,need,ft,vf);if(!was&&e.frozenT>0)qInc('fz');return r;};}
 {const f=perfectDodge;perfectDodge=function(){qInc('pd');return f.apply(this,arguments);};}
 {const f=ultFire;ultFire=function(){const b=battle;const was=b&&b.surge;const r=f.apply(this,arguments);if(b&&!was&&b.surge)qInc('ult');return r;};}
-{const f=killEnemy;killEnemy=function(e,noDrop){const was=e&&!e.dead;const r=f(e,noDrop);if(was&&e.dead&&!noDrop&&battle){lifeInc('kills');if(battle.surge)qInc('sk');if(e===battle.elite)qInc('elite');}return r;};}
+
 {const f=slapWin;slapWin=function(){const b=battle;if(b&&b.slap&&b.kind!=='boss')qInc('slap');return f();};}
 
 

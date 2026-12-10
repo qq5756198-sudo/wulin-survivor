@@ -63,9 +63,7 @@ function pageDrop(why){const H=pgHave(),left=PAGES.map((_,i)=>i).filter(i=>!H[i]
   const t=`前世残页 · 第 ${i+1} 页（${Object.keys(H).length} / ${PAGES.length}）：${PAGES[i][0]}`;
   if(state==='battle'&&battle&&!battle.paused)note(t,'#9fffd0');else toast('前世残页 · 第 '+(i+1)+' 页');}
 // 掉落：精英、异种、宿敌 35%；宝箱 30%；首领必掉 2 张；奇遇 25%
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{const b=battle;if(b&&e&&!was&&!noDrop&&!e.mir3&&!e.sub7){
-  if(e===b.boss&&!(A3()&&e.b3&&!B3[e.b3].b7)){pageDrop();pageDrop();}
-  else if((e===b.elite||e.champ||e.rvId)&&Math.random()<.35)pageDrop();}}catch(err){console.error(err);}return r;};}
+
 {const _rp=resultPanel;resultPanel=function(t,m){try{if(Math.random()<.25)setTimeout(()=>pageDrop(),400);}catch(_){}return _rp.apply(this,arguments);};}
 // 名册里加「天魔录」
 {const _sc=showCodex;showCodex=function(){const tm=CDX_TAB==='tm';if(tm)CDX_TAB='ev';_sc.apply(this,arguments);if(tm)CDX_TAB='tm';try{const bar=UI.querySelector('.cdxt');if(!bar)return;
@@ -129,12 +127,7 @@ function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(
 {const _oh=onHit;onHit=function(e,crit){const b=battle;b._tier=crit?(e.big?2:1):0;if(crit&&e.big&&b.hitstop<=0&&b.time-(b._t2||-9)>.35){b._t2=b.time;b.hitstop=.07;b.flashes.push({x:e.x,y:e.y,r:90,col:'#ffffff',life:.08,max:.08});vib(12);}
   return _oh.apply(this,arguments);};}
 {const _an=addNum;addNum=function(x,y,v,crit){const r=_an.apply(this,arguments);const b=battle;if(b&&b._tier&&typeof v==='number'){const n=b.nums[b.nums.length-1];if(n)n.tier=b._tier;b._tier=0;}return r;};}
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{const b=battle;if(!b||!e||was||noDrop)return r;
-  if(e===b.boss&&!(A3()&&e.b3&&!B3[e.b3].b7))peakEnd(e);
-  else if(e===b.boss||e===b.elite||e.champ||e.rvId){b.slow7=Math.max(b.slow7||0,.3);b.flashes.push({x:e.x,y:e.y,r:420,col:'#ffffff',life:.22,max:.22});vib(40);sfx('palm');b.nums.push({x:e.x,y:e.y-e.r-20,v:'击 破',crit:true,life:1.1,tier:3,col:'#ffd23c'});
-    puff(e.x,e.y,30,'#ffffff',420,4,.5);run.hypeAdd=(run.hypeAdd||0)+15;}
-  else if(!e.mir3&&!e.sub7){const t=b.time;b.kc=(t-(b.kcT||-9)<1.2)?(b.kc||0)+1:1;b.kcT=t;run.hypeAdd=(run.hypeAdd||0)+.35;
-    if(AC&&!muted&&t-(b.ksT||-9)>.06){b.ksT=t;const f0=380+Math.min(b.kc,40)*22;tone(f0,f0*1.4,.05,.018,'triangle');}}}catch(err){console.error(err);}return r;};}
+
 {const _ms=msg;msg=function(t){try{const b=battle,s=String(t);if(s.includes('替身全灭')){run.subClear=(run.subClear||0)+1;b.hitstop=.15;vib(70);shake(18);b.flashes.push({x:player.x,y:player.y,r:900,col:'#ffe080',life:.3,max:.3});run.hypeAdd=(run.hypeAdd||0)+20;}
   if(/蝉蜕|轮回印/.test(s))run.cqSaved=1;}catch(_){}return _ms.apply(this,arguments);};}
 

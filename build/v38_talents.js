@@ -270,16 +270,7 @@ function healAmt(v){run.hp=Math.min(S.maxHp,run.hp+v);}
 function tWrapDmg(fn){return function(e,d,...r){if(!e||e.dead)return fn.call(this,e,d,...r);const m=tDmgMul(e);if(m===0)return;const h0=e.hp;const out=fn.call(this,e,d*m,...r);tAfterHit(e,h0-e.hp);return out;};}
 rawDmg=tWrapDmg(rawDmg);
 // 击杀：贪财、肥羊、复仇印记、毒雾破法、卵、夺天值
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{const b=battle;if(!e||was||!b)return r;
-  if(e.gold)for(let i=0;i<4;i++)b.gems.push({x:e.x+rand(-20,20),y:e.y+rand(-20,20),v:Math.ceil(e.gold*2/4),k:'xp',fly:false,vx:0,vy:0});
-  if(tHas(e,'c20'))b.crystals+=Math.round(20+DF(b.floor)*3);
-  if(e.egg&&!noDrop&&b.time<e.egg&&e.tOwn&&!e.tOwn.dead){const o=e.tOwn;o.hp-=o.maxHp*.02;o.flash=.2;addNum(o.x,o.y-o.r,Math.round(o.maxHp*.02),true);}
-  if(!noDrop&&!e.big){for(const o of b.enemies)if(!o.dead&&tHas(o,'a16')&&(o.a16n||0)<10){o.a16n=(o.a16n||0)+1;o.dmg*=1.03;if(o.adm)o.adm*=1.03;}
-    if(b.inFog)for(const o of b.enemies)if(!o.dead&&tHas(o,'s2')){o.s2n=(o.s2n||0)+1;if(o.s2n>=Math.ceil(10*tMul(o,'s2'))){tBreak(o,'s2','毒雾……反过来了？');o.poT=Math.max(o.poT||0,5);o.fogRev=5;}}
-    run.tch=(run.tch||0)+1;if(b.tOn&&run.teq==='a16')b.a16=(b.a16||0)+1;}
-  if(b.tOn&&run.teq==='c20'&&!noDrop&&Math.random()<.3)b.crystals+=1;
-  if(e.tal&&e.tal.length&&!noDrop&&(e===b.elite||e===b.boss)){const ids=e.tal.filter(k=>!(run.tbag||[]).includes(k)&&TAL[k]&&TAL[k].t!=='X');if(ids.length){run.tStealQ=run.tStealQ||[];run.tStealQ.push({from:e.title||e.name||'强敌',ids:shuffle(ids).slice(0,3)});
-      setTimeout(()=>note('「夺天」：打完这场，可以从它身上偷一个天赋','#ffe08a'),1500);}}}catch(err){console.error(err);}return r;};}
+
 // 敌人打你：斩首本能、会心、噬血（旧）在 v34
 {const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&run){let m=1;
     if(run.hp<S.maxHp*.3&&b.enemies.some(e=>!e.dead&&tHas(e,'a15')&&Math.hypot(e.x-p.x,e.y-p.y)<260))m*=1.5;

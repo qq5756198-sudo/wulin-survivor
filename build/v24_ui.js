@@ -40,7 +40,7 @@ let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.targe
 
 // ---- 战斗：受伤红闪、慢动作、升级光柱、冲刺就绪光圈、跑动扬尘、晶石 +n、心跳声 ----
 {const _h=hurt;hurt=function(d){const b=battle,h0=run.hp;_h(d);if(b&&run.hp<h0){b.hurtFx=b.time;}};}
-{const _k=killEnemy;killEnemy=function(e,noDrop){const b=battle,big=e&&!e.dead&&!noDrop&&(e===b.elite||e.champ||e===b.boss);_k(e,noDrop);if(big&&b){b.slowT=.7;b.whiteFx=b.time;}};}
+
 {const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.slowT>0){b.slowT-=dt;dt*=.3;}
   const p=player,lv0=run.level,dc0=p.dashCd;_ub(dt);if(!battle||battle!==b)return;
   if(run.level>lv0)b.pillarT=b.time;

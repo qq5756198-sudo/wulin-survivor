@@ -362,12 +362,7 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
   if(R('z3_yijiao')&&Math.random()<.2){addNum(p.x,p.y-30,'影',false);p.inv=.3;return;}
   if((b.tz||[]).some(z=>z.kind==='gw'&&z.land&&Math.hypot(p.x-z.x,(p.y-z.y)/.75)<z.r))d*=1.25;
   return _h(d);};}
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{const b=battle;if(A3()&&b&&e&&!was&&!noDrop){
-  if(e.tr==='acid')b.hz.push({k:'pool',x:e.x,y:e.y,r:44,t:0,grow:.6,life:3.5,dmg:H3D()*.35,col:'#ff80b0'});
-  if(e.tr==='bhole'){const p=player,d=Math.hypot(p.x-e.x,p.y-e.y);if(d<260)v3Pull(e.x,e.y,.45,320);for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-e.x,o.y-e.y)<220){o.x=lerp(o.x,e.x,.6);o.y=lerp(o.y,e.y,.6);}
-    tZone({x:e.x,y:e.y,r:90,warn:.55,col:'#8060ff',dmg:H3D()*.8,kind:'nade'});}
-  if(R('z3_zhenguan')&&(e===b.elite||e.champ||e.rival)){b.zgT=b.time+30;note('第七号的针管：抽到它的天赋精华，30 秒内伤害 +30%','#ff80b0');}
-  if(R('beiming')){b.bm3=(b.bm3||0)+1;if(b.bm3%12===0)healPct(.02);}}}catch(_){}return r;};}
+
 {const _oh=onHit;onHit=function(e,crit){const r=_oh.apply(this,arguments);try{const b=battle;if(A3()&&crit&&R('z3_fachui')&&b&&b.time>(b.fc3||0)){b.fc3=b.time+.8;
   tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){}return r;};}
 

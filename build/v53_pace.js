@@ -11,7 +11,7 @@ function paceInit(b){if(b._pace)return;const ph=paceOf(b);run.hpK=run.hpK||1;b._
 {const _sp=spawnEnemy;spawnEnemy=function(){const e=_sp.apply(this,arguments);try{const b=battle;if(e&&b&&paceNormal(e)){paceInit(b);const k=run.hpK||1;e.hp*=k;e.maxHp*=k;e.dmg*=b.dmgK||1;e._ps=b.time;b._pace.sp.push(b.time);}}catch(_){}return e;};}
 // 记录输出：普通怪/大怪分开记，用来估“打大怪的实际输出”
 
-{const _ke=killEnemy;killEnemy=function(e){try{const b=battle;if(e&&!e.dead&&b&&b._pace&&paceNormal(e)){const P=b._pace,t=e._fh==null?0:b.time-e._fh;P.ttk.push([b.time,t]);P.kl.push(b.time);P.n++;if(t<.05)P.one++;}}catch(_){}return _ke.apply(this,arguments);};}
+
 {const _h=hurt;hurt=function(){const h0=run.hp;const r=_h.apply(this,arguments);try{const b=battle;if(b&&b._pace){const d=h0-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){}return r;};}
 // 刷怪量乘 rateK
 // （director 里的 b.spawnT+=dt*rate 已改成乘 b.rateK）

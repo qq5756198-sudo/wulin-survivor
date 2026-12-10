@@ -207,14 +207,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 {const _ah=tAfterHit;tAfterHit=function(e,lost){_ah(e,lost);if(lost<=0)return;const b=battle;e._n3=b.time;
   if(e.n41)e.n41.h++;if(b.tOn&&run.teq==='n8')healAmt(Math.min(lost*.01,S.maxHp*.004));if(e.n43)e.n43.h++;if(e.n45&&b.pConf>b.time)e.n45.h++;if(e.n48&&e.n48.sw)e.n48.h++;};}
 // 击杀：不屈、不死核心、寄生（玩家）、小怪爆炸、群体意识
-{const _k=killEnemy;killEnemy=function(e,noDrop){const b=battle;try{if(b&&e&&!e.dead&&!noDrop&&e.tal&&e.hp<=0){
-      if(tHas(e,'n44')&&e.n44c&&!e.n44c.dead&&!e.n44u){e.n44u=1;e.hp=e.maxHp*.3;e._n33inv=b.time+1.5;stampFx('不死核心');msg('它又站起来了！先打碎核心',2,true);return;}
-      if(tHas(e,'n33')&&!e.n33u){e.n33u=1;e.hp=e.maxHp*.2;e._n33inv=b.time+2;msg((e.title||'强敌')+' · 不屈！',2,true);puff(e.x,e.y,30,'#4aa0ff',260,4,.6);return;}}}catch(err){console.error(err);}
-  const was=e&&e.dead;const r=_k.apply(this,arguments);try{if(!b||!e||was||noDrop||e.big)return r;
-    if(b.tOn&&run.teq==='n7')healAmt(S.maxHp*.003);
-    if(b.pBoom>b.time)(b.boomQ=b.boomQ||[]).push({x:e.x,y:e.y});
-    b.kq=(b.kq||[]).filter(t=>b.time-t<3);b.kq.push(b.time);
-    for(const o of b.enemies)if(!o.dead&&tHas(o,'n49')&&b.kq.length>=Math.ceil(10*tMul(o,'n49')))tBreak(o,'n49','……群体意识断了？');}catch(err){console.error(err);}return r;};}
+
 // 敌人打你：腐蚀、绝对防御（玩家）、不屈/不死核心（玩家）
 {const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&run&&!b.won){
     if(b.enemies.some(e=>!e.dead&&tHas(e,'n36')&&Math.hypot(e.x-p.x,e.y-p.y)<300))d*=1.15;

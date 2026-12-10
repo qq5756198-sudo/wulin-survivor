@@ -115,20 +115,7 @@ function v57Seal(e,lv){const b=battle,dur=lv>=5?7:5;const ks=(e.tal||[]).filter(
   sfx('hit');st0().fx.push({k:'ring',x:e.x,y:e.y,t:0,life:.5,R:(e.r||30)*2.5,c:'255,216,96'});}
 
 // ---------- 击杀：弹指跳弹、白骨军、吸星、毒火 ----------
-{const _ke=killEnemy;killEnemy=function(e){const b=battle;if(!b||!e||e.dead)return _ke.apply(this,arguments);const k=CUR_SK,lv=CUR_LV||1,x=e.x,y=e.y,wasPup=!!e.jyPup,big=isBig(e),xx=e.xxT>b.time,pf=e.poT>0&&e.buT>0;
-  const jyK=e.jyT>b.time;const r=_ke.apply(this,arguments);
-  try{const st=V57S();
-    if(k==='tanzhi'&&V57A&&V57A.kind==='bolt'&&(V57A.bn||0)<3){const t=V57FOES().filter(o=>o!==e&&Math.hypot(o.x-x,o.y-y)<320).sort((p1,p2)=>p1.hp-p2.hp)[0];
-      if(t){const a=Math.atan2(t.y-y,t.x-x);b.atks.push(A_bolt({x,y,vx:Math.cos(a)*700,vy:Math.sin(a)*700,r:V57A.r||5,dmg:V57A.dmg,life:.7,pierce:0,col:'#7fffd0',bn:(V57A.bn||0)+1}));}}
-    if(wasPup){puff(x,y-8,14,'#c02030',160,3,.5);st.fx.push({k:'ring',x,y,t:0,life:.4,R:90,c:'200,30,50'});const jl=L('jiuyin')||1;for(const o of V57FOES())if(Math.hypot(o.x-x,o.y-y)<90+o.r)bleed(o,3,5*lvMul(jl),9);}
-    const jl0=L('jiuyin');if(jyK&&jl0>=3&&!big&&!e.puppet&&e.dead){const n=b.enemies.filter(o=>!o.dead&&o.jyPup&&o.charmT>0).length;if(n<(jl0>=5?8:3)){raisePuppet(e);e.jyPup=1;}}
-    else if(k==='jiuyin'&&lv>=5&&e.puppet&&!e.dead)e.jyPup=1;
-    if(pf){puff(x,y-8,16,'#ff9a30',200,4,.5);st.fx.push({k:'ring',x,y,t:0,life:.4,R:100,c:'255,150,50'});const d=(20+DF(b.floor)*3);v57Chain(()=>{for(const o of V57FOES())if(Math.hypot(o.x-x,o.y-y)<100+o.r)dmgEnemy(o,d,o.x-x,o.y-y,120);});}
-    if(L('xixing')&&xx){run.xx=run.xx||{d:0,h:0,s:0,n:0};const xl=L('xixing'),m=xl>=5?1.5:1;
-      if(big){const r3=Math.floor(rand(0,3));if(r3===0&&run.xx.d<.6){run.xx.d+=.03*m;note(`吸星大法 · 吸走它的力道：伤害 +${Math.round(3*m)}%（本局已 +${Math.round(run.xx.d*100)}%）`,'#b08aff');}
-        else if(r3===1||run.xx.d>=.6){run.xx.h+=Math.round(12*m);note(`吸星大法 · 吸走它的气血：生命上限 +${Math.round(12*m)}`,'#b08aff');}else{run.xx.s+=.025*m;note(`吸星大法 · 吸走它的身法：移速 +${(2.5*m).toFixed(1)}%`,'#b08aff');}computeStats();}
-      else{run.xx.n++;if(run.xx.n%25===0){run.xx.h+=3;run.xx.d=Math.min(.6,run.xx.d+.005);computeStats();addNum(player.x,player.y-60,'吸星 · 涨了',false);}}}
-  }catch(err){console.error(err);}return r;};}
+
 
 {const _h=hurt;hurt=function(){const h0=run?run.hp:0;const r=_h.apply(this,arguments);try{if(battle&&battle.v57&&run.hp<h0-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){}return r;};}
 

@@ -1,7 +1,6 @@
 # v42：第三幕 · 天穹正赛（第 26–35 层）
 r6("if(kind==='boss'&&run.act===2){boss2Start();}","if(kind==='boss'&&run.act===3){boss3Start();}else if(kind==='boss'&&run.act===2){boss2Start();}",1)
 r6("if(b.kind==='boss'&&run.act===2){drawArena26(b);}","if(b.kind==='boss'&&run.act>=2){drawArena26(b);}",1)
-r6("TAL[k].t!=='X');","TAL[k].t!=='X'&&!TAL[k].ns);",1)
 r6("""<p class="sub">下一幕：正赛。五阶机械族的天才蓝金，已经在擂台对面等着了。（第三幕还没做，这一版到此为止）</p>
       ${runStats()}<div class="row" style="margin-top:18px"><button class="btn" id="again">再来一局</button><button class="btn ghost" id="home">回到标题</button></div></div>`,'dim');
     el.querySelector('#again').addEventListener('click',startRun);el.querySelector('#home').addEventListener('click',showTitle);});}""",

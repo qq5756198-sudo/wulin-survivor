@@ -36,7 +36,7 @@ const _skT={};
 {const _fs=fireSkill;fireSkill=function(id,lv){const cd=_fs(id,lv);try{if(AC&&!muted&&audioBus()&&cd!=null&&cd>.55){const n=performance.now();if(n-(_skT[id]||0)>110){_skT[id]=n;(SKS[id]||(FUSE[id]?SKS.fuse:SKS.wrench))(AC.currentTime+.005);}}}catch(_){}return cd;};}
 {const _s=sfx;sfx=function(k){if(CUR_SK&&(k==='slash'||k==='palm'))return;return _s(k);};}
 // 击杀、拾取、开宝箱、偷天换日
-let _kt=0;{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&!e.dead;const r=_k(e,noDrop);if(was&&e.dead&&AC&&!muted&&audioBus()){const n=performance.now();if(n-_kt>70){_kt=n;const t=AC.currentTime;osc('square',520,260,t,.06,.015,SFXG);if(e.big){osc('sine',90,30,t,.8,.15,SFXG);nz(t,.7,.12,'lowpass',800,100,SFXG);}}}return r;};}
+let _kt=0;
 function sGong(t){for(const [f,v,d] of [[110,.08,2.4],[165,.05,2],[247,.035,1.6],[371,.02,1.2],[523,.012,.9]])osc('sine',f,f*.995,t,d,v,SFXG,.004);nz(t,.3,.05,'bandpass',2000,800,SFXG,2);}
 {const _u=ultFire;ultFire=function(){const b=battle,was=b&&b.surge;const r=_u.apply(this,arguments);if(b&&!was&&b.surge&&AC&&!muted&&audioBus()){const t=AC.currentTime;sGong(t);for(let i=0;i<6;i++)osc('triangle',294*Math.pow(1.122,i*2),294*Math.pow(1.122,i*2),t+.08*i,.25,.03,SFXG);}return r;};}
 {const _s=sfx;sfx=function(k){if(k==='lv'&&AC&&!muted&&audioBus()){const t=AC.currentTime;[587,698,880,1175].forEach((f,i)=>osc('triangle',f,f,t+i*.07,.3,.035,SFXG));return;}

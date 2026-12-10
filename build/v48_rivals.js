@@ -148,8 +148,7 @@ function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)re
   const rem=Math.max(0,b.dur-b.time),g=Math.round(30+rem*2);b.crystals=(b.crystals||0)+g;healPct(.1);b.earlyWin=1;b.earlyOk=1;
   setTimeout(()=>{if(battle===b)msg(`提前过关！通关奖励 +${g} 晶石，回复 10% 生命`,3.2,true);},300);dm(['【全场】这么快？！','【赌坊】提前收盘！'],2);
   try{winBattle();}catch(err){console.error(err);}}
-{const _k=killEnemy;killEnemy=function(e,noDrop){const b=battle,was=e&&e.dead;const tg=b&&e&&!was&&!noDrop&&!b.won&&((e===b.elite&&b.kind==='elite')||(e===b.champ&&b.kind==='battle'));
-  const r=_k.apply(this,arguments);if(tg)try{rvEarlyCheck(b);}catch(err){console.error(err);}return r;};}
+
 {const _rd=rvDefeat;rvDefeat=function(e){const b=battle;const r=_rd.apply(this,arguments);try{if(b){b.rvBeat=1;rvEarlyCheck(b);}}catch(err){console.error(err);}return r;};}
 // 精英擂台：精英倒了但宿敌还没打倒，这层不结束（时间到了照常结束）
 

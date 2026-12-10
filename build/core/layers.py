@@ -7,9 +7,12 @@ items=[]
 for f in glob.glob(H+'/v*.js'):
     s=open(f).read()
     for a,b,blk in blocks(s,name):
-        pre=blk.split('catch(')[0][:120]   # 空 catch 构建时会被改写，只拿它前面的字去找位置
-        pos=html.find(pre)
-        if pos<0 or html.find(pre,pos+1)>=0:print('!! 找不到唯一位置，顺序要手查：',os.path.basename(f),pre[:60])
+        # 空 catch 构建时会被改写成 catch(x){wlErr(x,编号)}，所以整层拿来匹配时把空 catch 当通配
+        parts=re.split(r'catch\((\w+)\)\{\s*\}',blk)
+        rx=''.join(re.escape(x) if i%2==0 else r'catch\('+re.escape(x)+r'\)\{[^{}]*\}' for i,x in enumerate(parts))
+        ms=[m.start() for m in re.finditer(rx,html)]
+        pos=ms[0] if ms else -1
+        if len(ms)!=1:print('!! 找不到唯一位置，顺序要手查：',os.path.basename(f),len(ms),blk[:60])
         items.append((pos,os.path.basename(f),blk))
 m=re.search(r'function '+re.escape(name)+r'\(',html)
 if m:

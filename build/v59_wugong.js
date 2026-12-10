@@ -95,8 +95,7 @@ let V59TJ2=0;
       stun(o,1.4);const a=Math.atan2(o.y-e.y,o.x-e.x);v57Do('yiyang',5,()=>b.atks.push(A_beam({x0:e.x,y0:e.y-10,ang:a,len:d,w:5,dmg:18,col:'#ffe890',core:'#fffbe0',life:.25})));}
     if(c)addNum(e.x,e.y-50,'一指乾坤',true);}}catch(err){console.error(err);}return r;};}
 // 生死不由己
-{const _k=killEnemy;killEnemy=function(e,noDrop){const fu=e&&!e.dead?(e.fu||0):0;const r=_k.apply(this,arguments);try{if(fu>0&&L5('zhemei')&&battle){const b=battle,used=new Set([e]);for(let i=0;i<2;i++){const o=nearest(e.x,e.y,320,used);if(!o)break;used.add(o);
-      o.fu=Math.min(3,(o.fu||0)+fu);(b.v59fx=b.v59fx||[]).push({k:'line',x:e.x,y:e.y,x2:o.x,y2:o.y,t:0,life:.35,c:'154,255,216'});}}}catch(err){console.error(err);}return r;};}
+
 // 蛤蟆倒立
 {const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&L5('hama')&&!(p.inv>0)&&!b.won&&b.v57&&b.v57.gas>=4&&b.time>=(b._v59hm||0)){b._v59hm=b.time+6;b.v57.gas=0;p.inv=.6;
     v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'蛤蟆倒立 · 反震',true);shake(6);sfx('palm');return;}}catch(err){console.error(err);}

@@ -73,14 +73,7 @@ function cqSaveFx(col){const b=battle,p=player;b.ebul=(b.ebul||[]).filter(q=>Mat
   return false;};}
 
 // ---------- 击杀 ----------
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead;const r=_k.apply(this,arguments);try{const b=battle;if(!b||!e||was||noDrop)return r;
-  if(R('v4_lian')){(b.v4Lian=b.v4Lian||[]).push(b.time);if(b.v4Lian.length>40)b.v4Lian.shift();}
-  const big=e.champ||e===b.elite||e===b.rival||e.rvId||e.big;
-  if(big&&R('v4_xx')){run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.1);addNum(player.x,player.y-40,'+血',false);}
-  if(big&&R('v4_yao')&&e!==b.boss){b.flashes.push({x:e.x,y:e.y,r:240,col:'#ff9040',life:.3,max:.3});shake(10);sfx('boom');
-    for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<240)dmgEnemy(o,90,o.x-e.x,o.y-e.y,300);}
-  if(R('cq_ming')){b.cqMing=(b.cqMing||0)+1;run.cqMingN=(run.cqMingN||0)+1;if(run.cqMingN%40===0){msg('蝉鸣',1.5,true);b.flashes.push({x:player.x,y:player.y,r:900,col:'#9fffd0',life:.35,max:.35});
-    for(const o of b.enemies)if(!o.dead&&!o.big){o.slowT=3;o.cqSlow=3;dmgEnemy(o,45,0,0,0);}}}}catch(_){}return r;};}
+
 
 // ---------- 打赢 ----------
 

@@ -44,12 +44,7 @@ function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)r
 {const _m=dmgMulV12;dmgMulV12=function(){let m=_m();const b=battle;if(b&&R('xueyin')&&b.bleedN)m*=1+Math.min(.25,Math.floor(b.bleedN/3)*.05);return m;};}
 
 // 死亡连锁：烈火跳火、炼尸丹、虫潮计数
-{const _k=killEnemy;killEnemy=function(e,noDrop){if(!e||e.dead)return _k(e,noDrop);const b=battle;
-  const fire=e.fireSp&&e.buT>0,big=isBig(e);_k(e,noDrop);if(noDrop||!b)return;
-  if(e.tide&&b.tide&&e.tide===b.tide.id)b.tide.dead++;
-  if(fire){const ns=b.enemies.filter(o=>o!==e&&!o.dead&&o.charmT<=0&&Math.hypot(o.x-e.x,o.y-e.y)<140).slice(0,2);
-    for(const o of ns){burn(o,e.buP||3,2);b.atks.push(A_line({e:o,col:'#ff9a30',w:2,life:.25}));}}
-  if(R('lianshi')&&!big){b.lsN=(b.lsN||0)+1;if(b.lsN>=20&&!e.puppet){b.lsN=0;raisePuppet(e);}}};}
+
 
 // 每帧：流血计数、阴阳蛊、摄魂铃自爆、精英词缀、大虫潮、首领新招式
 {const _u=updateEnemies;updateEnemies=function(dt){const b=battle,p=player;

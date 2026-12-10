@@ -49,9 +49,7 @@ function v59Fire(id,mul,x,y){const p=player,ox=p.x,oy=p.y;if(x!=null){p.x=x;p.y=
 let V59IN=0;
 
 // 击杀：爆体、化火溅射
-{const _k=killEnemy;killEnemy=function(e,noDrop){const was=e&&e.dead,k=CUR_SK,brn=e&&e.v59burn&&e.buT>0;const r=_k.apply(this,arguments);try{const b=battle;if(!b||was||!e||!run)return r;
-  if(k&&V5H(k,'kill')&&(b._v59kc=(b._v59kc||0)+1)<=8){const x=e.x,y=e.y;b.atks.push(A_ring({x,y,R:85*S.area,dmg:30,knock:200,delay:0}));puff(x,y,8,V59COL[k]||'#ffd23c',200,3,.35);}
-  if(brn){for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<110){burn(o,6,4);o.v59burn=1;}puff(e.x,e.y,8,'#ff8a30',160,3,.4);}}catch(err){console.error(err);}return r;};}
+
 // 每帧：随身、护身、足迹、法相、化龙
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle,p=player;try{if(!b||!p||!run||b.won||b.paused||!run.v59b)return;const st=V59S(),t=b.time;b._v59kc=0;b._v59sp=0;
   for(const id of V5W('dash')){if(p.dashT>0&&!st['d_'+id]&&t>=(st['dc_'+id]||0)){st['dc_'+id]=t+1.2;v59Fire(id,1);}st['d_'+id]=p.dashT>0;}
