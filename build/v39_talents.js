@@ -209,15 +209,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 // 击杀：不屈、不死核心、寄生（玩家）、小怪爆炸、群体意识
 
 // 敌人打你：腐蚀、绝对防御（玩家）、不屈/不死核心（玩家）
-{const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&run&&!b.won){
-    if(b.enemies.some(e=>!e.dead&&tHas(e,'n36')&&Math.hypot(e.x-p.x,e.y-p.y)<300))d*=1.15;
-    if(b.tOn){const q=run.teq;
-      if(q==='n41'&&b.pN41>b.time)d*=.4;
-      if(q==='n1')d*=1-.15*(1-run.hp/S.maxHp);
-      if(q==='n5'){let n=0;for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<200)n++;d*=1-.015*Math.min(10,n);}
-      if(q==='n33'&&!b.n33u&&d>=run.hp&&p.inv<=0){b.n33u=1;d=Math.max(0,run.hp-1);p.inv=1.5;stampFx('不屈');}
-      if(q==='n44'&&!b.n44u&&d>=run.hp&&p.inv<=0){b.n44u=1;d=0;healAmt(S.maxHp*.3);p.inv=1.5;stampFx('不死核心');}}}}catch(_){}
-  return _h.call(this,d);};}
+
 // 玩家：持续型数值、伤害、出招速度
 
 {const _d=dmgMulV12;dmgMulV12=function(){let m=_d.apply(this,arguments);const b=battle;if(b&&b.tOn&&run){const N=TN[run.teq];if(N&&N.pm)m=N.pm(m);}return m;};}

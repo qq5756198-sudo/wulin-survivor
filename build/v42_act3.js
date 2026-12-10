@@ -357,11 +357,7 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
 
 // 伤害、受伤、击杀的钩子
 
-{const _h=hurt;hurt=function(d){const b=battle,p=player;if(!A3()||!b||p.inv>0||b.won)return _h(d);
-  if(R('z3_zhezhi')&&b.time>=(b.zz3||0)){b.zz3=b.time+20;addNum(p.x,p.y-30,'折',false);p.inv=.5;puff(p.x,p.y,10,'#e0e0ff',160,2,.4);return;}
-  if(R('z3_yijiao')&&Math.random()<.2){addNum(p.x,p.y-30,'影',false);p.inv=.3;return;}
-  if((b.tz||[]).some(z=>z.kind==='gw'&&z.land&&Math.hypot(p.x-z.x,(p.y-z.y)/.75)<z.r))d*=1.25;
-  return _h(d);};}
+
 
 {const _oh=onHit;onHit=function(e,crit){const r=_oh.apply(this,arguments);try{const b=battle;if(A3()&&crit&&R('z3_fachui')&&b&&b.time>(b.fc3||0)){b.fc3=b.time+.8;
   tZone({x:e.x,y:e.y,r:110,warn:.25,life:1.2,col:'#d0b070',kind:'pwell',pdmg:20+DF(b.floor)*3});}}catch(_){}return r;};}

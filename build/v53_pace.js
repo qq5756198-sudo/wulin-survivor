@@ -12,7 +12,7 @@ function paceInit(b){if(b._pace)return;const ph=paceOf(b);run.hpK=run.hpK||1;b._
 // 记录输出：普通怪/大怪分开记，用来估“打大怪的实际输出”
 
 
-{const _h=hurt;hurt=function(){const h0=run.hp;const r=_h.apply(this,arguments);try{const b=battle;if(b&&b._pace){const d=h0-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){}return r;};}
+
 // 刷怪量乘 rateK
 // （director 里的 b.spawnT+=dt*rate 已改成乘 b.rateK）
 function paceUpdate(dt){const b=battle;if(!b||b.paused||b.won||state!=='battle')return;paceInit(b);const P=b._pace,t=b.time;

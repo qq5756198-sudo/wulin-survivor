@@ -272,16 +272,7 @@ rawDmg=tWrapDmg(rawDmg);
 // 击杀：贪财、肥羊、复仇印记、毒雾破法、卵、夺天值
 
 // 敌人打你：斩首本能、会心、噬血（旧）在 v34
-{const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&run){let m=1;
-    if(run.hp<S.maxHp*.3&&b.enemies.some(e=>!e.dead&&tHas(e,'a15')&&Math.hypot(e.x-p.x,e.y-p.y)<260))m*=1.5;
-    if(b.enemies.some(e=>!e.dead&&tHas(e,'c14')&&Math.hypot(e.x-p.x,e.y-p.y)<200)&&Math.random()<.1)m*=2;
-    if(b.tOn){const q=run.teq;if(q==='jia')m*=.8;if(q==='c8')m*=.9;if(q==='c15'||q==='c16')m*=.92;if(q==='a14')m*=.9;
-      if(q==='c19'&&!b.c19used&&p.inv<=0){b.c19used=1;addNum(p.x,p.y-40,'警觉',false);p.inv=.5;return;}
-      if(q==='ren')d=Math.min(d,S.maxHp*.15);}
-    if(b.pShield>0&&p.inv<=0){const s=Math.min(b.pShield,d*m);b.pShield-=s;d=d-s/m;if(d<=0.5){p.inv=.4;addNum(p.x,p.y-40,'护体',false);return;}}
-    d*=m;
-    for(const e of b.enemies)if(!e.dead&&tHas(e,'s15')&&Math.hypot(e.x-p.x,e.y-p.y)<600){const dd=d*.3;setTimeout(()=>{if(battle===b&&!b.won&&run.hp>1)hurtRaw(Math.min(dd,run.hp-1));},3000);break;}}}catch(_){}
-  const h0=run.hp;const r=_h.call(this,d);try{if(battle&&run.hp<h0){b.lastHit=battle.time;tOnHurt(h0-run.hp);}}catch(_){}return r;};}
+
 
 // ---------- 画面：预警区域、零件、光环 ----------
 {const _df=drawChampFx;drawChampFx=function(){_df.apply(this,arguments);const b=battle;if(!b)return;const t=b.time,p=player;

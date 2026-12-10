@@ -55,11 +55,7 @@ for(const nm of ['startAct2','startAct3']){const f=window[nm];if(typeof f!=='fun
 
 
 // ---------- 受到的伤害 ----------
-{const _h=hurt;hurt=function(d){try{const b=battle,p=player;if(b&&!b.won&&run&&!(p.inv>0)){
-  if(R('v4_gong')&&!b.v4Gong){b.v4Gong=1;p.inv=.6;addNum(p.x,p.y-30,'守宫砂',false);return;}
-  if(R('v4_dou')&&(b.v4Still||0)>=1)d*=.7;}}catch(_){}
-  const hp0=run.hp,r=_h.apply(this,arguments);try{const b=battle;if(b&&run.hp<hp0){b.v4HurtT=b.time;
-    if(R('cq_lie')&&!b.cqLie&&run.hp>0&&run.hp<S.maxHp*.25){b.cqLie=1;player.inv=Math.max(player.inv,1);b.cqLieT=b.time+6;msg('蝉翼裂纹：伤害翻倍！',2.5,true);}}}catch(_){}return r;};}
+
 // 保命遗物触发时：清掉身边弹幕、震开敌人，画面明显
 function cqSaveFx(col){const b=battle,p=player;b.ebul=(b.ebul||[]).filter(q=>Math.hypot(q.x-p.x,q.y-p.y)>420);if(b.v55)b.v55=b.v55.filter(h=>h.k!=='met'&&h.k!=='mark'&&h.k!=='safe'&&h.k!=='cross');
   for(const o of b.enemies)if(!o.dead){const d=Math.hypot(o.x-p.x,o.y-p.y)||1;if(d<300&&!o.big){o.kbx=(o.kbx||0)+(o.x-p.x)/d*900/(o.mass||1);o.kby=(o.kby||0)+(o.y-p.y)/d*900/(o.mass||1);o.stunT=Math.max(o.stunT||0,1);}}

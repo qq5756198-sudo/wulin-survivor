@@ -97,9 +97,7 @@ let V59TJ2=0;
 // 生死不由己
 
 // 蛤蟆倒立
-{const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&p&&L5('hama')&&!(p.inv>0)&&!b.won&&b.v57&&b.v57.gas>=4&&b.time>=(b._v59hm||0)){b._v59hm=b.time+6;b.v57.gas=0;p.inv=.6;
-    v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'蛤蟆倒立 · 反震',true);shake(6);sfx('palm');return;}}catch(err){console.error(err);}
-  return _h.apply(this,arguments);};}
+
 // 每帧：独孤冲刺剑、飞剑出鞘、烈日、洛神、打狗反弹、移魂、吞天、黯然
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle,p=player;try{if(!b||!p||!run||b.won||b.paused)return;const st=V59S(),t=b.time;
   if(L5('dugu')){if(p.dashT>0&&!st.dash){v57Do('dugu',5,()=>b.atks.push(A_slash({ang:rand(0,6.28),R:170*S.area,arc:6.28,dmg:55,knock:260,life:.24,col:'rgba(200,224,255,.55)',edge:'rgba(240,250,255,1)'})));sfx('slash');}st.dash=p.dashT>0;}

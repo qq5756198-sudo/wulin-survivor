@@ -31,9 +31,7 @@ function guN(){return run?run.relics.filter(r=>GUK.includes(r)).length:0;}
 let GU_IN=0;
 
 
-{const _h=hurt;hurt=function(d){const r=_h.apply(this,arguments);try{const b=battle;if(run&&b&&R('gu_lian')&&!b._guLian&&run.hp>0&&run.hp<S.maxHp*.3){b._guLian=1;healPct(.25);const p=player;
-  for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<160){if(!e.big)stun(e,1);const l=Math.hypot(e.x-p.x,e.y-p.y)||1;e.kbx=(e.kbx||0)+(e.x-p.x)/l*500;e.kby=(e.kby||0)+(e.y-p.y)/l*500;}
-  b.flashes.push({x:p.x,y:p.y,r:200,col:'#ffe6a0',life:.3,max:.3});shake(10);note('挣断的封印链：锁链断了！','#ffe6a0');}}catch(err){console.error(err);}return r;};}
+
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{const b=battle;if(!b||!run||b.paused||state!=='battle')return;const p=player;
   if(p.dashT>0)b._guDash=b.time;
   if(R('gu_bei')){const mv=Math.hypot(p.x-(b._guPx??p.x),p.y-(b._guPy??p.y));b._guPx=p.x;b._guPy=p.y;b._guStill=mv<.5?(b._guStill||0)+dt:0;}

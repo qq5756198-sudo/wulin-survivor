@@ -60,12 +60,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 
 
 // ---------- 受伤 ----------
-{const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&run&&!b.won&&!(p.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){}
-  const hp0=run.hp,r=_h.call(this,d);
-  try{if(b&&run.hp<hp0){const t=b.time||0,L=hp0-Math.max(0,run.hp);b.cqLastHurt=t;
-    if(R('cq_zhe')){b.cqZheT=t+3;p.inv+=.4;}
-    if(R('cq_fan')&&L>0){v54Ring(p.x,p.y,220,'rgba(200,230,255,',.35);for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<220)dmgEnemy(o,L*5,o.x-p.x,o.y-p.y,180);}
-    if(b.rival&&!b.rival.dead&&R('rv_ciqing'))b.rvCiN=Math.min(10,(b.rvCiN||0)+1);}}catch(_){}return r;};}
+
 // 化蝶：每场第一次倒下
 {const _ns=nitaiSave;nitaiSave=function(){if(_ns())return true;const b=battle;
   if(b&&R('cq_hua')&&!b.cqHua){b.cqHua=1;b.cqHuaT=4;run.hp=1;player.inv=4.2;try{cqSaveFx('#ffb0e8');}catch(_){}msg('化蝶！',2.5,true);shake(10);v54Ring(player.x,player.y,260,'rgba(255,170,230,',.6);return true;}

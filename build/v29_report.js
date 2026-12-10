@@ -47,8 +47,7 @@ let REP_SK=null;
 {const _r=rawDmg;rawDmg=function(e,d,col){if(!e||e.dead||e.charmT>0)return _r(e,d,col);const h0=e.hp;const r=_r(e,d,col);const v=Math.max(0,h0-Math.max(0,e.hp));
   if(v>0&&run){const R0=rep(),k=col==='#7fe8c4'?'puppet':(CUR_SK||'status');R0.dmg[k]=(R0.dmg[k]||0)+v;}return r;};}
 
-{const _h=hurt;hurt=function(d){const h0=run.hp;const r=_h(d);const v=h0-run.hp;if(v>0&&battle){const R0=rep(),b=battle;
-  const key=`第 ${b.floor} 层 · ${b.kind==='boss'?'首领战':b.kind==='elite'?'精英擂台':(sceneOf(b.floor)||{}).n||'擂台战'}`;R0.hurt[key]=(R0.hurt[key]||0)+v;}return r;};}
+
 {const _s=slapWin;slapWin=function(){const b=battle;if(b&&b.slap&&b.kind!=='boss'&&run){const x=b.slap;const R0=rep();R0.slap={who:x[1],a:x[2],b:x[3],f:gF()};}return _s();};}
 const REP_NAME={ally:'宿敌帮手',other:'其他（遗物 / 冲刺 / 爆炸）',status:'状态伤害（流血 / 中毒 / 灼烧）',puppet:'倒戈的小兵'};
 function repName(k){return SK[k]?SK[k].n:REP_NAME[k]||k;}

@@ -212,10 +212,6 @@ RVR.push(...Object.keys(RELICS).filter(k=>k.startsWith('rv_')));
 
 
 
-{const _h=hurt;hurt=function(d){const b=battle,p=player;try{if(b&&!b.won&&run&&!(p.inv>0)){
-  if(b._rvSp&&R('rv_yeshi')){addNum(p.x,p.y-30,'看穿',false);return;}
-  if(R('rv_lingshi')&&(b.time||0)>=(b.rvLsT||0)){b.rvLsT=(b.time||0)+15;p.inv=Math.max(p.inv,.3);addNum(p.x,p.y-30,'读心',false);return;}}}catch(_){}
-  const hp0=run.hp,r=_h.apply(this,arguments);try{if(b&&run.hp<hp0){const W=b.wg;if(W&&W.k==='hp'&&W.t0!=null&&b.rival&&!b.rival.dead)W.lost=(W.lost||0)+(hp0-run.hp);
-    if(R('rv_yingdou')&&(b.time||0)>=(b.rvYdT||0)&&run.hp>0){b.rvYdT=(b.time||0)+8;p.inv=Math.max(p.inv,1);}}}catch(_){}return r;};}
+
 // 六阶遗物不够三件时，用普通外星遗物补齐
 {const _r3=relic3Pick;relic3Pick=function(n){const a=_r3(n);if(a.length>=n||!run||!run.rv3)return a;try{for(const r of relicPick3())if(a.length<n&&!a.includes(r))a.push(r);}catch(_){}return a;};}

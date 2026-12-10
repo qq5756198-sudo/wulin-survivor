@@ -117,7 +117,7 @@ function v57Seal(e,lv){const b=battle,dur=lv>=5?7:5;const ks=(e.tal||[]).filter(
 // ---------- 击杀：弹指跳弹、白骨军、吸星、毒火 ----------
 
 
-{const _h=hurt;hurt=function(){const h0=run?run.hp:0;const r=_h.apply(this,arguments);try{if(battle&&battle.v57&&run.hp<h0-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){}return r;};}
+
 
 // ---------- 生死符引爆 ----------
 function v57Fu(auto){const b=battle,lv=L('zhemei');if(!lv)return 0;const list=V57FOES().filter(e=>e.fu>0);const N=list.length;if(!N)return 0;const mult=1+Math.min(N,25)*.06;

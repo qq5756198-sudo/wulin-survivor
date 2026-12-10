@@ -141,7 +141,7 @@ function hypeUpd(dt){const b=battle;if(!b||b.won||b.paused||state!=='battle')ret
   if(b.time-(b.kcT||-9)>3)b.hype-=dt*.9;b.hype=clamp(b.hype,0,100);
   const lv=hypeLv(b.hype);if(lv!==b.lvH){if(lv>b.lvH)dm(HYPE[lv][3],2);b.lvH=lv;}
   if(b.hype>=100){b.standT=10;run.standN=(run.standN||0)+1;stampFx('全场起立');shake(14);vib([40,30,40]);sfx('lv');msg('全场起立！10 秒内伤害 +35%，持续回血',3,true);dm(HYPE[4][3].concat(['【四阶】……我也站起来了','【岩甲】恩人！！','【全场】地球！地球！']),6);}}
-{const _h=hurt;hurt=function(d){const hp0=run.hp;const r=_h.apply(this,arguments);try{const b=battle;if(b&&run.hp<hp0){b.hurtAny=1;if(!(b.standT>0))b.hype=Math.max(0,(b.hype||0)-5);}}catch(_){}return r;};}
+
 
 function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;const F=hudF(),Z=F/24;SC.setTransform(DPR,0,0,DPR,0,0);
   const w=Math.round(300*Z),h=Math.round(10*Z),x=Math.round(W/2-w/2),y=Math.round(F*2.15),v=b.standT>0?100:b.hype,lv=b.standT>0?4:hypeLv(v),c=HYPE[lv][2];
