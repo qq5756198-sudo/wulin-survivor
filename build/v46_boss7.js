@@ -95,16 +95,7 @@ function b7Upd(dt){const b=battle,p=player;if(!b)return;const e=b.boss;
   const W=b.sweep7;if(W){W.t+=dt;W.a+=W.spd*dt;const E=W.e;if(!E||E.dead||W.t>W.dur){b.sweep7=null;return;}
     const d=Math.hypot(p.x-E.x,p.y-E.y);if(d>150&&!(p.dashT>0)){for(const o of W.two?[0,Math.PI]:[0]){if(b3OnLine(E.x,E.y,W.a+o,p.x,p.y,46)&&b.time>(W.hT||0)){W.hT=b.time+.35;hurt(W.D*(W.two?.9:1.6));}}}}}
 
-{const _bd=b3Draw;b3Draw=function(){_bd();const b=battle,p=player,t=b.time,e=b.boss;ctx.save();
-  const W=b.sweep7;if(W&&W.e&&!W.e.dead){for(const o of W.two?[0,Math.PI]:[0]){const g=W.a+o;ctx.globalAlpha=.55+.2*Math.sin(t*20);ctx.strokeStyle=W.col||'#ffb060';ctx.lineWidth=90;ctx.beginPath();
-      ctx.moveTo(W.e.x+Math.cos(g)*150,W.e.y+Math.sin(g)*150);ctx.lineTo(W.e.x+Math.cos(g)*1600,W.e.y+Math.sin(g)*1600);ctx.stroke();}
-    ctx.globalAlpha=.5;ctx.strokeStyle='#ffffff';ctx.lineWidth=4;ctx.setLineDash([12,10]);ctx.beginPath();ctx.arc(W.e.x,W.e.y,150,0,7);ctx.stroke();ctx.setLineDash([]);}
-  const C=b.cage7;if(C){ctx.globalAlpha=.85;ctx.strokeStyle='#c0f0ff';ctx.lineWidth=8;ctx.beginPath();ctx.rect(C.x-C.R,C.y-C.R*.8,C.R*2,C.R*1.6);ctx.stroke();ctx.globalAlpha=.06;ctx.fillStyle='#c0f0ff';ctx.fill();}
-  if(e&&!e.dead&&(e.inv7>0||e.rev7>0)){ctx.globalAlpha=.35+.2*Math.sin(t*10);ctx.strokeStyle=e.rev7>0?'#ff4060':'#ffffff';ctx.lineWidth=6;ctx.beginPath();ctx.arc(e.x,e.y-20,e.r*1.8,0,7);ctx.stroke();
-    ctx.globalAlpha=1;ctx.font=`32px ${FP}`;ctx.textAlign='center';ctx.fillStyle=e.rev7>0?'#ff8090':'#ffffff';ctx.fillText(e.rev7>0?`别打！${e.rev7.toFixed(1)}`:'刀枪不入',e.x,e.y-e.r*2.6);}
-  if(b.ban7>0){ctx.globalAlpha=1;ctx.font=`30px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe070';ctx.fillText(`禁令 · 不能冲刺 ${b.ban7.toFixed(1)}`,p.x,p.y-95);}
-  if(b.dark7){const D7=b.dark7,k=Math.min(1,D7.t/.6,(D7.dur-D7.t)/.6);ctx.globalAlpha=.9*k;ctx.strokeStyle='#05030a';ctx.lineWidth=3000;ctx.beginPath();ctx.arc(p.x,p.y,D7.R+1500,0,7);ctx.stroke();}
-  ctx.restore();};}
+
 {const _dl=drawEnemyLo;drawEnemyLo=function(e,...a){if(e&&e.ghost7>0&&battle&&battle.dark7){ctx.save();ctx.globalAlpha=.12;const r=_dl.call(this,e,...a);ctx.restore();return r;}return _dl.call(this,e,...a);};}
 
 // ---------- 第二阶段：六阶倒下，七阶下场 ----------
@@ -122,7 +113,7 @@ function start7(){const b=battle,e0=b.boss,id=B7MAP[routeK()]||'yaoheng',D=B3[id
 // 七阶血量按你打六阶时的输出来定
 function b7HpFix(){const b=battle;if(!b)return;const e=b.boss;if(!e||!e.b7||!e._pw||e._hp7)return;e._hp7=1;
   const want=Math.round(Math.max(e.maxHp,(b.dps6||0)*70));const k=want/e.maxHp;e.maxHp=want;e.hp=Math.round(e.hp*k);}
-{const _bs=boss3Start;boss3Start=function(){const r=_bs.apply(this,arguments);try{battle.t6s=battle.time;}catch(_){}return r;};}
+
 {const _ts=tSpec;tSpec=function(e){if(e&&e.b7)return ['S','S','S','S','S','S','S','S','A','A'];return _ts(e);};}
 {const _tt=tTopId;tTopId=function(e){if(e&&e.b7)return null;return _tt(e);};}
 // 打赢七阶：先放它的台词，再走原来的结局
@@ -143,9 +134,6 @@ function subUpd(dt){const b=battle;if(!b)return;for(const e of b.enemies){const 
     if(S0.t>S0.dur){for(const m of live){b.flashes.push({x:m.x,y:m.y,r:200,col:'#ff9040',life:.3,max:.3});if(Math.hypot(player.x-m.x,player.y-m.y)<220)hurt((e.adm||30)*.8);killEnemy(m,true);e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.03);}
       msg(`替身自爆！本体回复 ${live.length*3}% 生命`,2.2,true);e.subOn=null;}}}
 
-{const _bd=b3Draw;b3Draw=function(){_bd();const b=battle,t=b.time;ctx.save();for(const e of b.enemies){if(e.dead)continue;
-    if(e.subOn){ctx.globalAlpha=.55+.25*Math.sin(t*8);ctx.strokeStyle='#ffe080';ctx.lineWidth=6;ctx.beginPath();ctx.arc(e.x,e.y-20,e.r*1.9,0,7);ctx.stroke();
-      ctx.globalAlpha=1;ctx.font=`30px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`替身阵 ${Math.max(0,e.subOn.dur-e.subOn.t).toFixed(0)}`,e.x,e.y-e.r*2.7);}
-    if(e.sub7){ctx.globalAlpha=.9;ctx.font=`26px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#fff0b0';ctx.fillText('替身',e.x,e.y-e.r*2.2);}}ctx.restore();};}
+
 // 本体：替身阵中免伤；七阶的无敌和“规则改写”
 

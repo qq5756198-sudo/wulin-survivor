@@ -44,7 +44,6 @@ function paceBig(e){const b=battle;if(!e||e._paced||!b||!run.bigDps||e.dead)retu
   if(e===b.boss||e.type==='boss'){lo=30;hi=52;}else if(e===b.elite){lo=10;hi=24;}else if(e.rvId){const m=Math.min(10,e.rvM||1);lo=6+m*.4;hi=16+m*.8;}else if(e.champ){lo=7;hi=18;}else return;
   const h=e.maxHp,H=Math.max(h*.4,Math.min(h*1.6,Math.max(d*lo,Math.min(d*hi,h))));if(Math.abs(H-h)/h<.05)return;const k=H/h;e.hp*=k;e.maxHp*=k;e._paceK=k;}
 // 第三幕七阶首领本来就按第一阶段输出定血量，不再二次调整
-if(typeof start7==='function'){const _s7=start7;start7=function(){const r=_s7.apply(this,arguments);try{if(battle){battle.no7pace=1;if(battle.boss)battle.boss._paced=1;}}catch(_){}return r;};}
 // 防呆：个别宿敌出场时坐标会变成非数（第三幕一条线的宿敌一出场就贴身连打），出现就挪回玩家附近
 function paceFixNaN(){const b=battle,p=player;if(!b||!p)return;for(const e of b.enemies){if(e.dead)continue;if(!isFinite(e.x)||!isFinite(e.y)){const a=rand(0,6.28);e.x=p.x+Math.cos(a)*420;e.y=p.y+Math.sin(a)*300;e.vx=0;e.vy=0;e.kbx=0;e.kby=0;}
   if(!isFinite(e.vx)||!isFinite(e.vy)){e.vx=0;e.vy=0;}if(!isFinite(e.kbx)||!isFinite(e.kby)){e.kbx=0;e.kby=0;}}}
@@ -68,6 +67,6 @@ function paceMon(F,Z){if(!SET.paceMon)return;const b=battle;if(!b||!b._pace||sta
     `场上 ${L.alive??'-'} 只 · 走势 ${(P.hist||[]).join(' ')}`,`怪血 ×${(run.hpK||1).toFixed(2)} · 刷怪 ×${(b.rateK||1).toFixed(2)} · 怪伤 ×${(b.dmgK||1).toFixed(2)}`,`10 秒掉血 ${Math.round((P.took||0)*100)}% · 单体输出 ${Math.round(run.bigDps||0)}`];
   const f=Math.max(12,Math.round(F*.75)),w=Math.max(...rows.map(r=>[...r].reduce((a,c)=>a+(c.charCodeAt(0)>255?f:f*.62),0)))+24*Z,h=(rows.length*f*1.4+12*Z),x=W-w-16*Z,y=H-h-150*Z;SC.fillStyle='rgba(6,5,12,.72)';SC.fillRect(x,y,w,h);
   rows.forEach((s,i)=>txt(s,x+10*Z,y+f*1.2+i*f*1.4,f,i===0?'#ffd890':'#c8f0c8','left'));}
-{const _dn=drawNotes2;drawNotes2=function(F,Z){const r=_dn.apply(this,arguments);try{paceMon(F,Z);}catch(e){}return r;};}
+
 {const _s=settingsHtml;settingsHtml=function(){const h=_s.apply(this,arguments);return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',`<div class="setrow"><span>数值监控</span><button class="btn ${SET.paceMon?'':'ghost'}" id="spmon">${SET.paceMon?'开':'关'}</button></div><div class="row" style="margin-top:12px"><button class="btn" id="sback">`);};}
-{const _ss=showSettings;showSettings=function(back){const r=_ss.apply(this,arguments);try{const bt=UI.querySelector('#spmon');if(bt)bt.addEventListener('click',()=>{SET.paceMon=!SET.paceMon;try{setSave();}catch(_){}showSettings(back);});}catch(e){}return r;};}
+

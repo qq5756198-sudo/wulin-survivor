@@ -36,8 +36,7 @@ function showSettings(back){const el=setUI(`<div class="panel glass" style="max-
   el.querySelector('#svol').addEventListener('input',e=>{SET.vol=+e.target.value/100;setSave();if(window.musicVol)musicVol();});
   el.querySelector('#smus').addEventListener('input',e=>{SET.mus=+e.target.value/100;setSave();if(window.musicVol)musicVol();});
   el.querySelector('#sback').addEventListener('click',back);uiKey=e=>{if(e.code==='Escape')back();};}
-{const _sp=showPause;showPause=function(){_sp();const row=UI.querySelector('#res')&&UI.querySelector('#res').parentNode;if(row&&!row.querySelector('#set')){
-  const b=document.createElement('button');b.className='btn ghost';b.id='set';b.textContent='设置';b.addEventListener('click',()=>showSettings(()=>{showPause();}));row.insertBefore(b,row.querySelector('#quit'));}};}
+
 
 
 // ---- 本局战报 ----

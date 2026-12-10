@@ -54,7 +54,7 @@ function drawCutin(F,Z){const b=battle;const on=!!(b&&b.cutin);document.body.cla
   txt(c.k==='绝技'?'首领绝技':'首领绝招',W*.42,y+40*Z,F,'#ffd8a0','left');
   const big=Math.round(F*2.5/12)*12;SC.shadowColor=c.col;SC.shadowBlur=18;txt(c.n,W*.42,y+h-36*Z,big,'#ffffff','left');SC.shadowBlur=0;
   SC.restore();}
-{const _dn=drawNotes2;drawNotes2=function(F,Z){const r=_dn.apply(this,arguments);try{drawCutin(F,Z);}catch(e){}return r;};}
+
 
 {const css=document.createElement('style');css.textContent='body.cutin #ni,body.cutin #cn,body.cutin #dm{opacity:0!important;transition:opacity .15s}';document.head.appendChild(css);}
 {const css=document.createElement('style');css.textContent='body:has(.vnlayer) #cn,body:has(.vnlayer) #ni{display:none!important}';document.head.appendChild(css);}

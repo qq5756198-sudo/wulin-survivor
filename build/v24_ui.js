@@ -42,7 +42,7 @@ let _hovT=0;addEventListener('pointerover',e=>{const t=e.target.closest&&e.targe
 
 
 
-{const _dh=drawHUD;drawHUD=function(){_dh();try{drawHUD24();}catch(e){}};}
+
 const AFX_COL={tie:'#c8c0e0',regen:'#60ff90',kuang:'#ff5a4a',zhao:'#b070ff',ji:'#7ff8ff',fen:'#ffb040'};
 function scr(wx,wy){const q=w2l(wx,wy);return {x:q.x*PX,y:q.y*PX};}
 function drawHUD24(){const b=battle,p=player;if(!b||state!=='battle')return;const F=hudF(),Z=F/24;SC.setTransform(DPR,0,0,DPR,0,0);

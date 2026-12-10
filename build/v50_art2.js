@@ -142,8 +142,8 @@ new MutationObserver(()=>{const pn=UI.querySelector('.panel.shop:not(.s2)');if(p
 function deepLayer(){const l=UI.querySelector('.layer');if(l)l.classList.add('deep');}
 {const _c=showCodex;showCodex=function(){const r=_c.apply(this,arguments);try{deepLayer();const h=UI.querySelector('.cdxp h2'),on=UI.querySelector('.cdxt .ct:not(.ghost)');
   if(h&&on&&CDX_TAB!=='q'){const all=UI.querySelectorAll('.cdxp .cg').length,lk=UI.querySelectorAll('.cdxp .cg.lock').length;h.textContent=`${on.textContent.trim()} ${all-lk} / ${all}`;}}catch(e){}return r;};}
-{const _m=showMeta;showMeta=function(){const r=_m.apply(this,arguments);try{deepLayer();}catch(e){}return r;};}
-{const _l=showLife;showLife=function(){const r=_l.apply(this,arguments);try{deepLayer();}catch(e){}return r;};}
+
+
 
 // ---------- 奇遇插画：按类型画背景，NPC 站进场景 ----------
 const EVTH=[['spring',/温泉|泉|浴|热水|蒸汽/],['ice',/冰|雪|冻|寒/],['caravan',/商队|禾星|禾二丫|集市|摊|货|交易|卖/],['gamble',/赌|骰|下注|押|荷官|筹码|彩/],

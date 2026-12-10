@@ -155,7 +155,7 @@ function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)re
 // 精英层限时；精英超时跑掉就按普通层结算（没有精英遗物）
 
 {const _eb=endBattle;endBattle=function(){const b=battle;if(b&&b.kind==='elite'&&b.eliteFled)b.kind='battle';return _eb.apply(this,arguments);};}
-{const _sc=spawnChamp;spawnChamp=function(){const r=_sc.apply(this,arguments);const b=battle;if(b&&b.champ&&!b.champ._v48n){b.champ._v48n=1;setTimeout(()=>{if(battle===b)note('打死异种：掉宝箱，还能提前过关','#ffd23c');},1200);}return r;};}
+
 
 // ---------- 5 打服：每一幕首领战前，宿敌来认输 ----------
 function rvKneelNeed(){const a=run.act||1;run.rvKn=run.rvKn||{};if(run.rvKn[a])return false;const v=rvActPlan();if(!v||!v.who||!v.who[a])return false;

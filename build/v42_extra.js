@@ -122,7 +122,7 @@ const DM3={start:[['【虚灵】三阶也进正赛了？','【渊衡】末席，
   ['【虚灵】中席？他怎么挤进来的','【赌坊】地球 1 赔 40','【渊衡】六阶看台为三阶让座，史无前例','【育形】样本估值上调','【岩甲】中席！！中席！！','【机械】开始重新建模'],
   ['【虚灵】天骄候补……三阶？','【赌坊】地球 1 赔 3','【渊衡】请记录员念全名','【育形】……这不是样本','【岩甲】恩人的名字被念出来了！！','【星焰】我押他']],
   win:['【赌坊】押六阶的又赔了','【虚灵】把这一层维度折起来存档','【渊衡】判定：三阶胜','【育形】数据库拒绝写入','【岩甲】下一场还看他','【禾星】正赛积分涨啦！']};
-{const _sy=dmSync;dmSync=function(){_sy();if(A3())DM.start=DM3.start[Math.min(2,run.rank2||0)];};}
+
 {const _dm=dm;dm=function(pool,n){if(A3()&&pool&&Array.isArray(pool)){if(pool===DM2.win)pool=DM3.win;
     if(run.line&&run.line[3]===0&&!run.foldTorn){pool=pool.filter(s=>!/【(禾星|岩甲|地球)】/.test(s));if(!pool.length||Math.random()<.25)pool=pool.concat(['【系统】地球频道：信号中断']);}}return _dm(pool,n);};}
 

@@ -190,9 +190,8 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
   pu(dt,T){if(T('pn50',50,50)){const p=player;tAoE(p.x,p.y,380,tPD()*4,'#b070ff',true);shake(10);}}};
 
 // ---------- 挂进 v38 的框架 ----------
-{const _ta=tApply;tApply=function(e,ks){_ta(e,ks);for(const k of ks){const N=TN[k];if(N&&N.init)try{N.init(e);}catch(err){console.error(err);}}};}
-{const _te=tEnemyUpd;tEnemyUpd=function(e,dt){_te(e,dt);const b=battle,p=player;const X={b,p,D:(e.adm||e.dmg||16)*1.25,dPl:Math.hypot(p.x-e.x,p.y-e.y)};
-  for(const k of e.tal){const N=TN[k];if(N&&N.en&&tHas(e,k))N.en(e,X);}};}
+
+
 // 敌人受伤倍率
 {const _dm=tDmgMul;tDmgMul=function(e){let m=_dm(e);if(m===0)return 0;const b=battle,p=player;
   if(e._n33inv>b.time)return 0;
@@ -204,8 +203,7 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
   if(tHas(e,'n37')&&e.n37&&!e.n37.dead)m*=.6;
   if(b.tOn&&run.teq==='n36'&&Math.hypot(p.x-e.x,p.y-e.y)<260)m*=1.12;
   return m;};}
-{const _ah=tAfterHit;tAfterHit=function(e,lost){_ah(e,lost);if(lost<=0)return;const b=battle;e._n3=b.time;
-  if(e.n41)e.n41.h++;if(b.tOn&&run.teq==='n8')healAmt(Math.min(lost*.01,S.maxHp*.004));if(e.n43)e.n43.h++;if(e.n45&&b.pConf>b.time)e.n45.h++;if(e.n48&&e.n48.sw)e.n48.h++;};}
+
 // 击杀：不屈、不死核心、寄生（玩家）、小怪爆炸、群体意识
 
 // 敌人打你：腐蚀、绝对防御（玩家）、不屈/不死核心（玩家）
@@ -218,28 +216,13 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
   if(b&&(b.tz||[]).some(z=>z.kind==='time'&&z.land&&tnInZ(z)))k*=.7;
   if(b&&b.pStop>b.time)k=0;
   return _us(dt*k);};}
-{const _po=tPersistOn;tPersistOn=function(q){_po(q);const N=TN[q];if(N&&N.on)N.on();};}
+
 {const _pu=tPlayerUpd;tPlayerUpd=function(dt){_pu(dt);const b=battle;if(!b.tOn)return;const N=TN[run.teq];if(!N||!N.pu)return;b.tpT=b.tpT||{};
   const T=(k,cd,first)=>{b.tpT[k]=(b.tpT[k]??(first??0))-dt;if(b.tpT[k]<=0){b.tpT[k]=cd;return true;}return false;};N.pu(dt,T);};}
 {const _ac=tActive;tActive=function(q){const N=TN[q];if(N&&N.pa)return N.pa();return _ac(q);};}
 
 // ---------- 每帧：裂隙出怪、虹吸、重力井、闪光、混乱、双生、小怪爆炸 ----------
-{const _ua=tUpdAll;tUpdAll=function(dt){_ua(dt);const b=battle,p=player;if(!b||b.won||b.paused)return;
-  for(const e of b.enemies){if(e.dead)continue;if(e.rift&&(e._rs=(e._rs||0)-dt)<=0){e._rs=1.5;const m=spawnEnemy('swarm',e.x+rand(-20,20),e.y+rand(-20,20));if(m)m.born=b.time;}}
-  for(const z of b.tz||[]){if(!z.land)continue;const inZ=tnInZ(z)&&!(p.dashT>0);
-    if(z.kind==='siphon'&&!z._sd){z._sd=1;if(inZ&&z.own&&!z.own.dead){z.own.hp=Math.min(z.own.maxHp,z.own.hp+z.own.maxHp*.03);puff(z.own.x,z.own.y,14,'#5ad070',160,3,.5);}}
-    if(z.kind==='flash'&&!z._sd){z._sd=1;if(inZ){const t=tCtl(2);if(t>0)p._slowT=t;}}
-    if(z.kind==='met'&&!z._sd){z._sd=1;if(inZ&&z.own&&z.own.n40&&z.own.n40.id===z.bid)z.own.n40.hit=1;}
-    if(z.kind==='well'&&inZ&&!(b.tOn&&['mian','b13'].includes(run.teq))){const d=Math.hypot(z.x-p.x,z.y-p.y);if(d>8){p.x+=(z.x-p.x)/d*70*dt;p.y+=(z.y-p.y)/d*70*dt;}}
-    if((z.kind==='pwell'||z.kind==='prift'))for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-z.x,o.y-z.y)<z.r*1.6){o.x=lerp(o.x,z.x,dt*2);o.y=lerp(o.y,z.y,dt*2);}}
-  if(p._slowT>0){p._slowT-=dt;if(!(p.dashT>0)){p.x-=(p.vx||0)*dt*.4;p.y-=(p.vy||0)*dt*.4;}}
-  if(b.pConf>b.time&&!(p.dashT>0)){p.x-=2*(p.vx||0)*dt;p.y-=2*(p.vy||0)*dt;}
-  if(b.pTwin>b.time&&(b._tw=(b._tw||0)-dt)<=0){b._tw=.6;const t=tnNear(1,420)[0];if(t)tAoE(t.x,t.y,65,tPD()*1.1,'#4aa0ff');}
-  if(b.echoQ&&b.echoQ.length){const due=b.echoQ.filter(q=>b.time>=q.t);if(due.length){b.echoQ=b.echoQ.filter(q=>b.time<q.t);for(const q of due){const o={...q};delete o.t;b.ebul.push(o);}}}
-  if(b.cage){const c=b.cage;c.t+=dt;if(c.t>=c.warn+c.dur)b.cage=null;else if(c.t>=c.warn&&!(p.dashT>0)){const d=Math.hypot(p.x-c.x,p.y-c.y);if(d>c.r-14){p.x=c.x+(p.x-c.x)/d*(c.r-14);p.y=c.y+(p.y-c.y)/d*(c.r-14);}}}
-  if(b.pcage){const c=b.pcage;c.t+=dt;if(c.t>=c.dur)b.pcage=null;else{for(const o of b.enemies){if(o.dead||o.big)continue;const d=Math.hypot(o.x-c.x,o.y-c.y);if(d<c.r+160&&d>c.r-10){o.x=c.x+(o.x-c.x)/d*(c.r-10);o.y=c.y+(o.y-c.y)/d*(c.r-10);}}
-    if((c.k=(c.k||0)-dt)<=0){c.k=.5;const ins=b.enemies.filter(o=>!o.dead&&Math.hypot(o.x-c.x,o.y-c.y)<c.r);for(const o of ins)tnHit(o,.25+.02*Math.min(20,ins.length),'#5ad070');}}}
-  if(b.boomQ&&b.boomQ.length){const q=b.boomQ.splice(0,6);for(const o of q)tAoE(o.x,o.y,80,tPD()*.8,'#ff9a3c');}};}
+
 
 // ---------- 画面 ----------
 

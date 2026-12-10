@@ -279,7 +279,7 @@ rawDmg=tWrapDmg(rawDmg);
 
 // ---------- 天赋方框：血条上方 ----------
 let T_BOX=[];
-{const _h=drawHUD12;drawHUD12=function(){_h();try{tHud();}catch(err){console.error(err);}};}
+
 function tBoxes(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;SC.font=`${Math.round(F*.9)}px ${FP}`;const fs=Math.round(F*.9),pad=8*Z,h=fs*1.5,gap=6*Z;
   const ws=ks.map(k=>SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2);const tot=ws.reduce((a,c)=>a+c,0)+gap*(ks.length-1);let x=cx-tot/2;const t=battle.time;
   ks.forEach((k,i)=>{const T=TAL[k],[c1,c2]=TCOL[T.t],brk=e.tBroke&&e.tBroke[k],w=ws[i];

@@ -73,7 +73,7 @@ function updAfx(e,dt){const b=battle,a=e.afx;
   if(a.includes('zhao')){e.zhT-=dt;if(e.zhT<=0){e.zhT=7;const n=5+Math.min(5,Math.floor(DF(b.floor)/2));for(let i=0;i<n;i++){const g=rand(0,6.28);spawnEnemy('swarm',e.x+Math.cos(g)*(e.r+20),e.y+Math.sin(g)*(e.r+20));}puff(e.x,e.y,16,'#b070ff',200,3,.4);}}
   if(a.includes('fen')&&!e.fenOn&&e.hp<e.maxHp*.5){e.fenOn=1;msg('裂甲！甩出两只重甲虫',2.2);for(let i=0;i<2;i++){const s=spawnEnemy('shell',e.x+(i?40:-40),e.y);s.hp*=3;s.maxHp*=3;s.sc=1.3;s.dmg*=1.3;}shake(8);}}
 {const f=spawnElite;spawnElite=function(){f();const e=battle.elite;if(e)giveAfx(e,battle.floor>=8?2:1);};}
-{const f=spawnChamp;spawnChamp=function(){f();const e=battle.champ;if(e&&!e.afx&&battle.floor>=6&&Math.random()<.6)giveAfx(e,1);};}
+
 
 // ---------- 4. 大虫潮 ----------
 function bigTide(b,f){const id=(b.tideN=(b.tideN||0)+1),n=Math.min(110,Math.round(36+f*6));b.tide={id,n,dead:0,t0:b.time,done:false};

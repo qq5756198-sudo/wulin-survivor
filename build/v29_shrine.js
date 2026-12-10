@@ -46,9 +46,9 @@ function drawShrHud(){const b=battle;if(!b||!b.shr||state!=='battle')return;cons
     if(x>-40&&x<W+40&&y>-40&&y<H+40){let t=S0.n;if(o.k==='stele'&&o.t>0)t+=` ${o.t.toFixed(1)}/3`;if(o.k==='pod'&&o.t>0)t+=` 撬开 ${Math.round(o.t/2.5*100)}%`;if(o.k==='spring')t+=` ${Math.round(o.left/.35*100)}%`;
       txt(t,x,y-(o.k==='scroll'||o.k==='trap'?24:58)*PX/ (PX>2?1.5:1),F,S0.col,'center');}
     else edgeArrow(o.x,o.y,S0.n,S0.col);}}
-{const _l=drawV12Lo;drawV12Lo=function(){_l();try{drawShrLo();}catch(_){}};}
-{const _g=drawV12Glow;drawV12Glow=function(){_g();try{drawShrGlow();}catch(_){}};}
-{const _h=drawHUD12;drawHUD12=function(){_h();try{drawShrHud();}catch(_){}};}
+
+
+
 
 {const _d=dmgMulV12;dmgMulV12=function(){const m=_d.apply(this,arguments);return battle&&battle.shDmg?m*battle.shDmg:m;};}
 

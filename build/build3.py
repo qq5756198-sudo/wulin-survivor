@@ -159,3 +159,11 @@ open(W+'wulin.html','w').write(full)
 std='<!doctype html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'+full.replace('<canvas id="c"></canvas>','</head>\n<body>\n<canvas id="c"></canvas>',1)+'\n</body>\n</html>\n'
 open(W+'build/standalone.html','w').write(std)
 print('font KB',len(fb)//1024,'total KB',len(full)//1024)
+# 严格模式语法自检（删包裹层出错时最容易漏的是语法问题，这里直接挡住）
+import subprocess,tempfile,shutil
+if shutil.which('node'):
+    _i=full.index("<script>\n'use strict';")+8;_j=full.index('</script>',_i)
+    with tempfile.NamedTemporaryFile('w',suffix='.js',delete=False) as _t:_t.write(full[_i:_j])
+    _r=subprocess.run(['node','--check',_t.name],capture_output=True,text=True)
+    if _r.returncode:raise SystemExit('!! 语法检查失败：\n'+_r.stderr[:800])
+    print('syntax ok')

@@ -91,9 +91,7 @@ let V59TJ2=0;
       if(t&&n){const a=Math.atan2(t.y-o.y,t.x-o.x);v57Do('qiankun',5,()=>b.atks.push(A_palm({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:(30+n*3)*S.area,dmg:30+n*16,knock:500,life:1})));addNum(o.x,o.y-30,`乾坤一掷 ×${n}`,true);}}
     return alive;};}}catch(err){console.error(err);}return r;};}
 // 一指乾坤
-{const _s=v57Seal;v57Seal=function(e,lv){const r=_s.apply(this,arguments);try{if(L5('yiyang')){const b=battle;let c=0;for(const o of b.enemies){if(o.dead||o===e||o.charmT>0)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d>460||c>=12)continue;c++;
-      stun(o,1.4);const a=Math.atan2(o.y-e.y,o.x-e.x);v57Do('yiyang',5,()=>b.atks.push(A_beam({x0:e.x,y0:e.y-10,ang:a,len:d,w:5,dmg:18,col:'#ffe890',core:'#fffbe0',life:.25})));}
-    if(c)addNum(e.x,e.y-50,'一指乾坤',true);}}catch(err){console.error(err);}return r;};}
+
 // 生死不由己
 
 // 蛤蟆倒立

@@ -29,6 +29,9 @@ if __name__=='__main__':
         if not bs:continue
         for a,b,blk in reversed(bs):
             tot+=1;print('---',os.path.basename(f),len(blk),'字');print(blk[:200].replace('\n',' '),'…',blk[-80:].replace('\n',' '))
+            t=s[:a].rstrip();g=re.search(r'if\s*\(\s*typeof\s+'+re.escape(name)+r"\s*===?\s*'function'\s*\)$",t)
+            if g:a=g.start()                      # if(typeof 名字==='function'){包裹层} 整句一起删
+            elif t.endswith((')','else','=>',':')):sys.exit('!! 包裹层前面是条件/箭头，删了会改变语义，手工处理：'+os.path.basename(f))
             s=s[:a]+s[b:]
         if not dry:open(f,'w').write(s)
     print('共',tot,'层')

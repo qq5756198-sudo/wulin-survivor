@@ -245,7 +245,7 @@ const DM2={start:[['【赤鳞】垫底组也敢上台？','【水族】我押四
   ['【赤鳞】普通组？他怎么升上来的','【赌坊】地球赔率 1 赔 20','【岩甲】我就说！','【光翼】……是有点东西','【禾星】摊位挪出通风口啦','【五阶】开始记录地球的数据'],
   ['【赤鳞】种子组？？三阶？？','【赌坊】地球 1 赔 2','【光翼】我收回土味那句话','【岩甲】恩人坐前排了！！','【五阶】三台记录仪全开','【赤鳞】冠军大人会收拾他的']],
   win:['【赌坊】押四阶的又赔了','【岩甲】下一场还看他','【赤鳞】……他到底是不是三阶','【光翼】把他的比赛录像发我','【禾星】海选积分涨啦！','【菌语】我押对了！！']};
-{const _sy=dmSync;dmSync=function(){_sy();if(A2()){DM.start=DM2.start[Math.min(2,run.rank2||0)];}};}
+
 {const _sl=slapStart;slapStart=function(){if(!A2())return _sl();const b=battle;if(!b||b.kind==='boss')return;const used=run.slap2||(run.slap2=[]);
   const pool=SLAPS2.map((x,i)=>[x,i]).filter(([,i])=>!used.includes(i));if(!pool.length||Math.random()>(b.kind==='elite'?1:.6))return;
   const [x,i]=pick(pool);used.push(i);b.slap=[2,...x];const go=()=>{if(battle!==b||b.won)return;if(b.paused)return setTimeout(go,800);council(x[0],x[1]);};setTimeout(go,2600);};}
@@ -263,7 +263,7 @@ function mkChampLike(c,hp,x,y,extra){return Object.assign({type:c.k,champ:true,c
   const e=mkChampLike(c,hp,p.x,p.y,{dmg:16+f*1.6,adm:18+f*2,noChest:true,name:`${c.n} · 精英`});b.enemies.push(e);b.elite=e;
   try{giveAfx(e,f>=12?2:1);}catch(_){}
   fxSpr('ring',e.x,e.y,3,16);puff(e.x,e.y,30,c.col,260,4,.6);msg(`精英擂台：${c.n}`,3);};}
-{const _sc=spawnChamp;spawnChamp=function(){_sc.apply(this,arguments);const e=battle&&battle.champ;if(A2()&&e&&!e._a2){e._a2=1;e.hp*=1.4;e.maxHp*=1.4;e.adm*=1.15;}};}
+
 {const _dc=dropChest;dropChest=function(e,boss){if(e&&e.noChest)return;if(e&&e.boss2&&!boss)return;const r=_dc(e,boss);if(e&&e.boss2&&battle&&battle.chest)battle.chest.from='海选冠军戈萨';return r;};}
 const STEALS2=[{n:'曲速 · 移速 +8%',ic:'速',a:()=>run.stat.speed+=.08},{n:'基因铠甲 · 护甲 +2',ic:'甲',a:()=>run.stat.armor+=2},{n:'恒星核 · 伤害 +10%',ic:'核',a:()=>run.stat.dmg+=.10},
   {n:'赤鳞 · 生命上限 +30',ic:'鳞',a:()=>{run.stat.maxhp+=30;run.hp+=30;}},{n:'竖瞳 · 暴击 +6%',ic:'瞳',a:()=>run.stat.crit+=.06},{n:'尾刃 · 范围 +10%',ic:'尾',a:()=>run.stat.area+=.10},{n:'战吼 · 冷却 -6%',ic:'吼',a:()=>run.stat.cd+=.06}];

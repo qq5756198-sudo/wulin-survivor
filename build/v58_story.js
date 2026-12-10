@@ -174,7 +174,7 @@ SEAT7[1]=['……地球？'];SEAT7[2]=['……三万年了。'];SEAT7[3]=['…�
 const V58KN=[[,'他压低声音：“删你转播的那道授权……不是四阶的。”','他压低声音：“删帖权限比五阶还高。我只知道这么多。”','他压低声音：“第七夹层的钥匙，是从上面递下来的。”'],
  [,'他压低声音：“女皇的喂食指令，不是噬星族自己发的。”','他压低声音：“体检单的委托方，我们也不敢看。”','他压低声音：“造物园的订单……是给上面做的。”'],
  [,'他压低声音：“塞洛斯的命令原件我见过。签发：光。”','他压低声音：“裁决者的最高优先级，不是机械族写的。”','他压低声音：“判决书递上去之前，就已经签好了。”']];
-{const _rk=rvKneel;rvKneel=function(after){const r=_rk.apply(this,arguments);try{const t=V58KN[routeK()][run.act||1];const p=UI.querySelector('.panel h2+p');if(t&&p)p.insertAdjacentHTML('afterend',`<p class="sub" style="color:#ffd9a0">${esc(t)}</p>`);}catch(_){}return r;};}
+
 
 // ---------- 5 天魔录分卷：第一卷 1–13 第一幕，第二卷 14–27 第二幕，第三卷 28–40 第三幕；最后 3 页要三段经历都走完 ----------
 {for(const p of PAGES)p[0]=p[0].replace(/上帝/g,'盘古');}

@@ -113,7 +113,7 @@ function xnCheck(){if(!run)return;const X=xnState();let any=0;for(const id of X.
   if(any){xnState();cdxSave();}}
 function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div class="xh">${head||'江 湖 悬 念'}</div>${X.on.map(id=>{const x=XN.find(q=>q[0]===id);let pr='';try{pr=x[3]&&run?x[3]():'';}catch(_){}
   return `<div>◇ ${esc(x[1])}${pr?`<small>${esc(pr)}</small>`:''}</div>`;}).join('')}</div>`;}
-{const _cp=cqPick;cqPick=function(after){const r=_cp.apply(this,arguments);try{const pn=UI.querySelector('.panel');if(pn&&!pn.querySelector('.xn7'))pn.insertAdjacentHTML('beforeend',xnHtml('这 一 世 的 江 湖 悬 念'));}catch(_){}return r;};}
+
 {const _r0=runStats0;runStats0=function(){let pre='';try{xnCheck();pre=newsHtml();}catch(err){console.error(err);}let post='';try{post=xnHtml('还 没 了 结 的 江 湖 悬 念');}catch(_){}return pre+_r0()+post;};}
 
 // ---------- 5 每幕在最高点收尾 / 死亡时春秋蝉倒流 ----------
@@ -126,7 +126,7 @@ function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(
 // ---------- 6 打击感分四档 ----------
 {const _oh=onHit;onHit=function(e,crit){const b=battle;b._tier=crit?(e.big?2:1):0;if(crit&&e.big&&b.hitstop<=0&&b.time-(b._t2||-9)>.35){b._t2=b.time;b.hitstop=.07;b.flashes.push({x:e.x,y:e.y,r:90,col:'#ffffff',life:.08,max:.08});vib(12);}
   return _oh.apply(this,arguments);};}
-{const _an=addNum;addNum=function(x,y,v,crit){const r=_an.apply(this,arguments);const b=battle;if(b&&b._tier&&typeof v==='number'){const n=b.nums[b.nums.length-1];if(n)n.tier=b._tier;b._tier=0;}return r;};}
+
 
 {const _ms=msg;msg=function(t){try{const b=battle,s=String(t);if(s.includes('替身全灭')){run.subClear=(run.subClear||0)+1;b.hitstop=.15;vib(70);shake(18);b.flashes.push({x:player.x,y:player.y,r:900,col:'#ffe080',life:.3,max:.3});run.hypeAdd=(run.hypeAdd||0)+20;}
   if(/蝉蜕|轮回印/.test(s))run.cqSaved=1;}catch(_){}return _ms.apply(this,arguments);};}
@@ -148,7 +148,7 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
   SC.fillStyle='rgba(8,6,16,.75)';SC.fillRect(x-2,y-2,w+4,h+4);SC.fillStyle='#2a2440';SC.fillRect(x,y,w,h);SC.fillStyle=c;SC.fillRect(x,y,Math.round(w*v/100),h);
   if(b.standT>0){SC.globalAlpha=.5+.5*Math.sin(b.time*12);SC.fillStyle='#fff6c0';SC.fillRect(x,y,w,h);SC.globalAlpha=1;}
   SC.font=`${Math.round(F)}px ${FP}`;SC.textAlign='center';SC.lineWidth=4;SC.strokeStyle='#05040a';const t='观众 · '+HYPE[lv][1]+(b.standT>0?` ${Math.ceil(b.standT)}`:'');SC.strokeText(t,W/2,y+h+F*1.05);SC.fillStyle=c;SC.fillText(t,W/2,y+h+F*1.05);SC.textAlign='left';}
-{const _dh=drawHUD;drawHUD=function(){_dh();try{drawHype();}catch(_){}};}
+
 
 // ---------- 每帧：慢动作、统计 ----------
 
@@ -160,10 +160,5 @@ function drawHype(){const b=battle;if(!b||state!=='battle'||b.hype==null)return;
   if(rich){const up=Object.keys(run.skills).filter(x=>x!=='wrench'&&SK[x]&&run.skills[x]<SK[x].max);if(up.length){const x=pick(up),lv=gainSkill(x,true);out.push({seal:icoSeal('shop_book','jade',SK[x].ic),name:`秘籍残页 · ${SK[x].n}`,desc:`开局福箱：${SK[x].n} 通到了第 ${lv} 重`,rar:3});}}
   if(Math.random()<.3){setTimeout(()=>pageDrop(),900);}
   run._chestTop=Math.max(...out.map(o=>o.rar||1))+(out.length>=5?1:0);return out;};}
-{const _oc=openChest;openChest=function(){const r=_oc.apply(this,arguments);try{const lv=Math.min(4,run._chestTop||1),col=['#ffffff','#ffffff','#5fb8ff','#c080ff','#ffd23c'][lv],nm=['','白','蓝','紫','金'][lv];
-  const pn=UI.querySelector('.panel');if(pn){pn.style.transition='none';pn.style.opacity='0';pn.style.transform='scale(.9)';}
-  const d=document.createElement('div');d.id='chestlight7';d.innerHTML=`<i style="background:radial-gradient(circle,${col} 0,${col}88 35%,transparent 70%)"></i>`;document.body.appendChild(d);
-  const hold=lv>=4?1300:700;if(lv>=4){shake(14);vib([30,30,80]);dm(['【全场】金光！！','【全场】这是什么宝物？？','【赌坊】这箱子我出一万','【禾星】给我看看！给我看看！'],4);}
-  if(battle)try{msg(`${nm}光`,1,lv>=4);}catch(_){}
-  setTimeout(()=>{d.remove();if(pn){pn.style.transition='opacity .25s, transform .25s';pn.style.opacity='1';pn.style.transform='';}},hold);}catch(err){console.error(err);}return r;};}
+
 {const _ol=openLevelUp;openLevelUp=function(){const r=_ol.apply(this,arguments);try{UI.querySelectorAll('.card').forEach(c=>{if(/合璧 ·|化境|大成|伤害 \+12%/.test(c.innerText))c.classList.add('near7');});}catch(_){}return r;};}

@@ -101,8 +101,7 @@ const CH3={
  33:{k:'c3_quar',from:'e_spore',flt:'hue-rotate(60deg) saturate(1.4)',n:'检疫官',d:'喷出的毒雾一堵一堵，把路封死',sc:2.0,r:30,spd:70,ab:['pools','orbs','pools'],col:'#c0ff60',pool:'spore',sh:13,c3:'quar'},
  34:{k:'c3_beam',from:'ch21',flt:'hue-rotate(30deg) brightness(1.3)',n:'光幕守卫',d:'光束连招，被打中后会隐身一小会儿',sc:2.0,r:30,spd:96,ab:['triple','blink','triple'],col:'#fff0a0',sh:14,c3:'beam'}};
 for(const f in CH3){const c=CH3[f];rc3(c.k,c.from,c.flt);regV(c.k,c.sh,c.col);CHAMPS[f]=c;}
-{const _sc=spawnChamp;spawnChamp=function(){_sc.apply(this,arguments);const e=battle&&battle.champ;if(A3()&&e&&!e._a3){e._a3=1;e.hp*=1.15;e.maxHp*=1.15;e.adm*=1.1;e.c3=e.cfg.c3;
-  if(e.c3==='womb')c3Tent(e,4);if(e.c3==='guard'){e.sh3=e.maxHp*.3;e.sh3M=e.sh3;}}};}
+
 
 // ---------- 第三幕精英：每条线 3 种 ----------
 const EL3=[

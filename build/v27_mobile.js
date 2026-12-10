@@ -74,9 +74,7 @@ function goFull(){const d=document.documentElement;try{const r=(d.requestFullscr
 
 
 // ---------- 小屏排版：面板不再缩到看不清，改成可以上下滑 ----------
-{const _fp=fitPanel;fitPanel=function(el){_fp(el);if(!(TOUCH.dev||mobSmall()))return;const p=el&&el.querySelector&&el.querySelector('.panel');if(!p)return;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{const z=parseFloat(p.style.zoom||'1');
-    if(z<.9){p.style.zoom='.9';el.classList.add('scrolly');}}));};}
+
 {const _su=setUI;setUI=function(html,cls){const el=_su(html,cls);if(el&&(TOUCH.dev||mobSmall()))requestAnimationFrame(()=>{
     if(el.scrollHeight>el.clientHeight+4)el.classList.add('scrolly');});return el;};}
 

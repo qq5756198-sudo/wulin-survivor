@@ -69,5 +69,5 @@ src.append('}')
 for fn,ps,body,f in steps:
     src.append(f'// {f}')
     src.append(f'function {fn}({ps}){{{body}}}')
-open(H+'/'+out,'w').write('\n'.join(src)+'\n')
+open(out if os.path.isabs(out) else H+'/'+out,'w').write('\n'.join(src)+'\n')
 print('ok',len(steps),'层 →',out,[s[0] for s in steps])
