@@ -280,13 +280,7 @@ const HAZ2={
   21:{n:'光幕会扫过擂台',t:7,f:b=>{const a=rand(0,6.28),d=520,sx=player.x-Math.cos(a)*d,sy=player.y-Math.sin(a)*d;b.lasers.push({x:sx,y:sy,ang:a,t:0,warn:1.2,fire:.35,len:1100,w:34,dmg:16+DF(b.floor),hit:false});}},
   22:{n:'控制台会放电',t:7,f:b=>{for(let i=0;i<4;i++){const a=rand(0,6.28),r=i?rand(70,180):0;b.hz.push({k:'storm',x:player.x+Math.cos(a)*r,y:player.y+Math.sin(a)*r,r:46,t:-i*.12,land:1.0,dmg:12+DF(b.floor)});}}},
   23:{n:'笼子会一排排打开',t:11,f:b=>{const a=rand(0,6.28),n=8+Math.floor(DF(b.floor)/2);msg('笼门开了！',1.6);for(let i=0;i<n;i++){const m=spawnEnemy(i%3?'swarm':'shell',player.x+Math.cos(a)*440+rand(-60,60),player.y+Math.sin(a)*440+rand(-60,60));m.sk=i%3?'m_grub':'m_hound';m.tr=i%3?'fast':'charge';m.tT=rand(1,3);}}}};
-{const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);const b=battle;if(!b||!A2())return r;
-  b.hpS=run.hp;b.hz=b.hz||[];
-  if(kind==='battle')b.dur=Math.min(b.dur,58+(DF(b.floor)-10)*2.4);
-  if(run.flags.cageWeld&&kind!=='boss'){b.weld=true;run.flags.cageWeld=0;}
-  if((run.rank2||0)>=2&&kind!=='boss')healPct(.10);
-  const si=sceneIdx(b.floor),hz=HAZ2[si];if(hz&&kind!=='boss'){b.haz=hz;b.hazT=hz.t*.8;setTimeout(()=>{if(battle===b&&!b.won)note('场景机关：'+hz.n,'#ff9a72');},3800);}
-  return r;};}
+
 {const _sp=spawnEnemy;spawnEnemy=function(type,x,y){const b=battle,e=_sp(type,x,y);if(b&&b.weld&&x===undefined&&Math.random()<.25&&b.enemies[b.enemies.length-1]===e){b.enemies.pop();e.dead=true;}return e;};}
 function upd26(dt){const b=battle;if(!b||b.won||b.paused)return;
   if(b.haz&&b.haz.f){b.hazT-=dt;if(b.hazT<=0){b.hazT=b.haz.t*rand(.85,1.15);b.hz=b.hz||[];b.haz.f(b);}}

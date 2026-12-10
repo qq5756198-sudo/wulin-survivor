@@ -262,9 +262,7 @@ Object.assign(HAZ2,{
       b.lasers.push({x:cx-Math.cos(a)*600,y:cy-Math.sin(a)*600,ang:a,t:0,warn:1.0+i*.15,fire:.35,len:1200,w:i===hot?52:26,dmg:H3D()*(i===hot?1.7:.9),hit:false});}}}});
 {const _u=updateBattle;updateBattle=function(dt){const b=battle,s29=A3()&&b&&sceneIdx(b.floor)===29&&b.kind!=='boss';const k0=S.knock;if(s29)S.knock=k0*2;try{_u(dt);}finally{if(s29)S.knock=k0;}
   if(A3()&&battle===b)try{v3Upd(dt);}catch(err){console.error(err);}};}
-{const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);const b=battle;if(!b||!A3())return r;
-  const si=sceneIdx(b.floor);if(si===27&&kind!=='boss'){const a=rand(0,6.28);b.bh3={x:Math.cos(a)*300,y:Math.sin(a)*220,r:56};}if(si===29&&kind!=='boss')b.edge3={x:0,y:0,R:700};
-  if(R('z3_cell'))healPct(.15);b.ph3=[];return r;};}
+
 
 // ---------- 第三幕每帧：机关、小怪特性、异种 / 精英 / 宿敌的招 ----------
 function v3T(e,k,cd,first){e[k]=(e[k]??(first??cd*.6))-1/60;if(e[k]<=0){e[k]=cd;return true;}return false;}

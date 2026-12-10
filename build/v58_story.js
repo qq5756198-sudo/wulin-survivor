@@ -121,13 +121,7 @@ function v58Fx(k){if(!run)return;const f=gF();
   if(k==='pC'){run.v58pC='next';note('下一场战斗：只准用扳手（扳手伤害 ×3）','#ff7a7a');}}
 {const _as=addScore;addScore=function(n,why){if(run&&run.v58pA&&run.v58pA===gF()&&n>0){n=Math.ceil(n/2);why=(why?why+' · ':'')+'“造假”减半';}return _as.call(this,n,why);};}
 {const _h=hurt;hurt=function(d){if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;return _h.call(this,d);};}
-{const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);try{const b=battle;if(!b||!run)return r;
-  if(run.v58pC==='next'&&kind!=='boss'){run.v58pC=gF();b.v58wr=1;setTimeout(()=>{if(battle===b)council('渊衡族书记员','本场，只准用随身器械。');note('只准用扳手：扳手伤害 ×3，受到伤害 -25%','#ffd23c');},900);}
-  // 6 跨局彩蛋
-  if(actN()===2&&v58Has(0)&&!run.v58e0){run.v58e0=1;setTimeout(()=>{if(battle===b)dm(['【四阶】上次全天穹直播的那个三阶，又来了','【五阶】就是他？','【禾星】主播还是二丫吗！'],3);},2500);}
-  if(actN()===2&&routeK()!==2&&v58Has(2)&&!run.v58e2){run.v58e2=1;setTimeout(()=>{if(battle===b)council('机械族裁判','（朝你微微欠了欠身）……上一次的判决，我们复核过了。');},4000);}
-  if(Math.random()<.12){setTimeout(()=>{if(battle===b)dm([pick(V58DM)],1);},6000);}
- }catch(err){console.error(err);}return r;};}
+
 const V58DM=['【老兵】这打法……我好像在哪本旧档案里见过','【匿名】别聊三万年前的事，会被删','【虚灵】我太爷爷说，以前也有个低阶的这么打上去过','【匿名】议会厅外那把劈开的椅子，你们见过吗','【岩甲】我们矿里那道斧痕，跟他这一掌一个方向','【四阶】……这条弹幕已被管理员删除'];
 // 只准用扳手：每帧把武功表换成只剩扳手（升级面板照常看到全部武功）
 {const _ub=updateBattle;updateBattle=function(dt){const b=battle;if(b&&b.v58wr&&run&&!(b.pendingLv>0)){const keep=run.skills;run._v58keep=keep;run.skills={wrench:keep.wrench||1};

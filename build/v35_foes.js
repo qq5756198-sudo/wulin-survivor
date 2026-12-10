@@ -176,7 +176,7 @@ function bPick(a){return run&&run.bossPick?run.bossPick[a]:(a===2?'gesa':'jianhu
 const BOSS_PRE0=BOSS_PRE.slice(),VIC_PRE0=VICTORY_PRE.slice();
 function setArr(A,L){A.length=0;A.push(...L);}
 // 第一幕：开场对话、生成首领、胜利对话
-{const _sb=startBattle;startBattle=function(kind){if(kind==='boss'&&run&&run.act!==2){const k=bPick(1);setArr(BOSS_PRE,BX[k]?BX[k].pre:BOSS_PRE0);}return _sb.apply(this,arguments);};}
+
 {const _sp=spawnBoss;spawnBoss=function(){_sp.apply(this,arguments);const b=battle,e0=b.boss;if(!e0)return;const k=bPick(1),D=BX[k];
   if(!D){e0.hp*=1.5;e0.maxHp*=1.5;e0.title='虫巢母舰 · 舰魂';xGive(e0,'x_hive');e0.ultAt=[.35];e0.ultT=26;b.bxOrig=1;dm(['【噬星】舰魂出舰！','【四阶】护航舰都跑了，三阶还留着？','【赌坊】舰魂赔率 1 赔 1.05'],3);return;}
   const hp=e0.maxHp*1.7;e0.dead=true;b.enemies=b.enemies.filter(x=>x!==e0);bxSpawn(D,hp,e0.x,e0.y);};}

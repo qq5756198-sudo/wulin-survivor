@@ -51,5 +51,4 @@ function updSurge(dt){const b=battle;if(!b||!b.surge)return;b.surge.t+=dt;
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);const b=battle;if(!b)return;
   if(!b.won&&state==='battle'&&!b.paused){if(!b.surge)run.ultClock=Math.min(ULT_CD,(run.ultClock||0)+dt);run.ultSave=b.ult||0;}
   updSurge(dt);};}
-{const _sb=startBattle;startBattle=function(kind){run.ultNeed=ultNeed0();const r=_sb.apply(this,arguments);const b=battle;
-  if(b){b.ult=Math.max(b.ult||0,run.ultSave||0);b.surge=null;}if(run.ultClock==null)run.ultClock=0;computeStats();return r;};}
+

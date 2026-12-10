@@ -24,7 +24,7 @@ function qGain(stage){const ch=QCH[routeK()],id=ch[stage];run.relics=run.relics.
   gainRelic(id);return `得到了 ${RELICS[id].n}：${RELICS[id].d}。${RELICS[id].lore}`;}
 function qStage(){const ch=QCH[routeK()];for(let i=2;i>=0;i--)if(R(ch[i]))return i;return -1;}
 
-{const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);try{if(R('q_egg3')&&run)healPct(.10);}catch(_){}return r;};}
+
 
 // ---------- 路线奇遇：每幕一个，必定遇到（打完第 9 / 20 / 30 层后，回到地图时） ----------
 const QEV={

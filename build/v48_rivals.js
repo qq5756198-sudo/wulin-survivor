@@ -137,11 +137,7 @@ function v48Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 {const _ub=updateBattle;updateBattle=function(dt){_ub(dt);try{v48Upd(dt);}catch(err){console.error(err);}};}
 
 // ---------- 进场：要不要下战书；宿敌要来就先让他在看台上露个脸 ----------
-{const _sb=startBattle;startBattle=function(kind){
-  if(kind==='boss'&&run&&rvKneelNeed())return rvKneel(()=>_sb.call(this,kind));
-  const r=_sb.apply(this,arguments);const b=battle;
-  try{if(b&&kind!=='boss'&&rvWith(()=>rvDue())){b.rvDueF=1;b.rvWatch=1;const v=rvActPlan(),m=(v.mc&&v.mc[v.id])||0;if(m>=1&&Math.random()<.55)b.rvWgAsk=1;}
-    if(b&&R('rv_yuxing'))healPct(.1);}catch(err){console.error(err);}return r;};}
+
 // 这层结束时宿敌还站着：他走人，直接进下一层（赌约算输）
 
 // 提前过关：本层精英（精英擂台的精英、普通层的场景异种）和宿敌都打倒，才马上进下一层，另有通关奖励
@@ -158,8 +154,7 @@ function rvEarlyCheck(b){if(!b||b.won||b.kind==='boss'||!b.dur||b.time>=b.dur)re
 // 精英擂台：精英倒了但宿敌还没打倒，这层不结束（时间到了照常结束）
 
 // 精英层限时；精英超时跑掉就按普通层结算（没有精英遗物）
-{const _sb2=startBattle;startBattle=function(kind){const r=_sb2.apply(this,arguments);const b=battle;try{if(b&&kind==='elite'&&b.kind==='elite'){b.dur=Math.round(60+DF(b.floor)*2.5);
-  setTimeout(()=>{if(battle===b)note(`限时 ${b.dur} 秒：打倒精英提前过关，超时它会跑`,'#ffd23c');},1500);}}catch(err){console.error(err);}return r;};}
+
 {const _eb=endBattle;endBattle=function(){const b=battle;if(b&&b.kind==='elite'&&b.eliteFled)b.kind='battle';return _eb.apply(this,arguments);};}
 {const _sc=spawnChamp;spawnChamp=function(){const r=_sc.apply(this,arguments);const b=battle;if(b&&b.champ&&!b.champ._v48n){b.champ._v48n=1;setTimeout(()=>{if(battle===b)note('打死异种：掉宝箱，还能提前过关','#ffd23c');},1200);}return r;};}
 

@@ -191,4 +191,4 @@ function showScroll(next){state='story';const open=SCROLLS.filter(scrollOpen),lo
     ${locked.length?`<p class="scrlock">还有 ${locked.length} 卷没找回：${locked.map(s=>`${s.n}（${s.hint}）`).join('、')}</p>`:''}</div>`,'dim');
   bindCards(el,i=>{const s=open[i];if(!s)return;run.scroll=s.id;s.a();if(SK[s.id]){gainSkill(s.id,true);gainSkill(s.id,true);}computeStats();run.hp=S.maxHp;next();});}
 {const _sb=showBoon;showBoon=function(){if(run&&!run.scrollDone){run.scrollDone=1;return showScroll(()=>_sb());}return _sb();};}
-{const _sb2=startBattle;startBattle=function(kind){const r=_sb2(kind);if(run.flags.jyScroll&&battle)run.hp=Math.max(1,run.hp-S.maxHp*.05);return r;};}
+

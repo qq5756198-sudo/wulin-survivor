@@ -99,13 +99,7 @@ function v54Ring(x,y,R,col,life){battle.parts.push({ring:true,x,y,r:10,R,life:li
 
 
 // ---------- 开打 ----------
-{const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);const b=battle;try{if(b&&run){
-  if(run.cqHuang>0){const n=run.cqHuang;run.cqHuang=0;run.level+=n;b.pendingLv=(b.pendingLv||0)+n;note(`黄粱一梦：梦里练了 ${n} 级`,'#ffd890');}
-  if(R('cq_tian')){const x=Math.random(),k=x<.3?'大吉':x<.55?'中吉':x<.8?'小吉':'凶';b.cqTian=k;
-    if(k==='中吉')run.hp=S.maxHp;if(k==='小吉')run.crystals+=60;
-    setTimeout(()=>{if(battle===b)msg(`天机签 · ${k}：${{大吉:'本层伤害 +30%',中吉:'生命回满',小吉:'+60 晶石',凶:'本层小怪更硬，打赢多拿 100 晶石'}[k]}`,3,true);},900);}
-  if(b.rvDueF&&R('rv_touzi'))b.rvWgAsk=1;
-  if(b.rvDueF&&R('rv_jijiang'))b.rvAt=3;}}catch(err){console.error(err);}return r;};}
+
 // 凶签：本层新刷的小怪血 +20%
 {const _sp=spawnEnemy;spawnEnemy=function(){const e=_sp.apply(this,arguments);try{const b=battle;if(e&&b&&b.cqTian==='凶'&&!v54Big(e)){e.hp*=1.2;e.maxHp*=1.2;}}catch(_){}return e;};}
 
@@ -181,5 +175,4 @@ function v54Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 // 第三幕宿敌：六阶遗物两件 + 宿敌遗物一件（分赃契再多一件六阶）
 function v54Rv3Pool(){const a=relic3Pick(R('rv_fenzang')?3:2);const rv=shuffle(RVR.filter(r=>!R(r)&&!a.includes(r)));if(rv.length)a.push(rv[0]);return a;}
 
-{const _sb=startBattle;startBattle=function(kind){const r=_sb.apply(this,arguments);try{const b=battle;if(b&&run){const L=[];if(R('cq_tui'))L.push('蝉蜕');if(R('cq_hua'))L.push('化蝶');if(R('cq_lun')&&!run.cqLun)L.push('轮回印');
-  if(L.length)setTimeout(()=>{if(battle===b)note(`保命就绪：${L.join('、')}（倒下时自动触发）`,'#9fffd0');},1600);}}catch(_){}return r;};}
+

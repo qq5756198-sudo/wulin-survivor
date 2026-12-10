@@ -15,7 +15,7 @@ function st61Finish(c,res){if(!c||c.done)return;c.done=1;
 
 
 
-{const _sb=startBattle;startBattle=function(){const r=_sb.apply(this,arguments);try{st61Touch();}catch(_){ }return r;};}
+
 
 
 // ---------- 名册「统计」页 ----------
