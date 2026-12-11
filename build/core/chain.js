@@ -921,7 +921,7 @@ function taijiPulse_v14(lv){return withLvm(lvMul(lv),()=>taijiPulseBase(lv));
 // v58_story.js
 function dialog(lines,done){try{if(Array.isArray(lines)&&run){
     const fx=lines.filter(l=>l&&l.fx);if(fx.length){lines=lines.filter(l=>!(l&&l.fx));for(const f of fx)v58Fx(f.fx);}
-    lines=v58Post(lines);}}catch(err){console.error(err);}return dialog_v35foes.call(this,lines,done);
+    lines=v58Post(lines);lines=v67Post(lines);}}catch(err){console.error(err);}return dialog_v35foes.call(this,lines,done);
 }
 // v35_foes.js
 function dialog_v35foes(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(lines)&&lines.some(l=>l&&/戈萨/.test((l.who||'')+(l.t||'')))){
