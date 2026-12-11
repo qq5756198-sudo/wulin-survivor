@@ -763,7 +763,7 @@ function updateBattle(dt){
   // 敌方弹丸
   b.ebul=b.ebul.filter(bl=>{bl.x+=bl.vx*dt;bl.y+=bl.vy*dt;bl.life-=dt;
     if(bl.own){for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-bl.x,e.y-bl.y)<e.r+bl.r){dmgEnemy(e,bl.dmg,bl.vx,bl.vy,80);return false;}}
-    else if(Math.hypot(p.x-bl.x,p.y-6-bl.y)<bl.r+9){hurt(bl.dmg);return false;}
+    else if(Math.hypot(p.x-bl.x,p.y-6-bl.y)<bl.r+9){if(bl.v68)try{v68Bul(bl);}catch(_){}hurt(bl.dmg);return false;}
     return bl.life>0;});
   // 激光
   b.lasers=b.lasers.filter(l=>{l.t+=dt;if(!l.hit&&l.t>l.warn&&l.t<l.warn+l.fire){const dx=Math.cos(l.ang),dy=Math.sin(l.ang),px=p.x-l.x,py=p.y-l.y,along=px*dx+py*dy,perp=Math.abs(px*dy-py*dx);if(along>0&&along<l.len&&perp<l.w/2+8){l.hit=true;hurt(l.dmg);}}

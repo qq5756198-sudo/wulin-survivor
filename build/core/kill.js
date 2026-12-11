@@ -20,7 +20,8 @@ function killEnemy(e,noDrop){
   const b39=battle;let up=false;
   try{if(b39&&e&&!e.dead&&!noDrop&&e.tal&&e.hp<=0){
       if(tHas(e,'n44')&&e.n44c&&!e.n44c.dead&&!e.n44u){e.n44u=1;e.hp=e.maxHp*.3;e._n33inv=b39.time+1.5;stampFx('不死核心');msg('它又站起来了！先打碎核心',2,true);up=true;}
-      else if(tHas(e,'n33')&&!e.n33u){e.n33u=1;e.hp=e.maxHp*.2;e._n33inv=b39.time+2;msg((e.title||'强敌')+' · 不屈！',2,true);puff(e.x,e.y,30,'#4aa0ff',260,4,.6);up=true;}}}catch(err){wlErr(err,'kill.v39');}
+      else if(tHas(e,'n33')&&!e.n33u){e.n33u=1;e.hp=e.maxHp*.2;e._n33inv=b39.time+2;msg((e.title||'强敌')+' · 不屈！',2,true);puff(e.x,e.y,30,'#4aa0ff',260,4,.6);up=true;}
+      else if(v68Save(e))up=true;}}catch(err){wlErr(err,'kill.v39');}
   if(!up){
     const was39=e&&e.dead;killCore(e,noDrop);
     try{if(b39&&e&&!was39&&!noDrop&&!e.big){

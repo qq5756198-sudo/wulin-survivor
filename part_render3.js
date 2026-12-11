@@ -337,9 +337,16 @@ function drawOverlays(){const b=battle,p=player;SC.setTransform(DPR,0,0,DPR,0,0)
     SC.globalAlpha=Math.min(1,(1.6-(b.time-b.lastKillT))*2);SC.shadowColor='rgba(255,120,40,.9)';SC.shadowBlur=16;
     txt(`${b.streak}`,x,y,sz*2,b.streak>=30?'#ff5a3c':b.streak>=15?'#ffb03c':'#ffe08a','right');SC.shadowBlur=0;txt('连 斩',x,y+F*1.2,F,'#ffffff','right');SC.globalAlpha=1;}
 }
+const HUDHIT=[];
+// 战斗中收起/展开遗物栏、招式栏（v68）：返回小牌子另一侧的 x
+function hudChip(x,y,t,col,al,k,F,Z){SC.font=`${F}px ${FP}`;const w=SC.measureText(t).width+20*Z,h=F*1.6,x0=al==='right'?x-w:x;
+  SC.fillStyle='rgba(5,4,10,.7)';SC.fillRect(x0,y,w,h);SC.strokeStyle=col;SC.lineWidth=2;SC.strokeRect(x0+1,y+1,w-2,h-2);
+  txt(t,x0+w/2,y+h/2+F*.36,F,col,'center');HUDHIT.push({k,x:x0,y,w,h});return al==='right'?x0:x0+w;}
+function hudToggle(k){if(k==='rel')SET.hideRel=!SET.hideRel;else SET.hideSk=!SET.hideSk;try{setSave();}catch(_){}}
 function drawHUD(){
   const b=battle,F=hudF(),Z=F/24;SC.setTransform(DPR,0,0,DPR,0,0);SC.textBaseline='alphabetic';SC.imageSmoothingEnabled=false;
   if(run.hp<S.maxHp*.3){const pulse=.5+.5*Math.sin(b.time*7),gg=SC.createRadialGradient(W/2,H/2,Math.min(W,H)*.32,W/2,H/2,Math.max(W,H)*.68);gg.addColorStop(0,'rgba(220,20,40,0)');gg.addColorStop(1,`rgba(220,20,40,${.25+pulse*.3})`);SC.fillStyle=gg;SC.fillRect(0,0,W,H);}
+  try{v68BossVig();}catch(_){}
   // 经验条横贯顶部，升级时闪
   const xp=run.xp/xpNeed(run.level),fl=b.lvT!=null&&b.time-b.lvT<.6?1-(b.time-b.lvT)/.6:0;
   SC.fillStyle='#05040a';SC.fillRect(0,0,W,8*Z);SC.fillStyle=fl?`rgb(${47+208*fl},${224+31*fl},${176+79*fl})`:'#2fe0b0';SC.fillRect(0,0,W*(fl?1:xp),5*Z);SC.fillStyle='rgba(47,224,176,.35)';SC.fillRect(0,5*Z,W*xp,3*Z);
@@ -365,8 +372,8 @@ function drawHUD(){
   txt(`${run.crystals+b.crystals}`,cx2,y0+F*.8,F,'#c9a2ff','right');SC.font=`${F}px ${FP}`;cx2-=SC.measureText(`${run.crystals+b.crystals}`).width+8*Z+F*.8;
   SC.drawImage(GEMS.cry,Math.round(cx2),Math.round(y0+F*.1),Math.round(F*.8),Math.round(F*.8));cx2-=20*Z;
   txt(`斩杀 ${b.kills}`,cx2,y0+F*.8,F,'#d8d4e8','right');
-  const rs=Math.round(44*Z),gap=Math.round(8*Z),nSlot=Math.max(4,run.relics.length),perRow=6;let tip=null;
-  const ry0=y0+F*1.5;txt('遗 物',rx0-Math.min(nSlot,perRow)*(rs+gap)-6*Z,ry0+rs/2+F*.36,F,'#ffd23c','right');
+  const rs=Math.round(44*Z),gap=Math.round(8*Z),nSlot=SET.hideRel?0:Math.max(4,run.relics.length),perRow=6;let tip=null;HUDHIT.length=0;
+  const ry0=y0+F*1.5;if(SET.hideRel){hudChip(rx0-(TOUCH.dev?64:0),ry0,`遗物 ${run.relics.length} ▸`,'#ffd23c','right','rel',F,Z);}else{const lx=rx0-Math.min(nSlot,perRow)*(rs+gap)-6*Z;txt('遗 物 ▾',lx,ry0+rs/2+F*.36,F,'#ffd23c','right');SC.font=`${F}px ${FP}`;const lw=SC.measureText('遗 物 ▾').width;HUDHIT.push({k:'rel',x:lx-lw-8*Z,y:ry0,w:lw+14*Z,h:rs});}
   for(let i=0;i<nSlot;i++){const col=i%perRow,row=Math.floor(i/perRow),x=rx0-rs-col*(rs+gap)-3,y=ry0+row*(rs+gap);
     const r=run.relics[run.relics.length-1-i];
     if(!r){SC.fillStyle='rgba(5,4,10,.6)';SC.fillRect(x,y,rs,rs);SC.strokeStyle='#2e2944';SC.lineWidth=2;SC.setLineDash([4,4]);SC.strokeRect(x+1,y+1,rs-2,rs-2);SC.setLineDash([]);continue;}
@@ -377,7 +384,8 @@ function drawHUD(){
   if(b.time>4&&run._newRelic)run._newRelic=null;
   if(b.time<10&&!b.paused){SC.globalAlpha=clamp(10-b.time,0,1);txt('Tab 查看行囊',rx0,ry0+Math.ceil(nSlot/perRow)*(rs+gap)+F*.9,F,'#6b6688','right');SC.globalAlpha=1;}
   // 左下：武功栏，冷却转圈，悬停看说明
-  const ks=Object.keys(run.skills),ss=Math.round(56*Z);let x=16*Z;const y=H-ss-30*Z;
+  const ks=SET.hideSk?[]:Object.keys(run.skills),ss=Math.round(56*Z);let x=16*Z;const y=H-ss-30*Z;
+  if(SET.hideSk){x=hudChip(x,y+ss-F*1.6,`招式 ${Object.keys(run.skills).length} ▸`,'#b47cff','left','sk',F,Z)+12*Z;}
   for(const k of ks){const s=SK[k],lv=run.skills[k],col=SEALCOL[s.seal]||'#b47cff';
     const cd=b.skillCd&&b.skillCd[k],rem=b.skillT[k],ready=!(cd&&rem>0&&cd>.6);
     slotBox(x,y,ss,col,ready?.8:0);
@@ -388,6 +396,7 @@ function drawHUD(){
     for(let i=0;i<s.max;i++){SC.fillStyle=i<lv?col:'#2a2638';SC.fillRect(Math.round(x+i*(ss/s.max)+1),Math.round(y+ss+8*Z),Math.round(ss/s.max-3),Math.round(6*Z));}
     if(MOUSE.x>=x&&MOUSE.x<=x+ss&&MOUSE.y>=y&&MOUSE.y<=y+ss)tip={t:`${s.n} · ${lv}重`,c:col,l:[s.d[lv-1]],x:x,y:y-12,al:'left',up:true};
     x+=ss+12*Z;}
+  if(!SET.hideSk&&ks.length)x=hudChip(x,y+ss-F*1.6,'◂','#8a7ab0','left','sk',F,Z)+12*Z;
   if(tip)tipBox(tip,F);
   const skillsRight=x;
   // 首领血条：底部正中，宽而醒目

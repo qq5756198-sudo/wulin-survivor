@@ -41,7 +41,7 @@ function paceEnd(b){try{const P=b&&b._pace;if(!P)return;if(P.bigT>6&&P.dmgB>0){c
 // 大怪出场时按实测输出把血量压进目标区间：首领 30–52 秒的量（加上替身阵等机制约 35–68 秒），精英 10–24 秒，场景异种 7–18 秒，宿敌 6–16 秒（越往后越高一点）
 function paceBig(e){const b=battle;if(!e||e._paced||!b||!run.bigDps||e.dead)return;if(e.hp<e.maxHp*.999)return;e._paced=1;if(b.no7pace&&e===b.boss)return;
   const d=run.bigDps;let lo,hi;
-  if(e===b.boss||e.type==='boss'){lo=30;hi=52;}else if(e===b.elite){lo=10;hi=24;}else if(e.rvId){const m=Math.min(10,e.rvM||1);lo=6+m*.4;hi=16+m*.8;}else if(e.champ){lo=7;hi=18;}else return;
+  if(e===b.boss||e.type==='boss'){lo=30;hi=52;}else if(e===b.elite){lo=10;hi=24;}else if(e.rvId){const m=Math.min(12,e.rvM||1);lo=8+m*1.1;hi=18+m*2;}else if(e.champ){lo=7;hi=18;}else return;
   const h=e.maxHp,H=Math.max(h*.4,Math.min(h*1.6,Math.max(d*lo,Math.min(d*hi,h))));if(Math.abs(H-h)/h<.05)return;const k=H/h;e.hp*=k;e.maxHp*=k;e._paceK=k;}
 // 第三幕七阶首领本来就按第一阶段输出定血量，不再二次调整
 // 防呆：个别宿敌出场时坐标会变成非数（第三幕一条线的宿敌一出场就贴身连打），出现就挪回玩家附近

@@ -53,13 +53,13 @@ function rvHero(i){const v=run.rv,w=(v.wc&&v.wc[v.id])||0,P=rvPrev();
 // ---------- 逐层变强：天赋 ----------
 const RV_TCAP={1:8,2:10,3:11},RV_T0={1:3,2:5,3:7},TORD='SABC';
 function rvTalOk(ks,k){return !ks.includes(k)&&!TBAN.some(([p,q])=>(k===p&&ks.includes(q))||(k===q&&ks.includes(p)));}
-function rvEvolve(st,a,m){const ks=st.ks;const up=m%2===1||ks.length>=RV_TCAP[a];
+function rvEvolve(st,a,m){const ks=st.ks;const up=true,log=[];// v68：每回合既进阶一档又加一个天赋
   if(up){const order=ks.map((k,j)=>[j,TORD.indexOf(TAL[k].t)]).filter(x=>x[1]>0).sort((p,q)=>q[1]-p[1]);
     if(order.length){const [j,ti]=order[0],nt=TORD[ti-1];if(!(nt==='S'&&a===1&&m<6)){const pool=shuffle(tByTier(nt).filter(k=>rvTalOk(ks.filter((_,x)=>x!==j),k)));
-      if(pool.length){const old=ks[j];ks[j]=pool[0];return `「${TAL[old].n}」进阶成「${TAL[pool[0]].n}」（${nt}）`;}}}}
-  if(ks.length<RV_TCAP[a]){const t=a===1?(m>=8?'A':'B'):a===2?'A':(m>=4?'S':'A');const pool=shuffle(tByTier(t).filter(k=>rvTalOk(ks,k)));
-    if(pool.length){ks.push(pool[0]);return `新天赋「${TAL[pool[0]].n}」（${t}）`;}}
-  return null;}
+      if(pool.length){const old=ks[j];ks[j]=pool[0];log.push(`「${TAL[old].n}」进阶成「${TAL[pool[0]].n}」（${nt}）`);}}}}
+  if(ks.length<RV_TCAP[a]+2){const t=a===1?(m>=5?'A':'B'):a===2?(m>=5?'S':'A'):(m>=3?'S':'A');const pool=shuffle(tByTier(t).filter(k=>rvTalOk(ks,k)));
+    if(pool.length){ks.push(pool[0]);log.push(`新天赋「${TAL[pool[0]].n}」（${t}）`);}}
+  return log.length?log.join('；'):null;}
 
 
 // ---------- 逐层变强：血、出手、新招 ----------

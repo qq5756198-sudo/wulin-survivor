@@ -9,7 +9,7 @@ function hurt(d){
     v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'蛤蟆倒立 · 反震',true);shake(6);sfx('palm');return;}}catch(err){wlErr(err,'hurt.hama');}}
   try{if(v64Block(d))return;}catch(err){wlErr(err,'hurt.v64');}   // 九阳护体、凌波闪避（v64）
   // 故事压力层、只准用扳手、古痕·碑（v58）
-  if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;
+  try{d*=v68HurtMul();}catch(_){}if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;
   const h57=run?run.hp:0;                                                    // 蛤蟆泄气用（v57）
   const b54=battle,p54=player;try{if(b54&&run&&!b54.won&&!(p54.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){}   // 混沌经（v54）
   const h54=run.hp,h53=run.hp;

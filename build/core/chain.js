@@ -142,7 +142,7 @@ function chooseSteal(b){if(!A2())return chooseStealBase(b);const keep=STEALS.sli
 // ================= dmgMulV12：底稿 + 7 层（core/chainmerge.py）=================
 // 由外到内：dmgMulV12 → dmgMulV12_v38talents → dmgMulV12_v31codex → dmgMulV12_v30fuse → dmgMulV12_v29shrine → dmgMulV12_v28 → dmgMulV12_v23 → dmgMulV12Base（底稿，留在原处）
 // v39_talents.js
-function dmgMulV12(){let m=dmgMulV12_v38talents.apply(this,arguments);const b=battle;if(b&&b.tOn&&run){const N=TN[run.teq];if(N&&N.pm)m=N.pm(m);}return m;
+function dmgMulV12(){let m=dmgMulV12_v38talents.apply(this,arguments);try{m*=v68PlayerDmgK();}catch(_){}const b=battle;if(b&&b.tOn&&run){const N=TN[run.teq];if(N&&N.pm)m=N.pm(m);}return m;
 }
 // v38_talents.js
 function dmgMulV12_v38talents(){let m=dmgMulV12_v31codex.apply(this,arguments);const b=battle;if(!b||!run)return m;
@@ -167,7 +167,7 @@ function dmgMulV12_v23(){let m=dmgMulV12Base();const b=battle;if(b&&R('xueyin')&
 // ================= drawEnemyLo：底稿 + 8 层（core/chainmerge.py）=================
 // 由外到内：drawEnemyLo → drawEnemyLo_v57skills → drawEnemyLo_v52motion → drawEnemyLo_v46boss7 → drawEnemyLo_v42act3 → drawEnemyLo_v35foes → drawEnemyLo_v26 → drawEnemyLo_v22 → drawEnemyLoBase（底稿，留在原处）
 // v59_wugong.js
-function drawEnemyLo(e){const r=drawEnemyLo_v57skills.apply(this,arguments);try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){}return r;
+function drawEnemyLo(e){try{v68BossUnder(e);}catch(_){wlErr(_,'v68bu');}const r=drawEnemyLo_v57skills.apply(this,arguments);try{v68BossOver(e);}catch(_){wlErr(_,'v68bo');}try{if(e&&e.v59cf>battle.time&&!e.dead){ctx.save();ctx.strokeStyle='rgba(192,128,255,.8)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x,e.y-e.r*.5,e.r+10,0,6.28);ctx.stroke();ctx.restore();e.slowT=Math.max(e.slowT||0,.2);}}catch(_){}return r;
 }
 // v57_skills.js
 function drawEnemyLo_v57skills(e){if(e&&e.charmT>0&&!e.dead){V57TINT=1;try{return drawEnemyLo_v52motion.apply(this,arguments);}finally{V57TINT=0;}}return drawEnemyLo_v52motion.apply(this,arguments);
@@ -447,9 +447,9 @@ function rvSpawn_v54relics(){const r=rvSpawn_v48rivals.apply(this,arguments);con
 // v48_rivals.js
 function rvSpawn_v48rivals(){const b=battle,v=run.rv;b._rvSp=1;try{rvSpawn_v42act3.apply(this,arguments);}finally{b._rvSp=0;}const e=b.rival;if(!e||e._v48)return;e._v48=1;
   const id=v.id,c=RIVALS[id],a=run.act||1;v.mc=v.mc||{};const m=v.mc[id]||0;v.mc[id]=m+1;(v.seen=v.seen||{})[gF()]=1;e.rvM=m;e.rvId=id;
-  e.adm=(e.adm||18)*(1+.045*m);e.dmg*=1+.03*m;e.spd*=1+.012*m;
+  e.adm=(e.adm||18)*(1+.08*m);e.dmg*=1+.06*m;e.spd*=1+.02*m;
   run.rvAb=run.rvAb||{};const ax=run.rvAb[a]&&run.rvAb[a].id===id?run.rvAb[a]:(run.rvAb[a]={id,x:[]});let newMove=null;
-  while(ax.x.length<Math.floor(m/3)){const pool=RV_ABX.filter(k=>!c.ab.includes(k)&&!ax.x.includes(k));const k=pool.length?pick(pool):pick(RV_ABX);ax.x.push(k);newMove=k;}
+  while(ax.x.length<Math.floor((m+1)/2)){const pool=RV_ABX.filter(k=>!c.ab.includes(k)&&!ax.x.includes(k));const k=pool.length?pick(pool):pick(RV_ABX);ax.x.push(k);newMove=k;}
   if(ax.x.length)e.cfg={...e.cfg,ab:[...c.ab,...ax.x]};
   e.title=e.name=`宿敌 · ${c.n} · 第${m+1}回`;b.rvBorn=b.time;
   // 闯场
@@ -656,7 +656,7 @@ function tActive(q){const N=TN[q];if(N&&N.pa)return N.pa();return tActiveBase(q)
 // ================= tDmgMul：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：tDmgMul → tDmgMulBase（底稿，留在原处）
 // v39_talents.js
-function tDmgMul(e){let m=tDmgMulBase(e);if(m===0)return 0;const b=battle,p=player;
+function tDmgMul(e){let m=tDmgMulBase(e);if(m===0)return 0;m*=v68DmgMul(e);if(m===0)return 0;const b=battle,p=player;
   if(e._n33inv>b.time)return 0;
   if(tHas(e,'n1'))m*=1-.03*Math.min(10,Math.floor((1-e.hp/e.maxHp)*10));
   if(tHas(e,'n5'))m*=1-.03*Math.min(10,tnSmalls(e.x,e.y,260).length);
@@ -670,7 +670,8 @@ function tDmgMul(e){let m=tDmgMulBase(e);if(m===0)return 0;const b=battle,p=play
 // ================= tPick：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：tPick → tPickBase（底稿，留在原处）
 // v48_rivals.js
-function tPick(e){if(!e||!e.rival||e.b7||!run)return tPickBase(e);const a=run.act||1,m=e.rvM||0;run.rvT=run.rvT||{};let st=run.rvT[a];
+function tPick(e){return v68PickExtra(e,tPick_v48rivals(e));}
+function tPick_v48rivals(e){if(!e||!e.rival||e.b7||!run)return tPickBase(e);const a=run.act||1,m=e.rvM||0;run.rvT=run.rvT||{};let st=run.rvT[a];
   if(!st||st.id!==e.rvId){const base=tPickBase(e).sort((p,q)=>TORD.indexOf(TAL[p].t)-TORD.indexOf(TAL[q].t)).slice(0,RV_T0[a]);st=run.rvT[a]={id:e.rvId,ks:base,m:0};}
   const log=[];while(st.m<m){st.m++;const r=rvEvolve(st,a,st.m);if(r)log.push(r);}
   if(log.length)setTimeout(()=>{try{note(`${RIVALS[e.rvId].n}这一层更强了：${log.join('；')}`,'#ff9a72');}catch(_){}},2200);

@@ -160,6 +160,7 @@ function showMeta_v50art2(){try{deepLayer();}catch(e){}return;}
 function showPause(){
   showPauseBase();
   showPause_v29report();
+  showPause_v68hud();
 }
 // v29_report.js
 function showPause_v29report(){const row=UI.querySelector('#res')&&UI.querySelector('#res').parentNode;if(row&&!row.querySelector('#set')){
@@ -208,6 +209,7 @@ function start7_v53pace(){try{if(battle){battle.no7pace=1;if(battle.boss)battle.
 function tAfterHit(e,lost){
   tAfterHitBase(e,lost);
   tAfterHit_v39talents(e,lost);
+  try{v68AfterHit(e,lost);}catch(err){wlErr(err,'v68ah');}
 }
 // v39_talents.js
 function tAfterHit_v39talents(e,lost){if(lost<=0)return;const b=battle;e._n3=b.time;
@@ -216,6 +218,7 @@ function tAfterHit_v39talents(e,lost){if(lost<=0)return;const b=battle;e._n3=b.t
 function tApply(e,ks){
   tApplyBase(e,ks);
   tApply_v39talents(e,ks);
+  try{v68Init(e);}catch(err){wlErr(err,'v68init');}
 }
 // v39_talents.js
 function tApply_v39talents(e,ks){for(const k of ks){const N=TN[k];if(N&&N.init)try{N.init(e);}catch(err){console.error(err);}}}
@@ -238,6 +241,7 @@ function tPersistOn_v39talents(q){const N=TN[q];if(N&&N.on)N.on();}
 function tUpdAll(dt){
   tUpdAllBase(dt);
   tUpdAll_v39talents(dt);
+  try{v68Frame2(dt);}catch(err){wlErr(err,'v68f');}
 }
 // v39_talents.js
 function tUpdAll_v39talents(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;

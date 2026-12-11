@@ -214,7 +214,11 @@ TN.n50={init(e){e.n50=battle.time+60;e.n50h=e.hp;},en(e,X){const b=battle;if(e.t
 
 
 // ---------- 方框：放不下就换行 ----------
-function tBoxes(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;const fs=Math.round(F*(ks.length>6?.8:.9));SC.font=`${fs}px ${FP}`;const pad=7*Z,h=fs*1.5,gap=6*Z,maxW=Math.min(W-40*Z,1180*Z);
+function tBoxes(e,cx,y,F,Z){const ks=e.tal||[];if(!ks.length)return;let fs=Math.round(F*(ks.length>6?.8:.9));SC.font=`${fs}px ${FP}`;let pad=7*Z,h=fs*1.5,gap=6*Z,maxW=Math.min(W-40*Z,1180*Z);
+  // v68：天赋多到一行放不下时，挪到顶部正中，按需缩小字号，最多三行，不压住左下的偷天换日和武功栏
+  {const one=ks.reduce((a,k)=>a+SC.measureText(TAL[k].t+" "+TAL[k].n).width+pad*2+gap,0);if(one>maxW||(battle&&e===battle.boss&&one>W-2*470*Z)){maxW=Math.min(W*.5,640*Z);for(const k0 of [.75,.68,.62,.56]){fs=Math.max(10,Math.round(F*k0));SC.font=`${fs}px ${FP}`;pad=5*Z;
+      const tot=ks.reduce((a,k)=>a+SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2+gap,0);if(tot<maxW*2.7)break;}
+    h=fs*1.45;gap=4*Z;const est=Math.ceil(ks.reduce((a,k)=>a+SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2+gap,0)/maxW);y=22*Z+F*2.9+(Math.min(4,est)-1)*(h+gap);}}
   const ws=ks.map(k=>SC.measureText(TAL[k].t+' '+TAL[k].n).width+pad*2);const rows=[[]];let cw=0;
   ks.forEach((k,i)=>{if(cw+ws[i]>maxW&&rows[rows.length-1].length){rows.push([]);cw=0;}rows[rows.length-1].push(i);cw+=ws[i]+gap;});
   const t=battle.time;rows.forEach((row,ri)=>{const yy=y-(rows.length-1-ri)*(h+gap);const tot=row.reduce((a,i)=>a+ws[i],0)+gap*(row.length-1);let x=cx-tot/2;

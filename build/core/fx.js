@@ -76,6 +76,7 @@ function drawChampFx_v38talents(){const b=battle;if(!b)return;const t=b.time,p=p
     if(e._chg&&e._chg.t<.9){ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e._chg.g);ctx.fillStyle='rgba(74,160,255,.18)';ctx.fillRect(0,-e.r,460,e.r*2);ctx.strokeStyle='rgba(74,160,255,.8)';ctx.lineWidth=2;ctx.strokeRect(0,-e.r,460,e.r*2);ctx.restore();}}
   if(b.coldT>b.time){ctx.save();ctx.globalAlpha=.10;ctx.fillStyle='#9fe0ff';ctx.fillRect(p.x-2000,p.y-2000,4000,4000);ctx.restore();}
   if(p._frz){ctx.save();ctx.globalAlpha=.6;ctx.strokeStyle='#bff0ff';ctx.lineWidth=4;ctx.strokeRect(p.x-20,p.y-56,40,60);ctx.restore();}
+  try{v68Draw();}catch(err){wlErr(err,'v68d');}
   tPlayerDraw();}
 // v39_talents.js
 function drawChampFx_v39talents(){const b=battle;if(!b)return;const t=b.time,p=player;
