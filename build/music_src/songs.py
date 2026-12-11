@@ -14,7 +14,7 @@ SHANG=dict(a='2 1 6 2 | 5 6 1 2',b='2 5 6 2 | 1 6 5 2')
 JUE=dict(a='3 6 5 3 | 2 6 1 3')
 SONGS=[
  # ---- 安静、退到背景 ----
- sp(id='title',zh='江湖夜雨',form='calm',bpm=84,tonic=57,mode='yu',pA=YU['c'],pB=YU['d'],l1=('shakuhachi','xiao'),l2=('koto','zheng'),l3=('flute','dizi'),arp='koto',drums='soft',seed=11,gong=True),
+ sp(id='title',zh='少年江湖',form='calm',bpm=100,tonic=62,mode='gong',pA=GONG['a'],pB=GONG['c'],l1=('flute','dizi'),l2=('shamisen','pipa'),l3=('fiddle','erhu'),arp='koto',drums='light',seed=12,fast=True,brass=True),
  sp(id='map1',zh='天穹之路',form='calm',bpm=92,tonic=62,mode='gong',pA=GONG['a'],pB=GONG['b'],l1=('flute','dizi'),l2=('koto','zheng'),l3=('pan_flute','xiao'),arp='orchestral_harp',drums='light',seed=21),
  sp(id='map2',zh='海选之途',form='calm',bpm=96,tonic=55,mode='zhi',pA=ZHI['a'],pB=ZHI['b'],l1=('flute','dizi'),l2=('shamisen','pipa'),l3=('koto','zheng'),arp='koto',drums='light',seed=31),
  sp(id='map3',zh='正赛前夜',form='calm',bpm=88,tonic=64,mode='yu',pA=YU['f'],pB=YU['c'],l1=('shakuhachi','xiao'),l2=('fiddle','erhu'),l3=('flute','dizi'),arp='orchestral_harp',drums='soft',seed=41),
@@ -25,11 +25,11 @@ SONGS=[
  sp(id='rest',zh='篝火',form='calm',bpm=80,tonic=67,mode='gong',pA=GONG['d'],pB=GONG['b'],l1=('pan_flute','xiao'),l2=('koto','zheng'),l3=('flute','dizi'),arp='orchestral_harp',drums=None,seed=231),
  sp(id='codex',zh='天魔录',form='ambient',bpm=72,tonic=59,mode='jue',pA=JUE['a'],pB=JUE['a'],l1=('shakuhachi','xiao'),l2=('koto','yaozhi'),arp='koto',seed=241,gong=True),
  # ---- 战斗：激昂 ----
- sp(id='b1a',zh='初入擂台',form='battle',bpm=140,tonic=57,mode='yu',pA=YU['a'],pB=YU['b'],l1=('flute','dizi'),l2=('fiddle','erhu'),dr='drive',dr2='four',seed=81),
+ sp(id='b1a',zh='擂台热血',form='hot',bpm=160,tonic=62,mode='zhi',pA=ZHI['a'],pB=ZHI['b'],l1=('flute','dizi'),l2=('shamisen','pipa'),dr='drive',dr2='four',seed=83),
  sp(id='b1b',zh='刀光',form='battle',bpm=144,tonic=62,mode='shang',pA=SHANG['a'],pB=SHANG['b'],l1=('fiddle','erhu'),l2=('flute','dizi'),dr='gallop',dr2='four',seed=91),
- sp(id='b2a',zh='海选厮杀',form='battle',bpm=148,tonic=59,mode='yu',pA=YU['e'],pB=YU['c'],l1=('flute','dizi'),l2=('shamisen','pipa'),dr='drive',dr2='four',seed=101),
+ sp(id='b2a',zh='海选厮杀',form='hot',bpm=166,tonic=62,mode='shang',pA=SHANG['a'],pB=SHANG['b'],l1=('fiddle','erhu'),l2=('flute','dizi'),dr='gallop',dr2='four',seed=103,choir=True),
  sp(id='b2b',zh='星焰',form='battle',bpm=150,tonic=60,mode='yu',pA=YU['b'],pB=YU['f'],l1=('fiddle','erhu'),l2=('flute','dizi'),dr='march',dr2='four',seed=111),
- sp(id='b3a',zh='天穹正赛',form='battle',bpm=152,tonic=61,mode='yu',pA=YU['d'],pB=YU['a'],l1=('flute','dizi'),l2=('fiddle','erhu'),dr='gallop',dr2='four',seed=121,choir=True),
+ sp(id='b3a',zh='天穹正赛',form='hot',bpm=172,tonic=61,mode='yu',pA=YU['e'],pB=YU['a'],l1=('flute','dizi'),l2=('fiddle','erhu'),dr='drive',dr2='four',seed=123,choir=True,gong=True),
  sp(id='b3b',zh='剑雨',form='battle',bpm=156,tonic=64,mode='shang',pA=SHANG['b'],pB=SHANG['a'],l1=('shamisen','pipa'),l2=('flute','dizi'),dr='drive',dr2='four',seed=131,choir=True),
  sp(id='elite',zh='强敌',form='boss',bpm=146,tonic=55,mode='yu',pA=YU['f'],pB=YU['e'],l1=('fiddle','erhu'),l2=('flute','dizi'),dr='gallop',dr2='four',seed=141),
  sp(id='rival',zh='宿敌',form='battle',bpm=150,tonic=66,mode='yu',pA=YU['c'],pB=YU['a'],l1=('fiddle','erhu'),l2=('shamisen','pipa'),dr='march',dr2='four',seed=151),
@@ -44,16 +44,17 @@ SONGS=[
 FORMS={'battle':[('intro',4),('A',8),('B',8),('bridge',4),('climax',8),('A2',8)],
        'boss':  [('intro',4),('A',8),('B',8),('bridge',4),('climax',8),('C',8)],
        'hype':  [('climax',8),('B',8)],
+       'hot':   [('intro',2),('A',8),('climax',8),('B',8),('climax',8)],   # v65：一幕一首战斗曲，大部分时间在高潮段
        'calm':  [('intro',2),('A',8),('B',8),('A2',8)],
        'short': [('intro',2),('A',8),('A2',8)],
        'ambient':[('intro',2),('A',8),('B',8)]}
-LOUD={'battle':-18.5,'boss':-18,'hype':-17.5,'calm':-21,'short':-20,'ambient':-22.5}
+LOUD={'battle':-18.5,'hot':-18.5,'boss':-18,'hype':-17.5,'calm':-21,'short':-20,'ambient':-22.5}
 
 def build(sp):
     key=Key(sp['tonic'],sp['mode']); form=sp['form']; T=FORMS[form]; bars=sum(n for _,n in T)
     S=Song2(sp['bpm'],bars,seed=sp['seed']); S.key=key
     pA,pB=prog(sp['pA']),prog(sp['pB'])
-    war=form in('battle','boss','hype'); fast=sp.get('fast',war)
+    war=form in('battle','boss','hype','hot'); fast=sp.get('fast',war)
     c=key.pi(74 if war else 72)                              # 旋律中心音区（D5/C5 附近）
     melA=gen_melody(sp['seed'],key,pA,fast,c)
     melB=gen_melody(sp['seed']+7,key,pB,fast,c+2)
@@ -63,7 +64,7 @@ def build(sp):
     OST=[[0,3,5,3,0,3,5,3,0,3,5,3,0,3,5,6],[0,0,3,0,5,0,3,0,0,0,3,0,5,3,2,3],[0,3,0,5,0,3,0,6,0,3,0,5,7,5,3,2],[0,5,3,5,0,5,3,5,1,5,3,5,0,5,3,5]]
     ost=OST[sp['seed']%len(OST)]
     b0=0
-    for sec,n in T:
+    for si,(sec,n) in enumerate(T):
         pg=pB if sec in('B','C') else pA
         if war:
             if sec=='intro':
@@ -99,8 +100,9 @@ def build(sp):
             elif sec=='climax':
                 boom(S,S.at(b0))
                 gliss(S,S.at(b0),'koto',key.pm(c-3),key.pm(c+4),False,.45,.45)
-                lead(S,melA,b0,I1,S1,1 if key.pm(c)<74 else 0,1.0)
-                lead(S,melA,b0,'string_ensemble_1','plain',0,1.0,0,.3,'lead2',vel=.8)
+                cm=melB if (form=='hot' and si==len(T)-1) else melA
+                lead(S,cm,b0,I1,S1,1 if key.pm(c)<74 else 0,1.0)
+                lead(S,cm,b0,'string_ensemble_1','plain',0,1.0,0,.3,'lead2',vel=.8)
                 counter(S,b0,n,pg,'french_horn',key.pi(55),.42)
                 drums(S,b0,n,sp.get('dr2','four'),1.08)
                 ostinato(S,b0,n,pg,'koto',ost,midp,.45,-.25)

@@ -1,7 +1,7 @@
 
 // ================= v60：25 首配乐（v62 重做成国风史诗/国风器乐）（离线渲染的 mp3，放在 music/ 文件夹，按场景切换、淡入淡出、无缝循环） =================
-const MU_LOOP={"title": 74.285714, "map1": 67.826077, "map2": 65.0, "map3": 70.909093, "shop": 40.0, "event": 56.842109, "story": 61.714286, "death": 67.5, "rest": 78.0, "codex": 60.0, "b1a": 68.571429, "b1b": 66.666667, "b2a": 64.864875, "b2b": 64.0, "b3a": 63.157891, "b3b": 61.538458, "elite": 65.753424, "rival": 64.0, "boss1": 64.0, "boss2": 61.538458, "boss3": 60.0, "boss7": 69.565215, "surge": 23.414626, "win": 38.571429, "ending": 74.285714};
-const MU_NAME={title:'江湖夜雨',map1:'天穹之路',map2:'海选之途',map3:'正赛前夜',shop:'禾二的铺子',event:'奇遇',story:'旧事',b1a:'初入擂台',b1b:'刀光',b2a:'海选厮杀',b2b:'星焰',b3a:'天穹正赛',b3b:'剑雨',elite:'强敌',rival:'宿敌',boss1:'擂主',boss2:'星王',boss3:'天穹之主',boss7:'七阶',surge:'偷天换日',win:'凯旋',death:'春秋蝉',rest:'篝火',codex:'天魔录',ending:'三万年'};
+const MU_LOOP={"title": 62.4, "map1": 67.826077, "map2": 65.0, "map3": 70.909093, "shop": 40.0, "event": 56.842109, "story": 61.714286, "death": 67.5, "rest": 78.0, "codex": 60.0, "b1a": 51.0, "b1b": 66.666667, "b2a": 49.156627, "b2b": 64.0, "b3a": 47.44186, "b3b": 61.538458, "elite": 65.753424, "rival": 64.0, "boss1": 64.0, "boss2": 61.538458, "boss3": 60.0, "boss7": 69.565215, "surge": 23.414626, "win": 38.571429, "ending": 74.285714};
+const MU_NAME={title:'少年江湖',map1:'天穹之路',map2:'海选之途',map3:'正赛前夜',shop:'禾二的铺子',event:'奇遇',story:'旧事',b1a:'擂台热血',b1b:'刀光',b2a:'海选厮杀',b2b:'星焰',b3a:'天穹正赛',b3b:'剑雨',elite:'强敌',rival:'宿敌',boss1:'擂主',boss2:'星王',boss3:'天穹之主',boss7:'七阶',surge:'偷天换日',win:'凯旋',death:'春秋蝉',rest:'篝火',codex:'天魔录',ending:'三万年'};
 const MUZ={cur:null,src:null,g:null,buf:{},lru:[],loading:{},fail:0,scr:null,won:false,ok:true};
 function muURL(id){try{return new URL('music/'+id+'.mp3',document.baseURI).href;}catch(_){return 'music/'+id+'.mp3';}}
 function muRaw(id){if(MUZ.raw&&MUZ.raw[id])return Promise.resolve(MUZ.raw[id]);MUZ.raw=MUZ.raw||{};MUZ.rawL=MUZ.rawL||{};if(MUZ.rawL[id])return MUZ.rawL[id];
@@ -19,16 +19,16 @@ function muWant(){
   if(state==='title')return MUZ.scr==='codex'?'codex':'title';
   if(state==='over')return MUZ.won?((run&&run.act>=3)?'ending':'win'):'death';
   const b=battle;
+  // v65：用户 12-11 说战斗中切来切去很难受。每一幕只用一首战斗曲，整场不再因为宿敌闯场、精英、偷天换日换歌；
+  // 层与层之间（奖励、地图）也接着放这首，不回地图曲。只有首领战换首领曲（七阶现身那一刻换一次）。
   if(b&&(state==='battle'||state==='story'||state==='reward')&&!b.won||b&&state==='battle'){
-    if(b.surge)return 'surge';
     if(b.kind==='boss')return (b.st7||(b.boss&&b.boss.b7))?'boss7':'boss'+muAct();
-    if(b.rival&&!b.rival.dead&&b.rival.hp>0)return 'rival';
-    if(b.kind==='elite')return 'elite';
-    return 'b'+muAct()+('ab'[((b.floor||0)+((run&&run.route)||0))%2]);}
-  if(b&&state==='reward')return MUZ.cur&&MUZ.cur[0]==='b'?MUZ.cur:'map'+muAct();
+    if(run)run._muAct=muAct();return 'b'+muAct()+'a';}
+  if(b&&state==='reward')return MUZ.cur&&MUZ.cur[0]==='b'?MUZ.cur:'b'+muAct()+'a';
   if(state==='event')return 'event';
   if(state==='story')return 'story';
   if(MUZ.scr)return MUZ.scr;
+  if(state==='map'&&run&&run._muAct===muAct())return 'b'+muAct()+'a';
   return 'map'+muAct();}
 function muPlay(id){const buf=MUZ.buf[id];if(!buf)return;const t=AC.currentTime;
   if(MUZ.src){const o=MUZ.src,og=MUZ.g;try{og.gain.cancelScheduledValues(t);og.gain.setValueAtTime(og.gain.value,t);og.gain.linearRampToValueAtTime(0,t+1.1);o.stop(t+1.2);}catch(_){}}
@@ -43,4 +43,4 @@ function muStop(){if(MUZ.src){const t=AC.currentTime;try{MUZ.g.gain.setTargetAtT
 
 setInterval(()=>{try{if(state==='battle'&&MUZ.scr)MUZ.scr=null;if(state==='title'&&MUZ.scr&&MUZ.scr!=='codex')MUZ.scr=null;}catch(_){}},500);
 // 在地图上先把本幕两首战斗曲的 mp3 下好（只下载不解码，省内存）
-setInterval(()=>{try{if(!AC||!MUZ.ok||!MUZ.cur||!MUZ.cur.startsWith('map'))return;const a=muAct();['b'+a+'a','b'+a+'b','elite','rival','boss'+a].forEach(x=>{if(!(MUZ.raw&&MUZ.raw[x]))muRaw(x).catch(()=>{});});}catch(_){}},5000);
+setInterval(()=>{try{if(!AC||!MUZ.ok||state!=='map')return;const a=muAct();['b'+a+'a','boss'+a].forEach(x=>{if(!(MUZ.raw&&MUZ.raw[x]))muRaw(x).catch(()=>{});});}catch(_){}},5000);
