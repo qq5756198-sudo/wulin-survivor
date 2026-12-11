@@ -78,6 +78,7 @@ function ubVar5(dt){
     const e=nearest(a.x,a.y,360);if(!e)continue;const sp=Math.hypot(a.vx,a.vy);if(sp<60)continue;const ang=Math.atan2(a.vy,a.vx),tg=Math.atan2(e.y-a.y,e.x-a.x);let d=tg-ang;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;
     const na=ang+Math.max(-6*dt,Math.min(6*dt,d));a.vx=Math.cos(na)*sp;a.vy=Math.sin(na)*sp;}
  }catch(err){wlErr(err,'ub.var5');}
+ try{v64Tick(dt);}catch(err){wlErr(err,'ub.v64');}
 }
 
 // 数值导演、七阶击破慢动作、春秋蝉定身，以及之后的各系统更新（v43–v57）

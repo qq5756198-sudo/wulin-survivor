@@ -832,7 +832,8 @@ function updateEnemies_v22(dt){const b=battle,p=player;
 // 由外到内：fireSkill → fireSkill_v59wugong → fireSkill_v57skillsb → fireSkill_v57skills → fireSkill_v32audio → fireSkill_v22 → fireSkill_v14 → fireSkillBase（底稿，留在原处）
 // v59_var.js
 function fireSkill(id,lv,noRe){let cd=fireSkill_v59wugong.apply(this,arguments);try{const b=battle;
-  if(b&&cd>.3&&V5H(id,'haste'))cd*=.7;                                                          // 疾风（v62）
+  if(b&&cd>.3&&V5H(id,'haste'))cd*=.7;
+  if(b&&!noRe&&!b._v59ec)cd=v64Cast(id,cd,b);                                                  // 独有变招（v64）                                                          // 疾风（v62）
   if(b&&!noRe&&cd>.3&&V5H(id,'nova')){const st=V59S();st['nv_'+id]=(st['nv_'+id]||0)+1;if(st['nv_'+id]>=6){st['nv_'+id]=0;const p=player;       // 蓄势（v62）
     withSk(id,5,()=>withLvm(lvMul(5),()=>b.atks.push(A_ring({x:p.x,y:p.y,R:170*S.area,dmg:52,knock:260,delay:0}))));puff(p.x,p.y,14,V59COL[id]||'#ffe890',260,3,.45);shake(3);}}
   }catch(err){wlErr(err,'fire.v62');}try{const b=battle;if(b&&!noRe&&cd>.3&&V5H(id,'echo'))setTimeout(()=>{if(battle===b&&!b.won){b._v59ec=1;try{v59Fire(id,.6);}finally{b._v59ec=0;}}},450);}catch(err){console.error(err);}return cd;

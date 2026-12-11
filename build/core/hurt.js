@@ -7,12 +7,14 @@ function hurt(d){
   // 蛤蟆功五重：攒满气时倒立反震，这一下不受伤（v59）
   {const b=battle,p=player;try{if(b&&p&&L5('hama')&&!(p.inv>0)&&!b.won&&b.v57&&b.v57.gas>=4&&b.time>=(b._v59hm||0)){b._v59hm=b.time+6;b.v57.gas=0;p.inv=.6;
     v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'蛤蟆倒立 · 反震',true);shake(6);sfx('palm');return;}}catch(err){wlErr(err,'hurt.hama');}}
+  try{if(v64Block(d))return;}catch(err){wlErr(err,'hurt.v64');}   // 九阳护体、凌波闪避（v64）
   // 故事压力层、只准用扳手、古痕·碑（v58）
   if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;
   const h57=run?run.hp:0;                                                    // 蛤蟆泄气用（v57）
   const b54=battle,p54=player;try{if(b54&&run&&!b54.won&&!(p54.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){}   // 混沌经（v54）
   const h54=run.hp,h53=run.hp;
   hurtA(d);
+  try{if(run.hp<h54)v64Hurt(h54-Math.max(0,run.hp));}catch(err){wlErr(err,'hurt.v64b');}
   // —— 受伤后 ——
   try{const b=battle;if(b&&b._pace){const d=h53-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){}   // 数值导演（v53）
   try{if(b54&&run.hp<h54){const b=b54,p=p54,t=b.time||0,L=h54-Math.max(0,run.hp);b.cqLastHurt=t;   // 春秋蝉：折翼、反震、刺青（v54）

@@ -8,6 +8,7 @@
 function dmgEnemy(e,base,kx,ky,knock){
   const b=battle;if(!e||e.dead||!run||!b)return dmgA(e,base,kx,ky,knock);const k=CUR_SK;let m=1;
   try{if(b.v59st&&b.v59st.n>0&&b.time<b.v59st.until)m*=1+.03*b.v59st.n;}catch(_){}
+  try{if(b.v64)m*=1+v64Mul();}catch(_){}
   dmgA(e,base*m,kx,ky,knock);if(!k||V59IN||!run.v59b)return;
   try{const v=run.v59b[k];if(!v||(run.skills[k]||0)<5)return;V59IN=1;
    if(v==='burn'){burn(e,6,4);e.v59burn=1;}
@@ -25,6 +26,7 @@ function dmgEnemy(e,base,kx,ky,knock){
    else if(v==='first'&&!e.dead){const kk='v62f_'+k;if(!e[kk]){e[kk]=1;dmgA(e,base*.8,0,0,0);}}
    else if(v==='pull'&&!e.dead&&!e.big){const p=player,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy);if(d>60){const m2=Math.min(30,d-50)/d;e.x+=dx*m2;e.y+=dy*m2;}}
    else if(v==='crit'&&!e.dead&&Math.random()<.2){dmgA(e,base*1.5,0,0,0);if(Math.random()<.3)addNum(e.x,e.y-e.r-14,'会心',true);}
+   else if(v[0]==='u'&&v[1]==='_')v64Hit(e,base,k,b);
    else if(v==='buff'){const st=b.v59st||(b.v59st={n:0,h:0,until:0});st.h++;if(st.h>=6){st.h=0;if(b.time>st.until)st.n=0;st.n=Math.min(10,st.n+1);if(st.n===10)addNum(player.x,player.y-70,'气势已满',true);}st.until=b.time+4;}
   }catch(err){wlErr(err,'dmg.v59');}finally{V59IN=0;}
 }
