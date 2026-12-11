@@ -513,7 +513,7 @@ function setUI_v24ui(html,cls){const el=setUIBase(html,cls);try{polishUI(el);}ca
 // ================= settingsHtml：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：settingsHtml → settingsHtml_v50art2 → settingsHtmlBase（底稿，留在原处）
 // v53_pace.js
-function settingsHtml(){const h=settingsHtml_v50art2.apply(this,arguments);return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',`<div class="setrow"><span>数值监控</span><button class="btn ${SET.paceMon?'':'ghost'}" id="spmon">${SET.paceMon?'开':'关'}</button></div><div class="row" style="margin-top:12px"><button class="btn" id="sback">`);
+function settingsHtml(){const h=settingsHtml_v50art2.apply(this,arguments);return h.replace('<div class="row" style="margin-top:12px"><button class="btn" id="sback">',`<div class="setrow"><span>招式光效</span><button class="btn" id="sfxk">${({lo:'柔和',mid:'适中',hi:'强烈'})[SET.fxk||'lo']}</button></div><div class="setrow"><span>数值监控</span><button class="btn ${SET.paceMon?'':'ghost'}" id="spmon">${SET.paceMon?'开':'关'}</button></div><div class="row" style="margin-top:12px"><button class="btn" id="sback">`);
 }
 // v50_art2.js
 function settingsHtml_v50art2(){const h=settingsHtmlBase.apply(this,arguments);if(TOUCH.dev)return h;

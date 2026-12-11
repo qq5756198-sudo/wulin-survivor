@@ -1,6 +1,7 @@
 // ================= v51：界面美术大改第三批（镜头拉近、角色统一描边、地面贴花与边缘雾、字号整数倍、去掉手打字距） =================
 // ---------- 镜头拉近约 1.3 倍：像素放大倍数按屏幕像素对齐；刷怪距离仍按原来的视野算，难度不变 ----------
-function deskPX(p0){const dd=DPR||1,step=dd>=1.5?1/dd:.5;return Math.max(p0,Math.round(p0*1.3/step)*step);}
+// v63：用户 12-11 说人物太大、地图太小，镜头拉回原来的视野（不再放大 1.3 倍）
+function deskPX(p0){return p0;}
 
 // ---------- 角色精灵统一 1px 深色外描边 ----------
 const OUTLINE_RE=/^(hero_|m_|e_|r_|b_|ch\d|kob|same_|eye_|bst_|mush_|gob_|skel_|bod)/;

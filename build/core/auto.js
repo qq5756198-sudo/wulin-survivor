@@ -170,7 +170,7 @@ function showSettings(back){
   showSettings_v53pace(back);
 }
 // v53_pace.js
-function showSettings_v53pace(back){try{const bt=UI.querySelector('#spmon');if(bt)bt.addEventListener('click',()=>{SET.paceMon=!SET.paceMon;try{setSave();}catch(_){}showSettings(back);});}catch(e){}return;}
+function showSettings_v53pace(back){try{const fk=UI.querySelector('#sfxk');if(fk)fk.addEventListener('click',()=>{const o=['lo','mid','hi'];SET.fxk=o[(o.indexOf(SET.fxk||'lo')+1)%3];try{setSave();}catch(_){}showSettings(back);});const bt=UI.querySelector('#spmon');if(bt)bt.addEventListener('click',()=>{SET.paceMon=!SET.paceMon;try{setSave();}catch(_){}showSettings(back);});}catch(e){}return;}
 // 底稿改名 spawnBossBase 留在原处；下面按原来由内到外的顺序依次执行每一层。
 function spawnBoss(){
   spawnBossBase();

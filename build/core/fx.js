@@ -12,9 +12,11 @@ function drawChampFx(){
   drawChampFx_v42act3();
   drawChampFx_v54relics();
   drawChampFx_v55power();
+  {const o=pemBegin();try{                 // 主角武功的特效画到招式层（v63）
   drawChampFx_v57skills();
   drawChampFx_v59wugong();
   drawChampFx_v59var();
+  }finally{pemEnd(o);}}
 }
 // v23_content.js
 function drawChampFx_v23(){const b=battle,t=b.time,e=b.boss;

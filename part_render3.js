@@ -166,7 +166,7 @@ function drawGoo(){const b=battle;if(!b.goo)return;
     EC.globalAlpha=al*.25;glow(q.x,q.y,r*1.4,g.col,al*.3);EC.globalAlpha=1;return true;});}
 function drawSprFx(){const b=battle;if(!b.sprfx)return;
   b.sprfx=b.sprfx.filter(f=>{const k=Math.floor((b.time-f.t0)*f.rate);if(k>=f.s.n)return false;const q=w2l(f.x,f.y);
-    if(f.s===SPR.fx_dust){LC.globalAlpha=.55;drawSpr(LC,f.s,k,q.x,q.y,f.flip,f.sc);LC.globalAlpha=1;}else drawSpr(EC,f.s,k,q.x,q.y,f.flip,f.sc);return true;});}
+    if(f.s===SPR.fx_dust){LC.globalAlpha=.55;drawSpr(LC,f.s,k,q.x,q.y,f.flip,f.sc);LC.globalAlpha=1;}else drawSpr(pemOn()&&PC?PC:EC,f.s,k,q.x,q.y,f.flip,f.sc);return true;});}
 // 主角脚下内力光圈、升级金光、精英红标、首领预警
 function drawHeroAura(){const b=battle,p=player,q=p._q;if(!q)return;const t=b.time,r=14+Math.sin(t*3)*1.5;
   EC.globalAlpha=.55;EC.strokeStyle='#7ff8ff';EC.lineWidth=1;EC.beginPath();EC.ellipse(q.x+.5,q.y+.5,r,r*.35,0,0,7);EC.stroke();
@@ -217,9 +217,11 @@ function drawBattle(){
   const pq=w2l(p.x,p.y);light(pq.x,pq.y-14,100,'#ffcf96',.95);light(pq.x,pq.y-4,26,'#ffffff',.35);
   if(L('jiuyang'))light(pq.x,pq.y,(55+L('jiuyang')*9)*S.area/WU*1.6,'#ff9a3a',.5+Math.sin(t*6)*.08);
   for(const d of deco){sceneLight(d,t);if(d.type==='crystal')light(d.x,d.y-8,36,'#9a6ae0',.7);else if(d.type==='plant')light(d.x,d.y-8,22,'#40e0b8',.5+Math.sin(t*2+d.seed)*.15);else if(d.type==='debris')light(d.x,d.y-4,40,'#ff8a3a',.55+Math.sin(t*13+d.seed)*.12+Math.sin(t*7.3)*.06);}
+  {const _l=light;light=(x,y,r,col,al)=>_l(x,y,r,col,(al==null?1:al)*(.4+.6*fxK()));try{
   for(const a of b.atks){if(a.kind==='palm'){const q=w2l(a.x,a.y);light(q.x,q.y,a.r/WU*3.2,'#ffc860',.9);}else if(a.kind==='bolt'){const q=w2l(a.x,a.y);light(q.x,q.y,12,'#60ffc8',.6);}
     else if(a.kind==='ring'&&a.t>0){const q=w2l(a.x,a.y);light(q.x,q.y,a.rr/WU*1.3,'#a0ff90',.5*(1-a.t/.45));}else if(a.kind==='vortex'){const q=w2l(a.x,a.y);light(q.x,q.y,a.R/WU*1.4,'#a0c8ff',.5);}
     else if(a.kind==='slash'){light(pq.x,pq.y,40,a.wr?'#ffb070':'#bfe0ff',.6*(1-a.t/a.life));}}
+  }finally{light=_l;}}
   let gc=0;for(const g of b.gems){if(gc++>50)break;const q=w2l(g.x,g.y);light(q.x,q.y,g.k==='big'?20:8,g.k==='cry'?'#a070ff':g.k==='big'?'#ffd070':'#40f0c0',.55);}
   for(const bl of b.ebul){const q=w2l(bl.x,bl.y);light(q.x,q.y,10,bl.own?'#ffffff':'#9aff60',.5);}
   for(const f of b.flashes){const q=w2l(f.x,f.y);light(q.x,q.y,f.r/WU,f.col,f.life/f.max);}
@@ -234,7 +236,7 @@ function drawBattle(){
   for(const d of deco){sceneGlow(d,t);if(d.type==='crystal'){glow(d.x,d.y-9,7,'#b080ff',.35+Math.sin(t*2+d.seed)*.15);EC.fillStyle='#e8d8ff';EC.globalAlpha=.6;EC.fillRect(d.x+1,d.y-12,1,3);EC.globalAlpha=1;}
     else if(d.type==='plant'){glow(d.x-4,d.y-11,3,'#80ffe0',.8);glow(d.x+1,d.y-13,3.5,'#80ffe0',.8);glow(d.x+5,d.y-9,3,'#80ffe0',.7);}
     else if(d.type==='debris'){for(let k=0;k<4;k++){const ph=(t*1.2+k*.27+d.seed*.13)%1;EC.globalAlpha=1-ph;EC.fillStyle=ph<.4?'#ffd070':'#ff7030';EC.fillRect(Math.round(d.x+2+Math.sin(t*3+k*2)*3+k-2),Math.round(d.y-6-ph*22),1,1);}EC.globalAlpha=1;glow(d.x+3,d.y-4,6,'#ff9a40',.6+Math.sin(t*13+d.seed)*.2);}}
-  drawGoo();drawSprFx();drawHeroAura();drawMarkers();drawGemTrails();
+  pemClear();drawGoo();drawSprFx();drawHeroAura();drawMarkers();drawGemTrails();
   {const ps=SPR.pj_mush;for(const bl of b.ebul){if(bl.own||bl.blade||bl.boss||bl.cb)continue;const q=w2l(bl.x,bl.y);drawSpr(EC,ps,Math.floor(t*14+bl.x)%ps.n,q.x,q.y,bl.vx<0,1);}}
   for(const g of b.gems){const q=w2l(g.x,g.y);glow(q.x,q.y,g.k==='big'?7:3,g.k==='cry'?'#b080ff':g.k==='big'?'#ffd070':'#60ffd0',.5);}
   for(const g of b.ghosts){const q=w2l(g.x,g.y+30);EC.globalAlpha=g.life/.25*.55;if(g.mantis){const s=SPR.skel_atk,qq=w2l(g.x,g.y+22);if(!s._pg)s._pg=tint(s.fr[5],'#a050ff');drawSpr(EC,s,5,qq.x,qq.y,g.ang!=null&&Math.cos(g.ang)<0,1,s._pg);}else{const sp=SPR.hero_run;drawSpr(EC,sp,3,q.x,q.y,g.fx<0,1,ghostOf(sp,3));}}EC.globalAlpha=1;
@@ -249,6 +251,15 @@ function drawBattle(){
   drawNumbers();
   drawHUD();
 }
+// v63：主角招式和打击火花画到单独一层（层内不叠加发亮、不进泛光），最后按“招式光效”设置调淡（用户 12-11 说光污染太重）；敌人的特效不动
+let pem=null,PC=null;const FXK={lo:.55,mid:.8,hi:1};
+function fxK(){return FXK[SET.fxk||'lo']||.55;}
+function pemOn(){return (SET.fxk||'lo')!=='hi';}
+function pemClear(){if(!pem){pem=document.createElement('canvas');PC=pem.getContext('2d');}if(pem.width!==LW||pem.height!==LH){pem.width=LW;pem.height=LH;}
+  PC.setTransform(1,0,0,1,0,0);PC.globalAlpha=1;PC.globalCompositeOperation='source-over';PC.clearRect(0,0,LW,LH);PC.imageSmoothingEnabled=false;}
+function pemBegin(){const o=ctx;if(!pemOn()||!PC)return o;PC.setTransform(1/WU,0,0,1/WU,LW/2-CX,LH/2-CY);PC.globalCompositeOperation='source-over';ctx=PC;return o;}
+function pemEnd(o){ctx=o;if(PC)PC.setTransform(1,0,0,1,0,0);}
+function pemComp(){if(!pemOn()||!pem)return;SC.globalCompositeOperation='lighter';SC.imageSmoothingEnabled=false;SC.globalAlpha=fxK();SC.drawImage(pem,0,0,LW*PX,LH*PX);SC.globalAlpha=1;}
 function drawWorldFx(){
   const b=battle,p=player,t=b.time;
   for(const l of b.lasers){const dx=Math.cos(l.ang),dy=Math.sin(l.ang);
@@ -263,7 +274,7 @@ function drawWorldFx(){
       if(e.stun>0){ctx.fillStyle='#ffd070';ctx.font=`40px ${FB}`;ctx.textAlign='center';ctx.fillText('晕',e.x,e.y-r*1.5);}}
   }
   drawOrbs();
-  for(const a of b.atks)drawAtk(a);drawBossBullets();drawChampFx();
+  {const o=pemBegin();try{for(const a of b.atks)drawAtk(a);}finally{pemEnd(o);}}drawBossBullets();drawChampFx();   // 主角招式画到单独一层，按“招式光效”设置调淡（v63）
   for(const bl of b.ebul){if(bl.own){ctx.fillStyle='rgba(255,255,255,.95)';ctx.beginPath();ctx.arc(bl.x,bl.y,bl.r+2,0,7);ctx.fill();continue;}
     const a=Math.atan2(bl.vy,bl.vx);ctx.save();ctx.translate(bl.x,bl.y);ctx.rotate(a);
     if(bl.blade){ctx.strokeStyle='rgba(230,200,255,.95)';ctx.lineWidth=4;ctx.beginPath();ctx.arc(-4,0,10,-1.2,1.2);ctx.stroke();}
@@ -279,7 +290,7 @@ function composite(gray){
   SC.drawImage(lo,0,0,LW*PX,LH*PX);
   BC.setTransform(1,0,0,1,0,0);BC.globalCompositeOperation='source-over';BC.clearRect(0,0,blm.width,blm.height);BC.imageSmoothingEnabled=true;BC.drawImage(em,0,0,blm.width,blm.height);
   SC.globalCompositeOperation='lighter';SC.imageSmoothingEnabled=true;SC.globalAlpha=.9;SC.drawImage(blm,0,0,blm.width*4*PX,blm.height*4*PX);SC.globalAlpha=.5;SC.drawImage(blm,-PX*2,-PX*2,blm.width*4*PX+PX*4,blm.height*4*PX+PX*4);
-  SC.imageSmoothingEnabled=false;SC.globalAlpha=1;SC.drawImage(em,0,0,LW*PX,LH*PX);
+  SC.imageSmoothingEnabled=false;SC.globalAlpha=1;SC.drawImage(em,0,0,LW*PX,LH*PX);pemComp();SC.globalCompositeOperation='lighter';
   SC.globalCompositeOperation='source-over';if(gray)SC.filter='none';
   if(!vignette){vignette=SC.createRadialGradient(W/2,H/2,Math.min(W,H)*.38,W/2,H/2,Math.max(W,H)*.78);vignette.addColorStop(0,'rgba(5,6,14,0)');vignette.addColorStop(1,'rgba(5,6,14,.6)');}
   SC.fillStyle=vignette;SC.fillRect(0,0,W,H);

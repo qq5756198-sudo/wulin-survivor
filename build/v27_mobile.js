@@ -12,7 +12,7 @@ document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
 
 // 手机上的画面比例：像素放大倍数可以是 1.5（在 2 倍屏上正好是 3 个物理像素）
 function mobPX(){if(!TOUCH.dev)return;
-  const dd=Math.min(2,window.devicePixelRatio||1),px=Math.max(1,Math.round(H*dd/300))/dd;if(Math.abs(px-PX)<.01)return;
+  const dd=Math.min(2,window.devicePixelRatio||1),px=Math.max(1,Math.floor(H*dd/300*.75*2)/2)/dd   /* v63：镜头拉远一档，人物小一点 */;if(Math.abs(px-PX)<.01)return;
   PX=px;LW=Math.ceil(W/PX);LH=Math.ceil(H/PX);VW=LW*WU;VH=LH*WU;
   for(const c of [lo,lit,em]){c.width=LW;c.height=LH;}blm.width=Math.ceil(LW/4);blm.height=Math.ceil(LH/4);
   for(const g of [LC,LT,EC,SC])g.imageSmoothingEnabled=false;vignette=null;}
