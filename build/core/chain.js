@@ -831,7 +831,11 @@ function updateEnemies_v22(dt){const b=battle,p=player;
 // ================= fireSkill：底稿 + 7 层（core/chainmerge.py）=================
 // 由外到内：fireSkill → fireSkill_v59wugong → fireSkill_v57skillsb → fireSkill_v57skills → fireSkill_v32audio → fireSkill_v22 → fireSkill_v14 → fireSkillBase（底稿，留在原处）
 // v59_var.js
-function fireSkill(id,lv,noRe){const cd=fireSkill_v59wugong.apply(this,arguments);try{const b=battle;if(b&&!noRe&&cd>.3&&V5H(id,'echo'))setTimeout(()=>{if(battle===b&&!b.won){b._v59ec=1;try{v59Fire(id,.6);}finally{b._v59ec=0;}}},450);}catch(err){console.error(err);}return cd;
+function fireSkill(id,lv,noRe){let cd=fireSkill_v59wugong.apply(this,arguments);try{const b=battle;
+  if(b&&cd>.3&&V5H(id,'haste'))cd*=.7;                                                          // 疾风（v62）
+  if(b&&!noRe&&cd>.3&&V5H(id,'nova')){const st=V59S();st['nv_'+id]=(st['nv_'+id]||0)+1;if(st['nv_'+id]>=6){st['nv_'+id]=0;const p=player;       // 蓄势（v62）
+    withSk(id,5,()=>withLvm(lvMul(5),()=>b.atks.push(A_ring({x:p.x,y:p.y,R:170*S.area,dmg:52,knock:260,delay:0}))));puff(p.x,p.y,14,V59COL[id]||'#ffe890',260,3,.45);shake(3);}}
+  }catch(err){wlErr(err,'fire.v62');}try{const b=battle;if(b&&!noRe&&cd>.3&&V5H(id,'echo'))setTimeout(()=>{if(battle===b&&!b.won){b._v59ec=1;try{v59Fire(id,.6);}finally{b._v59ec=0;}}},450);}catch(err){console.error(err);}return cd;
 }
 // v59_wugong.js
 function fireSkill_v59wugong(id,lv,noRe){const cd=fireSkill_v57skillsb.apply(this,arguments);const b=battle,p=player;if(!b||!p||lv<5||!L5(id))return cd;try{const st=V59S();
@@ -926,11 +930,11 @@ function dialog_v35foes(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(
 // 由外到内：levelChoices → levelChoices_v30fuse → levelChoicesBase（底稿，留在原处）
 // v59_wugong.js
 function levelChoices(){try{v59Fix();}catch(_){}const out=levelChoices_v30fuse.apply(this,arguments).filter(o=>o.t!=='dual'&&o.t!=='evo');try{if(!out.some(o=>o.t==='fuse')){const fo=fuseOptions();
-  if(fo.length&&Math.random()<.75){const des=fo.filter(o=>o.k);const o=des.length&&Math.random()<.5?pick(des):pick(fo);out[Math.min(out.length,2)]=o;}}}catch(err){console.error(err);}return out;
+  if(fo.length){const o=pick(fo);out[Math.min(out.length,2)]=o;}}}catch(err){console.error(err);}return out;
 }
 // v30_fuse.js
 function levelChoices_v30fuse(){const out=levelChoicesBase.apply(this,arguments);const fo=fuseOptions();
-  if(fo.length&&Math.random()<.7){const uniq=fo.filter(o=>o.t==='fuse'),o=uniq.length&&Math.random()<.8?pick(uniq):pick(fo);out[out.length-1]=o;}return out;
+  if(fo.length){out[out.length-1]=pick(fo);}return out;
 }
 // ================= nearest：底稿 + 1 层（core/chainmerge.py）=================
 // 由外到内：nearest → nearestBase（底稿，留在原处）

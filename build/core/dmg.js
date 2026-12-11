@@ -15,6 +15,16 @@ function dmgEnemy(e,base,kx,ky,knock){
    else if(v==='mark'&&e.big&&!e.dead){e.v59m=(e.v59m||0)+1;if(e.v59m>=12){e.v59m=0;const amt=Math.round(e.maxHp*(e===b.boss?.025:.06));e.hp-=amt;e.flash=.2;addNum(e.x,e.y-e.r-10,amt,true);(b.v59fx=b.v59fx||[]).push({k:'ring',x:e.x,y:e.y,t:0,life:.5,R:e.r+40,c:'255,210,80'});shake(4);if(e.hp<=0)killEnemy(e);}}
    else if(v==='chain'&&Math.random()<.2){const o=nearest(e.x,e.y,230,new Set([e]));if(o){dmgA(o,base*.5,0,0,0);(b.v59fx=b.v59fx||[]).push({k:'line',x:e.x,y:e.y,x2:o.x,y2:o.y,t:0,life:.2,c:'255,240,160'});}}
    else if(v==='split'&&Math.random()<.3&&(b._v59sp=(b._v59sp||0)+1)<=14){const a0=rand(0,6.28);for(const da of [0,Math.PI])b.atks.push(A_bolt({x:e.x,y:e.y-8,vx:Math.cos(a0+da)*520,vy:Math.sin(a0+da)*520,r:6,dmg:Math.max(6,base*.4),life:.45,pierce:1,col:V59COL[k]||'#ffe890'}));}
+   else if(v==='poison'){if(!e.dead)poison(e,4,4);}
+   else if(v==='bleed'){if(!e.dead)bleed(e,1,4,8);}
+   else if(v==='stun'){if(!e.dead&&Math.random()<.12)stun(e,.8);}
+   else if(v==='fear'){if(!e.dead&&!e.big&&Math.random()<.15)fear(e,2);}
+   else if(v==='charm'){if(!e.dead&&!e.big&&Math.random()<.04&&(b._v62ch??-1)<b.time){if(charm(e,4))b._v62ch=b.time+.5;}}
+   else if(v==='vamp'){const st=b.v62vp||(b.v62vp={t:0,a:0});if(b.time-st.t>1){st.t=b.time;st.a=0;}if(st.a<.02){st.a+=.003;healPct(.003);}}
+   else if(v==='exec'&&!e.dead){if(!e.big){if(e.hp<e.maxHp*.12){e.hp=0;addNum(e.x,e.y-e.r-8,'斩',true);killEnemy(e);}}else if(e.hp<e.maxHp*.3)dmgA(e,base*.4,0,0,0);}
+   else if(v==='first'&&!e.dead){const kk='v62f_'+k;if(!e[kk]){e[kk]=1;dmgA(e,base*.8,0,0,0);}}
+   else if(v==='pull'&&!e.dead&&!e.big){const p=player,dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy);if(d>60){const m2=Math.min(30,d-50)/d;e.x+=dx*m2;e.y+=dy*m2;}}
+   else if(v==='crit'&&!e.dead&&Math.random()<.2){dmgA(e,base*1.5,0,0,0);if(Math.random()<.3)addNum(e.x,e.y-e.r-14,'会心',true);}
    else if(v==='buff'){const st=b.v59st||(b.v59st={n:0,h:0,until:0});st.h++;if(st.h>=6){st.h=0;if(b.time>st.until)st.n=0;st.n=Math.min(10,st.n+1);if(st.n===10)addNum(player.x,player.y-70,'气势已满',true);}st.until=b.time+4;}
   }catch(err){wlErr(err,'dmg.v59');}finally{V59IN=0;}
 }

@@ -28,20 +28,22 @@ function v59Fix(){if(!run||!run.skills)return;for(const k of Object.keys(run.ski
 
 function v59Pair(a,b){return fuseOf(a,b)||null;}
 function v59Fused(){return Object.keys(run.skills).filter(k=>SK[k]&&SK[k].fuse);}
-function fuseOptions(){if(!run)return [];const fused=v59Fused();if(fused.length>=V59MAXF)return [];
-  const ok=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&!SK[k].fuse&&run.skills[k]>=3);const out=[];
-  for(let i=0;i<ok.length;i++)for(let j=i+1;j<ok.length;j++){const a=ok[i],b=ok[j];
-    if(fused.some(f=>{const F=FUSE[f];return F&&((F.a===a&&F.b===b)||(F.a===b&&F.b===a));}))continue;
-    out.push({t:'fuse',a,b,k:v59Pair(a,b)});}
+// v62：每门武功只有一个固定搭档（用户 12-11 要求），两门都练到五重才能合
+const V62PAIR=['f_longxiao','f_jianying','f_shengsi','f_liumai','f_yunvtaiji','f_duwu','f_bangzhang','f_jiuyin'];
+function v62Mate(k){for(const id of V62PAIR){const f=FUSE[id];if(f.a===k)return [f.b,id];if(f.b===k)return [f.a,id];}return null;}
+function fuseOptions(){if(!run)return [];const out=[];
+  for(const id of V62PAIR){const f=FUSE[id];if(!f||run.skills[id])continue;if((run.skills[f.a]||0)>=5&&(run.skills[f.b]||0)>=5)out.push({t:'fuse',a:f.a,b:f.b,k:id});}
   return out;};
-function fuseCard(o,i){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合招 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合成新武功`,desc:f.d+'\n原来两门照常保留；合招从一重练起，五重有变招'});};
+function fuseCard(o,i){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;return cardHtml({i,rar:4,seal:sealHtml(f.ic,'gold'),name:`合招 · ${f.n}`,tag:`${SK[f.a].n} + ${SK[f.b].n} · 合成新武功`,desc:f.d+'\n两门都到五重才能合；原来两门照常保留，合招从一重练起，五重有变招'});};
 function fuseGain(o){const id=o.k||v59Gen(o.a,o.b),f=FUSE[id];o.k=id;run.skills[id]=1;try{if(battle)stampFx('合招');}catch(_){}note(`合招 · ${f.n}：${f.d}`,f.col||'#ffd23c');
   dm([`合招！${f.n}！`,'【五阶】两门功夫……又生出一门？','【赤鳞】这招没见过','【禾星】大哥又出新招了！'],3);
   try{const m=metaGet();m.fuseSeen=m.fuseSeen||{};m.fuseSeen[id]=1;metaSet(m);}catch(_){}};
-// 合招出现得更常见一点：可合的时候，升级三选一里 75% 有一张合招卡
+// 能合的时候，升级三选一里一定有一张合招卡
 
 
 for(const id of Object.keys(FUSE)){if(SK[id]){SK[id].k='合招';const d=FUSE[id].d;SK[id].d=[d,d,d,d,d+'。五重 · 合招极意：同一招连出两遍'];}}
+// 每门武功的说明末尾写上合招搭档
+for(const k of Object.keys(SK)){const m=v62Mate(k);if(m&&SK[k].d)SK[k].mate=`合招搭档：${SK[m[0]].n}（两门都到五重，合成「${FUSE[m[1]].n}」）`;}
 // ---------- 五重变招 ----------
 const V59B={
  xianglong:['飞龙在天','每第三掌，一条金龙绕你盘旋一整圈，沿途的敌人全被拍飞'],

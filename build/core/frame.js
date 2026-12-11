@@ -73,6 +73,10 @@ function ubVar5(dt){
   if(st.drg){for(const d of st.drg){d.t+=dt;const sp=760,wig=Math.sin(d.t*9+d.ph)*1.1;d.x+=Math.cos(d.a+wig*.6)*sp*dt;d.y+=Math.sin(d.a+wig*.6)*sp*dt;(d.path=d.path||[]).push([d.x,d.y]);if(d.path.length>14)d.path.shift();
       d.k-=dt;if(d.k<=0){d.k=.06;withSk(d.id,5,()=>withLvm(lvMul(5),()=>b.atks.push(A_palm({x:d.x,y:d.y,vx:Math.cos(d.a)*60,vy:Math.sin(d.a)*60,r:38*S.area,dmg:24,knock:260,life:.22}))));}}
     st.drg=st.drg.filter(d=>d.t<1.15);}
+  for(const id of V5W('rain')){const key='rn_'+id;st[key]=(st[key]||0)+dt;if(st[key]>=6){const e=densest(600);if(e){st[key]=0;(b.v59fx=b.v59fx||[]).push({k:'ring',x:e.x,y:e.y,t:0,life:.45,R:70,c:'255,230,150'});v59Fire(id,.9,e.x,e.y);}}}   // 天降（v62）
+  const hm=V5W('home');if(hm.length)for(const a of b.atks){if(a.vx==null||!hm.includes(a.sk)||a.charm)continue;if(!a._v62h){a._v62h=1;if(a.life)a.life*=1.35;}   // 追魂（v62）
+    const e=nearest(a.x,a.y,360);if(!e)continue;const sp=Math.hypot(a.vx,a.vy);if(sp<60)continue;const ang=Math.atan2(a.vy,a.vx),tg=Math.atan2(e.y-a.y,e.x-a.x);let d=tg-ang;while(d>Math.PI)d-=6.2832;while(d<-Math.PI)d+=6.2832;
+    const na=ang+Math.max(-6*dt,Math.min(6*dt,d));a.vx=Math.cos(na)*sp;a.vy=Math.sin(na)*sp;}
  }catch(err){wlErr(err,'ub.var5');}
 }
 

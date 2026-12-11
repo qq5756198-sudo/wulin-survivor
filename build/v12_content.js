@@ -133,7 +133,7 @@ function openLevelUp(){
       const s=SK[o.k];
       if(o.t==='evo'){const c=comboOf(o.k),pt=c[0]===o.k?c[1]:c[0];return cardHtml({i,rar:4,seal:sealHtml(s.ic,'gold'),name:`${s.n} · 化境`,tag:`合璧 ${SK[pt].n} · 武功进化`,desc:EVO_D[o.k]?`化境：${EVO_D[o.k]}`:'化境：出招快 40%，招式脱胎换骨'});}
       const lv=run.skills[o.k]||0,cb=comboOf(o.k),partner=cb&&(cb[0]===o.k?cb[1]:cb[0]),cbOn=cb&&run.skills[partner];
-      return cardHtml({i,rar:o.t==='new'?3:(lv+1>=s.max?4:2),seal:sealHtml(s.ic,s.seal),name:s.n,tag:o.t==='new'?`${s.k} · 新觉醒 · ${s.from}`:`${s.k} · ${lv}重 → ${lv+1}重${lv+1>=s.max?' · 大成，凑齐组合可化境':''}`,desc:s.d[lv],combo:cb?(cbOn?`${cb[2]} · 伤害 +12%`:`${cb[2]} · 差${SK[partner].n}`):null});}).join('')}</div>
+      return cardHtml({i,rar:o.t==='new'?3:(lv+1>=s.max?4:2),seal:sealHtml(s.ic,s.seal),name:s.n,tag:o.t==='new'?`${s.k} · 新觉醒 · ${s.from}`:`${s.k} · ${lv}重 → ${lv+1}重${lv+1>=s.max?' · 大成，五重变招三选一':''}`,desc:s.d[lv],combo:cb?(cbOn?`${cb[2]} · 伤害 +12%`:`${cb[2]} · 差${SK[partner].n}`):(s.mate||null)});}).join('')}</div>
     <div class="row lvbtns" style="margin-top:16px"><button class="btn ghost" id="rr" ${run.rerolls>0?'':'disabled style="opacity:.35"'}>重新推演（R · 剩 ${run.rerolls||0} 次）</button><button class="btn ghost" id="skip">放下不练，换 15 晶石（S）</button></div></div>`,'dim');
   const done=()=>{computeStats();b.pendingLv--;clearUI();if(b.pendingLv>0)openLevelUp();else resume();};
   bindCards(el,i=>{const o=ch[i];if(o.t==='stat')STATS[o.k].a();else if(o.t==='evo'){run.evo[o.k]=true;stampFx('化境');dm(['化境了！！','这招变了','进化！'],2);}else gainSkill(o.k);done();});

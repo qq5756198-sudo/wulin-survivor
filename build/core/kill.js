@@ -89,6 +89,7 @@ function killEnemy(e,noDrop){
   // 五重变招：击杀爆环、余烬传火（v59）
   try{const b=battle;if(b&&!was59&&e&&run){
     if(k59&&V5H(k59,'kill')&&(b._v59kc=(b._v59kc||0)+1)<=8){const x=e.x,y=e.y;b.atks.push(A_ring({x,y,R:85*S.area,dmg:30,knock:200,delay:0}));puff(x,y,8,V59COL[k59]||'#ffd23c',200,3,.35);}
+    if(k59&&V5H(k59,'gold')&&Math.random()<.25){run.crystals=(run.crystals||0)+1;if(Math.random()<.4)addNum(e.x,e.y-14,'+1 晶石',false);}
     if(brn){for(const o of b.enemies)if(!o.dead&&o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<110){burn(o,6,4);o.v59burn=1;}puff(e.x,e.y,8,'#ff8a30',160,3,.4);}}}catch(err){wlErr(err,'kill.v59');}
 }
 
