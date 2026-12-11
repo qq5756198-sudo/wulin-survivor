@@ -87,3 +87,7 @@ let _lr=1;function mzRandLead(p){_lr=(_lr*48271)%2147483647;return (_lr/21474836
 setInterval(()=>{try{mzTick();}catch(_){}},60);
 // 静音键 M 同时管音乐
 addEventListener('keydown',e=>{if(e.code==='KeyM')setTimeout(musicVol,0);});
+// v66：切到后台时暂停声音，切回来自动恢复（手机来电、锁屏、切应用后声音不再卡死或没声）
+document.addEventListener('visibilitychange',()=>{try{if(!AC)return;if(document.hidden){if(AC.state==='running')AC.suspend();}else if(AC.state!=='running')AC.resume();}catch(_){}});
+addEventListener('pageshow',()=>{try{if(AC&&AC.state!=='running'&&!document.hidden)AC.resume();}catch(_){}});
+addEventListener('touchend',()=>{try{if(AC&&AC.state!=='running'&&!document.hidden)AC.resume();}catch(_){}},{capture:true,passive:true});
