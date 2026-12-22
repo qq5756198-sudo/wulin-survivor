@@ -21,13 +21,15 @@ go(`
 const cwd=path.join(__dirname,'../dist/client');
 const dir=path.join(cwd,'foes100');
 const index=fs.readFileSync(path.join(cwd,'index.html'),'utf8');
-assert(index.includes('V104 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
-assert.equal(go('window.__wl.version'),104);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
+assert(index.includes('V105 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
+assert.equal(go('window.__wl.version'),105);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
 assert(go("UI.innerHTML.includes('map late100')&&UI.innerHTML.includes('node ')&&UI.innerHTML.includes('mapinner')"));
 const sizes={};
 for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.png'))){
  const b=fs.readFileSync(path.join(dir,f));const W=b.readUInt32BE(16),H=b.readUInt32BE(20);
- assert.equal(b[25],6);assert(W>85&&H>85&&W<630&&H<630);sizes['./foes100/'+f]=[W,H]
+ assert.equal(b[25],6);assert(W>85&&H>85&&W<630&&H<630);// V105：同一张图的卡通版（webp）必须和原 PNG 尺寸一致
+ const w=fs.readFileSync(path.join(cwd,'art105/foes',f.replace('.png','.webp'))),x=w.toString('latin1',12,16);assert.equal(x,'VP8X');
+ assert.deepEqual([1+w.readUIntLE(24,3),1+w.readUIntLE(27,3)],[W,H],f);sizes['./art105/foes/'+f.replace('.png','.webp')]=[W,H]
 }
 const vm=require('node:vm');
 for(const f of ['motion.js','rig103.js','paint.js','book.js'])new vm.Script(fs.readFileSync(path.join(dir,f),'utf8'),{filename:f});
@@ -40,7 +42,7 @@ const count=go(`
  let depth100=0,body100=0;
  cv100.save=()=>depth100++;
  cv100.restore=()=>{depth100--;assert(depth100>=0)};
- cv100.drawImage=(im,...args)=>{if(typeof im?.src==='string'&&im.src.startsWith('./foes100/')){assert(files[im.src],im.src);++body100}else if(im?.width>0&&im?.height>0&&args.length===8){assert(args[0]+args[2]<=im.width&&args[1]+args[3]<=im.height);++body100}assert(args.every(Number.isFinite))};
+ cv100.drawImage=(im,...args)=>{if(typeof im?.src==='string'&&im.src.startsWith('./art105/foes/')){assert(files[im.src],im.src);++body100}else if(im?.width>0&&im?.height>0&&args.length===8){assert(args[0]+args[2]<=im.width&&args[1]+args[3]<=im.height);++body100}assert(args.every(Number.isFinite))};
  const names100=new Set(Foes100.names);assert.equal(names100.size,45);
  let count100=0;
  for(let id=0;id<45;id++){
@@ -181,17 +183,19 @@ const draw102=b=>{
   SC.fillText=(t,x,y,cap)=>{assert(Number.isFinite(x+y));assert(cap===undefined||cap>0);words.push(t)};
   SC.measureText=t=>({width:[...t].reduce((n,c)=>n+(c.charCodeAt(0)>128?12:7),0)});
   Field87.hud();Field89.stage();
-  const bar=b.bars89;assert(bar);let last=0;
+  const bar=b.bars89;assert(bar);const boxes=[];
   const pane=FoeTalents102.details(b);
   for(const row of bar.rows){
    const e=row.e;
-   assert(row.y>=last);last=row.y0+row.step;
-   assert.equal(FoeTalents102.hit(b,bar.x0+4,row.y0+5),e);
-   assert(!FoeTalents102.hit(b,bar.x0-4,row.y0+5));
-   const p=FoeTalents102.palette(e);assert(p.count>0);
-   assert(words.includes(p.items[0].entry.n));
+    // V105：几个强敌时血条左右并排，每条有自己的左右边界，点哪条开哪条
+   const l=row.x0??bar.x0,q=row.x1??bar.x0+bar.width;
+   for(const o of boxes)assert(l>=o[1]||q<=o[0]||row.y0>=o[3]||row.y0+row.step<=o[2],'bars overlap');
+   boxes.push([l,q,row.y0,row.y0+row.step]);
+   assert.equal(FoeTalents102.hit(b,l+4,row.y0+5),e);
+   assert(!FoeTalents102.hit(b,bar.x0-60,row.y0+5));
+   const p=FoeTalents102.palette(e);
+   assert(bar.rows.length>1?words.includes(p.items.length+' 门天赋'):words.some(t=>String(t).startsWith(p.items[0].entry.n)));
    assert(p.items.every(q=>pane.includes(esc(q.entry.n))));
-   if(p.count<p.items.length)assert(words.includes('+'+(p.items.length-p.count)));
   }
   rT.layouts++;
  }

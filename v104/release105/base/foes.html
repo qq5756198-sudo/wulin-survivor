@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#100e19">
+<title>百怪图鉴 · 第四、第五幕 ｜ 武林幸存者</title>
+<style>
+:root{color-scheme:dark;--paper:#ffefc7;--ink:#0c0b15;--dim:#b6adc6;--gold:#ffd875;--cyan:#91eee6;--line:#413854;--tone:#ffe186;--brush:"STKaiti","KaiTi","FangSong","Songti SC","SimSun",serif}
+*{box-sizing:border-box}
+html{background:#0a0911}
+body{margin:0;font:16px/1.5 "PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(ellipse at 48% 42%,#201d35,#0c0b15 70%);color:#faf4ed;min-height:100dvh;padding:env(safe-area-inset-top) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+button,a{border:0;background:none;text-decoration:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px}
+button:hover,a:hover{color:var(--gold);background:#fff1d90d}
+header,main{width:min(100%,1540px);margin:auto}
+header{height:72px;display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+header strong{font:700 26px/1 var(--brush);letter-spacing:.14em;color:var(--paper)}
+header small{font-size:14px;color:var(--dim);letter-spacing:.12em}
+header a{padding:8px 13px;border:1px solid var(--line);color:var(--paper);margin-left:auto}
+.seal{display:inline-grid;place-items:center;width:36px;height:36px;background:#a32b34;color:#ffedc0;border:2px solid #ce4641;box-shadow:inset 0 0 0 1px #f6b389;font:bold 24px/1 var(--brush);transform:rotate(-5deg)}
+main{height:calc(100dvh - 116px);min-height:560px;display:grid;grid-template-columns:minmax(215px,22%) 1fr minmax(256px,26%);gap:16px}
+section{min-width:0;min-height:0}
+.library,.acts{display:flex;flex-direction:column;overflow:hidden;background:#11101cbd;border:1px solid var(--line)}
+h2{font:600 21px/1.35 var(--brush);color:var(--paper);margin:0;display:flex;align-items:center;gap:6px;letter-spacing:.06em;padding:14px 16px;border-bottom:1px solid var(--line)}
+h2 span{font:14px/1.4 system-ui;color:var(--dim);margin-left:auto;letter-spacing:0}
+#filters{display:flex;min-height:46px;gap:0;border-bottom:1px solid #332c43}
+#filters button{flex:1;font-size:15px;padding:10px 2px;color:var(--dim);white-space:nowrap}
+#filters button[aria-pressed=true]{color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+#roster,#moves{overflow:auto;scrollbar-color:#484058 transparent;scrollbar-width:thin;overscroll-behavior:contain}
+#roster{padding:4px 8px 32px}
+#roster button{display:flex;width:100%;align-items:center;gap:12px;padding:8px;text-align:left;border:1px solid transparent;border-bottom-color:#292437;min-height:78px}
+#roster button[aria-pressed=true]{background:linear-gradient(90deg,#49312185,#30213744);border-color:#977547;box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+#roster img{height:64px;width:64px;object-fit:contain}
+#roster b{font-size:16px;font-weight:500}
+#roster small{font-size:14px;color:var(--dim);display:block;margin-top:3px}
+.stage{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;isolation:isolate;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 49%,color-mix(in srgb,var(--tone) 17%,transparent),transparent 62%),linear-gradient(148deg,#151328,#100e19);border:1px solid #4e4261}
+.stage:before,.stage:after{content:"";position:absolute;width:37px;height:37px;pointer-events:none;border:2px solid var(--tone)}
+.stage:before{top:6px;left:6px;border-width:2px 0 0 2px}
+.stage:after{bottom:6px;right:6px;border-width:0 2px 2px 0}
+#which{padding:22px 18px 0;color:var(--tone);font-size:15px;letter-spacing:.17em}
+h1{font:700 clamp(30px,3.1vw,51px)/1.25 var(--brush);margin:6px 0 0;letter-spacing:.1em;text-shadow:0 3px #040309}
+#mat{width:100%;height:100%;display:block;min-height:0;cursor:pointer;touch-action:pan-y}
+#control{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 12px;padding:4px 5% 20px}
+#current{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:10px;color:var(--tone);font:600 24px/1.4 var(--brush)}
+#current:before,#current:after{content:"";width:13%;height:1px;background:linear-gradient(90deg,transparent,var(--tone))}
+#current:after{transform:rotate(180deg)}
+#play,#speed,#cycle{min-width:60px;min-height:44px;border:1px solid var(--line);font-size:15px}
+#play{background:var(--tone);color:#16101c;font-weight:600}
+#scrub{height:36px;width:100%;margin:0;accent-color:var(--tone)}
+#moves{padding:11px;display:grid;gap:7px;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+#moves button{min-height:44px;letter-spacing:.02em;background:#201b30;box-shadow:inset 0 0 0 1px #38304b;font-size:16px;padding:8px 2px;white-space:nowrap}
+#moves button:hover{background:#30243f}
+#moves button[aria-pressed=true]{color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,#181322);box-shadow:inset 0 0 0 1px var(--tone)}
+#cycle{margin:10px 12px 18px;color:var(--dim)}
+#cycle[aria-pressed=true]{color:var(--cyan);border-color:#406265}
+@media(min-width:1420px){#moves{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:1000px){
+ header{height:56px;margin:0 auto 10px}main{grid-template-columns:minmax(182px,26%) 1fr;grid-template-rows:minmax(460px,72dvh) auto;gap:10px;height:auto;min-height:auto}
+ .library{grid-row:1}.stage{grid-row:1}.acts{grid-column:1/-1}
+ #moves{grid-template-columns:repeat(5,1fr);padding:9px}
+ #roster img{width:50px;height:50px}#roster button{gap:8px;padding:6px 3px}
+ #roster b{font-size:15px}#roster small{font-size:13px}
+}
+@media(max-width:700px){
+ body{padding-inline:9px;padding-bottom:88px}header{gap:9px;height:52px;margin-bottom:8px}header a{font-size:14px;padding:6px 8px}
+ header strong{font-size:21px}header small{display:none}.seal{width:29px;height:29px;font-size:20px}
+ main{display:flex;flex-direction:column;gap:8px}
+ .stage{height:clamp(340px,54dvh,550px);order:1}
+ .library{order:2} .acts{order:3}
+ .library h2{display:none}#roster{display:flex;gap:4px;overflow:auto;padding:4px;scroll-snap-type:x proximity}
+ #roster button{width:92px;min-width:92px;min-height:89px;padding:4px 1px;gap:1px;flex-direction:column;text-align:center;scroll-snap-align:start}
+ #roster img{width:52px;height:52px}#roster b{font-size:14px;display:block;line-height:1.22}
+ #roster small{display:none}#filters{min-height:40px}#filters button{padding:6px 2px}
+ #which{padding:10px 6px 0;font-size:14px}h1{font-size:28px;margin:2px 0 0}
+ #control{padding:0 14px 12px;gap:3px 10px}#current{font-size:20px}
+ #play,#speed{min-height:38px}
+ h2{padding:10px 12px;font-size:19px}#moves{grid-template-columns:repeat(3,1fr);padding:8px;gap:5px}#moves button{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:530px) and (min-width:701px){
+ body{padding:0 8px}header{height:40px;margin-bottom:5px}header strong{font-size:20px}.seal{width:28px;height:28px;font-size:18px}
+ main{height:calc(100dvh - 50px);min-height:290px;grid-template-columns:24% 1fr 27%;grid-template-rows:100%;gap:6px}
+ .acts{grid-column:3}h2{font-size:18px;padding:6px 9px}#moves{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;gap:3px}#moves button{font-size:14px}
+ #which{padding-top:5px;font-size:14px}h1{font-size:23px;margin:0}#control{padding:0 12px 9px;gap:0 8px}#current{font-size:18px}
+ #cycle{margin:5px}#speed,#play,#cycle{min-height:34px}
+}
+</style>
+<script src="./foes100/motion.js" defer></script><script src="./foes100/rig103.js" defer></script><script src="./foes100/paint.js?v=103" defer></script><script src="./foes100/ink104.js?v=104" defer></script><script src="./foes100/book.js?v=104" defer></script>
+</head>
+<body>
+<header><i class="seal">武</i><strong>百怪图鉴</strong><small>武林幸存者　／　第四幕 · 第五幕</small><a href="./">回到游戏</a></header>
+<main>
+<section class="library"><h2>出场名册<span>共 45 位</span></h2><nav id="filters" aria-label="选择图鉴分类"></nav><div id="roster" aria-label="选择对手"></div></section>
+<section class="stage"><div><div id="which"></div><h1></h1></div><canvas id="mat" aria-label="动作演示"></canvas>
+<div id="control"><div id="current"></div><button id="play">暂停</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="动作进度"><button id="speed">1×</button></div></section>
+<section class="acts"><h2>动作拆解<span id="counter"></span></h2><div id="moves" aria-label="选择动作"></div><button id="cycle" aria-pressed="false" title="切换单次、单招循环或依次播放">播放方式 · 单次</button></section>
+</main></body></html>

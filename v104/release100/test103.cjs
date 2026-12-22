@@ -40,9 +40,12 @@ const jointFrames103=(fn,procedural=false)=>{
   },
   ellipse(){arcs.push(M)}
  });
+ // V105：章鱼、水母的触手是当场画的曲线，不是贴图，直接比较曲线上的点
+ const curve=(...a)=>calls.push([M[0]+a[0]/1e3,M[1],M[2],M[3]+a[1]/1e3,a[a.length-2],a[a.length-1]]);
+ for(const k of ['quadraticCurveTo','bezierCurveTo','lineTo'])render103[k]=procedural==='path'?curve:()=>{};
  fn(render103);
  assert.equal(stack.length,0);
- if(procedural)calls=arcs;
+ if(procedural===true)calls=arcs;
  const count=calls.length;
  if(count<2)return [count,''];
  const I=inv(calls[0]);
@@ -65,7 +68,7 @@ function verify103(label,fn,procedural=false){
 for(const a of Art74.actors){
  const e={type:a.key,sk:a.key,rival:a.role==='rival'};
  assert.equal(Art74.idOf(e),a.id,a.key);
- verify103('I-III '+a.id+' '+a.name,(g,t,m,w,k)=>Art74.paint(g,a.id,125,264,150,false,t,m?t*6.1:0,m,w,k,0,0,0,0,false,1,null),a.id===48)
+ verify103('I-III '+a.id+' '+a.name,(g,t,m,w,k)=>Art74.paint(g,a.id,125,264,150,false,t,m?t*6.1:0,m,w,k,0,0,0,0,false,1,null),a.id===48||([9,39].includes(a.id)?'path':false))
 }
 let plates=0;
 for(let i=0;i<45;i++){

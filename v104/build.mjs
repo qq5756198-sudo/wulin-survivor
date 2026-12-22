@@ -15,7 +15,7 @@ const script = /src="\.\/(wulin-[0-9a-f]+\.js)"/.exec(html)?.[1];
 assert(script && html.includes('href="./'+script+'"'));
 const game = Buffer.from((await readFile(src('dist/client/'+script),'utf8')).replace(/\r\n/g,'\n'));
 assert.equal(script, 'wulin-'+createHash('sha256').update(game).digest('hex').slice(0,12)+'.js');
-assert(game.includes('window.__wl={version:104,patch:0'));
+assert(game.includes('window.__wl={version:105,patch:0'));
 assert(game.includes('FoeTalents102.paint('));
 assert(game.includes('Rig103.draw('));
 const manifest = JSON.parse(await readFile(src('.openai/hosting.json'),'utf8'));
@@ -30,4 +30,4 @@ const mod = await import('data:text/javascript;base64,'+Buffer.from(server).toSt
 assert.equal(typeof mod.default?.fetch,'function');
 await writeFile(out('server/index.js'),server);
 assert(game.includes('Force104.front(SC,b)')&&game.includes('Tactics104.fly(b,bl,dt)'));
-console.log('V104', script, manifest.project_id, dest);
+console.log('V105', script, manifest.project_id, dest);

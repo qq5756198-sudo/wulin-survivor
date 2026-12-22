@@ -41,4 +41,5 @@
 - [V69 原开发说明](releases/README-V69.md)记录旧构建链、配乐生成和回放测试。
 - [V97 商店草稿和实录分镜](releases/TapTap-V97.md)保留当时的发布自检清单。里面的构建命令针对 V97。
 - [V104 工程指南](development.md)介绍当前构建、存档、联机和自动化验证。
-- [V104 文件校验清单](releases/v104-files.sha256)可逐项核对还原后的文件。
+- [V105 文件校验清单](releases/v105-files.sha256)可逐项核对当前文件，[V104 清单](releases/v104-files.sha256)留作对照。
+- [V105 界面改造说明](../v104/release105/README.md)介绍新界面、特效和美术的来源。

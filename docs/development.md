@@ -1,4 +1,4 @@
-# V104 工程与测试指南
+# 工程与测试指南
 
 [回到文档目录](README.md) · [查看版本记录](releases/history.md)
 
@@ -31,11 +31,14 @@ npm run dev
 | 战斗接入与构建 | [upgrade104.cjs](../v104/release100/upgrade104.cjs) 把新逻辑接到原游戏，[build.cjs](../v104/release100/build.cjs) 组合客户端 |
 | 角色动作 | [人物绘制](../v104/release100/actors.js) · [分部位动作](../v104/dist/client/foes100/rig103.js) · [动作表](../v104/dist/client/foes100/motion.js) |
 | 敌人天赋、界面 | [天赋与颜色](../v104/release100/talents.js) · [界面](../v104/release100/shell.js) |
+| V105 界面、特效、美术 | [说明](../v104/release105/README.md) · [模块](../v104/release105/src/) · [对旧代码的改动](../v104/release105/patch/) |
 | 第四幕 | [塔图和节点](../v104/release99/tower.js) · [塔图样式](../v104/release99/tower.css) |
 | 第五幕 | [章节](../v104/release98/chapter.js) · [对白](../v104/release98/plot98.js) · [战斗](../v104/release98/combat.js) |
 | 武学、声望遗物和存档 | [合招](../v104/release97/fusions.js) · [遗物](../v104/release97/relics.js) · [存档](../v104/release97/save.js) |
 
 ### 构建边界
+
+V105 以 V104 主脚本 `wulin-3b05019d8a8c.js` 为基准，`npm run build:client` 会运行 [release105/build.cjs](../v104/release105/build.cjs)。
 
 V104 以已经包含前期改动的 [V99.1 脚本](../v104/dist/client/wulin-08ef5fc9ae8c.js) 为基准，按既定顺序接入后续改动。基准文件参与校验，修改它会导致构建停止。编辑早期的 `release97` 至 `release99` 源文件后，需要把对应改动接入当前构建器。直接运行旧版打包命令可能将入口退回旧版本。
 
@@ -57,7 +60,7 @@ npm test
 
 游戏直接使用的主脚本、基准脚本、图片、音乐和源码按路径存放。另有 22 个历史脚本、143 张旧版静态对照图、288 个动态对照文件，分别存放在 [archive](../v104/archive/) 的七个归档中。启动、构建或测试时会补齐缺少的归档文件，不覆盖已有文件。
 
-在未修改的副本中运行 `npm run restore`。还原程序检查归档，并使用 [SHA-256 清单](releases/v104-files.sha256) 复核 697 个工程文件。发布后的本地改动会导致校验失败，保留改动后请在新的副本里比较。
+在未修改的副本中运行 `npm run restore`。还原程序检查归档，并使用 [SHA-256 清单](releases/v105-files.sha256) 复核全部工程文件。发布后的本地改动会导致校验失败，保留改动后请在新的副本里比较。
 
 `npm run restore:pdf` 单独还原原始画册。原件 SHA-256 为 `d3dd7fbcb8254bd1bec53bd89c10ea7de0ab450f6974e50998f2e22db1d40a93`。
 
@@ -65,7 +68,7 @@ npm test
 
 单人战斗、普通地图和本地存档可以直接在静态网页中运行。要部署纯单机版，请在还原完成后以 `v104/dist/client/` 作为站点根目录，保留各子目录和文件名。换域名不会自动带走浏览器中原域名的本地存档。
 
-双人房间通过 `/twin-gate` 交换房间状态，需要 [Worker](../v104/worker/index.js) 和 [数据库表](../v104/drizzle/0000_twin_gates.sql)。将数据库绑定为 `DB`。静态预览命令没有启动 Worker。
+双人联机从 V105 起取消，以下只用于旧版本。双人房间通过 `/twin-gate` 交换房间状态，需要 [Worker](../v104/worker/index.js) 和 [数据库表](../v104/drizzle/0000_twin_gates.sql)。将数据库绑定为 `DB`。静态预览命令没有启动 Worker。
 
 TapTap 登录使用 `/tap-login`，依赖服务端设置的 `TAP_APP_ID`、`TAP_APP_SECRET`、`TAP_H5_ORIGINS`。云存档还需要平台环境提供的接口。仓库内没有放入实际密钥、玩家存档或在线数据库。
 

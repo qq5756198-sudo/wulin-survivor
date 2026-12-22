@@ -1,0 +1,122 @@
+/* ---------- 出发前的声望遗物、搭配簿 ---------- */
+.v86layer{padding:0!important;background:linear-gradient(180deg,#0c0b10cc,#0c0b10ee),url(./art105/bg-title.webp) center/cover!important}
+.v86shell{width:min(1180px,100%)!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important}
+.v86shell::before,.v86shell::after,.v86layer::before,.v86layer::after{display:none!important}
+.v86kicker{letter-spacing:0!important;color:var(--g,#e8b04b)!important;font:700 14px/1.3 var(--font-body)!important}
+.v86head h2,.v86dialog h3{font:400 clamp(28px,5.2vh,40px)/1.15 var(--font-head)!important;letter-spacing:0!important;color:var(--b2)!important;text-shadow:none!important}
+.v86wallet{color:#d3c9ba!important}.v86wallet strong{font:400 28px/1 var(--font-head)!important;color:#ffdf9a!important}
+.v86layer :is(.v86back,.r97open,.v86x,.v86actions button,.v86swaps button,.v86empty button,.r97panel button){border:0!important;border-radius:8px!important;background:#2b2834!important;color:var(--b2)!important;box-shadow:inset 0 0 0 1px #ffffff14!important;font:700 15px/1.2 var(--font-body)!important}
+.v86layer .r97open.r97active{color:#ffdf9a!important;box-shadow:inset 0 0 0 1.5px #e8b04b99!important}
+.v86tabs{background:none!important;gap:6px!important}
+.v86tabs button{border:0!important;border-radius:8px!important;background:#ffffff0a!important;color:#c9bfb2!important}
+.v86tabs button[aria-pressed=true]{background:#2f2a35!important;color:var(--b2)!important;box-shadow:inset 3px 0 #e8b04b!important}
+.v86tabs button span{font:400 19px/1.1 var(--font-head)!important;letter-spacing:0!important}
+.v86tabs button small{font-family:var(--font-body)!important}
+.v86item{border:0!important;border-radius:0!important;background:linear-gradient(170deg,#322d39f2,#1b1820f2 72%)!important;box-shadow:none!important;clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)!important;outline:0!important}
+.v86item.is-on{background:linear-gradient(170deg,#f8efdd,#dfcda9 80%)!important}
+.v86item.is-on :is(.v86name strong){color:#2a1d12!important}.v86item.is-on .v86desc{color:#4b3a28!important}
+.v86name strong{font:400 21px/1.15 var(--font-head)!important;letter-spacing:0!important;color:var(--b2)!important}
+.v86name small{font:700 13px/1.2 var(--font-body)!important;color:#ffdf9a!important}
+.v86item.is-on .v86name small{background:#a63518!important;color:#fff6e4!important;border-radius:4px!important}
+.v86desc{font:400 14px/1.45 var(--font-body)!important;color:#d3c9ba!important}
+.v86emblem{border:0!important;box-shadow:none!important;background:none!important;border-radius:0!important}
+.v86emblem svg{width:92%!important;height:92%!important;filter:drop-shadow(0 2px 0 #0b0a0f)!important}
+.v86foot{border-color:#ffffff12!important}.v86info b{color:#ffdf9a!important}.v86info span{color:#c9bfb2!important}
+.v86load button{border:0!important;border-radius:8px!important;background:#2b2834!important;box-shadow:inset 0 -2px 0 var(--ink)!important}
+.v86load>div{border:0!important;border-radius:8px!important;background:#0c0b1080!important;color:#8f8679!important;box-shadow:inset 0 0 0 1px #ffffff10!important}
+.v86layer button.v86go{border:0!important;border-radius:9px!important;background:linear-gradient(#f5cb70,#dd9d38)!important;color:#22160a!important;box-shadow:0 3px 0 #8a5a1c!important;font:400 22px/1.1 var(--font-head)!important;letter-spacing:0!important}
+.v86shade{background:#0c0b10d9!important}
+.v86dialog{border:0!important;border-radius:14px!important;background:linear-gradient(175deg,#2a2631,#17151b)!important;box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff14!important}
+.v86dialog p{font-size:16px!important}.v86actions button[data-act=buy],.v86actions button:first-child:not(:only-child){color:#22160a!important;background:linear-gradient(#f5cb70,#dd9d38)!important}
+.r97panel :is(.r97slot,section){border:0!important;border-radius:9px!important;background:#ffffff09!important;box-shadow:none!important}
+.r97panel section.r97active{box-shadow:inset 3px 0 #e8b04b!important;background:#e8b04b1a!important}
+.r97panel :is(h4,section b){color:#ffdf9a!important;font-family:var(--font-body)!important;letter-spacing:0!important}
+.r97panel button:disabled{opacity:.42!important}
+@media(max-height:535px) and (orientation:landscape){.v86tabs button{padding:4px 10px!important;justify-content:space-between!important}.v86tabs button span{font-size:17px!important}.v86tabs button small{font-size:11.5px!important}.v86item{padding:9px 12px 9px 14px!important}.v86name strong{font-size:18px!important}.v86desc{font-size:13px!important;line-height:1.38!important}.v86head h2{font-size:27px!important}.v86layer button.v86go{font-size:20px!important}}
+@media(min-width:1100px) and (min-height:640px){.v86item{padding:20px 22px!important}.v86name strong{font-size:25px!important}.v86desc{font-size:16px!important}.v86tabs button span{font-size:23px!important}}
+/* ---------- 联机：选职业、织星的按键 ---------- */
+#duo90 .job90{border:0!important;border-radius:10px!important;background:linear-gradient(170deg,#36313e,#1c1921 80%)!important;box-shadow:none!important}
+#duo90 .job90.picked90{background:linear-gradient(170deg,#f8efdd,#dfcda9 80%)!important;box-shadow:none!important}
+#duo90 .job90 strong{font:400 22px/1.1 var(--font-head)!important}#duo90 .job90.picked90 strong{color:#8a2d12!important}#duo90 .job90.picked90 small{color:#4b3a28!important}
+#duo90 .opt90{border:0!important;border-radius:9px!important;background:linear-gradient(170deg,#36313e,#1c1921 80%)!important}#duo90 .opt90.picked90{box-shadow:inset 3px 0 #e8b04b!important}
+#duo90 .opt90 b{font:400 20px/1.15 var(--font-head)!important}
+#duo90 :is(.text90,.inv90){background:#0c0b1099!important;border-radius:9px!important}
+#duo90 #walk90 i{background:radial-gradient(circle,rgba(244,236,220,.05) 45%,rgba(244,236,220,.13) 100%)!important;border:1.5px solid rgba(244,236,220,.3)!important}
+#duo90 #walk90 u{background:radial-gradient(circle at 38% 32%,#fffaf0,#d9cfbc 62%,#a79b88)!important;border:0!important;box-shadow:0 3px 9px #0008!important}
+#duo90 .pad90{border:0!important;border-radius:50%!important;color:#fff6e4!important;background:linear-gradient(155deg,#625b6d,#2c2833 62%,#201d27)!important;box-shadow:0 0 0 2px #0b0a0f,inset 0 0 0 2px #ffffff24,0 5px 14px #0007!important;letter-spacing:0!important;text-shadow:0 1px 2px #0b0a0f}
+#duo90 #dash90{font:400 28px/1 var(--font-head)!important}
+#duo90 #spell90{font:400 19px/1.05 var(--font-head)!important;color:#ffdf9a!important;background:radial-gradient(circle,#1b1721 0 62%,#e8b04b 63% 70%,#1b1721 71%)!important}
+#duo90 #combo90{font:400 19px/1 var(--font-head)!important;color:#d9c8ff!important;background:radial-gradient(circle,#1b1721 0 62%,#a991ee 63% 70%,#1b1721 71%)!important}
+#duo90 #combo90.go{color:#3a1605!important;background:radial-gradient(circle at 40% 34%,#fff0b8,#f0a734 45%,#b0521a 100%)!important;box-shadow:0 0 0 2px #0b0a0f,0 0 0 4px #ffdf9a,0 0 26px #ffbe50bf!important}
+#duo90 :is(#opt90,#ping90,#team90){border:0!important;border-radius:11px!important;background:#1b1922e6!important;color:#f4ecdc!important;box-shadow:0 0 0 1.5px #0b0a0f,inset 0 0 0 1.5px #f4ecdc33!important;font:700 14px/1 var(--font-body)!important;letter-spacing:0!important}
+#duo90 #opt90{width:42px;min-width:42px;height:42px;min-height:42px}
+#duo90 #team90{color:#7fe0c2!important}
+#duo90 #popup90{border:0!important;border-radius:12px!important;background:#1b1922f5!important;box-shadow:0 12px 34px #000a!important}
+#duo90 #quality90{color:#9a9088!important;font:500 11px/1.3 var(--font-body)!important}
+@media(max-height:520px) and (orientation:landscape){#duo90 #spell90{width:66px;height:66px}#duo90 #combo90{width:62px;height:62px}#duo90 .job90 strong{font-size:20px!important}}
+/* ---------- 遗物提示：只在路线图和战斗里出，不盖选项 ---------- */
+body:has(#ui .layer:not(.mp105)) #rtoasts,body:has(.vnlayer) #rtoasts{visibility:hidden!important}
+body:has(#ui .mp105) #rtoasts{left:max(196px,calc(env(safe-area-inset-left,0px) + 190px))!important;right:auto!important;bottom:auto!important;top:max(8px,env(safe-area-inset-top,0px))!important;width:min(300px,36vw)!important;transform:none!important}
+.rtoast{gap:10px!important;min-width:0!important}.rtoast .rt-h{display:none!important}
+.rtoast .seal{width:34px!important;height:34px!important;flex:none!important}
+.rtoast .rt-d{font-size:13px!important;line-height:1.35!important;color:#d3c9ba!important}
+@media(max-aspect-ratio:1/1){body:has(#ui .mp105) #rtoasts{left:12px!important;right:12px!important;top:max(64px,calc(env(safe-area-inset-top,0px) + 58px))!important;width:auto!important}}
+/* 有对话时，底下那页先收起来 */
+body:has(.vnlayer) .pg105:not(.vnlayer)>*{opacity:0!important;pointer-events:none!important}
+.pg105>.panel,.pg105>.ev88{transition:opacity .18s}
+.pg105 .hd105 .portrait{-webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 99%),linear-gradient(180deg,#000 74%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 72%,transparent 99%),linear-gradient(180deg,#000 74%,transparent);mask-composite:intersect}
+/* ---------- 三选一：字放不下时先缩图，再缩字，最后按整行收 ---------- */
+.pg105.deck .tk .cmp{gap:16px;margin-top:4px}.pg105.deck .tk .cmp>div{display:flex;align-items:baseline;gap:6px}
+.pg105.fit1 .tk .art{flex:0 0 40px!important;min-height:0!important}.pg105.fit1 .tk .art :is(.i105,img){max-height:40px!important}
+.pg105.fit1 .tk .desc,.pg105.fit2 .tk .desc{-webkit-line-clamp:unset}
+.pg105.fit2 .tk .art{flex:0 0 26px!important;min-height:0!important;justify-items:start!important;padding-left:18px}.pg105.fit2 .tk .art :is(.i105,img){max-height:26px!important}.pg105.fit2 .tk .art .gl{font-size:26px!important}
+.pg105.fit2 .tk .desc{font-size:12.5px!important;line-height:1.36!important;margin-top:3px!important}.pg105.fit2 .tk .hd{margin-top:2px!important}.pg105.fit2 .tk .why{padding-top:3px!important;line-height:1.3!important;font-size:12.5px!important}
+.jackpot{display:inline-block!important;font:400 26px/1.1 var(--font-head)!important;color:#ffcf6b!important;letter-spacing:0!important;text-shadow:0 2px 0 #8a3a10,0 0 16px #ff9a3c80!important;margin:0!important}
+/* ---------- 结算里的弹幕 ---------- */
+.danmaku{box-shadow:none!important;background:#0c0b1080!important;border-radius:9px!important;height:100px!important;margin:4px 0 8px!important}
+.danmaku span{font:500 14px/1.4 var(--font-body)!important;text-shadow:none!important;opacity:.86}
+/* ---------- 两三句话的小结：不铺满一整页黑底 ---------- */
+.pg105.sheet.mini105{background:linear-gradient(90deg,#0c0b10ed,#0c0b10a6 52%,#0c0b1033)!important}
+.pg105.mini105>.panel{display:flex!important;flex-direction:column!important;justify-content:center!important;gap:10px!important;background:none!important;box-shadow:none!important;padding:0 max(7vw,calc(env(safe-area-inset-right,0px) + 20px)) 0 max(7vw,calc(env(safe-area-inset-left,0px) + 20px))!important}
+.mini105 .sh105{display:flex!important;flex-direction:column;align-items:flex-start!important;gap:4px!important;border:0!important;background:none!important;padding:0!important;min-height:0!important;box-shadow:none!important}
+.mini105 .sh105 .sub{order:-1;color:var(--g,#e8b04b)!important;font-size:14px!important;letter-spacing:0!important}
+.mini105 .sh105 h2{font-size:clamp(36px,10.5vh,60px)!important;line-height:1.1!important}
+.mini105 .sb105{flex:0 1 auto!important;overflow:auto!important;padding:0!important;max-width:640px;font-size:16px!important;line-height:1.7!important;background:none!important}.mini105 .sb105 p,.mini105 .sb105 div{font-size:16px!important;line-height:1.7!important}
+.mini105 .sf105{border:0!important;background:none!important;padding:8px 0 0!important;justify-content:flex-start!important;box-shadow:none!important}
+/* ---------- 禾星航行旧事 ---------- */
+#ui #tale77{border:0!important;border-radius:14px!important;background:linear-gradient(175deg,#2a2631,#17151b)!important;box-shadow:0 18px 50px #000a,inset 0 1px 0 #ffffff14!important;font-family:var(--font-body)!important;color:#f4ecdc!important}
+#ui #tale77 :is(header,footer){background:none!important;border-color:#ffffff12!important}
+#ui #tale77 small{color:#b9afa6!important;font:400 13px/1.4 var(--font-body)!important}
+#ui #tale77 #seatTitle77{font:400 27px/1.15 var(--font-head)!important;color:#fff3da!important;letter-spacing:0!important}
+#ui #tale77 .face77{border-radius:9px;box-shadow:none!important;image-rendering:auto!important}
+#ui #tale77 p{color:#e6dccb!important;font-size:16px!important;line-height:1.6!important;letter-spacing:0!important}
+#ui #tale77 .prize77{border:0!important;border-radius:9px;background:#ffffff0a!important}#ui #tale77 .prize77 b{font:400 20px/1.2 var(--font-head)!important;color:#ffdf9a!important}#ui #tale77 .prize77 span{color:#d3c9ba!important;font-size:14px!important}
+#ui #tale77 button{border:0!important;border-radius:9px!important;background:#2f2b37!important;color:#f4ecdc!important;box-shadow:inset 0 0 0 1px #ffffff14!important;outline:0!important}
+#ui #tale77 .go77{font:400 21px/1.25 var(--font-head)!important;padding:9px 14px!important}
+#ui #tale77 .go77:first-child{color:#22160a!important;background:linear-gradient(#f5cb70,#dd9d38)!important;box-shadow:0 3px 0 #8a5a1c!important}#ui #tale77 .go77:first-child small{color:#5a3810!important}
+#ui #tale77 .skip77{font:500 14px/1.2 var(--font-body)!important;padding:8px 14px!important;color:#d3c9ba!important}
+/* ---------- 跨星联战 ---------- */
+.pact83 .cap83{display:block!important;margin:0 0 2px!important;letter-spacing:0!important;font:700 14px/1.3 var(--font-body)!important;color:#e8b04b!important}
+.pact83 h2{display:block!important;font-size:34px!important;margin:0 0 8px!important}
+.pair83{gap:10px!important;width:100%}
+.side83{border:0!important;border-radius:10px!important;background:linear-gradient(100deg,#1f3b36,#1c1a22 85%)!important}.side83.foe83{background:linear-gradient(260deg,#4a201f,#1c1a22 85%)!important}
+.side83 span{color:#7fe0c2!important;font:700 13px/1.3 var(--font-body)!important}.side83.foe83 span{color:#ff9a86!important}
+.pair83 strong{font:400 22px/1.15 var(--font-head)!important;letter-spacing:0!important}.pair83 small{color:#b9afa6!important}
+.pair83 em{background:#a63518!important;color:#fff6e4!important;border-radius:50%!important;box-shadow:0 0 0 3px #17151b!important;transform:translate(-50%,-50%)!important;font:400 20px/1 var(--font-head)!important}
+.plan83{border:0!important;border-radius:9px!important;background:#ffffff0a!important;color:#f4ecdc!important;text-align:center!important;box-shadow:none!important}
+.reward83{color:#d3c9ba!important}
+.pact83 .fight83{font:400 23px/1.1 var(--font-head)!important;color:#22160a!important;background:linear-gradient(#f5cb70,#dd9d38)!important;box-shadow:0 3px 0 #8a5a1c!important;padding:10px 46px!important}
+.tl105 .ti105 small{top:-7px!important;right:-5px!important;font-size:11px!important;background:#8d2f14!important;color:#fff6e4!important;font-weight:700}
+.pg105 .hd105 .danmaku{display:none!important}
+/* 整幅插图四边淡进场景里，不再是硬方块 */
+.pg105 .il105:not(.who105){-webkit-mask-image:linear-gradient(90deg,#000 70%,transparent 99%),linear-gradient(180deg,transparent,#000 16%,#000 66%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,#000 70%,transparent 99%),linear-gradient(180deg,transparent,#000 16%,#000 66%,transparent);mask-composite:intersect}
+@media(min-aspect-ratio:1/1){.pg105.split.rest105 .hd105{align-self:start!important;align-content:flex-start!important;padding-top:4px!important}}
+/* 测试页的按钮 */
+.sheet98 :is([data-kit],[data-jump]){border:0!important;border-radius:9px!important;background:#ffffff0d!important;box-shadow:none!important;color:#f4ecdc!important}
+.sheet98 [data-kit][aria-pressed=true]{background:#e8b04b!important;color:#22160a!important}
+.sheet98 [data-jump] :is(b,strong){font:400 21px/1.2 var(--font-head)!important}
+@media(max-aspect-ratio:1/1){
+ #ui .pg105 .tk.rec{padding-top:30px!important}
+ .v86kicker{display:none!important}.v86tabs{gap:4px!important}.v86tabs button{padding:8px 0!important;text-align:center!important}.v86tabs button small{font-size:10.5px!important;white-space:nowrap;letter-spacing:-.02em!important}
+ .v86tabs button[aria-pressed=true]{box-shadow:inset 0 -3px #e8b04b!important}
+}

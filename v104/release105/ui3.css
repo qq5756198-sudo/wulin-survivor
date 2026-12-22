@@ -1,0 +1,26 @@
+/* 触屏按键：深色金属底、金色能量环；摇杆白玉色 */
+#tc #tcs.st,#tc #tcs{background:radial-gradient(circle,rgba(244,236,220,.05) 45%,rgba(244,236,220,.13) 100%)!important;border:1.5px solid rgba(244,236,220,.3)!important;box-shadow:0 0 0 1px rgba(11,10,15,.5),inset 0 0 18px rgba(11,10,15,.35)!important}
+#tc #tcs i{background:radial-gradient(circle at 38% 32%,#fffaf0,#d9cfbc 62%,#a79b88)!important;box-shadow:0 3px 9px rgba(0,0,0,.55),0 0 0 1.5px rgba(11,10,15,.6)!important}
+#tc.on button#tcd{background:linear-gradient(155deg,#625b6d,#2c2833 62%,#201d27)!important;box-shadow:0 0 0 2px #0b0a0f,inset 0 0 0 2px rgba(255,255,255,.14),0 5px 14px rgba(0,0,0,.45)!important}
+#tc.on button#tcd svg{color:#fff6e4!important}
+#tc.on button#tcd.cd{filter:none!important;background:linear-gradient(155deg,#3a3542,#1f1c25)!important}
+#tc.on button#tcu{background:radial-gradient(circle,#1b1721 0 60%,transparent 61.5%),conic-gradient(#ffcf6b var(--k,0%),rgba(43,39,48,.92) 0)!important;box-shadow:0 0 0 2px #0b0a0f,0 4px 12px rgba(0,0,0,.45)!important}
+#tc.on button#tcu svg{color:#ffdf9a!important}
+#tc.on button#tcu.rdy{background:radial-gradient(circle at 40% 34%,#fff0b8,#f0a734 45%,#b0521a 100%)!important;box-shadow:0 0 0 2px #0b0a0f,0 0 0 4px #ffdf9a,0 0 26px rgba(255,190,80,.75)!important;animation:tcu105 1.1s ease-in-out infinite}
+#tc.on button#tcu.rdy svg{color:#3a1605!important}
+@keyframes tcu105{50%{box-shadow:0 0 0 2px #0b0a0f,0 0 0 7px rgba(255,223,154,.35),0 0 34px rgba(255,190,80,.9)}}
+#tc.on button#tcq{background:radial-gradient(circle,#1b1721 0 60%,transparent 61.5%),conic-gradient(var(--qc,#a991ee) var(--k,0%),rgba(43,39,48,.92) 0)!important;box-shadow:0 0 0 2px #0b0a0f,0 4px 12px rgba(0,0,0,.45)!important}
+#tc.on button#tcq b{font-family:WLHead,WLPix,sans-serif!important;font-size:22px!important;color:var(--qc,#cdb8ff)!important;text-shadow:0 1px 2px #0b0a0f!important}
+#tc.on button#tcq small{font-size:13px!important;color:#f4ecdc!important;margin-top:1px!important}
+#tc.on button#tcq.rdy{box-shadow:0 0 0 2px #0b0a0f,0 0 22px var(--qc,#a991ee)!important}
+#tc.on button#tcp{background:rgba(27,25,34,.82)!important;border-radius:11px!important;box-shadow:0 0 0 1.5px #0b0a0f,inset 0 0 0 1.5px rgba(244,236,220,.2)!important}
+#tc.on button#tcp svg{color:#f4ecdc!important;stroke-width:3.4}
+#tc button.dn{transform:scale(.93)!important}
+/* 选招、对话、结算时，场上的弹幕和小提示收起来 */
+body:has(#ui .pg105) :is(#dm,#cn,#ni),body:has(.vnlayer) :is(#dm,#cn,#ni){display:none!important}
+/* 新敌人、插话、弹幕 */
+#ni,html.touch #ni{background:rgba(20,18,26,.92)!important;border:0!important;border-left:3px solid #e8b04b!important;border-radius:8px!important;box-shadow:0 6px 18px rgba(0,0,0,.4)!important}
+#ni .ni-h{color:#e8b04b!important}#ni .ni-n{font-family:WLHead,WLPix!important;color:#fff3da!important;font-weight:400!important}#ni .ni-d{color:#c9bfb2!important}
+#cn,html.touch #cn{background:rgba(20,18,26,.92)!important;border-radius:8px!important;box-shadow:0 6px 18px rgba(0,0,0,.4)!important;border-left:3px solid #e8b04b}
+#cn .cn-h{color:#e8b04b!important}#cn .cn-t{color:#f4ecdc!important}
+#dm span{text-shadow:0 1px 3px #0b0a0f,0 0 2px #0b0a0f!important}

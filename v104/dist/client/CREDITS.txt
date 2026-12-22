@@ -11,6 +11,12 @@ https://github.com/game-icons/icons/blob/master/license.txt
 CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 部分界面图标从矢量素材转换，按游戏需要缩放与着色。原作者及贡献者见上述图标库。
 
+得意黑 / Smiley Sans，atelierAnchor
+https://github.com/atelier-anchor/smiley-sans
+Noto Sans SC（思源黑体），Adobe 与 Google
+https://github.com/notofonts/noto-cjk
+V105 起界面标题和正文使用以上两种字体的网页子集（fonts/head、body、bold），子集内部名称已改为 WLHead、WLBody、WLBold。
+SIL Open Font License 1.1，全文见 fonts/LICENSE-smiley-sans.txt、fonts/LICENSE-noto-sans-sc.txt。
+
 配乐
 游戏曲目使用 FluidR3 GM 音色渲染。感谢 Frank Wen 与音色库贡献者。
-

@@ -1,0 +1,37 @@
+// V105：在 V104 成品上接入界面、特效、人物和提示的统一改造。玩法、数值、存档不动。
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
+const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
+const read=p=>fs.readFileSync(p,'utf8').replace(/\r\n/g,'\n'),sha=s=>crypto.createHash('sha256').update(s).digest('hex').slice(0,12);
+const theme=require('./theme.cjs');
+const BASE='wulin-3b05019d8a8c.js';
+let js=read(path.join(client,BASE));assert.equal(sha(js),'3b05019d8a8c','V104 基准脚本不对');
+const count=(s,a)=>s.split(a).length-1;
+// 跨行锚点不挑缩进
+const rep=(a,b,n=1)=>{if(a.includes('\n')){const r=new RegExp(a.split(/\n[ \t]*/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\n[ \\t]*'),'g'),c=(js.match(r)||[]).length;assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.replace(r,()=>b);return}const c=count(js,a);assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.split(a).join(b)};
+const re=(r,b,min=1)=>{let c=0;js=js.replace(r,(...m)=>{c++;return typeof b==='function'?b(...m):b});assert(c>=min,'正则没有命中 '+r)};
+const mod=(start,end,text)=>{const i=js.indexOf(start);assert(i>=0&&js.indexOf(start,i+1)<0,start);const j=js.indexOf(end,i);assert(j>0,end);js=js.slice(0,i)+text+js.slice(j+end.length)};
+const ctx={rep,re,mod,theme,read,here,get js(){return js},set js(v){js=v}};
+for(const f of fs.readdirSync(here('patch')).filter(f=>f.endsWith('.cjs')).sort())require(here('patch/'+f))(ctx);
+// 新样式统一挂在 #ui 下，保证压得住旧规则
+function scope(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',i=0;const walk=(end)=>{while(i<css.length){const a=css.slice(i).search(/[{};]/);if(a<0){o+=css.slice(i);i=css.length;return}const ch=css[i+a],sel=css.slice(i,i+a);if(ch==='}'){o+=sel+'}';i+=a+1;return}if(ch===';'){o+=sel+';';i+=a+1;continue}
+  i+=a+1;const t=sel.trim();if(/^@(media|supports)/.test(t)){o+=sel+'{';walk();continue}const j=css.indexOf('}',i);if(/^@keyframes/.test(t)){let d=1,k=i;while(d){if(css[k]==='{')d++;else if(css[k]==='}')d--;k++}o+=sel+'{'+css.slice(i,k);i=k;continue}
+  o+=(/^@/.test(t)?sel:t.split(/,(?![^(]*\))/).map(x=>{x=x.trim();return /^#ui\b/.test(x)?'#ui'+x:/^(:root|body|html|#[a-z]|b$|strong$|button$|input$|select$|\.btn)/.test(x)?x:'#ui#ui '+x}).join(','))+'{'+css.slice(i,j+1);i=j+1}};walk();return o}
+// 页面：旧样式全部过一遍色表，再接新样式
+let html=read(here('base/index.html'));
+html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
+const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
+html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
+html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css')))+'</style></head>');
+const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
+const boot='bootWulin().catch(window.WLStart.fail);';rep(boot,mods.join('\n')+'\n'+boot);
+rep('window.__wl={version:104,patch:0','window.__wl={version:105,patch:0');rep('<span>V104</span>','<span>V105</span>');rep('武林幸存者　／　V104','武林幸存者　／　V105');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:105,at:p.t})');
+new vm.Script(js,{filename:'v105.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V105 ·');
+for(const f of fs.readdirSync(client))if(/^wulin-[\da-f]{12}\.js$/.test(f)&&fs.readFileSync(path.join(client,f),'utf8').includes('window.__wl={version:105'))fs.unlinkSync(path.join(client,f));
+fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
+console.log(file,(js.length/1e6).toFixed(2)+'MB');
+// 网页版四五幕图鉴 foes.html：同一套颜色、字体和卡通图
+{let page=read(here('base/foes.html')).replace('</head>','<style>'+read(here('foes.css'))+'</style></head>').replaceAll('?v=103','?v=105').replaceAll('?v=104','?v=105').replace('motion.js"','motion.js?v=105"').replace('第四幕 · 第五幕</small>','第四、五幕</small>');
+ fs.writeFileSync(path.join(client,'foes.html'),page);
+ for(const f of ['motion.js','paint.js']){const p=path.join(client,'foes100',f);let t=read(p);t=t.replace(/'\.\/foes100\/'\+(key|id)\+'\.png'/g,"'./art105/foes/'+$1+'.webp'");assert(t.includes('./art105/foes/'),f);fs.writeFileSync(p,t)}}

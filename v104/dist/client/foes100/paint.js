@@ -16,7 +16,7 @@ const Foes100=(()=>{
  const boss=id=>[4,8,16,17].includes(id),act=id=>(id>=9&&id<18)||(id>=27&&id<35)?5:4;
  function rank(id){return id>35?'奇遇':id===35?'残影':id===34?'炮台':id>17?'异兽':boss(id)?(id===16?'终极首领':id===4?'联战首领':'首领'):[0,5].includes(id)?'宿敌':'精英'}
  const place=id=>id<18?scenes[id]:id<36?smallScenes[id-18]:side[id-36];
- const file=id=>'./foes100/'+id+'.png';
+ const file=id=>'./art105/foes/'+id+'.webp';
  const cache=[];
  function image(id){
   if(!(id>=0&&id<45))return null;
