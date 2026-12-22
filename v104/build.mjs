@@ -1,0 +1,33 @@
+// Usage: node build.mjs ../release/dist
+// Keep the original game's public paths, including older builds and comparison pages.
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve, join } from 'node:path';
+import assert from 'node:assert/strict';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+const root = fileURLToPath(new URL('.', import.meta.url));
+const dest = resolve(process.argv[2] || '../release/dist');
+assert(!dest.startsWith(root), 'Build into a new directory outside the source checkout');
+const src = path => join(root, path);
+const out = path => join(dest, path);
+const html = await readFile(src('dist/client/index.html'),'utf8');
+const script = /src="\.\/(wulin-[0-9a-f]+\.js)"/.exec(html)?.[1];
+assert(script && html.includes('href="./'+script+'"'));
+const game = Buffer.from((await readFile(src('dist/client/'+script),'utf8')).replace(/\r\n/g,'\n'));
+assert.equal(script, 'wulin-'+createHash('sha256').update(game).digest('hex').slice(0,12)+'.js');
+assert(game.includes('window.__wl={version:104,patch:0'));
+assert(game.includes('FoeTalents102.paint('));
+assert(game.includes('Rig103.draw('));
+const manifest = JSON.parse(await readFile(src('.openai/hosting.json'),'utf8'));
+assert(manifest.project_id && !manifest.static && manifest.d1==='DB');
+await mkdir(dest, {recursive:true});
+await mkdir(out('server'));
+await cp(src('dist/client'),out('client'),{recursive:true});
+await cp(src('.openai/hosting.json'),out('.openai/hosting.json'));
+await cp(src('drizzle'),out('drizzle'),{recursive:true});
+const server = await readFile(src('worker/index.js'),'utf8');
+const mod = await import('data:text/javascript;base64,'+Buffer.from(server).toString('base64'));
+assert.equal(typeof mod.default?.fetch,'function');
+await writeFile(out('server/index.js'),server);
+assert(game.includes('Force104.front(SC,b)')&&game.includes('Tactics104.fly(b,bl,dt)'));
+console.log('V104', script, manifest.project_id, dest);

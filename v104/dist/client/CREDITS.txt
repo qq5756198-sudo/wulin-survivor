@@ -1,0 +1,16 @@
+武林幸存者 · 第三方素材鸣谢
+
+缝合像素字体 / Fusion Pixel Font
+https://github.com/TakWolf/fusion-pixel-font
+项目使用网页字体子集。授权和著作权说明见随附 LICENSE-fusion-pixel.txt。
+
+Game Icons / Game-icons.net contributors, via @iconify-json/game-icons 1.2.4
+https://game-icons.net/
+https://github.com/game-icons/icons
+https://github.com/game-icons/icons/blob/master/license.txt
+CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+部分界面图标从矢量素材转换，按游戏需要缩放与着色。原作者及贡献者见上述图标库。
+
+配乐
+游戏曲目使用 FluidR3 GM 音色渲染。感谢 Frank Wen 与音色库贡献者。
+

@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "node release99/preview.cjs",
+    "build:client": "node release100/build.cjs",
+    "test": "node release97/test.cjs && node release98/test.cjs && node release99/test.cjs && node release100/test.cjs"
+  }
+}

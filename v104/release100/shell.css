@@ -1,0 +1,84 @@
+#ui .late100 .side{padding-bottom:106px}
+#ui .late100 .tools100{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+#ui .late100 .tools100 .btn{font:16px/1.4 var(--font-body);text-decoration:none;letter-spacing:0;padding:10px;flex:auto;text-align:center}
+#ui .option100{display:block;cursor:pointer;text-align:left;background:var(--panel);font:16px/1.4 var(--font-body);color:var(--dim);padding:10px 12px;margin:8px 0;width:100%;border:2px solid var(--line)}
+#ui .option100 b{display:block;color:var(--yellow);font-size:18px;font-weight:400}
+#ui .option100:hover,#ui .option100:focus-visible{border-color:var(--yellow)}
+#ui .option100:last-of-type{margin-bottom:20px}
+#ui .note100{color:var(--cyan);font-size:16px;line-height:1.5}
+.route100{position:absolute;transform:translate(-50%,44px);white-space:normal;width:28%;pointer-events:none;text-align:center;font:16px/1.25 var(--font-body);color:var(--dim);text-shadow:1px 2px 1px #000,0 0 5px #000;overflow-wrap:anywhere}
+.route100.open100{color:var(--yellow);font-size:18px}
+.route100.top100{transform:translate(-50%,62px);width:60%}
+#ui .late100 .floorlbl{right:calc(100% - 25px);font-size:0}
+#ui .late100 .floorlbl b{font-size:15px;margin:0;min-width:0}
+#ui .prep100,#ui .loot100{width:min(100%,1050px);max-width:1050px;box-sizing:border-box}
+#ui :is(.prep100,.loot100) header{display:flex;align-items:center;justify-content:space-between;gap:7px;text-align:left}
+#ui :is(.prep100,.loot100) header .sub{margin:0;text-align:left;font-size:clamp(16px,2.1vw,23px);letter-spacing:1px}
+#ui :is(.prep100,.loot100) header button{padding:8px 14px;font-size:16px;flex:none}
+#ui .brief100{display:grid;grid-template-columns:40% 1fr;align-items:center;text-align:left;gap:2%}
+#ui .brief100 canvas{width:100%;max-height:44dvh;aspect-ratio:1;object-fit:contain;image-rendering:auto!important;pointer-events:none}
+#ui .brief100 :is(h2,p,.sub){text-align:left;margin:4px 0;line-height:1.42}
+#ui .brief100 .sub,#ui .cue100{color:var(--yellow)}
+#ui .brief100 h2{font-size:clamp(27px,3.1vw,43px)}
+#ui .brief100 p{font-size:clamp(17px,1.8vw,22px)}
+#ui .stats100{text-align:center;font-size:clamp(15px,1.9vw,20px);color:var(--cyan);margin:12px 0}
+#ui .prep100 .row{justify-content:center;gap:12px;flex-wrap:wrap}
+#ui .prep100 .row .btn{font-size:clamp(16px,2.1vw,24px);min-height:44px;padding:10px 16px}
+#ui .screen98 .sheet98{font-family:var(--font-body);color:var(--text);border:none;border-radius:0;padding:0!important;background:linear-gradient(var(--panel2),var(--panel));box-shadow:inset 0 0 0 2px var(--line2),0 0 0 4px #000}
+#ui .sheet98 .art98 h2,#ui .sheet98 .say98 b{font-family:var(--font-brush);color:var(--yellow)}
+#ui .sheet98 article .say98{position:static;transform:none;box-sizing:border-box;width:100%;background:var(--panel);border:none;margin:0 auto;padding:12px 18px;text-align:left;box-shadow:inset 0 0 0 2px var(--line)}
+#ui .sheet98 .say98[data-hero="yes"] b{color:var(--cyan)}
+#ui .sheet98 article .say98 p,#ui .sheet98 article p{font-family:var(--font-body);color:var(--text);text-align:left}
+#ui .sheet98 header{color:var(--yellow)}
+#ui .sheet98 button{font-family:var(--font-body);color:var(--text);background:var(--panel2);border:2px solid var(--line2);border-radius:0}
+#ui .sheet98 button.next98{color:#100d19;background:var(--yellow);border-color:#ffe392}
+#ui #book74 #lateBook100{color:#ffe487;text-decoration:none;white-space:nowrap;font-size:16px}
+@media(max-width:940px){
+ #ui .map.late100{grid-template-columns:1fr}
+ #ui .late100 .side{position:absolute;inset:0 0 0 auto;z-index:7;box-sizing:border-box;width:min(94%,400px);background:#0f0c1cfb;padding:62px 18px 98px;visibility:hidden;transform:translateX(100%)}
+ #ui .late100.sideopen .side{visibility:visible;transform:none}
+ #ui .late100 #sidebtn{position:absolute;display:flex!important;right:8px;top:6px;min-height:44px}
+ #ui:has(.late100) #tbagbtn{right:79px;top:6px;bottom:auto;font-size:16px;padding:8px;min-height:44px}
+ #ui .late100 .maptitle{box-sizing:border-box;min-height:56px;padding:8px 154px 8px 14px!important;font-size:21px!important;white-space:normal;text-align:left}
+ #ui .late100 .maptitle span{display:block;font-size:15px!important;margin-left:0}
+ #ui .late100 .route100{font-size:15px;transform:translate(-50%,42px)}
+ #ui .late100 .route100.top100{transform:translate(-50%,61px)}
+ #ui .prep100 .row{gap:7px}
+ #ui .prep100 .row .btn{letter-spacing:0;flex:auto;padding:8px 6px;font-size:16px}
+}
+#ui .late100 .stat3 div{font-size:18px;white-space:nowrap;padding:6px 8px;gap:4px}
+#ui .late100 .stat3 b{font-variant-numeric:tabular-nums}
+#ui .late100 .maptitle{background:linear-gradient(#090712 80%,#090712f2 90%,#09071200)}
+#ui .sheet98 article .say98{transform:none!important;display:block;overflow-wrap:anywhere}
+#ui .sheet98 article .say98 b{display:block;letter-spacing:.08em}
+#ui .sheet98 article .say98 p{max-width:none;font-size:clamp(17px,1.62vw,23px);line-height:1.54;white-space:normal}
+#ui .late100 .tools100 .btn{font-size:15px;padding-inline:8px}
+@media(min-width:941px){
+ html:not(.touch) #ui:has(.late100) #tbagbtn{bottom:64px!important;right:28px;font-size:18px}
+ #ui .late100 .side{padding-bottom:136px}
+}
+@media(max-height:500px){
+ #ui .sheet98 article .say98 p{font-size:16px;line-height:1.38}
+ #ui .sheet98 article .say98{min-height:88px}
+ #ui .prep100 .row{padding-right:4px}
+}
+html.touch #ui .late100 .route100{transform:translate(-50%,33px)}
+html.touch #ui .late100 .route100.top100{transform:translate(-50%,46px)}
+@media(max-width:600px) and (orientation:portrait){
+ #ui .brief100{display:flex;flex-direction:column;gap:0}
+ #ui .brief100 canvas{width:min(63vw,30dvh)}
+ #ui .brief100 :is(p,.sub,h2){text-align:center}
+ #ui .brief100 .sub{display:none}
+ #ui .prep100 .row .btn{width:auto!important;min-width:0}
+ #ui #book74 #hint76{display:none}
+ #ui #book74 #lateBook100{font-size:14px}
+}
+@media(max-height:500px){
+ #ui .brief100{grid-template-columns:33% 1fr}
+ #ui .brief100 .sub{display:none}
+ #ui .brief100 h2{font-size:24px}
+ #ui .brief100 p{font-size:16px;line-height:1.33}
+ #ui .stats100{margin:4px 0}
+ #ui .prep100 .row .btn{min-height:39px;padding:7px 12px}
+ #ui .sheet98 article .say98{padding:8px}
+}

@@ -1,0 +1,88 @@
+#ui .title.t2 .row #re5{grid-column:1/-1;color:#fff0b7;background:linear-gradient(105deg,#642c27,#3c1832 50%,#202849);box-shadow:inset 0 0 0 2px #e1b06c}
+#ui .layer.screen98{display:flex!important;flex-flow:column;justify-content:flex-start;align-items:center;background:radial-gradient(ellipse at 48% 20%,#2a354c,#080915 78%);overflow:auto;overscroll-behavior:contain;touch-action:pan-y;box-sizing:border-box;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))!important;color:#fff2d5;font:17px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#ui .screen98 *{box-sizing:border-box;-webkit-font-smoothing:antialiased}
+#ui .sheet98{width:min(100%,1024px);margin:auto;position:relative;isolation:isolate;border:1px solid #ad8a58;background:linear-gradient(115deg,#151727,#10121f);box-shadow:0 20px 74px #0008,0 0 0 5px #090b17;flex:none}
+#ui .sheet98 header,#ui .sheet98 footer,#ui .preset98,#ui .stats98{display:flex;align-items:center;gap:12px}
+#ui .sheet98 header{padding:10px 3.2%;justify-content:space-between;font-weight:600;line-height:1.4;letter-spacing:.13em;color:#edd197;font-size:15px}
+#ui .sheet98 button{font:600 16px/1.32 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;letter-spacing:.04em;min-height:44px;padding:10px 18px;background:#232639;color:#f4e4c9;border:1px solid #565261;border-radius:3px;cursor:pointer;touch-action:manipulation;transition:background .13s;box-shadow:none}
+#ui .sheet98 button:hover,#ui .sheet98 button:focus-visible{border-color:#ffdb89;color:#ffe1a7;background:#37304a;outline:none}
+#ui .sheet98 button:disabled{opacity:.4;pointer-events:none}
+#ui .sheet98 header button{font-size:14px;min-height:34px;padding:7px 14px;color:#c4c8db}
+#ui .sheet98 button:active{transform:translateY(1px)}
+#ui .sheet98 button.next98{color:#2e1e1b;background:linear-gradient(#ffe7ae,#efbd6d);border-color:#fae2a4;min-width:145px;font-weight:bold;margin-left:auto}
+#ui .sheet98 button.next98:hover,#ui .sheet98 button.next98:focus-visible{color:#110c0a;background:#ffedc1;box-shadow:0 0 12px #ffd38c44}
+#ui .sheet98 .full98{display:block;margin-top:20px}
+#ui .art98{height:clamp(210px,40dvh,405px);position:relative;overflow:hidden;border-block:1px solid #926e4e82}
+#ui .art98 canvas{display:block;width:100%;height:100%;image-rendering:auto}
+#ui .art98>div{position:absolute;display:flex;align-items:end;inset:0;background:linear-gradient(0deg,#060717bc,transparent 44%),linear-gradient(60deg,#1012237a,transparent 55%);padding:1.8% 3.2%}
+#ui .art98 h2{font:800 clamp(30px,4.1vw,52px)/1.28 "STKaiti","KaiTi","Songti SC",serif;letter-spacing:.08em;color:#fff1cb;filter:drop-shadow(0 3px 6px #080914);margin:0;text-shadow:0 2px 4px #100718}
+#ui .sheet98 article{padding:20px 3.2% 25px}
+#ui .sheet98 article p{font-size:18px;line-height:1.65;margin:0;color:#ebe7e2;letter-spacing:.015em}
+#ui .sheet98 .tip98{color:#ffdda4;font-size:17px;margin:8px 0 12px}
+#ui .sheet98 .stats98{gap:24px;font-size:16px;color:#90e4d5;margin:14px 0}
+#ui .sheet98 .preset98{margin:16px 0 20px;gap:0}
+#ui .preset98 button{font-size:15px;letter-spacing:.06em;color:#c4c5cf;border-radius:0}
+#ui .preset98 button[aria-pressed=true]{color:#aaf1dd;background:#1c3c40;border-color:#80d4c2}
+#ui .paths98{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+#ui .paths98 button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:18px 21px;color:#ffe1a4;border-color:#655845;background:linear-gradient(123deg,#30364a,#212338);min-height:110px}
+#ui .paths98 button:nth-child(2){background:linear-gradient(120deg,#234142,#162431);border-color:#6d9a91}
+#ui .paths98 button:last-child{background:linear-gradient(119deg,#492733,#241a2a);border-color:#b98658}
+#ui .paths98 button:hover,#ui .paths98 button:focus-visible{filter:brightness(1.24);border-color:#ffda91}
+#ui .paths98 button strong{font-size:24px;font-weight:700;line-height:1.35;letter-spacing:.045em}
+#ui .paths98 button small{color:#ffefca;font-size:14px;letter-spacing:.13em;font-weight:500}
+#ui .paths98 button span{color:#ced0db;font-size:16px;font-weight:400;line-height:1.45}
+#ui .movie98 .art98,#ui .say98{cursor:pointer}
+#ui .say98{min-height:120px}
+#ui .say98 b{display:inline-block;font-size:18px;letter-spacing:.18em;color:#f4d292;padding-left:12px;border-left:3px solid currentColor;line-height:1.22}
+#ui .say98[data-hero=yes] b{color:#83edd8}
+#ui .sheet98 .say98 p{font-size:clamp(18px,2.2vw,24px);margin-top:9px;line-height:1.62;letter-spacing:.03em;color:#fff9ef}
+#ui .sheet98 footer{margin-top:17px}
+#ui .movie98 footer span{flex:1;text-align:left;color:#c2bfcc;font-variant-numeric:tabular-nums;font-size:15px;}
+#ui .movie98 footer .next98{margin-left:0}
+@media(max-width:690px){
+ #ui .sheet98 header{font-size:14px;letter-spacing:.04em}
+ #ui .sheet98 article{padding:14px 4% 18px}
+ #ui .art98{height:clamp(165px,32dvh,265px)}
+ #ui .art98>div{padding:4%}
+ #ui .art98 h2{font-size:clamp(25px,6vw,34px)}
+ #ui .sheet98 article p,#ui .sheet98 .tip98,#ui .sheet98 .stats98{font-size:16px}
+ #ui .sheet98 .stats98{gap:12px;flex-wrap:wrap}
+ #ui .sheet98 footer{gap:7px}
+ #ui .sheet98 button{padding:9px 10px;font-size:15px}
+ #ui .sheet98 button.next98{min-width:0;flex:1}
+ #ui .sheet98 footer span{font-size:14px;white-space:nowrap;text-align:center}
+ #ui .sheet98 header button{padding-inline:8px}
+ #ui .sheet98 .preset98{margin:12px 0}
+ #ui .preset98 button{flex:1}
+ #ui .paths98{grid-template-columns:1fr;gap:8px}
+ #ui .paths98 button{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;padding:13px;min-height:64px}
+ #ui .paths98 button strong{font-size:20px}
+ #ui .paths98 button[data-pick]{grid-template-columns:1fr;gap:3px}
+ #ui .paths98 button span,#ui .paths98 button small{font-size:14px}
+ #ui .say98{min-height:147px}
+}
+@media(max-height:560px) and (orientation:landscape){
+ #ui .layer.screen98{padding-block:max(5px,env(safe-area-inset-top))!important}
+ #ui .screen98 .sheet98{display:grid;grid-template-columns:36% 64%;max-width:1060px}
+ #ui .sheet98 header{grid-column:1/-1;padding:4px 2%;font-size:14px}
+ #ui .sheet98 .art98{height:auto;min-height:min(68dvh,264px);border:0;position:relative}
+ #ui .sheet98 .art98 canvas{position:absolute;inset:0}
+ #ui .sheet98 .art98>div{padding:12px}
+ #ui .sheet98 .art98 h2{font-size:24px}
+ #ui .sheet98 article{padding:10px 3.5%;display:flex;flex-direction:column;justify-content:center}
+ #ui .sheet98 article p,#ui .sheet98 .tip98,#ui .sheet98 .stats98{font-size:16px;line-height:1.45;margin:4px 0}
+ #ui .sheet98 article .say98 p{font-size:18px;line-height:1.5}
+ #ui .sheet98 button{font-size:15px;padding:8px;min-height:39px}
+ #ui .sheet98 header button{min-height:31px;padding:4px 10px}
+ #ui .sheet98 footer,#ui .sheet98 .preset98{gap:5px;margin:8px 0 2px}
+ #ui .sheet98 .preset98 button{flex:1}
+ #ui .sheet98 .paths98{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+ #ui .sheet98 .paths98 button{display:flex;gap:5px;min-height:auto;padding:10px 6px;align-items:center;text-align:center}
+ #ui .sheet98 .paths98 strong{font-size:18px}
+ #ui .sheet98 .paths98 span{font-size:14px}
+ #ui .sheet98 button.next98{min-width:0;flex:1}
+ #ui .say98{min-height:113px}
+}
+
+#ui .art98 .seal98{position:absolute;top:50%;left:50%;width:28px;height:28px;border:2px solid #fff0a7;background:#ffd156;box-shadow:0 0 19px #ffce60,inset 0 0 0 3px #ac5b1c;pointer-events:none;border-radius:50%}
+#ui .art98 .seal98.turn{background:#9c3128;border-radius:3px;box-shadow:0 0 14px #ffc178,inset 0 0 0 4px #7b2328,inset 0 0 0 5px #f7c66c}

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f0d19">
+<title>招式对照 · 武林幸存者</title>
+<style>
+:root{color-scheme:dark;--gold:#f3c989;--line:#463848;--low:#baa8b4;--serif:"Songti SC","Noto Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1000px 660px at 20% 0,#2c1d2b,transparent),#0e0d18;color:#fbecd6;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1192px;margin:auto;padding:clamp(16px,3vw,38px)}
+header,.flex,.tools,.tags,.actions,.links{display:flex;align-items:center}
+header,.flex,.tools{justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding:0 0 18px;margin-bottom:26px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--serif)}
+h1{font-size:clamp(23px,3vw,34px);letter-spacing:.07em}
+h1 i{background:#892f32;font:500 13px/1 system-ui;letter-spacing:2px;padding:4px 5px 4px 7px;display:inline-block;vertical-align:middle;border:1px solid #df805d;color:#ffe5ba;margin-left:10px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:.06em;line-height:1.35}
+a,button,input{color:inherit;font:inherit;letter-spacing:inherit}
+a,button{text-decoration:none;cursor:pointer;touch-action:manipulation}
+button,input,.enter{background:#201b2a;border:1px solid var(--line);padding:8px 13px;border-radius:4px}
+button:hover,button[aria-pressed=true],.enter:hover{background:#43282f;border-color:#b87c52;color:#ffda92}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+a{color:var(--gold)}
+.columns{display:grid;grid-template-columns:minmax(0,1.96fr) minmax(300px,1fr);gap:clamp(18px,3vw,40px)}
+section,aside{min-width:0}
+h2 span{font-family:system-ui,sans-serif;display:inline-block;font-size:15px;color:#e1aa66;letter-spacing:.08em;padding-left:11px;border-left:1px solid #76515a;margin-left:10px;vertical-align:middle;font-weight:500}
+.actions{gap:6px}
+.actions button{font:24px/1 sans-serif;min-width:38px}
+.frame{margin:18px 0 12px;border:1px solid #5c4450;background:#100e19;overflow:hidden;box-shadow:0 8px 34px #05030850}
+.tags{justify-content:space-evenly;letter-spacing:.095em;background:#211c2b;border-bottom:1px solid var(--line);font-weight:600}
+.tags>*{width:50%;text-align:center;padding:9px;color:#c6b6c3;font-size:14px}
+.tags b{background:#352226;color:var(--gold)}
+video{width:100%;display:block;aspect-ratio:2;background:#100e19}
+.tools{gap:8px}
+.tools input{min-width:10px;flex:1;margin:0;padding:0;accent-color:#f3b676;cursor:ew-resize;height:30px}
+.tools button{padding:7px 13px;font-size:14px;min-width:63px}
+.links{justify-content:space-between;gap:8px;margin-top:20px}
+p{color:var(--low);font-size:13px}
+.go{white-space:nowrap;padding:10px 17px;background:linear-gradient(105deg,#f4d5a0,#d8a159);color:#211421;font-weight:700;letter-spacing:.06em;border-radius:4px}
+.go:hover{background:#ffdf9c}
+aside{background:#171421;border:1px solid #392f40;padding:16px;display:flex;flex-direction:column;max-height:min(80dvh,642px)}
+#find{width:100%;min-width:0;flex:1;padding:7px 11px;background:#100f1b;font-size:14px}
+#count{font-size:13px;letter-spacing:.06em;color:#c7af9a}
+nav{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-block:12px}
+nav button{min-width:0;font-size:14px;padding:6px 0;color:#d2bfcb}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;overflow:auto;scrollbar-color:#655060 #201a27;overscroll-behavior:contain;padding:2px;align-content:start}
+#list button{text-align:left;font-size:14px;display:flex;align-items:center;gap:5px;padding:2px 4px 2px 2px;line-height:1.3}
+#list button i{flex:0 0 44px;height:44px;overflow:hidden;border-radius:3px}
+#list img{height:100%;max-width:none;width:200%;object-fit:cover;display:block;transform:translateX(-50%)}
+#list p{grid-column:1/-1;padding:24px 0;text-align:center}
+@media(max-width:810px){main{max-width:680px}header{padding-bottom:12px;margin-bottom:14px}
+.columns{display:block}.actions button{padding:6px 10px}.enter{font-size:14px;padding:7px 10px}
+.frame{margin:11px 0 5px}.tags>*{padding:5px;font-size:12px}.links{margin:10px 0 16px}.go{padding:9px 12px;font-size:14px}
+aside{padding:10px;max-height:none}#list{max-height:36dvh;min-height:66px}nav{margin-block:8px}nav button{padding:6px 0}
+#list button i{flex-basis:40px;height:40px}#list button{font-size:13px}.tools button{padding:6px 9px;min-width:56px}p{font-size:12px}
+}
+@media(max-width:370px){main{padding:10px}h1{font-size:20px}h1 i{font-size:12px;margin-left:5px}.links p{max-width:150px}.actions button{min-width:32px}.go{padding-inline:9px}}
+</style>
+</head>
+<body>
+<main>
+ <header><h1>武林幸存者<i>招式对照</i></h1><a class="enter" href="./">进入游戏 ↗</a></header>
+ <div class="columns">
+  <section>
+   <div class="flex"><h2 aria-live="polite"><b id="actor">裂锋</b><span id="clip">裂风</span></h2><div class="actions"><button id="prev" aria-label="上一位">‹</button><button id="next" aria-label="下一位">›</button></div></div>
+   <div class="frame">
+    <div class="tags"><span>V79　原版</span><b>V80　新版</b></div>
+    <video id="reel" width="640" height="320" style="height:auto" muted loop playsinline preload="metadata" aria-label="新旧动作同步对比"></video>
+   </div>
+   <div class="tools"><button id="play">播放</button><input id="progress" type="range" aria-label="回放进度" min="0" max="1000" value="0"><button id="slow" aria-pressed="false">慢放</button></div>
+   <div class="links"><p id="tips">左右同步回放，拖动进度条可细看。</p><a class="go" id="jump" href="./?motion=108">看完整动作 ↗</a></div>
+  </section>
+  <aside>
+   <div class="flex"><input type="search" id="find" aria-label="搜索角色或招式" placeholder="搜索角色或招式"><span id="count"></span></div>
+   <nav aria-label="角色分类"></nav><div id="list"></div>
+  </aside>
+ </div>
+<footer style="text-align:center;margin:22px 0 6px;font-size:13px"><a href="./compare79.html">回看 V78 与 V79 造型对照</a></footer></main>
+<script>
+const roster=[["噬星飞虫","俯啄"],["爆囊虫","急叮"],["甲壳虫","顶壳"],["喷酸虫","弹钳"],["余烬精","火舌"],["噬星幼虫","探咬"],["独眼掠食者","回勾"],["孢子跳菇","扣菇"],["菌浆团","拍浆"],["暗河章鱼","卷腕"],["盲鳗","翻咬"],["劫货浣熊","扒抓"],["赤岩蜥","急折"],["撞角兽","撞角"],["掘岩鼹","刨岩"],["矿坑蜥人","靠肩"],["霜焰灵","冰掠"],["雪魄","雪扑"],["冰窟颅灵","骨叩"],["信号眼","点射"],["线缆蛇","钳噬"],["机舱蛛","绊脚"],["根须龙崽","须扫"],["壳根虫","拨爪"],["赤鳞族新兵","冲拳"],["水族选手","滑肘"],["机房鼠","蹿咬"],["菌语族选手","伞击"],["竹节族力士","抡拳"],["河童族喷手","水啄"],["熔岩火灵","火拳"],["赤鳞族重甲兵","甲震"],["赤鳞幼龙","龙冲"],["光翼族选手","飞闪"],["观礼台雪鸮","俯猎"],["光幕灯灵","甩穗"],["噬星猎犬","扑咬"],["噬星幼虫·笼养","啮锁"],["叠影虫","叠刺"],["维度水母","蜇击"],["虚灵侍从","拂袖"],["折纸兵","纸刃"],["培养皿幼体","碰壁"],["缝合兽","摆臂"],["孢翼蝇","叮刺"],["抗体白球","弹撞"],["渊衡法警","盾推"],["陪审石像","石怒"],["黑洞球","坠星"],["噬星虫卵","壳尖"],["熔铁傀儡","熔臂捶"],["噬地巨眼","掠地咬"],["腐菌母株","枯枝拍"],["暗河蜥人","贴地扑"],["劫货虫匪头目","截货钳"],["峡谷游骑","贴身推弓"],["堕化岩甲卫","岩甲撞"],["霜裔猎手","寒芒点"],["冰洞尸将","冻盾顶"],["雷蚀机兵","电爪突进"],["失控护航机甲","铁拳推压"],["赤鳞佣兵","赤鳞撕"],["根须傀儡","木偶抓"],["孵巢祭司","祭杖刺"],["四阶督查官","令牌斥退"],["菌语族大祭司","孢息"],["熔岩角斗士","焰拳崩"],["失重枪姬","无重斜刺"],["冰晶卫士","寒掌拒客"],["四阶监工","鞭梢点"],["光幕执法者","光隙拔刀"],["失控安保机甲","钢掌镇压"],["噬星驯兽师","唤犬扑"],["回廊守门人","遁隙突"],["失控核心","引力攫取"],["温床母体","卷须鞭"],["清道夫","铁钩探"],["执行官","肩锁压阵"],["贵宾保镖","晶盾反震"],["检疫官","疫爪推"],["光幕守卫","光刃振翼"],["骨刃统领","骨刃斩"],["赤鳞族剑手","格反"],["赤鳞族曲速猎兵","掠地突"],["赤鳞族重炮手","震肩"],["酸液督军","蚀咬"],["虫群主宰","双钩扣"],["甲壳攻城兽","角撞"],["幽影刺客","瞬袭"],["孢子巫母","菌杖落"],["重盾卫","盾推"],["镜像术士","镜拂"],["炮台工程师","机械钳"],["爆囊工兵","双钳弹"],["陆战队长","短令"],["狙击手","破静"],["火卫","焚拳"],["圣焰祭司","星烬拂"],["猎杀者","噬咬"],["折叠师","翻折"],["镜卫","反光"],["裂隙猎手","猎爪"],["适应猎犬王","锁颚"],["嫁接武僧","借力掌"],["血肉方碑","根刺"],["重力法警长","镇印"],["执刑官","锁拿"],["黑洞工程师","坍缩"],["裂锋","裂风"],["霆冲","惊电"],["澜音","螺鸣"],["鹰隼","隼落"],["赤霄","点星"],["穆迦","岩靠"],["伊瑟拉","星坠"],["卡隆","冲压"],["妲茵","钩爪"],["夜枭","影袭"],["锻罗","落锤"],["茵","念动"],["澜珀","折剑"],["镜生","照返"],["蜕","镰啄"],["阿芙","飞针"],["钧","定音"],["绛缨","拂红"],["舰魂","夹击"],["戈萨","赤鳞拳"],["阿刻","镰合"],["塞洛斯","令下"],["炎煌","日珥"],["零式","预判"],["绫空","叠刃"],["第七号","仿形"],["墨衡","法槌"],["烛阴","烛龙摆尾"],["千藏","取样"],["曜衡","禁令"],["历飞雨","横扫"],["白昼议长","八日归冠"],["赤曜议长","熔炉吐息"],["沧溟议长","沧海逆雨"],["万相议长","六面轮醒"],["玄穹议长","双星折叠"]];
+const groups=[['精选',[108,135,112,143,0,77,88,138,129,127,139,142]],['小怪',0,50],['异种',50,81],['精英',81,108],['宿敌',108,126],['首领',126,138],['议长',139,144],['主角',138,139]];
+const $=id=>document.getElementById(id),v=$('reel'),list=$('list'),q=$('find'),seek=$('progress'),nav=document.querySelector('nav'),slow=$('slow'),play=$('play');
+let active=-1,category=0,view=[],rate=1,dragging=false,freeze=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function resume(){v.muted=true;v.playbackRate=rate;v.play().catch(()=>{})}
+function choose(id){
+ if(id==null)return;
+ active=id;const [name,clip]=roster[id];
+ $('actor').textContent=name;$('clip').textContent=clip;
+ $('jump').href='./?motion='+id;
+ Array.from(list.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(view[k]===id)));
+ $('tips').textContent='左右同步回放，拖动进度条可细看。';
+ v.pause();v.poster='./pairs80/'+id+'.webp';v.src='./pairs80/'+id+'.mp4';seek.value=0;
+ v.defaultPlaybackRate=rate;v.load();if(!freeze)resume()
+}
+function filter(activate){
+ const term=q.value.trim(),[,a,b]=groups[category];
+ view=term?roster.map((_,i)=>i).filter(i=>roster[i].some(x=>x.includes(term))):category?Array.from({length:b-a},(_,i)=>a+i):a;
+ $('count').textContent=term?'找到 '+view.length+' 位':'共 '+roster.length+' 位';
+ Array.from(nav.children).forEach((btn,i)=>btn.setAttribute('aria-pressed',String(!term&&i===category)));
+ list.replaceChildren();
+ view.forEach(id=>{
+  const b=document.createElement('button'),box=document.createElement('i'),pic=document.createElement('img');
+  pic.alt='';pic.loading='lazy';pic.src='./pairs80/'+id+'.webp';box.append(pic);
+  b.append(box,document.createTextNode(roster[id][0]));b.onclick=()=>choose(id);b.setAttribute('aria-pressed',String(id===active));list.append(b)
+ });
+ if(!view.length){const p=document.createElement('p');p.textContent='没有找到这个名字';list.append(p)}
+ list.scrollTop=0;if(activate&&view.length)choose(view[0])
+}
+groups.forEach(([name],i)=>{const b=document.createElement('button');b.textContent=name;b.onclick=()=>{q.value='';category=i;filter(true)};nav.append(b)});
+function step(d){if(!view.length)return;const index=view.indexOf(active),k=index<0?0:(index+d+view.length)%view.length;choose(view[k]);const b=list.children[k],y=b.getBoundingClientRect(),l=list.getBoundingClientRect();if(y.top<l.top||y.bottom>l.bottom)list.scrollTop+=y.top-l.top-l.height*.32}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);q.oninput=()=>filter(false);
+q.onkeydown=e=>{if(e.key==='Enter'&&view.length){choose(view[0]);q.blur()}};
+play.onclick=v.onclick=()=>{if(v.paused){freeze=false;resume()}else{freeze=true;v.pause()}};
+v.onplaying=()=>play.textContent='暂停';v.onpause=()=>play.textContent='播放';
+v.onerror=()=>{$('tips').textContent='当前浏览器无法播放对照，点右侧可直接看动作。'};
+slow.onclick=()=>{rate=rate===1?.4:1;v.defaultPlaybackRate=v.playbackRate=rate;slow.setAttribute('aria-pressed',String(rate<1))};
+v.ontimeupdate=()=>{if(v.duration&&!dragging)seek.value=Math.round(1000*v.currentTime/v.duration)};
+seek.oninput=()=>{if(Number.isFinite(v.duration)){dragging=true;v.pause();v.currentTime=Math.min(v.duration-.021,v.duration*Number(seek.value)/1000)}};
+seek.onchange=()=>dragging=false;
+const target=new URLSearchParams(location.search).get('actor');
+if(target!==null&&/^\d{1,3}$/.test(target)&&+target<144){
+ category=groups.findIndex(([,lo,hi],k)=>k&&+target>=lo&&+target<hi);
+ filter(false);choose(+target);
+ const pick=list.children[view.indexOf(+target)];list.scrollTop=pick.getBoundingClientRect().top-list.getBoundingClientRect().top-35;
+}else filter(true);
+</script>
+</body>
+</html>
