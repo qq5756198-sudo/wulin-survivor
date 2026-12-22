@@ -16,7 +16,7 @@ assert(script && html.includes('href="./'+script+'"'));
 const game = Buffer.from((await readFile(src('dist/client/'+script),'utf8')).replace(/\r\n/g,'\n'));
 assert.equal(script, 'wulin-'+createHash('sha256').update(game).digest('hex').slice(0,12)+'.js');
 assert(game.includes('window.__wl={version:105,patch:0'));
-assert(game.includes('FoeTalents102.paint('));
+assert(game.includes('Field87.hud=Hud105.draw')&&game.includes('Fx105.heroes'));
 assert(game.includes('Rig103.draw('));
 const manifest = JSON.parse(await readFile(src('.openai/hosting.json'),'utf8'));
 assert(manifest.project_id && !manifest.static && manifest.d1==='DB');
