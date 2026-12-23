@@ -2,13 +2,13 @@
 <meta name="description" content="地球选手的名字还没报完就倒下了。现在轮到你，一个拎着扳手的搬货工。用武功夺取异星天赋，打出十二种合招，沿三条航线找回真相。手机、电脑均可开玩。">
 <meta property="og:title" content="武林幸存者 · 地球不卖">
 <meta property="og:description" content="地球要被拍卖了。你手里只有一把扳手，擂台对面站着四阶精英。">
-<link rel="preload" as="image" href="./ink80-0.webp">
-<link rel="preload" as="image" href="./ink80-1.webp">
-<link rel="preload" as="image" href="./ink80-2.webp">
-<link rel="preload" as="image" href="./ink80-3.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./ink80-0.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./ink80-1.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./ink80-2.webp">
+<link rel="preload" as="image" crossorigin="anonymous" href="./ink80-3.webp">
 <meta name="theme-color" content="#0f0c1a">
 <link rel="icon" type="image/png" href="./feiyu.png">
-<link rel="preload" as="script" href="./wulin-7c6f193d0dbc.js">
+<link rel="preload" as="script" href="./wulin-973f1ecbcde7.js">
 <style id="base105">@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}:root{--k0:#0b0a0f;--k1:#131118;--k2:#1b1922;--k3:#26232e;--k4:#35313e;--k5:#4d4857;--k6:#736c7d;--k7:#a59d9c;--b1:#cfc5b6;--b2:#f4ecdc;--b3:#ffffff;--ac:#e8b04b;--acd:#a8722a;--ack:#4a3216;--acl:#ffdf9a;--rd:#e2483d;--rdd:#8c2620;--rdk:#3b1518;--rdl:#ff9a86;--jd:#49c7a4;--jdd:#1f7a66;--jdk:#12302d;--jdl:#a5f0da;--vi:#9b82ea;--vid:#5a45a8;--vik:#251e42;--vil:#d2c4ff;--bl:#5fb4ea;--bld:#2c6da0;--blk:#142b42;--bll:#bfe4ff}</style>
 <style>
 /* 死亡细胞式界面：近黑深紫底、细亮边、切角、饱和色高光、像素字体整数倍缩放 */
@@ -1816,7 +1816,7 @@ window.WLStart=(()=>{
  function watch(){clearTimeout(timer);timer=setTimeout(()=>note('连接较慢，可以继续等待或重新加载。'),20000)}
  function fail(err){
    if(finished)return;errored=true;clearTimeout(timer);
-   note(navigator.onLine===false?'网络已断开。请连接网络后重试。':'游戏启动未完成，请重新加载。');
+   note(navigator.onLine===false?'网络已断开。请连接网络后重试。':'游戏启动未完成，请重新加载。'+(err?'（'+String(err.message||(err.target&&err.target.src?'主程序没有下载完':'')||err.type||'').slice(0,80)+'）':''));
    if(err)console.error('游戏启动失败',err.message||err.type||'资源异常');
  }
  retry.addEventListener('click',()=>location.reload());
@@ -1831,4 +1831,4 @@ window.WLStart=(()=>{
  },done(){finished=true;clearTimeout(timer);window.removeEventListener('error',scriptError,true);box.remove()},fail};
 })();
 </script>
-<script defer id="wulinScript" src="./wulin-7c6f193d0dbc.js"></script></body></html>
+<script defer id="wulinScript" src="./wulin-973f1ecbcde7.js"></script></body></html>

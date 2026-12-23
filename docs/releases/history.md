@@ -70,7 +70,7 @@
 | V102 | `wulin-ebc6af978a22.js` | 存档 |
 | V103 | `wulin-2913b752efe4.js` | 存档 |
 | V104 | `wulin-3b05019d8a8c.js` | V105 的构建基准 |
-| V105 | `wulin-7c6f193d0dbc.js` | 当前入口 |
+| V105 | `wulin-973f1ecbcde7.js` | 当前入口 |
 
 ## V105
 

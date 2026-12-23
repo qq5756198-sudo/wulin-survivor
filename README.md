@@ -8,7 +8,7 @@
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-7c6f193d0dbc.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-973f1ecbcde7.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |

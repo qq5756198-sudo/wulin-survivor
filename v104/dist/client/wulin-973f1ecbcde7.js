@@ -9,6 +9,7 @@ const vault98=labMode98?(()=>{
 })():{getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v),removeItem:k=>window.localStorage.removeItem(k)};
 //  基础：低分辨率像素缓冲 + 光照 + 发光层
 // ============================================================
+const webImg=()=>{const i=new Image();if(/^https?:$/.test(location.protocol))i.crossOrigin='anonymous';return i};
 const cv=document.getElementById('c'), SC=cv.getContext('2d'), UI=document.getElementById('ui');
 let ctx=SC; // 招式绘制函数用的当前画笔，会在发光层/世界层之间切换
 let W=0,H=0,DPR=1,PX=3,LW=0,LH=0,VW=0,VH=0;
@@ -15559,7 +15560,7 @@ const portrait76=(()=>{
  const mounted=new WeakMap(),images=new Map();
  function prepare(src){
    if(images.has(src))return images.get(src);
-   const im=new Image();images.set(src,im);im.src=src;return im
+   const im=webImg();images.set(src,im);im.src=src;return im
  }
  function mount(el,src,who,speaker,check,shop){
    if(!el||!who||!profiles[who]||!src||typeof requestAnimationFrame!=='function')return;if(src.includes('art105/')){el.classList.add('f105');const on=()=>{if(!el.isConnected)return clearInterval(id);el.classList.toggle('talk',!!(speaker&&check()))},id=setInterval(on,90);on();return ()=>clearInterval(id)}
@@ -16903,7 +16904,7 @@ function mantle79(g,a,id,t,phase,move,wind,cast,power,tier,hit){return;
  }
  const boot=loadSprites;
  loadSprites=()=>Promise.all([boot(),Promise.all(files.map((url,i)=>new Promise((ok,no)=>{
-  const load=retry=>{const img=new Image();img.decoding='async';img.onload=()=>{textures[i]=img;ok()};img.onerror=()=>retry?no(new Error('图集读取失败 '+(i+1))):setTimeout(()=>load(true),420);img.src=url};load(false)
+  const load=retry=>{const img=webImg();img.decoding='async';img.onload=()=>{textures[i]=img;ok()};img.onerror=()=>retry?no(new Error('图集读取失败 '+(i+1))):setTimeout(()=>load(true),420);img.src=url};load(false)
  }))) ]).then(([result])=>{setupIcons();return result});
  return {dot80,actors,idOf,draw,release,body,down,paint,trail,eventArt,ally,badge,icon,activity:e=>poseState.get(e)?.p75}
 })();
@@ -16920,7 +16921,7 @@ function openGallery74(initial){
  const framing80=[[584,698,32,-65],[708,698,6,18],[658,698,-9,-32],[706,698,-29,-130],[708,637,-18,-130],[658,698,72,-48],[708,698,32,-97],[695,698,13,-100],[708,698,-22,-104],[636,698,48,-42],[672,698,-24,-93],[687,698,5,-47],[688,698,-24,-97],[643,698,-25,-56],[697,698,1,-65],[708,698,-2,-56],[666,597,-48,-130],[583,624,94,-130],[686,698,-26,-40],[708,603,33,-89],[656,597,86,-130],[705,698,-7,-129],[686,698,-10,-71],[689,698,-7,-63],[636,698,-17,-46],[708,597,1,-130],[693,698,-35,-66],[641,698,53,-15],[658,698,-41,-81],[666,698,-49,-48],[678,667,15,-130],[665,698,50,-65],[622,698,-49,-47],[545,597,72,-113],[567,667,-24,-130],[655,698,-10,-24],[696,698,-15,-81],[680,698,-32,-24],[645,698,-75,-129],[596,698,0,-102],[628,698,-40,-40],[650,698,-47,-130],[565,576,70,-108],[629,698,24,-129],[676,698,-43,-97],[607,547,-19,-130],[620,698,45,-4],[708,698,6,-40],[603,698,56,-16],[651,698,32,40],[643,674,-57,-105],[596,698,48,-59],[550,698,0,-4],[678,683,-2,-130],[622,698,-33,-97],[579,698,8,-105],[662,698,-29,-89],[535,652,121,-130],[609,698,32,-38],[579,624,105,-130],[648,698,-14,-105],[620,698,-51,-59],[603,637,-8,-130],[636,551,80,-130],[635,698,33,-40],[571,541,29,-130],[671,541,-59,-130],[530,698,49,-35],[650,637,-63,-130],[643,698,-41,-107],[516,698,123,-60],[616,682,-57,-65],[689,637,-7,-130],[643,667,41,-130],[505,551,54,-130],[629,698,40,-16],[651,698,-16,-129],[617,698,41,-51],[658,698,8,-130],[658,698,-46,-60],[544,521,54,-130],[545,636,105,-65],[524,698,93,-129],[518,652,102,-130],[682,698,-16,-113],[642,698,-40,-104],[514,512,70,-130],[643,698,-41,-78],[531,698,49,-105],[644,698,8,-8],[596,698,32,-81],[560,503,46,-130],[649,698,-32,-81],[556,674,72,-40],[613,698,-90,-85],[654,698,-108,-4],[643,597,-25,-130],[648,503,29,-130],[642,683,-71,-130],[641,551,5,-130],[707,692,-57,-107],[609,644,48,-121],[649,610,-64,-130],[567,667,137,-130],[674,698,24,-40],[616,698,8,-12],[551,683,97,-130],[567,567,73,-73],[478,698,114,-108],[574,597,15,-130],[602,698,-7,-12],[530,521,32,-129],[556,541,153,-130],[545,698,104,-56],[544,562,38,-130],[590,698,24,-130],[556,636,120,-65],[561,698,-81,-52],[551,590,48,-56],[571,622,-3,-113],[504,698,112,-56],[640,652,-107,-130],[545,698,89,-89],[584,541,97,-130],[584,698,16,16],[515,698,42,-49],[549,651,29,-129],[551,551,-16,-130],[567,541,24,-130],[653,624,-67,-130],[578,551,-25,-130],[545,521,8,-130],[556,579,40,-105],[667,651,-47,-129],[564,541,22,-130],[661,636,11,-49],[596,521,-5,-130],[708,521,-27,-130]];
  const heroID=138,preferred=[135,82,112,50,0,139,heroID];
  const faces=Five79.map((name,i)=>{
-   const im=new Image();im.src='./seat79-'+i+'.webp';
+   const im=webImg();im.src='./seat79-'+i+'.webp';
    return {im,name,color:masks79[i],line:['八日归冠','熔炉吐息','沧海逆雨','六面轮醒','双星折叠'][i]}
  });
  const faceStage=mk(588,708),fg=faceStage.getContext('2d');
@@ -27881,7 +27882,7 @@ const Motion100=(()=>{
   if(!i)return;
   const key=id+'-'+i;
   if(!cache.has(key)){
-   const im=new Image();im.decoding='async';im.src='./art105/foes/'+key+'.webp';cache.set(key,im)
+   const im=webImg();im.decoding='async';im.src='./art105/foes/'+key+'.webp';cache.set(key,im)
   }
   const im=cache.get(key);if(im.complete&&im.naturalWidth)return im
  }
@@ -28431,7 +28432,7 @@ const Foes100=(()=>{
  function image(id){
   if(!(id>=0&&id<45))return null;
   if(cache[id])return cache[id];
-  const im=new Image();im.decoding='async';im.src=file(id);cache[id]=im;return im
+  const im=webImg();im.decoding='async';im.src=file(id);cache[id]=im;return im
  }
  function warm(ids){
   for(const id of ids){
@@ -30142,7 +30143,7 @@ const K105={ink:'#0b0a0f',panel:'#1b1922',bone:'#f4ecdc',dim:'#a59d9c',gold:'#e8
 // 每幕一套点缀色：主色、深色、亮色
 const ACT105=[null,['#ff9d5c','#d9632a','#ffd2ac'],['#c79bff','#7d4fd0','#e6d2ff'],['#7fd4ff','#3489c7','#cdf0ff'],['#ff8a78','#c33a34','#ffcdc2'],['#ffe2a0','#d9a441','#fff3d2']];
 const act105=()=>ACT105[(run&&run.act)||1]||ACT105[1];
-const img105=(()=>{const m=new Map();return n=>{let i=m.get(n);if(!i){i=new Image();i.decoding='async';i.src='./art105/'+n+'.webp';m.set(n,i)}return i}})();
+const img105=(()=>{const m=new Map();return n=>{let i=m.get(n);if(!i){i=webImg();i.decoding='async';i.src='./art105/'+n+'.webp';m.set(n,i)}return i}})();
 const ok105=i=>i&&i.complete&&i.naturalWidth>0;
 const svg105=(n,c)=>ICP[n]?'<svg class="i105'+(c?' '+c:'')+'" viewBox="0 0 512 512" aria-hidden="true"><path d="'+ICP[n]+'"/></svg>':'';
 // 脚本里后插入的旧样式会压在后面，把新样式挪到最后

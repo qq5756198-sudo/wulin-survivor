@@ -19,6 +19,9 @@ function scope(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',i=0;const w
   o+=(/^@/.test(t)?sel:t.split(/,(?![^(]*\))/).map(x=>{x=x.trim();return /^#ui\b/.test(x)?'#ui'+x:/^(:root|body|html|#[a-z]|b$|strong$|button$|input$|select$|\.btn)/.test(x)?x:'#ui#ui '+x}).join(','))+'{'+css.slice(i,j+1);i=j+1}};walk();return o}
 // 页面：旧样式全部过一遍色表，再接新样式
 let html=read(here('base/index.html'));
+// 预加载和游戏里取图的方式要一致，不然会下载两遍；启动失败时把原因写出来，方便截图
+html=html.replace(/<link rel="preload" as="image" /g,m=>m+'crossorigin="anonymous" ');
+{const x="'游戏启动未完成，请重新加载。');";assert.equal(html.split(x).length,2);html=html.replace(x,"'游戏启动未完成，请重新加载。'+(err?'（'+String(err.message||(err.target&&err.target.src?'主程序没有下载完':'')||err.type||'').slice(0,80)+'）':''));")}
 html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
 const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
 html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
