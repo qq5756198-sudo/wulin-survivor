@@ -13,7 +13,7 @@ const webImg=()=>{const i=new Image();if(/^https?:$/.test(location.protocol))i.c
 // ================= V105：取图 =================
 // 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
 const Art105=(()=>{
- const P={"core":["core-8da7104c8f.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"por":["por-a113214f38.js","art105/face/baogong.webp","art105/face/caocao.webp","art105/face/damo.webp","art105/face/gongsun.webp","art105/face/huoqubing.webp","art105/face/jingke.webp","art105/face/lianpo.webp","art105/face/libai.webp","art105/face/luzhishen.webp","art105/face/mulan.webp","art105/face/peimin.webp","art105/face/wangxizhi.webp","art105/face/xiangyu.webp","art105/face/zhangfei.webp","art105/face/zhaoyun.webp","art105/face/zsf.webp"],"face":["face-843ec560da.js","art105/face/chi.webp","art105/face/erya.webp","art105/face/he.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xing.webp","art105/face/yan.webp","art105/face/yao.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-cc41857542.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ const P={"core":["core-c899c4a83b.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/lu-full.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"por":["por-a113214f38.js","art105/face/baogong.webp","art105/face/caocao.webp","art105/face/damo.webp","art105/face/gongsun.webp","art105/face/huoqubing.webp","art105/face/jingke.webp","art105/face/lianpo.webp","art105/face/libai.webp","art105/face/luzhishen.webp","art105/face/mulan.webp","art105/face/peimin.webp","art105/face/wangxizhi.webp","art105/face/xiangyu.webp","art105/face/zhangfei.webp","art105/face/zhaoyun.webp","art105/face/zsf.webp"],"face":["face-22b445abaa.js","art105/face/chi.webp","art105/face/erya.webp","art105/face/he.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/lu.webp","art105/face/orange.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xing.webp","art105/face/yan.webp","art105/face/yao.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-91532e0478.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
  for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
  const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
  const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
@@ -366,19 +366,19 @@ const skillReward=id=>{const has=run&&run.skills[id],maxed=has&&run.skills[id]>=
   return {d:run&&run.skills[id]?`${SK[id].n} +1 重`:`觉醒 ${SK[id].n}（${SK[id].k}）`,r:()=>{const lv=gainSkill(id,true);return `想起来了：${SK[id].n} · 第 ${lv} 重`;}};};
 const relicReward=id=>({d:run&&R(id)?'已有此物，换成 50 晶石':`获得遗物 ${RELICS[id].n}：${RELICS[id].d}`,r:()=>{const g=gainRelic(id);return g?`得到了 ${RELICS[id].n}。${RELICS[id].lore}`:'东西已经在你身上了，换成了 50 晶石。';}});
 const DREAMS=[
-  {id:'yanmen',who:'赵子龙',place:'长坂坡',ic:'赵',text:'他在曹军里杀进杀出七个来回，怀里的娃娃还睡着。他把酒碗递过来，声音压得很低：“打了一天一夜，痛快！喝了这碗，你我就是兄弟。小声点，别吵醒他。”',
+  {id:'yanmen',who:'赵子龙',place:'三国 · 长坂坡',ic:'赵',text:'他在曹军里杀进杀出七个来回，怀里的娃娃还睡着。他把酒碗递过来，声音压得很低：“打了一天一夜，痛快！喝了这碗，你我就是兄弟。小声点，别吵醒他。”',
     o:()=>[{t:'接过酒碗，一饮而尽',...skillReward('xianglong')},{t:'“兄弟，你那杆枪借我看看。”',...relicReward('dagou')}]},
-  {id:'siguo',who:'李白',place:'敬亭山',ic:'李',text:'山顶上，一个白发青年举着酒杯对着月亮，头也不回：“你在石头后面偷看了半天了。正好，我算上影子才三个人，缺一个。”',
+  {id:'siguo',who:'李白',place:'大唐 · 敬亭山',ic:'李',text:'山顶上，一个白发青年举着酒杯对着月亮，头也不回：“你在石头后面偷看了半天了。正好，我算上影子才三个人，缺一个。”',
     o:()=>[{t:'喝！顺便把剑招记下',...skillReward('dugu')},{t:'把葫芦收好，留着路上喝',d:R('hulu')?'回满生命（葫芦已有，另得 50 晶石）':'回满生命，获得遗物 空酒葫芦',r:()=>{const g=gainRelic('hulu');run.hp=S.maxHp;return g?'葫芦里还剩一点酒香。生命回满了。':'生命回满了，葫芦已经在你身上，换成了 50 晶石。';}}]},
-  {id:'huashan',who:'包青天 · 张飞',place:'当阳桥',ic:'华',text:'桥上一个黑大汉正在吼，桥下一个黑脸官正在升堂。两个人都没想到，你这个小贼还敢回头偷招。你只来得及先应付一个。',
+  {id:'huashan',who:'包青天 · 张飞',place:'三国 · 当阳桥',ic:'华',text:'你偷了开封府的令签，抓起光阴蝉就跑。包青天拽着你的袖子，跟你一块儿掉在了当阳桥上。桥头的张飞眼睛瞪得像铜铃。先应付哪一个？',
     o:()=>[{t:'先接包青天的飞签',...skillReward('tanzhi')},{t:'先顶住张飞这一嗓子',...skillReward('hama')}]},
-  {id:'gumu',who:'公孙大娘',place:'长安街头',ic:'公',text:'满街的人围成一圈看她舞剑，连房顶上都坐满了。剑尖忽然停在你鼻子前面。她收住步子，看了你一眼：“偷看够了？”',
+  {id:'gumu',who:'公孙大娘',place:'大唐 · 长安街头',ic:'公',text:'满街的人围成一圈看她舞剑，连房顶上都坐满了。剑尖忽然停在你鼻子前面。她收住步子，看了你一眼：“偷看够了？”',
     o:()=>[{t:'硬接这一剑，记住剑路',...skillReward('yunv')},{t:'后退，顺手捡起地上那条红绸',...relicReward('bingpo')}]},
-  {id:'guangming',who:'霍去病 · 裴旻',place:'大漠',ic:'霍',text:'霍去病和你已经互相偷学了三天三夜，谁也没赢。他翻身上马：“再来！输了叫哥。”旁边的裴旻把剑往天上一扔，低头喝水，剑自己掉回了鞘里。',
+  {id:'guangming',who:'霍去病 · 裴旻',place:'大汉 · 大漠',ic:'霍',text:'霍去病和你已经互相偷学了三天三夜，谁也没赢。他翻身上马：“再来！输了叫哥。”裴旻从大唐一路追你追到这儿，倒不急着抓人。他把剑往天上一扔，低头喝水，剑自己掉回了鞘里。',
     o:()=>[{t:'偷裴旻的飞剑归鞘',...skillReward('qiankun')},{t:'偷霍去病的血气方刚',...skillReward('jiuyang')}]},
-  {id:'wuliang',who:'花木兰',place:'黄河边',ic:'花',text:'前面那个当兵的脚下踩着古怪的步子，一会儿像在东，一会儿像在西。你追了三天三夜，连是男是女都没看清。',
+  {id:'wuliang',who:'花木兰',place:'北魏 · 黄河边',ic:'花',text:'前面那个当兵的脚下踩着古怪的步子，一会儿像在东，一会儿像在西。你追了三天三夜，连是男是女都没看清。',
     o:()=>[{t:'再追一夜，偷她的步法',...skillReward('lingbo')},{t:'算了，顺走她掉下的钱袋',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '钱袋里是十二年没花的军饷。到了星海，它们变成了 60 枚晶石。';}}]},
-  {id:'xiangyang',who:'廉颇',place:'长平城头',ic:'廉',text:'城下的人骂了一个月。老将军把城门一关，搬了张凳子坐下：“他骂他的，我守我的。”他背上还捆着一把荆条，说是要去给人赔不是。',
+  {id:'xiangyang',who:'廉颇',place:'战国 · 长平城头',ic:'廉',text:'城下的人骂了一个月。老将军把城门一关，搬了张凳子坐下：“他骂他的，我守我的。”他背上还捆着一把荆条，说是要去给人赔不是。',
     o:()=>[{t:'陪他守城，学他的棍法',...skillReward('bangfa')},{t:'接过他背上那捆荆条',...relicReward('ruanwei')}]},
 ];
 function showDreamBase(){
@@ -386,7 +386,7 @@ function showDreamBase(){
   // 优先给出还没学会的武功
   const dr=pick(pool);run.dreams.push(dr.id);const opts=dr.o();
   const fc=faceFor(dr.who);const el=setUI(`<div class="panel book">${fc?`<div class="portrait" style="background-image:url(${fc})"></div>`:''}<div class="sub" style="letter-spacing:.03em">江 湖 旧 梦 · ${esc(dr.place)}</div><h2>${esc(dr.who)}</h2>
-    <p>${esc(dr.text)}</p><p class="sub">【系统】记忆碎片松动。选一个，偷天换日会替你记住。</p>
+    <p>${esc(dr.text)}</p><p class="sub">【系统】又飞过一个朝代。选一样，我替你记住。</p>
     <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:2,seal:null,name:o.t,desc:o.d})).join('')}</div></div>`,'dim');
   bindCards(el,i=>{const msg=opts[i].r();resultPanel(dr.who,msg);});
 }
@@ -448,7 +448,7 @@ function showRestBase(){
   const opts=[{ic:'息',n:'调息',d:`回复 35% 生命（现在 ${Math.ceil(run.hp)} / ${S.maxHp}）`,a:()=>{healPct(.35);return '你盘膝而坐，气走周天。伤好了大半。';}}];
   opts.push({ic:'武',n:'演武',d:'对着星空练一夜拳：下一场战斗伤害 +25%，另得 20 晶石',a:()=>{run.drill=true;run.crystals+=20;return '你练到天亮，拳风把篝火都压低了。下一场，手会更重。';}});
   if(ups.length)opts.push({ic:'演',n:'推演',d:'选一门武功，在脑中推演一遍，+1 重',a:null});
-  const el=setUI(`<div class="panel" style="max-width:640px"><div class="sub" style="letter-spacing:.03em">打 坐</div><h2>星光下打坐</h2><p>${run.act===2?'垫底组的休息区，通风口的热风吹个不停。禾二丫在隔壁摊位上数晶石，远处传来下一场的报幕声。':'迫降的飞船残骸旁，篝火噼啪作响。禾二丫在远处数晶石。'}</p>
+  const el=setUI(`<div class="panel" style="max-width:640px"><div class="sub" style="letter-spacing:.03em">打 坐</div><h2>星光下打坐</h2><p>${({2:'垫底组的休息区，通风口的热风吹个不停。禾二丫在隔壁摊位上数晶石，远处传来下一场的报幕声。',3:'天穹环外圈的平台，抬头就是星星。禾二丫生了一堆火，团长搬了把椅子，坐在边上替你看着。',4:'天骄塔的石阶上，风从塔顶灌下来。禾二丫支起小锅，水还没开，塔顶先传来一阵肚子叫。'})[run.act]||'迫降的飞船残骸旁，篝火噼啪作响。禾二丫在远处数晶石。'}</p>
     <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:1,seal:sealHtml(o.ic,'ink'),name:o.n,desc:o.d})).join('')}</div></div>`,'dim');
   bindCards(el,i=>{if(opts[i].a)return resultPanel('打坐',opts[i].a());
     const el2=setUI(`<div class="panel"><h2>推演哪一门？</h2><div class="cards">${ups.map((k,j)=>cardHtml({i:j,rar:run.skills[k]+1>=SK[k].max?4:2,seal:sealHtml(SK[k].ic,SK[k].seal),name:SK[k].n,tag:`${SK[k].k} · ${run.skills[k]}重 → ${run.skills[k]+1}重`,desc:SK[k].d[run.skills[k]]+powTxt(run.skills[k])})).join('')}</div><div class="row" style="margin-top:16px"><button class="btn ghost" id="back">返回</button></div></div>`,'dim');
@@ -915,7 +915,8 @@ function showPauseBase(){
 // ---------- 结算 ----------
 const DANMU_EARLY=['地球又要丢人了？？','等等这杂工谁啊','扳手战神！！','这是在拍电影吧','我奶奶说这招叫游龙十八爪','禾二丫我要看你直播带货','前排出售瓜子','三阶也有人能打？'];
 const DANMU_LATE=['飞雨哥稳住！！','四阶舰队跑了？？？笑死','岩甲族老哥也在刷屏','这波是三阶打四阶','我宣布这是地球之光','截图了，以后考古用','光幕后面的人看见了吗','武侠小说原来是纪录片'];
-function danmuHtml(){const pool=run.floorsDone>=4?DANMU_LATE.concat(DANMU_EARLY.slice(2,4)):DANMU_EARLY;return `<div class="danmaku">${shuffle(pool.slice()).slice(0,6).map((t,i)=>`<span style="top:${8+(i%4)*21}px;animation-delay:${i*.7}s;color:${['#ece2c8','#ff8a72','#7fe8c4','#c9a8ff'][i%4]}">${esc(t)}</span>`).join('')}</div>`;}
+const DANMU_ARENA=['飞雨哥稳住！！','楼下早餐店全在看这场','那把扳手哪儿买的','我爸从来不看比赛，今天站着看的','三阶怎么了？三阶也会赢','我宣布这是地球之光','截图了，以后考古用','武侠小说原来是纪录片'];
+function danmuHtml(){const pool=run.act>1?DANMU_ARENA:run.floorsDone>=4?DANMU_LATE.concat(DANMU_EARLY.slice(2,4)):DANMU_EARLY;return `<div class="danmaku">${shuffle(pool.slice()).slice(0,6).map((t,i)=>`<span style="top:${8+(i%4)*21}px;animation-delay:${i*.7}s;color:${['#ece2c8','#ff8a72','#7fe8c4','#c9a8ff'][i%4]}">${esc(t)}</span>`).join('')}</div>`;}
 function endBattleBase(){
   const b=battle;state='reward';if(b.kind==='elite'&&!b.stealPick)b.stealPick={n:'',a:()=>{}};
   if(b.kind==='boss'){victory();return;}
@@ -934,14 +935,14 @@ function endBattleBase(){
   }
   if(b.open78)return wonFirst78(b,got);
   if(b.ambush){ambushReward(b,got);return;}
-  const el=setUI(`<div class="panel" style="max-width:640px"><div class="sub" style="letter-spacing:.03em">擂 台 战 · 胜</div><h2>虫潮退了</h2>
+  const el=setUI(`<div class="panel" style="max-width:640px"><div class="sub" style="letter-spacing:.03em">擂 台 战 · 胜</div><h2>${run.act>1?'这一台，拿下了':'虫潮退了'}</h2>
     <div class="statsgrid"><div>斩杀<b>${b.kills}</b></div><div>晶石<b style="color:var(--alien)">+${got}</b></div><div>生命<b>${Math.ceil(run.hp)} / ${S.maxHp}</b></div></div>
     ${Story97.result(b)||'<div class="sub">地球直播间</div>'+danmuHtml()}<div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
   const ok=el.querySelector('#ok');ok.addEventListener('click',nodeDone);uiKey=e=>{if(e.code==='Enter'||e.code==='Space')nodeDone();};setTimeout(()=>ok.focus(),30);
 }
 
 function runStats0Base(){const m=Math.round((Date.now()-run.start)/60000);return `<div class="statsgrid"><div>走到<b>第 ${run.pos?gF():run.floorsDone} 层</b></div><div>境界<b>第 ${run.level} 重</b></div><div>斩杀<b>${run.kills}</b></div><div>用时<b>${m} 分钟</b></div><div>最强武功<b class="sm">${(()=>{const e=Object.entries(run.skills).filter(([k])=>k!=='wrench').sort((a,b)=>b[1]-a[1])[0];return e?SK[e[0]].n+' '+e[1]+'重':'扳手';})()}</b></div><div>组合技<b>${S.combos||0} 套</b></div></div>
-  <div class="chips">${Object.entries(run.skills).map(([k,v])=>`<div class="chip"><span class="s">${SK[k].ic}</span>${SK[k].n} ${v}重</div>`).join('')}${run.relics.map(k=>`<div class="chip"><span class="s r ico" style="background-image:url(${icoSrc(k)})"></span>${RELICS[k].n}</div>`).join('')}</div>`;}
+  <div class="chips">${Object.entries(run.skills).map(([k,v])=>`<div class="chip"><span class="s">${SK[k].ic}</span>${SK[k].n} ${v}重</div>`).join('')}${run.relics.map(k=>`<div class="chip">${RELICS[k].n}</div>`).join('')}</div>`;}
 
 function victoryAct1(){
   run.floorsDone=NF;const bs=bestGet();bs.wins=(bs.wins||0)+1;bs.floor=NF;bestSet(bs);
@@ -2113,17 +2114,17 @@ function updV11(dt){const b=battle,p=player;if(!b||b.won)return;
 
 // ---- 江湖旧梦：新武功的来路 ----
 DREAMS.push(
-  {id:'tianlong',who:'达摩 · 王羲之',place:'嵩山石壁',ic:'灯',text:'老和尚对着石壁坐了九年，头也不回：“施主，你挡着光了。”王羲之提着笔在旁边等，想在那面墙上写字。两个人谁也不让谁。',
+  {id:'tianlong',who:'达摩 · 王羲之',place:'北魏 · 嵩山石壁',ic:'灯',text:'老和尚对着石壁坐了九年，头也不回：“施主，你挡着光了。”王羲之是你从兰亭顺手带来的，酒还没醒，非要在那面墙上写字。两个人谁也不让谁。',
     o:()=>[{t:'看达摩抬起的那根手指',...skillReward('yiyang')},{t:'看王羲之落下的那一笔',...skillReward('liumai')}]},
-  {id:'wudang',who:'张三丰',place:'武当山',ic:'张',text:'百岁老道在山门前慢慢地打拳。一片树叶落在他袖子上，转了半天也没掉下来。他冲你招招手：“小伙子，来，推我一把试试。”',
+  {id:'wudang',who:'张三丰',place:'元末 · 武当山',ic:'张',text:'百岁老道在山门前慢慢地打拳。一片树叶落在他袖子上，转了半天也没掉下来。他冲你招招手：“小伙子，来，推我一把试试。”',
     o:()=>[{t:'推他一把',...skillReward('taiji')},{t:'讨一杯武当的茶',d:'生命上限 +20，回满生命',r:()=>{run.maxHpBase+=20;computeStats();run.hp=S.maxHp;return '茶很苦，喝完浑身都通了。';}}]},
-  {id:'meizhuang',who:'曹操',place:'许昌后院',ic:'任',text:'曹操请你喝酒，喝着喝着，一把抓住你的手腕，笑眯眯地说：“借你的命一用。”你的力气像水一样往外流。',
+  {id:'meizhuang',who:'曹操',place:'三国 · 许昌后院',ic:'任',text:'曹操请你喝酒，喝着喝着，一把抓住你的手腕，笑眯眯地说：“借你的命一用。”你的力气像水一样往外流。',
     o:()=>[{t:'反过来借他的',...skillReward('xixing')},{t:'甩开他，顺走桌上的金杯',d:'获得 70 晶石',r:()=>{run.crystals+=70;return '杯子是纯金的。到了星海，它值 70 晶石。';}}]},
-  {id:'jueqing',who:'项羽',place:'乌江边',ic:'项',text:'船来了三回，他一回也没上。他背着手站在水边，看了你很久：“你也在等一个人？”你想不起来，但心口一阵发疼。',
+  {id:'jueqing',who:'项羽',place:'楚汉 · 乌江边',ic:'项',text:'船来了三回，他一回也没上。他背着手站在水边，看了你很久：“你也在等一个人？”你想不起来，但心口一阵发疼。',
     o:()=>[{t:'陪他喝一夜酒',...skillReward('anran')},{t:'接过他递来的大戟',...relicReward('xuantie')}]},
-  {id:'junshan',who:'鲁智深',place:'五台山下',ic:'鲁',text:'一个胖大和尚刚拔完一棵柳树，坐在树坑边上喝酒，旁边蹲着一群服服帖帖的泼皮。他冲你招手：“来，陪洒家喝到天亮，教你两手。”',
+  {id:'junshan',who:'鲁智深',place:'北宋 · 五台山下',ic:'鲁',text:'一个胖大和尚刚拔完一棵柳树，坐在树坑边上喝酒，旁边蹲着一群服服帖帖的泼皮。他冲你招手：“来，陪洒家喝到天亮，教你两手。”',
     o:()=>[{t:'学他怎么把人收服',...skillReward('zhemei')},{t:'什么也不学，陪他喝到天亮',d:'生命上限 +25，并回满生命',r:()=>{run.maxHpBase+=25;computeStats();run.hp=S.maxHp;return '天亮时酒坛子全空了。他拍拍你的背，你一口气顺到了脚底。';}}]},
-  {id:'heifeng',who:'荆轲',place:'易水边',ic:'荆',text:'风很冷。河边有个蒙面人在磨一把匕首，磨几下，就抬手朝空气里抓一把。他忽然回头：“谁？”',
+  {id:'heifeng',who:'荆轲',place:'战国 · 易水边',ic:'荆',text:'风很冷。河边有个蒙面人在磨一把匕首，磨几下，就抬手朝空气里抓一把。他忽然回头：“谁？”',
     o:()=>[{t:'站着不动，看清他这一抓',...skillReward('jiuyin')},{t:'悄悄退走，捡起他掉下的钱袋',d:'获得 55 晶石，回复 20% 生命',r:()=>{run.crystals+=55;healPct(.2);return '你一口气跑出三里地才停下。他没有追，他还有别的事要办。';}}]},
 );
 
@@ -2734,7 +2735,7 @@ function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;
 function updV16(dt){big16();}
 
 // ---- 对话界面：立绘、名字、身份、对话框 ----
-const CAST={织星:['烬海 · 引渡人','#8ae3df','L'],历飞雨:['地球代表团 · 后勤杂工','#ff6a5a','R'],禾二丫:['三阶 · 禾星商队老板','#7fe8c4'],地球代表团长:['三阶 · 地球代表团','#8ab0ff'],护航舰长:['四阶 · 护航舰队','#9aa8c0'],
+const CAST={织星:['烬海 · 引渡人','#8ae3df','L'],历飞雨:['地球代表团 · 后勤杂工','#ff6a5a','R'],禾二丫:['三阶 · 禾星商队老板','#7fe8c4'],地球代表团长:['三阶 · 地球代表团','#8ab0ff'],护航舰长:['四阶 · 护航舰队','#9aa8c0'],陆行舟:['地球首席 · 十二年不败','#a0ecff'],小石:['地球 · 九岁','#ffb27a'],
   曜衡:['大会主持 · 七阶星神族','#f0e6ff'],星神族:['七阶 · 星神族','#f0e6ff'],白昼议长:['议长 · 光之文明','#fff2b0'],赤曜议长:['议长 · 战争机械帝国','#ff6a4a'],万相议长:['议长 · 生命改造文明','#9aff7a'],沧溟议长:['议长 · 海洋意识','#6ac8ff'],玄穹议长:['首席议长 · 星图文明','#d8d0ff'],
   岩甲族:['一阶 · 岩甲族','#c8c0e0'],菌语族:['二阶 · 菌语族','#c080ff'],赤鳞族:['四阶 · 赤鳞族','#ff5040'],噬星族:['噬星族','#a0ff50'],荷官:['五阶 · 星际解说席','#ffd23c'],
   赵子龙:['三国 · 常山'],项羽:['楚汉 · 西楚霸王'],李白:['大唐 · 青莲居士'],公孙大娘:['大唐 · 剑舞第一'],霍去病:['大汉 · 冠军侯'],裴旻:['大唐 · 剑圣'],廉颇:['战国 · 赵国老将'],王羲之:['东晋 · 书圣'],包青天:['大宋 · 开封府'],张飞:['三国 · 燕人'],
@@ -2760,25 +2761,34 @@ function dialogBase(lines,done){let i=0,typing=null,shown=0;const prevKey=uiKey;
 
 // ---- 剧情 ----
 const PROLOGUE=[
-  {t:'万星大会，每一百年开一次。一到七阶的文明都来参赛，名次决定一个文明能分到多少星域。'},
-  {t:'大会只有一条硬规矩，叫「越阶挑战」：低阶想往上走，就得赢下比自己高一阶的对手。'},
-  {t:'五位议长从不露面。他们坐在会场最高处的光幕后面，整场大会只说一个字：开始。'},
-  {t:'台前的一切，交给七阶星神族的大会主持「曜衡」。'},
-  {who:'曜衡（主持）',t:'三阶的地球也报名了？星图上都找不到的地方。'},
-  {who:'曜衡（主持）',t:'地球的参赛资格，是光幕后面的一位亲自批的。是哪一位，三阶不必知道。护航交给四阶舰队。'},
-  {t:'于是三阶的地球，搭上同为三阶的禾星商队，在四阶舰队的“护航”下出发了。'},
-  {t:'按大会的规矩，各文明的赴会航线全程直播。路上遇到的每一场仗，都算「赴会试炼」的擂台分，由曜衡在会场点评，全星域的观众都能看到。'},
-  {t:'历飞雨，地球代表团的后勤杂工。几年前在雪山冰洞里被科考队挖出来，醒来只记得自己的名字。'},
-  {t:'被挖出来时，他身上只有两样东西：一把科考队员落在冰洞里的扳手，和一只攥在掌心、谁也掰不开的玉蝉。看样子，他不过二十出头。'},
-  {who:'地球代表团长',t:'飞雨，到了会场少说话，多搬货。地球丢不起这个人。'},
-  {who:'历飞雨',t:'明白，团长。我搬货。谁敢拦路，我连他一块搬。'},
-  {who:'地球代表团长',t:'还有……你一直想知道冰洞的事。大会存着全星域的星图档案，地球要是能打进正赛，我就替你申请调档。'},
-  {who:'历飞雨',t:'一言为定。到时候档案库的门，我自己去开。'},
-  {who:'禾二丫',t:'飞雨！你那把扳手借我用用……哦对，你从来不让别人碰它。哎？窗外那一大片是什么？'},
+  {who:'四阶拍卖师',t:'清尾货啦！蓝色这颗，三千晶石。上面的人会修船，会种粮，自己养得活自己！'},
+  {who:'买主',t:'旁边那颗小的呢？'},
+  {who:'四阶拍卖师',t:'月亮啊？送你了。'},
+  {t:'当天晚上，地球第三次换了主人。没有人通知地球。'},
+  {t:'想把自己赎回来，只有一条路。去一百年一次的万星大会，一路打赢。'},
+  {t:'可地球是货，不能自己报名。禾星商队有一张祖传的自由商籍，肯替地球担保。赢了，地球自由。输了，商队的船也一起赔进去。'},
+  {who:'地球代表团长',t:'二丫，你爹知道你把整支商队都押上了吗？'},
+  {who:'禾二丫',t:'手印就是他按的！我本来只想押一条船，他嫌少。问他图什么，他光笑，不说。'},
+  {t:'货舱里，一个孩子正晕船。他叫小石，九岁，从地球偷偷溜上来的。'},
+  {who:'陆行舟',t:'张嘴。半个橘子，专治晕船。剩下半个，给你留着。'},
+  {t:'陆行舟，地球擂台十二年不败。护腕上写满了歪歪扭扭的名字，全是托他看看星空的孩子。'},
+  {who:'小石',t:'陆叔叔，那个大哥哥是谁？他都吃三碗面了。'},
+  {who:'陆行舟',t:'历飞雨，在二丫家的船上搬货。三年前，科考队从雪山冰洞里挖出来的。他什么都忘了，就记得自己叫什么。'},
+  {t:'挖出来那天，他手里攥着一只玉蝉，谁也掰不开。科考队落下一把扳手，他抓起来就再没撒过手。'},
+  {who:'地球代表团长',t:'飞雨，代表团还差个替补。上场管饭，活着回来另算工钱。'},
+  {who:'历飞雨',t:'刚才那句，写下来。'},
+  {who:'地球代表团长',t:'写！再加一条。大会存着全星域的档案，只要打进正赛，我就替你查冰洞的事。'},
+  {who:'陆行舟',t:'替补，我也托你件事。我爹眼睛花，待会儿我上了镜，你帮我指给他看。'},
+  {who:'历飞雨',t:'行。指一次，一碗面。'},
+  {who:'禾二丫',t:'哎？窗外那一大片是什么？'},
   {who:'地球代表团长',t:'噬星族！全员抓稳，准备迫降！护航舰队呢？为什么不开火？'},
   {who:'护航舰长（四阶）',t:'三阶的船自己想办法。我们接到的命令是“不得开火”。'},
   {who:'地球代表团长',t:'谁下的命令？！喂！喂！'},
-  {who:'历飞雨',t:'一群虫子，也配拦我的路？（话一出口，他自己都愣了一下。）'}];
+  {t:'船摔成了三截。天上的转播球一颗没停，全星域都在看。'},
+  {who:'曜衡（主持）',t:'我是大会主持曜衡。赴会的路，全程直播。三阶掉在哪儿，开幕战就在哪儿打。'},
+  {who:'曜衡（主持）',t:'地球首席，对阵四阶护航精英裂锋。赢了，地球停拍。弃权，今晚交货。'},
+  {t:'会场最高处，五位议长坐在光幕后面。他们从不露面，只说了两个字。开始。'},
+  {who:'陆行舟',t:'听见没？赢一场，今晚就不卖了。我先去。替补，看着点小石。'}];
 const SCENE_STORY=[
   [{who:'禾二丫',t:'船摔成三截了……货、货还在！'},{who:'地球代表团长',t:'虫子在往残骸这边爬。飞雨，拿上扳手，护住禾二丫的货舱。'},{who:'历飞雨',t:'扳手就扳手。在我手里，它比四阶的炮好使。'}],
   [{who:'禾二丫',t:'这里原来是一颗农业星，跟我们禾星一样种麦子的。'},{who:'历飞雨',t:'吃干净了？行。那就让它们把吃下去的，一口一口吐出来。'},{sys:true,who:'系 统',t:'检测到宿主心率下降。……宿主在生气。'}],
@@ -2836,24 +2846,29 @@ const CIC_SYS=[
   '光阴蝉 · 第五次。旧记录：“它陪我在冰洞里睡了几百年，一次都没叫过。”',
   '光阴蝉 · 第六次。旧记录：“能用光阴蝉的人，命都很硬。”'];
 const CIC_MORE=['光阴蝉振翅。光阴倒流。','光阴蝉 · 又一次。记忆完好。','光阴蝉 · 宿主请注意：蝉翼上的裂纹，又多了一道。','光阴蝉振翅。……这一次，别再死在同一个地方。'];
-const CIC_HE=['飞雨，你昨晚说梦话，喊了一晚上“乔大哥”。','你又在梦里数数，数到第几层了？','你刚才醒过来的第一句话是“这次走左边”。左边是哪儿？','你手心那只玉蝉，刚才是不是动了一下？','飞雨，你看我的眼神怪怪的，好像我们很久没见了。','你怎么知道我要说什么？……你又在笑什么？'];
+const CIC_HE=['飞雨，你昨晚说梦话，喊了一晚上“赵大哥”。','你又在梦里数数，数到第几层了？','你刚才醒过来的第一句话是“这次走左边”。左边是哪儿？','你手心那只玉蝉，刚才是不是动了一下？','飞雨，你看我的眼神怪怪的，好像我们很久没见了。','你怎么知道我要说什么？……你又在笑什么？'];
 function cicWhere(l){if(!l)return null;
   if(l.kind==='boss')return '上回拦住我的那家伙，这次连本带利。';
   if(l.kind==='elite')return '那只大家伙先出哪只手，我记住了。它没机会出第二次。';
   if(l.f<=3)return `第 ${l.f} 层就倒了？……丢人。这事谁也别告诉。`;
   if(l.f<=8)return `第 ${l.f} 层。路我记得，这回换条路，顺便把上回欠的都讨回来。`;
   return `第 ${l.f} 层，差一口气。这一次，谁也别想拦。`;}
-function rebirthLines(c){const L0=[];
-  L0.push({t:c.n?'光阴倒流。历飞雨猛地睁开眼：自己还坐在货舱里，飞船还没迫降，掌心的玉蝉微微发烫。':'光阴蝉又振了一次翅膀。光阴倒流，回到了出发之前。'});
-  if(c.n)L0.push({sys:true,who:'系 统',t:c.n<=CIC_SYS.length?CIC_SYS[c.n-1]:pick(CIC_MORE)});
-  const w=cicWhere(c.last);if(w)L0.push({who:'历飞雨',t:w});
-  L0.push({who:'禾二丫',t:CIC_HE[(c.n+c.wins)%CIC_HE.length]});
-  L0.push({who:'地球代表团长',t:'飞雨，到了会场少说话，多搬货。打进正赛，我替你调冰洞的档案。'});
-  L0.push({who:'历飞雨',t:`（这句话我听了 ${c.n+c.wins+1} 遍了。……行吧，团长说什么都对。）`});
+const LU105=[
+  [['陆行舟','替补，待会儿我上了镜，记得指给我爹看。'],['历飞雨','老陆，一会儿别报名字，先动手。'],['陆行舟','那不行。我爹在电视前头坐着呢，得先冲他挥挥手。']],
+  [['历飞雨','这场换我先上。'],['陆行舟','你是替补。替补先上，人家还当地球没人了。']],
+  [['历飞雨','小石离不开你。你就在船上陪着他。'],['陆行舟','他看着我呢，我才更得上。']],
+  [['','历飞雨把舱门从外头锁上了。'],['陆行舟','飞雨？这门怎么……哦，开了。'],['历飞雨','（十二年不败。一扇门，拦不住他。）']],
+  [['历飞雨','（拦过，替过，锁过门。他每一回都笑着上去。）'],['历飞雨','老陆，橘子给我留一瓣。'],['陆行舟','成。等我打完，回来吃。']]];
+function rebirthLines(c){const L0=[],k=c.n+c.wins,say=a=>a.forEach(([who,t])=>L0.push(who?{who,t}:{t}));
+  if(c.last){L0.push({t:'光阴倒流。历飞雨猛地睁开眼：自己还坐在货舱里，飞船还没迫降，掌心的玉蝉微微发烫。'});
+    L0.push({sys:true,who:'系 统',t:c.n<=CIC_SYS.length?CIC_SYS[c.n-1]:pick(CIC_MORE)});const w=cicWhere(c.last);if(w)L0.push({who:'历飞雨',t:w});}
+  else{L0.push({t:'光阴蝉又振了一次翅膀。光阴倒流，回到了出发之前。'});
+    L0.push({who:'历飞雨',t:cleared77().length>=3?'三条路都走通了。可我还想再试一次，看能不能把老陆带回来。':'赢了一路，证物还没凑齐。换条路，再走一遍。'});}
+  L0.push({who:'禾二丫',t:CIC_HE[k%CIC_HE.length]});
+  if(k%2){L0.push({who:'地球代表团长',t:'飞雨，待会儿少说话，多搬货。打进正赛，我替你查冰洞的事。'});
+    L0.push({who:'历飞雨',t:`（这句话我听了 ${k+1} 遍了。……行吧，团长说什么都对。）`});}
+  say(LU105[Math.min(Math.max(k,1),LU105.length)-1]);
   return L0;}
-
-
-
 // ---- 扳手：剑招从扳手上走出来 ----
 
 
@@ -2861,14 +2876,14 @@ function rebirthLines(c){const L0=[];
 function sysStage(){const f=battle?battle.floor:(run&&run.pos?run.pos.f+1:1);return f<=5?0:f<=10?1:2;}
 function sysHead(){return ['偷天换日 · 解锁','偷天换日 · 有所悟','想起来了'][sysStage()];}
 const SYSV=[['系统：检测到可解锁武学，请宿主选择。','系统：记忆库读取中……','系统：经脉打通进度更新。','系统：请宿主在三项中选择一项。'],
-  ['系统：记忆库读取中……（这招当年我偷了三天。）','系统：请宿主选择。……选什么都行，反正都是我的。','系统：解锁。……嗯，手感回来了。','系统：经脉打通。（这条经脉，当年被黄老邪打断过。）'],
-  ['这些本来就是我的东西，挑一样拿回来。','当年满江湖追着我要的，就是这几页。','别急，一招一招想。天下的武功，迟早都得回到我手里。','不用叫我“宿主”了。我想起来了，我就是我。']];
+  ['系统：记忆库读取中……（这招当年我偷了三天。）','系统：请宿主选择。……选什么都行，反正都是我的。','系统：解锁。……嗯，手感回来了。','系统：经脉打通。（这条经脉，当年被张飞一嗓子震断过。）'],
+  ['这些本来就是我的东西，挑一样拿回来。','当年满江湖追着我要的，就是这几页。','别急，一招一招想。天下的武功，迟早都得回到我手里。','系统：还要叫你“宿主”吗？……算了，叫顺口了。']];
 function sysVoice(){return pick(SYSV[sysStage()]);}
 
 // ---- 台下的人看你怎么打 ----
 const SLAP_ECHO=['刚才那二十秒的话，就当我没说过。','星图上地球那一块，我已经描粗了。描了三遍。','我们的幼虫……拒绝出场。','孩子，饿不饿？大婶给你留了孢子饼。','四阶护航舰申请跟在你后面。保证不挡道。','解说席宣布，地球的比赛得加开两个频道。',
   '这一场，由我亲自报幕：地球，历飞雨。','……能不能教我那一招？我可以再低一次头。','评估报告写到第十二版了，还在写。','他的数据，我看了一整晚。','岩甲族全体，给地球让出前排。','这层的怪是我们准备的。下一层……不准备了。','……（曜衡这一次，没有说“三阶”两个字。）'];
-const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾读数，直接归零。'],yangguo:['岩甲族观众','那个独臂的影子是谁？我想要签名。'],linghu:['星际解说席','剑招没有一招重复，慢镜头也跟不上！'],longnv:['菌语族大婶','好俊的姑娘……等等，那是他变的？'],wuji:['五阶观察员','我们的炮火……被他原样挪回来了？']};
+const MORPH_REACT={qiaofeng:['赤鳞族解说','那一爪……我们的护盾读数，直接归零。'],yangguo:['岩甲族观众','那个扛大戟的影子是谁？我想要签名。'],linghu:['星际解说席','剑招没有一招重复，慢镜头也跟不上！'],longnv:['菌语族大婶','好俊的姑娘……等等，那是他变的？'],wuji:['五阶观察员','我们的炮火……被他原样甩回来了？']};
 
 
 
@@ -2899,27 +2914,35 @@ const CAMP={
     [['地球代表团长','飞雨，你今天怎么一直盯着窗外？像在等什么。'],['历飞雨','等虫子。'],['地球代表团长','……别开这种玩笑。']],
     [['地球代表团长','如果有一天，你想起来自己以前不是什么好人……'],['地球代表团长','地球还是你的家。']]],
     idle:['少说话，多搬货。……算了，你现在想说什么就说吧。','注意安全。地球的脸要紧，你的命更要紧。']},
-  yj:{n:'小石（岩甲族）',talks:[
-    [['岩甲族小石','我、我叫小石，一阶。我是偷偷溜上你们船的……'],['历飞雨','我知道。下次走正门，跟着我的人用不着躲。'],['岩甲族小石','……你怎么知道？']],
-    [['岩甲族小石','我们岩甲族的皮是石头做的，被打了也不疼。'],['岩甲族小石','……其实有一点疼。']],
-    [['岩甲族小石','我想给你做一面加油的旗子。上面写什么好？'],['历飞雨','……写“扳手侠”吧。'],['岩甲族小石','好土。……我喜欢。']],
-    [['岩甲族小石','一阶的人，从来没人记得名字。你怎么一下就叫出我的名字了？'],['历飞雨','我们见过。'],['岩甲族小石','……什么时候？']],
-    [['岩甲族小石','我长大了也想用扳手。我的手是石头做的，应该拿得动。'],['历飞雨','拿得动。记住，扳手握紧，腰杆挺直。谁笑你，就让他笑不出来。']],
-    [['岩甲族小石','不管你变成几阶，我都是你的第一个粉丝。']]],
+  lx:{n:'陆行舟',talks:[
+    [['陆行舟','你怎么老盯着我的护腕看？'],['历飞雨','上面的名字我数过。四十一个。'],['陆行舟','……我自己都没数过。你什么时候数的？']],
+    [['陆行舟','这些孩子没见过星空，托我替他们看一眼。'],['历飞雨','看见了？'],['陆行舟','看见了。比他们画的还挤。']],
+    [['陆行舟','十二年不败，你知道我靠的是什么？'],['历飞雨','拳头？'],['陆行舟','靠地球上能打的，都去修船了。']],
+    [['陆行舟','我爹嘴上说不看比赛。其实每一场，他都搬把椅子坐在最前头。'],['历飞雨','他看得见你。'],['陆行舟','看得见就好。他眼睛花，老把我认成对面那个。']],
+    [['陆行舟','飞雨，你是不是有事瞒着我？'],['历飞雨','……待会儿挥完手，别回头。'],['陆行舟','行。听替补的。']],
+    [['陆行舟','要是我回不来，名牌你替我收着。'],['历飞雨','你自己收着。'],['陆行舟','哈哈，也是。走，吃面去。']]],
+    idle:['橘子还剩两瓣，要不要？','替补，坐好。待会儿看我的。']},
+  yj:{n:'小石',talks:[
+    [['小石','我、我叫小石，九岁。我是偷偷溜上你们船的……'],['历飞雨','我知道。下次走正门，跟着我的人用不着躲。'],['小石','……你怎么知道？']],
+    [['小石','陆叔叔说，晕船的时候就看远处。可是外面全是星星，哪颗算远？'],['历飞雨','最亮的那颗。'],['小石','那颗……在朝我们飞过来哎。']],
+    [['小石','我想给你们画一面加油的旗子。上面写什么好？'],['历飞雨','……写“扳手侠”吧。'],['小石','好土。……我喜欢。']],
+    [['小石','大哥哥，我还没说我叫什么呢。你怎么一下就喊出来了？'],['历飞雨','我们见过。'],['小石','……什么时候？']],
+    [['小石','我带了一盒蜡笔！走到哪儿画到哪儿，这样就不会丢啦。'],['历飞雨','画大一点。我好找。'],['小石','好！我给你画个大箭头！']],
+    [['小石','不管你打赢打输，我都是你的第一个粉丝。']]],
     idle:['我能跟你一起下船吗？……不能就算了。','加油！扳手侠！']}};
-function campGet(){const m=metaGet();return m.camp||{he:0,tz:0,yj:0,runs:0};}
+function campGet(){const m=metaGet();return {he:0,tz:0,yj:0,lx:0,runs:0,...m.camp};}
 function campSet(c){const m=metaGet();m.camp=c;metaSet(m);}
 function showCamp(){state='story';clearUI();const cp=campGet();const rid=run.start;
   const btn=k=>{const C=CAMP[k],has=cp[k]<C.talks.length&&cp['r_'+k]!==rid;return `<button class="btn ghost camp-b" data-k="${k}">${C.n}${has?'<span class="campnew">新</span>':''}</button>`;};
   const el=setUI(`<div class="panel" style="max-width:760px"><div class="sub" style="letter-spacing:.03em">迫 降 之 前</div><h2>禾星商船 · 货舱</h2>
     <p style="font-size:22px">离迫降还有一点时间。货箱上坐着几个熟悉的人。</p>
-    <div class="row" style="justify-content:center;flex-wrap:wrap;gap:12px">${btn('he')}${btn('tz')}${btn('yj')}</div>
+    <div class="row" style="justify-content:center;flex-wrap:wrap;gap:12px">${btn('he')}${btn('tz')}${btn('lx')}${btn('yj')}</div>
     <div class="row" style="justify-content:center;margin-top:16px"><button class="btn ghost" id="life">历飞雨生平</button><button class="btn" id="go">出 发</button></div></div>`,'dim');
   el.querySelectorAll('.camp-b').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k,C=CAMP[k],c2=campGet();let L0;
     if(c2[k]<C.talks.length&&c2['r_'+k]!==rid){L0=C.talks[c2[k]];c2[k]++;c2['r_'+k]=rid;campSet(c2);}else L0=[[C.talks[0][0][0],pick(C.idle)]];
     dialog(L0.map(([w,t])=>({who:w,t})),showCamp);}));
   el.querySelector('#life').addEventListener('click',()=>showLife(showCamp));
-  const depart=()=>{clearUI();dialog([{who:'禾二丫',t:'哎？窗外那一大片是什么？'},{who:'地球代表团长',t:'噬星族！全员抓稳，准备迫降！'},{who:'历飞雨',t:'慌什么。我在。'}],()=>showMap());};
+  const depart=()=>{clearUI();dialog([{who:'禾二丫',t:'哎？窗外那一大片是什么？'},{who:'地球代表团长',t:'噬星族！全员抓稳，准备迫降！'},{who:'陆行舟',t:'小石，抓紧我！'},{who:'历飞雨',t:'慌什么。我在。'}],()=>showMap());};
   const go=el.querySelector('#go');go.addEventListener('click',depart);uiKey=e=>{press77(e,go);};setTimeout(()=>go.focus(),30);}
 function startRunBase(){
   newRun();battle=null;clearUI();state='story';
@@ -2944,21 +2967,22 @@ const LOW_OUT=[
 
 // ---- 回忆碎片与历飞雨生平 ----
 const MEMS=[
-  {id:'qf',era:'三国 · 长坂坡',who:'赵子龙',ti:'一天一夜',L:['长坂坡上，两个人从日出杀到日落，又从日落杀到天亮。','“痛快！你这偷学的毛病，什么时候能改？”赵子龙把酒碗递了过来，怀里的娃娃还睡着。','那一夜他第一次觉得，偷来的爪法，也可以不丢它的脸。']},
-  {id:'dy',era:'北魏 · 黄河边',who:'花木兰',ti:'追不上的人',L:['“兄弟，你别追了！我就是个当兵的！”那人一边喊，一边走出了谁也看不懂的步子。','他追了三天三夜，没追上。','后来他想明白了：步子是偷不来的。所以他自己走出了一套，比花木兰还快。']},
-  {id:'hy',era:'三国 · 当阳桥',who:'包青天',ti:'两个打一个',L:['包青天和张飞难得联手，只为了围一个偷了各家绝学的小贼。','三百招之后，飞签和大吼，都在他手里走了一遍。','包青天把惊堂木一拍：“你偷得了招，偷不了心。”','他也笑：“心？我要你的心做什么。”']},
-  {id:'gj',era:'战国 · 长平',who:'廉颇',ti:'城头',L:['大军压城那一夜，城头多了一个不该在那儿的魔头。','廉颇没有赶他走，只往旁边挪了挪，给他让出半张凳子：“守城的，都是兄弟。”','那是他唯一一次，没偷任何东西就走了。']},
-  {id:'xln',era:'大唐 · 长安',who:'公孙大娘',ti:'半套剑法',L:['长安街头，那个红衣女子只出了一剑，他就退了十步。','“走吧。你学去的，只有半套。”','另外半套，要两个人一起跳。他没有那个人。']},
-  {id:'yg',era:'楚汉 · 乌江',who:'项羽',ti:'等一个人',L:['“你偷了一辈子的东西，有没有一样，是想还的？”江边的大汉问他。','他答不上来。','项羽只等了一夜。他后来等了几百年。']},
-  {id:'zwj',era:'大唐 · 大漠',who:'裴旻',ti:'谁也没赢',L:['大漠里，两个人一个往回甩，一个往外偷，打了整整一天。','“你甩我的力，我偷你的招，这么打下去没完。”','裴旻把剑往鞘里一收：“那就不打了，喝酒去。”']},
-  {id:'fqy',era:'北魏 · 嵩山',who:'达摩',ti:'偷看',L:['他趴在石头后面偷看了三天，达摩早就知道。','“看了这么久，看懂了几成？”','“一成。剩下九成，我自己破。”','达摩第一次回过头，笑了：“狂。不过，你配。”']},
-  {id:'lhc',era:'大唐 · 长安',who:'李白',ti:'酒友',L:['“你也是被人赶出来的？巧了，我也是。”','两个没处去的人，在长安城的屋顶上喝光了三坛酒。','李白说：“天底下最好的月亮，都是偷着看的。”']},
-  {id:'cqc',era:'不详 · 苗疆',who:'历飞雨',ti:'光阴蝉',L:['那只蝉原本在一个老蛊师手里，据说能让人带着记忆，回到过去。','他偷了。老蛊师追出十里，最后停下来叹了口气。','“偷吧。它会让你后悔很多次，又回来很多次。”']},
-  {id:'df',era:'大唐 · 大明宫',who:'武则天',ti:'宿怨',L:['……（这段记忆被封得很深。）','只想起一支朱笔，和珠帘后面的一句“你偷不走朕”。']},
-  {id:'ice',era:'清初 · 雪山',who:'历飞雨',ti:'天外陨火',L:['天上落下来的不是火，是虫子。','正道、邪道、朝廷、江湖，那一夜都站在同一座山上。','最后站着的只有他。他把自己的记忆“换”了出去，然后在冰里睡着了。'],need:'通关第一幕 3 次'}];
+  {id:'qf',era:'三国 · 长坂坡',who:'赵子龙',ti:'一天一夜',L:['长坂坡上，两个人从日出打到日落，又从日落打到天亮。',['赵子龙','痛快！你这偷学的毛病，什么时候能改？'],'他把酒碗递了过来。怀里的娃娃还睡着。','那一夜他第一次觉得，偷来的爪法，也可以不丢它的脸。']},
+  {id:'dy',era:'北魏 · 黄河边',who:'花木兰',ti:'追不上的人',L:[['花木兰','兄弟，你别追了！我就是个当兵的！'],'那人一边喊，一边走出了谁也看不懂的步子。他追了三天三夜，没追上。','后来他想明白了：步子是偷不来的。所以他自己走出了一套，比花木兰还快。']},
+  {id:'hy',era:'三国 · 当阳桥',who:'包青天',ti:'两个打一个',L:['他偷了开封府的令签就跑。包青天拽住他的袖子，两个人一起掉进了三国。',['张飞','哪儿来的两个？先打跑得快的那个！'],'三百招之后，飞签和大吼，都在他手里走了一遍。',['包青天','你偷得了招，偷不了心。'],['历飞雨','心？我要你的心做什么。']]},
+  {id:'gj',era:'战国 · 长平',who:'廉颇',ti:'城头',L:['大军压城那一夜，城头多了一个不该在那儿的魔头。','廉颇没有赶他走，只往旁边挪了挪，给他让出半张凳子。',['廉颇','守城的，都是兄弟。'],'那是他唯一一次，没偷任何东西就走了。']},
+  {id:'xln',era:'大唐 · 长安',who:'公孙大娘',ti:'半套剑法',L:['长安街头，那个红衣女子只出了一剑，他就退了十步。',['公孙大娘','走吧。你学去的，只有半套。'],'另外半套，要两个人一起跳。他没有那个人。']},
+  {id:'yg',era:'楚汉 · 乌江',who:'项羽',ti:'等一个人',L:[['项羽','你偷了一辈子的东西，有没有一样，是想还的？'],'他答不上来。','项羽只等了一夜。他后来等了几百年。']},
+  {id:'zwj',era:'大唐 · 大漠',who:'裴旻',ti:'谁也没赢',L:['大漠里，两个人一个往回甩，一个往外偷，打了整整一天。',['裴旻','我甩你的力，你偷我的招，这么打下去没完。'],'他把剑往鞘里一收。',['裴旻','不打了。喝酒去。']]},
+  {id:'fqy',era:'北魏 · 嵩山',who:'达摩',ti:'偷看',L:['他趴在石头后面偷看了三天，达摩早就知道。',['达摩','看了这么久，看懂了几成？'],['历飞雨','一成。剩下九成，我自己破。'],'达摩第一次回过头，笑了。',['达摩','狂。不过，你配。']]},
+  {id:'lhc',era:'大唐 · 长安',who:'李白',ti:'酒友',L:[['李白','你也是被人赶出来的？巧了，我也是。'],'两个没处去的人，在长安城的屋顶上喝光了三坛酒。',['李白','天底下最好的月亮，都是偷着看的。']]},
+  {id:'cqc',era:'不详 · 苗疆',who:'历飞雨',ti:'光阴蝉',L:['那只蝉原本在一个老蛊师手里。它扇一下翅膀，就换一个朝代。','他偷了就跑。从战国一路逛到大宋，谁的绝学好，他就偷谁的。','谁拽着他的袖子，谁就跟着一起掉过去。所以他惹的麻烦，总是一次来两个。','老蛊师追出十里，叹了口气：“偷吧。它会让你后悔很多次，又回来很多次。”']},
+  {id:'df',era:'大唐 · 大明宫',who:'武则天',ti:'宿怨',L:['……（这段记忆被封得很深。）','只想起一支朱笔，和珠帘后面的一句话。',['武则天','你偷不走朕。']]},
+  {id:'ice',era:'明末 · 雪山',who:'历飞雨',ti:'天外陨火',L:['天上落下来的不是火，是虫子。','正道、邪道、朝廷、江湖，那一夜都站在同一座山上。','最后站着的只有他。他把自己的记忆“换”了出去，然后在冰里睡着了。'],need:'通关第一幕 3 次'}];
 function memGet(){const m=metaGet();return m.mem||[];}
 function memAdd(id){const m=metaGet();m.mem=m.mem||[];if(m.mem.includes(id))return false;m.mem.push(id);metaSet(m);return true;}
-function memDialog(M){return [{sys:true,who:'系 统',t:`记忆碎片：${M.era} · ${M.ti}`},...M.L.map(t=>({mem:true,who:M.who==='历飞雨'?'历飞雨（回忆）':M.who+'（回忆）',t}))];}
+function memLine105(t){return Array.isArray(t)?{mem:true,who:t[0]+'（回忆）',t:t[1]}:{mem:true,t}}
+function memDialog(M){return [{sys:true,who:'系 统',t:`记忆碎片：${M.era} · ${M.ti}`},...M.L.map(memLine105)];}
 
 
 function showLifeBase(back){state='story';const have=memGet();
@@ -3183,7 +3207,7 @@ EVENTS.push(
   {id:'replay',t:'主持席的慢镜头',ic:'放',text:'曜衡在全星域回放你上一场的慢镜头，一帧一帧地解说：“这一招，是运气。”',
     o:[{t:'对着镜头指出他看漏的一招',d:'随机一门武功 +1 重',r:()=>upRandSkill('“第三帧。你看漏了。”主持席沉默了两秒。你自己也看了一遍，')},
        {t:'要出场费',d:'获得 70 晶石',r:()=>{run.crystals+=70;return '回放用了你的脸，就得付钱。大会财务很不情愿地转来 70 晶石。';}}]},
-  {id:'smith',t:'岩甲族的铁匠铺',ic:'铁',text:'岩甲族老铁匠盯着你的扳手看了很久：“这东西……不是这个时代打的。”',
+  {id:'smith',t:'岩甲族的铁匠铺',ic:'铁',text:'岩甲族老铁匠盯着你的扳手看了很久：“修船的扳手？……怎么一股刀剑的味道。”',
     o:[{t:'让他打磨扳手',d:'扳手 +1 重（满了则得 60 晶石）',r:()=>{if(run.skills.wrench>=SK.wrench.max){run.crystals+=60;return '老铁匠摸了半天，说没什么可磨的了，倒找你 60 晶石。';}const lv=gainSkill('wrench',true);return `老铁匠磨了一夜，扳手亮得能照人。扳手到了第 ${lv} 重。`;}},
        {t:'花 80 晶石打一支锥子',d:'获得遗物 穿心锥',r:()=>{if(R('chuanxin'))return '你已经有一支了。老铁匠请你喝了杯石头茶。';return payOr(80,()=>{gainRelic('chuanxin');return '锥子打好了，尖得能扎穿四阶战舰的装甲。得到了 穿心锥。';});}}]},
 );
@@ -3232,7 +3256,7 @@ const EV_POOL={
  zhaoqin:[
   {t:'上台',d:'打一场精英擂台（带词缀），赢了挑遗物',r:()=>{startBattle('elite');return false;}},
   {t:'在台下起哄',d:'获得 30 晶石',r:()=>{run.crystals+=30;return '你喊得最响。赤鳞族的观众往你手里塞了 30 晶石，求你别喊了。';}},
-  {t:'替岩甲族小石报名',d:'失去 10 生命，获得 70 晶石',r:()=>{hurtRaw(10);run.crystals+=70;return '小石上台三秒就被扔了下来，是你接住的（-10 生命）。公主觉得好笑，赏了 70 晶石。';}},
+  {t:'替岩甲族小杂役报名',d:'失去 10 生命，获得 70 晶石',r:()=>{hurtRaw(10);run.crystals+=70;return '小杂役上台三秒就被扔了下来，是你接住的（-10 生命）。公主觉得好笑，赏了 70 晶石。';}},
   {t:'站在台下不出手，只看',d:'随机一门武功 +1 重',r:()=>upRandSkill('擂主出了十二招，你记下了十一招。')},
   {t:'用一根手指把擂主推下台',d:'需要会一指禅：伤害 +6%',need:()=>HAS('yiyang'),r:()=>{run.stat.dmg+=.06;return '一指点在擂主胸口，他自己退下了台。全场安静。伤害 +6%。';}},
   {t:'跟公主讨价还价',d:'获得一件遗物，失去 40 晶石',r:()=>payOr(40,()=>{const g=gainRelic();return g?`公主嫌你烦，挑了一件扔给你：${RELICS[g].n}。`:'公主的宝贝你都有了，她把 40 晶石退给了你。';})},
@@ -3423,7 +3447,7 @@ const BOON10=[
 function showBoon(){
   if(run&&!run.scrollDone){run.scrollDone=1;return showScroll(()=>showBoon());}
   if(run&&!run.packDone){run.packDone=1;const opts=shuffle(BOON10.slice()).slice(0,3);state='story';
-    const el=setUI(`<div class="panel book"><div class="sub" style="letter-spacing:.03em">迫 降 之 后</div><h2>收拾行囊</h2><p>飞船残骸还在冒烟。出发之前，你只来得及带上一样东西。</p>
+    const el=setUI(`<div class="panel book"><div class="sub" style="letter-spacing:.03em">迫 降 之 后</div><h2>收拾行囊</h2><p>飞船残骸还在冒烟。陆行舟已经走出了舱门。跟上去之前，你只来得及带上一样东西。</p>
       <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:3,seal:sealHtml(o.ic,'gold'),name:o.n,desc:o.d})).join('')}</div></div>`,'dim');
     bindCards(el,i=>{opts[i].a();computeStats();showMap();});return;}
   return showMap();};
@@ -6312,11 +6336,11 @@ function showEvent3(){const seen=run.evs||(run.evs=[]);const pool=EV3.filter(e=>
 // ---------- 江湖旧梦（第三幕） ----------
 MEMS.push({id:'tm3',era:'不详 · 四百年前',who:'历飞雨',ti:'天魔',L:['那一年，各派各族给他列了十七条罪名，刻在一块碑上。','偷学、夺宝、闯山门、废武功……十六条，条条属实。','第十七条写着：私放天外来客，祸乱人间。','他看完碑，笑了一声：“前十六条我认。最后一条，我不后悔。”']});
 const DREAMS3=[
- {id:'g3_gmd',ln:0,who:'裴旻',place:'大漠',ic:'裴',text:'大漠的风很大。裴旻把剑往天上一扔，低头喝水。你打出的一拳被他的剑鞘一转，原样送了回来。“你偷我的招，我还你的力。今天谁先停手？”',
+ {id:'g3_gmd',ln:0,who:'裴旻',place:'大唐 · 大漠',ic:'裴',text:'大漠的风很大。裴旻把剑往天上一扔，低头喝水。你打出的一拳被他的剑鞘一转，原样送了回来。“你偷我的招，我还你的力。今天谁先停手？”',
   o:()=>[{t:'接着偷，偷他的飞剑归鞘',...skillReward('qiankun')},{t:'顺手牵走他那匹铜马',...relicReward('shenghuo')}]},
- {id:'g3_xy',ln:1,who:'荆轲',place:'燕国城头',ic:'荆',text:'城下是望不到头的火把。荆轲把匕首别在腰上，又把身后一个孩子往你身边推了推：“兄台，这孩子交给你。我去去就回。”你们都知道，他不会回来了。',
+ {id:'g3_xy',ln:1,who:'荆轲',place:'战国 · 燕国城头',ic:'荆',text:'城下是望不到头的火把。荆轲把匕首别在腰上，又把身后一个孩子往你身边推了推：“兄台，这孩子交给你。我去去就回。”你们都知道，他不会回来了。',
   o:()=>[{t:'守到天亮，记下他留下的那一抓',...skillReward('jiuyin')},{t:'把孩子护在身后，一步不退',d:'生命上限 +40，并回满生命',r:()=>{run.maxHpBase+=40;computeStats();run.hp=S.maxHp;return '天亮的时候，孩子在你背后睡着了。你身上多了几道疤，心里多了一点什么。';}}]},
- {id:'g3_wl',ln:2,who:'花木兰',place:'黄河边的山洞',ic:'花',text:'你追着花木兰追进了一个山洞。石壁上刻着四个字：“百川归海。”她靠着墙喘气，冲你摆摆手：“兄弟，别追了。这墙上的功夫我用不上，你要不要？”',
+ {id:'g3_wl',ln:2,who:'花木兰',place:'北魏 · 黄河边的山洞',ic:'花',text:'你追着花木兰追进了一个山洞。石壁上刻着四个字：“百川归海。”她靠着墙喘气，冲你摆摆手：“兄弟，别追了。这墙上的功夫我用不上，你要不要？”',
   o:()=>[{t:'跟着她学扑朔迷离步',...skillReward('lingbo')},{t:'照着石壁学百川诀',...relicReward('beiming')}]},
  {id:'g3_tm',ln:-1,who:'历飞雨',place:'天魔之名',ic:'魔',text:'梦里有一块碑，碑上刻着十七条罪名，落款处写着两个字：天魔。你认得那笔迹，是你自己的。',
   o:()=>[{t:'把十七条一条一条看完',d:'想起一门武功，并记入「前世」',r:()=>{const n=memAdd('tm3');return newSkillMsg('碑上的字一个一个亮了起来。')+(n?' 前世里多了一段：天魔。':'');}},
@@ -8167,7 +8191,7 @@ const V58T2=[
  [B('地球代表团长','飞雨……裁决者后台的最高优先级，我们抄下来了。'),B('地球代表团长','落款是一道光。机械族自己，也改不动它。')]];
 const V58MEM={queen:'gj',flame:'zwj',zero:'fqy'};
 const V58MEND={gj:'守城那一夜，我什么都没偷。今天，也是来守的。',zwj:'大漠里谁也没赢。今天，有人要输了。',fqy:'一成看，九成自己破。你那一万次演算，也就是在看。'};
-function v58Mem(id){const M=MEMS.find(m=>m.id===id);if(!M)return [];try{memAdd(id);}catch(_){wlErr(_,57)}return [{sys:true,who:'系 统',t:`记忆碎片解封：${M.era}。`},...M.L.map(t=>({mem:true,who:M.who+'（回忆）',t})),B('历飞雨',V58MEND[id])];}
+function v58Mem(id){const M=MEMS.find(m=>m.id===id);if(!M)return [];try{memAdd(id);}catch(_){wlErr(_,57)}return [{sys:true,who:'系 统',t:`记忆碎片解封：${M.era}。`},...M.L.map(memLine105),B('历飞雨',V58MEND[id])];}
 function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):'';
   // 第一幕结尾
   const iEnd=lines.findIndex(l=>l&&/搬货的。……顺便/.test(l.t||''));
@@ -9581,7 +9605,7 @@ function gameOver(){
   const c=cicGet();c.n=(c.n||0)+1;c.last={f:gF(),kind:b.kind};cicSet(c);
   setTimeout(()=>{if(battle!==b)return;
     const first=c.n===1;
-    const el=showRunResult(`<div class="sub" style="letter-spacing:.03em">春 秋 蝉 · 第 ${c.n} 次</div><h2>你倒在了第 ${gF()} 层</h2>
+    const el=showRunResult(`<div class="sub" style="letter-spacing:.03em">光 阴 蝉 · 第 ${c.n} 次</div><h2>你倒在了第 ${gF()} 层</h2>
       <p>${first?'光阴蝉倒转了光阴。虫群退回星海，碎裂的船窗合拢。历飞雨还记得那个名字。陆行舟。':'光阴蝉又振了一次翅膀。光阴倒流，回到迫降之前。打过的仗、认过的路，全都还记得。'}</p>${metaAward()}`,
       `<button class="btn" id="again">再次挑战</button><button class="btn ghost" id="adjust97">调整遗物</button><button class="btn ghost" id="home">回到标题</button>`);
     el.querySelector('#again').addEventListener('click',startRun);el.querySelector('#home').addEventListener('click',showTitle);
@@ -11662,7 +11686,7 @@ function xmPrice(){const f=gF();return xmPriceBase()*(1+.07*Math.max(0,f-3));
 function showDream(){if(A3()){const seen=run.dreams||(run.dreams=[]),ln=run.line?run.line[3]:0;const pool=DREAMS3.filter(d=>(d.ln===-1||d.ln===ln)&&!seen.includes(d.id));
     if(pool.length&&Math.random()<.75){const dr=pick(pool);seen.push(dr.id);const opts=dr.o(),fc=faceFor(dr.who);
       const el=setUI(`<div class="panel book">${fc?`<div class="portrait" style="background-image:url(${fc})"></div>`:''}<div class="sub" style="letter-spacing:.03em">江 湖 旧 梦 · ${esc(dr.place)}</div><h2>${esc(dr.who)}</h2>
-        <p>${esc(dr.text)}</p><p class="sub">【系统】记忆碎片松动。选一个，偷天换日会替你记住。</p>
+        <p>${esc(dr.text)}</p><p class="sub">【系统】又飞过一个朝代。选一样，我替你记住。</p>
         <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:2,seal:null,name:o.t,desc:o.d})).join('')}</div></div>`,'dim');
       bindCards(el,i=>{const m=opts[i].r();resultPanel(dr.who,m);});return;}}return showDream_v19.apply(this,arguments);
 }
@@ -15666,7 +15690,7 @@ function shopFace76(el,src){
 // V74. Render only. The combat clock drives limb phases, tells, hits and trails.
 const Five79=['白昼议长','赤曜议长','沧溟议长','万相议长','玄穹议长'];
 const masks79=['#ffcc64','#ff5010','#38eafe','#acff41','#dc88ff'];
-{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','赵子龙':'./art105/face/zhaoyun.webp','项羽':'./art105/face/xiangyu.webp','李白':'./art105/face/libai.webp','公孙大娘':'./art105/face/gongsun.webp','霍去病':'./art105/face/huoqubing.webp','裴旻':'./art105/face/peimin.webp','廉颇':'./art105/face/lianpo.webp','花木兰':'./art105/face/mulan.webp','包青天':'./art105/face/baogong.webp','张飞':'./art105/face/zhangfei.webp','达摩':'./art105/face/damo.webp','王羲之':'./art105/face/wangxizhi.webp','张三丰':'./art105/face/zsf.webp','鲁智深':'./art105/face/luzhishen.webp','曹操':'./art105/face/caocao.webp','荆轲':'./art105/face/jingke.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
+{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','陆行舟':'./art105/face/lu.webp','赵子龙':'./art105/face/zhaoyun.webp','项羽':'./art105/face/xiangyu.webp','李白':'./art105/face/libai.webp','公孙大娘':'./art105/face/gongsun.webp','霍去病':'./art105/face/huoqubing.webp','裴旻':'./art105/face/peimin.webp','廉颇':'./art105/face/lianpo.webp','花木兰':'./art105/face/mulan.webp','包青天':'./art105/face/baogong.webp','张飞':'./art105/face/zhangfei.webp','达摩':'./art105/face/damo.webp','王羲之':'./art105/face/wangxizhi.webp','张三丰':'./art105/face/zsf.webp','鲁智深':'./art105/face/luzhishen.webp','曹操':'./art105/face/caocao.webp','荆轲':'./art105/face/jingke.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
 Five79.forEach((name,i)=>{
  const file='./seat79-'+i+'.webp';
  for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,name,{enumerable:true,configurable:true,get:()=>Art105.now(file)});
@@ -17317,7 +17341,7 @@ const CH77 = [
   { // 卵壳 · 万族囚笼
     beats: {
       1: [
-        {t:'船刚迫降，虫群就绕过满地伤员，齐刷刷追着小石往货舱钻。'},
+        {t:'小石一路往货舱跑，后头跟着黑压压一片虫。'},
         {who:'小石',t:'我把麦饼都扔了，它们还跟着我！'},
         {who:'历飞雨',t:'躲到我身后。你替我拿好剩下那半个橘子。'}
       ],
@@ -17471,8 +17495,8 @@ const CH77 = [
   { // 黑匣子 · 星河骗局
     beats: {
       1: [
-        {t:'护航舰队丢下禾星商船跑了。船身刚挨着地面，三支四阶舰队就抢着发来同一句话。'},
-        {who:'四阶接收官',t:'奉星主之命，前来接收地球。'},
+        {t:'三支四阶舰队落在残骸边上，挤成一团，谁也不肯让谁。'},
+        {who:'四阶接收官',t:'我们先到的！地球归我们星主！'},
         {who:'历飞雨',t:'让他们报个名。看看地球到底有几位爹。'}
       ],
       3: [
@@ -17744,7 +17768,7 @@ function wonFirst78(b,got){
   <h2>把他的名字念完</h2>
   <p>${b.echo97?'两道掌印合在一处，裂锋的胸甲裂成了两半。':'裂锋跪倒在地。胸甲碎了，那道白色掌印还在。'}</p>
   <p>历飞雨蹲下身。“刚才那个人，叫什么名字？”</p><p>裂锋低着头，一声不吭。</p><p>“抬起头。对着镜头，把他的名字念完。”</p>
-  <p style="color:var(--acl)">裂锋咬着牙。“地球……陆行舟。”</p>
+  <p style="color:var(--acl)">裂锋咬着牙。“地球……陆行舟。”</p><p>曜衡沉默了两秒，落了槌。“地球，停拍。”</p>
   <p class="voice97">【地球】妈，别换台。我们还没输。</p>
   <div class="sub">斩敌 ${b.kills}　／　通关晶石 +${got}　／　宝箱已收下</div>
   <div class="row"><button class="btn" id="ok">继续上路</button></div></div>`,'dim');
@@ -17878,9 +17902,12 @@ function convergence77(finish){
  {who:'年轻人',t:'天魔。通缉榜上排头一个，好找。'},
  {t:'第十七条罪　私放天外来客，祸乱人间。'},
  {t:'为了挡住虫群，年轻人用自己的记忆换来一场大雪。难民们上了禾家的船，救他们的人却留在了雪山。'},
- {who:'禾二丫',t:'爹说，地球要是卖去开矿，山川全得翻过来。我们家等了四百多年的人，万一还在山里呢？'},
+ {who:'禾二丫',t:'我刚问了爹，他这回肯说了。地球要是卖去开矿，山川全得翻过来。我们家等了四百多年的人，万一还在山里呢？'},
  {who:'禾二丫',t:'飞雨，我们家找了四百年的人，居然就在我家搬了三年货。你当真一点都不记得了？'},
  {who:'历飞雨',t:'……我自己也是刚知道。'},
+ {sys:true,who:'系 统',t:'我一直知道。换出记忆之前，你先抄了一份，锁在偷天换日里。四百一十二年，一页没丢。'},
+ {who:'历飞雨',t:'所以天天喊我“宿主”的，是我自己？'},
+ {sys:true,who:'系 统',t:'宿主英明。'},
  {t:'禾星商队旧运单　／　尚未接回一人。天魔。'}
  ];
  const closed=[
@@ -18124,6 +18151,11 @@ const opening78=(()=>{
     for(let k=2;k<list.length;k+=2)c.lineTo(list[k],list[k+1]);
     if(sw){c.strokeStyle=col;c.lineWidth=sw;c.stroke()}else{c.closePath();c.fillStyle=col;c.fill()}
   }
+  const LU105=Art105.load(new Image(),'./art105/lu-full.webp');let LUS105=null;
+  function luArt105(side,k){
+    if(!LU105.complete||!LU105.naturalWidth)return false;let im=LU105;
+    if(side){if(!LUS105){LUS105=document.createElement('canvas');LUS105.width=LUS105.height=520;const c=LUS105.getContext('2d');c.drawImage(LU105,0,0,520,520);c.globalCompositeOperation='source-in';c.fillStyle='#100f21';c.fillRect(0,0,520,520)}im=LUS105}
+    g.transform(1,0,-k*.16,1,k*6,0);g.imageSmoothingQuality='high';g.drawImage(im,-66,-119,131,131);return true}
   function lu(x,y,z,punch,side){
     // Keep the split in silhouette.
     g.save();g.translate(x,y);g.scale(z*.01,z*.01);
@@ -18133,6 +18165,7 @@ const opening78=(()=>{
       g.globalAlpha=1-ease((j-.3)/.63);
       path(g,[-9,-120,6,-75,1,-55,10,-37,4,8,side*82,8,side*82,-120],'#0000');g.clip()
     }
+    if(luArt105(side,punch)){g.restore();return}
     const ink='#100f21',night='#202039',navy='#254065',blue='#3275a2',cyan='#70cded',frost='#bce8f3',
       white='#fff8e3',pale='#e0e7e7',shade='#a1b9ce',deep='#697fa3',gold='#edb760',light='#ffe7a1',
       flesh='#ffd29a',warm='#ce754c',hair='#211c32',gleam='#504b72',red='#cc2940';
@@ -18391,7 +18424,7 @@ const opening78=(()=>{
    }
    if(t<1.93){
      const fs=clamp(min(W*.047,H*.048),15,24),ty=max(fs+10,y-z*1.42);
-     title('地球天骄 · 陆行舟',clamp(x,W*.24,W*.32),ty,fs,'#b8f3ff',W*.43);
+     title('地球首席 · 陆行舟',clamp(x,W*.24,W*.32),ty,fs,'#b8f3ff',W*.43);
      title('四阶精英 · 裂锋',W*.73,ty,fs,'#ffb497',W*.42);
        }
     cry(b,t);
@@ -19282,7 +19315,7 @@ function support77CloseBook(){
   };
   const ice=MEMS.find(m=>m.id==='ice'),stone=MEMS.find(m=>m.id==='tm3');
   ice.era=stone.era='四百一十二年前 · 雪山';
-  ice.L=['陨火坠进雪山，虫群漫过山脊。','有人说，把门堵死。又有人说，里头还有动静。','你醒来时，冰面上只有自己的倒影。手里紧紧攥着一只玉蝉。'];
+  ice.L=['光阴蝉最后停在一座雪山上，翅膀裂了一道缝。哪个朝代都回不去了。','那天夜里，陨火坠进雪山，虫群漫过山脊。','有人说，把门堵死。又有人说，里头还有动静。','你醒来时，冰面上只有自己的倒影。手里紧紧攥着一只玉蝉。'];
   stone.ti='刮掉的一行';
   stone.L=['正邪两道难得同席，给天魔定下十七条罪。','前十六条，他一条一条按了指印。','念到最后一条，他抬起头。再往后的字，已经刮掉了。'];
   const dream=DREAMS3.find(d=>d.id==='g3_tm'),opts=dream.o;
@@ -22101,7 +22134,7 @@ const Quest88=(()=>{
  const heal=(t,p)=>run.hp<S.maxHp?opt(t,'回复 '+Math.round(p*(xm()>=4?70:100))+'% 生命',()=>healPct(p)):money(t,35);
  const relic=(n,ic,d,lore)=>({n,ic,d,lore});
  const drops={
-   rock88:relic('小石的护心甲','甲','护甲 +3，生命上限 +20','他把第一块甲片留给了你。'),
+   rock88:relic('岩甲娃的护心甲','甲','护甲 +3，生命上限 +20','他把第一块甲片留给了你。'),
    order88:relic('SS · 逆命令','令','伤害 +18%，暴击率 +8%','悬赏令背面，猎人签了认输。'),
    star88:relic('碎星指环','环','对精英和首领伤害 +20%','七阶高手第一次收回了手。'),
    sun88:relic('熔日金轮','日','武功冷却缩短 10%','一颗小太阳，随你的呼吸明灭。'),
@@ -22111,7 +22144,7 @@ const Quest88=(()=>{
    const f=F(),rows=[];
    if(f.pursuit88)rows.push('猎人追杀 · 还剩 '+f.pursuit88+' 战'+(f.order88?' · 胜得逆命令':''));
    if(f.rescue88&&run.act<4)rows.push('菌语族 · 第三幕可救你一次');
-   if(f.rock88)rows.push('小石 · 第二幕送来护心甲');
+   if(f.rock88)rows.push('岩甲娃 · 第二幕送来护心甲');
    if(f.cageNote)rows.push('投放单 · 第三幕找白袍人');
    if(f.mech88)rows.push('蓝金 · 第四幕参战');
    if(f.sig===1||f.sig===2)rows.push('追踪地球信号 '+f.sig+'/3');
@@ -26728,7 +26761,9 @@ const Plot98 = {
     '历飞雨|我爹姓历。少给我乱认祖宗。',
     '白昼|他跟盘古毫无关系。四百一十二年前，我在雪山上看中了这具身体。',
     '白昼|禾家的商籍是我批的。地球维持三阶，是我签的。',
-    '白昼|这次护航舰队不得开火，也是我的命令。',
+    '白昼|这次护航舰队不得开火，也是我的命令。不逼一逼，你怎么肯出手？',
+    '历飞雨|那天死了个人。他叫陆行舟。',
+    '白昼|……谁？',
     '旁白|白昼脱下手套。指尖已经烂到了骨头。',
     '白昼|回溯能治伤，治不了老。你的蝉却能偷走光阴。你这身子，还装得下万族天赋。',
     '历飞雨|你说的「容器」，是拿来装你的？',
@@ -26744,6 +26779,9 @@ const Plot98 = {
     '帝无咎|地球人，你忘了？说好了你争第一，我替你拦人。',
     '旁白|一双长满老茧的手托住了旁边那座城。',
     '岳无疆|托东西我干了一百年。你小子才跪多久？',
+    '旁白|又一双手挤了进来，学着他的样子，托得稳稳当当。',
+    '小石|大哥哥！我把七号叫来啦！他有新名字了，叫阿七！',
+    '阿七|上回那扇门，我没松。这回也不松。',
     '禾二丫|能飞的船都过来！没炮也行！今天咱们搬东西！'
   ]],
   rise: ['fleet', '接住他', [
@@ -27654,7 +27692,7 @@ const Tower99=(()=>{
   const t=s99();if(!t)return;
   const a=t.effects,s=b.a84;
   if(a.freed&&s.i>=1)Act84.addAlly(s,'燕九','r_ting',-84,70);
-  if(a.escort&&s.i===4){Act84.addAlly(s,'七号拖船','e_eng',-102,-56);player.inv=max(player.inv,4)}
+  if(a.escort&&s.i===4){Act84.addAlly(s,'十九号拖船','e_eng',-102,-56);player.inv=max(player.inv,4)}
   if(a.rival&&s.i===5){s.e.hp=ceil(s.e.hp*.84);a.rival=false}
   if(a.map&&s.i===8){s.e.hp=ceil(s.e.hp*.90);a.map=false}
   if(a.brace){a.brace=false;player.inv=max(5,player.inv)}
@@ -27759,9 +27797,9 @@ const Tower99=(()=>{
     opt('把拍卖师也挂上去','打败拍卖师，拿走 95 晶石。',cash(95),'历飞雨敲了三次锤。「没人要。流拍。」',duel('砸场','hunter',14,'拍卖师')),
     retreat()
    ]],
-   lamp:()=>['所有战舰都在往外逃，只有一艘破拖船往回开。「七号，你不要命了？」那头说「我弟还没上船。」','warship',[
-    opt('替七号点灯','12 秒内追上三盏漂动的航灯。万舰海多一名援军，开局无敌 4 秒。',()=>{a.escort=true},'「七号收到了。兄弟俩都在，待会儿见。」',race('点灯','灯',12,'guard')),
-    opt('把我的炮拆给你','下场擂台开局 8 秒内伤害提高 40%。',bonus,'七号朝你鸣了两声笛。炮管还在发烫。'),
+   lamp:()=>['所有战舰都在往外逃，只有一艘破拖船往回开。「十九号，你不要命了？」那头说「我弟还没上船。」','warship',[
+    opt('替十九号点灯','12 秒内追上三盏漂动的航灯。万舰海多一名援军，开局无敌 4 秒。',()=>{a.escort=true},'「十九号收到了。兄弟俩都在，待会儿见。」',race('点灯','灯',12,'guard')),
+    opt('把我的炮拆给你','下场擂台开局 8 秒内伤害提高 40%。',bonus,'十九号朝你鸣了两声笛。炮管还在发烫。'),
     retreat()
    ]],
    rain:()=>['一位老婆婆抓住你衣角，朝天上比了比。「你看这天裂得，刚好够我穿两针。你帮我拽住线头。」','tea',[
@@ -27836,7 +27874,7 @@ const Tower99=(()=>{
   el.querySelector('#back99').onclick=Act84.map;uiKey=e=>{if(e.code==='Escape')Act84.map()}
  }
  function perks(a){
-  return [a.freed&&'燕九同行',a.key&&run.a84.next<2&&'密道已开',a.escort&&run.a84.next<=4&&'七号来援',a.thread&&('护身线 ×'+a.thread),a.debt&&'欠款 '+a.debt,a.bet&&'押注 135',a.rival&&'无咎卸甲',a.noodles&&'小满的面',a.map&&'封印图',a.peak&&'塔顶蓄力',a.brace&&'先手护身',a.charge&&'绝招就绪',run.flags.pursuit88&&'猎人追踪'].filter(Boolean).join(' · ')
+  return [a.freed&&'燕九同行',a.key&&run.a84.next<2&&'密道已开',a.escort&&run.a84.next<=4&&'十九号来援',a.thread&&('护身线 ×'+a.thread),a.debt&&'欠款 '+a.debt,a.bet&&'押注 135',a.rival&&'无咎卸甲',a.noodles&&'小满的面',a.map&&'封印图',a.peak&&'塔顶蓄力',a.brace&&'先手护身',a.charge&&'绝招就绪',run.flags.pursuit88&&'猎人追踪'].filter(Boolean).join(' · ')
  }
  function draw(){return Shell100.map4(s99(),open(),label,perks(effects()),visit,home,heal)}
 
@@ -30442,8 +30480,8 @@ function sheet105(root,p){
   const p=root.querySelector(':scope>.panel');if(p&&p.matches('.prep100,.sheet98,.gear99')){root.classList.add('pg105','full105');root.classList.remove('dim','scrolly');return}if(!p||p.classList.contains('cdxp')||p.classList.contains('foe105')||p.querySelector('.title')||p.closest('.nosheet'))return;try{sheet105(root,p)}catch(e){wlErr(e,'sheet105')}}}
 // 名册的后几页是打开以后才换内容的，等它换完再排版
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,p=root&&root.querySelector(':scope>.panel.cdxp');if(p&&!root.classList.contains('pg105'))sheet105(root,p)}catch(e){wlErr(e,'codex105')}return r}}
-// 迫降之前：把三个人的头像放到按钮里；天魔录的计数用残页数
-{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',yj:'yan'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=Art105.load(new Image(),'./art105/face/'+s+'.webp');i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
+// 迫降之前：把四个人的头像放到按钮里（小石没有画像，放他那半个橘子）；天魔录的计数用残页数
+{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',lx:'lu',yj:'orange'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=Art105.load(new Image(),'./art105/face/'+s+'.webp');i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);if(CDX_TAB==='tm'){const h=UI.querySelector('.cdxp h2');if(h)h.textContent='天魔录 '+Object.keys(pgHave()).length+' / '+PAGES.length}return r}}
 
 // ================= V105：字不被切、提示不挡选项 =================

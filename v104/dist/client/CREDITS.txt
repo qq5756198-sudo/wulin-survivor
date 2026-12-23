@@ -20,6 +20,10 @@ https://github.com/xinntao/Real-ESRGAN
 https://www.npmjs.com/package/waifu2x
 只在制作时用来放大游戏原画，成品里不含模型。
 
+Fluent Emoji（橘子），Microsoft Corporation，取自 @iconify-json/fluent-emoji 1.2.7
+https://github.com/microsoft/fluentui-emoji
+MIT License。货舱里小石那个橘子用的是它。
+
 得意黑 / Smiley Sans，atelierAnchor
 https://github.com/atelier-anchor/smiley-sans
 Noto Sans SC（思源黑体），Adobe 与 Google
