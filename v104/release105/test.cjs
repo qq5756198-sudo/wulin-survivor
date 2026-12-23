@@ -57,3 +57,13 @@ console.log('V104 = V105 combat numbers:',n,'fights,',sec,'seconds,',ids.length,
  for(const r of o.R){assert(r.length>=4&&r.every(x=>x.t&&!/undefined|NaN/.test((x.who||'')+x.t)));assert(r.some(x=>x.who==='陆行舟'))}
  for(const m of o.mem)for(const x of m)assert(typeof x.t==='string'&&x.t);
  console.log('Story: opening',o.pro.length,'voices, camp',o.camp.length,'people,',o.R.length,'replays,',o.mem.length,'memories')}
+// 头顶招名：每个首领每一招都有躲法，字够短；分身喊招不显示；真的打起来，牌子只挂在强敌头上
+{const o=JSON.parse(b('?stage=4').call(`(()=>{const L=[];for(const T of [BK,B3K])for(const k in T){const v=T[k];for(const x of [].concat(v.atk||[],v.sk||[],v.ult||[],v.ult2||[],v.fin||[]))L.push([k,x.n,Cast105.HINT[x.n]||''])}
+ const go=(act,line)=>{dialog=(q,next)=>{if(next)next()};battle=null;newRun();Object.assign(run,{act,base:[0,0,15,25][act],pos:{f:act===1?14:9,type:'boss',mod:null,gift:-1},route:line,line:{1:line,2:line,3:line},bossPick:{1:LINES[1][line].boss,2:LINES[2][line].boss,3:LINES[3][line].boss},cqDone:true,boonDone:true,xm:0});run.rv={id:['','ting','yan','lanpo'][act],who:{},seen:{},mc:{},wc:{},n:0};run.rv.ids=[run.rv.id];if(act===3)run.rv3=run.rv;run.skills.xianglong=3;computeStats();sbCore('boss');const o=battle,seen={},bad=[],ult=new Set;
+  for(let i=0;i<60*45&&battle===o&&!o.dead&&!o.won;i++){if(o.paused)o.paused=false;player.x+=Math.cos(i/90)*1.4;player.y+=Math.sin(i/70)*1.1;player.inv=1;updateBattle(1/60);for(const g of Cast105.live()){if(!o.enemies.includes(g.e))continue;seen[g.name]=g.hint;if(g.ult)ult.add(g.name);if(!(g.e===o.boss||g.e===o.elite||g.e===o.rival||g.e===o.champ||g.e===o.open78))bad.push(g.name)}}
+  let clone=0;if(o.boss&&!o.boss.dead){const n=o.enemies.length;b3Clone(o.boss,.03,'影子',9);for(const e of o.enemies.slice(n)){Field89.cue(e,'叠刃',true);Cast105.say(e,'叠刃');if(Cast105.tag(e))clone++}}
+  return {seen,bad,ult:[...ult],clone,swept:!!o.sweep105}};
+ return JSON.stringify({L,fights:[[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2]].map(x=>go(...x)),err:wlErrList().map(e=>[e.site,e.msg])})})()`));
+ assert(o.L.length>=60,'招太少 '+o.L.length);for(const [k,n,h] of o.L)assert(h&&h.length<=8,k+' '+n+' 没有躲法');let names=0,ults=0;
+ for(const f of o.fights){assert.deepEqual(f.bad,[]);assert.equal(f.clone,0,'分身也显示了招名');assert(Object.keys(f.seen).length>=2,'首领没喊招');names+=Object.keys(f.seen).length;ults+=f.ult.length;if(f.ult.length)assert(f.swept);for(const n in f.seen)assert(f.seen[n].length<=9,n+' 的躲法太长：'+f.seen[n])}
+ assert.deepEqual(o.err,[]);assert(ults>=5);console.log('Casts:',o.L.length,'moves with a dodge hint,',o.fights.length,'boss fights,',names,'names shown,',ults,'ultimates')}

@@ -8,7 +8,7 @@ module.exports=x=>{
  rep("if(b.kind==='battle'&&!b.trial88&&!b.open78&&b.dur>0&&b.dur<1e8){","if(false){");
  rep("if(!m){g.fillStyle='#222437';g.fillRect(L,T+h+46,100,3);","if(false){g.fillStyle='#222437';g.fillRect(L,T+h+46,100,3);");
  // 首领血条正中的第五幕状态，改到血条下方居中
- rep("const size=W>690?15:13,y=T+h+16+(s.rows?.[0]?.step||0);","const size=13,y=(s.rows?.[0]?.y??T)+h+(s.rows?.[0]?.step||0)+34;");
+ rep("const size=W>690?15:13,y=T+h+16+(s.rows?.[0]?.step||0);","const size=13,y=(s.rows?.[0]?.y??T)+h+(s.rows?.[0]?.step||0)+(H>W?64:34);");
  rep("g.font='bold '+size+'px system-ui,sans-serif';g.textBaseline='middle';g.textAlign='right';","g.font='bold '+size+'px '+FP;g.textBaseline='middle';g.textAlign='center';");
  rep("g.strokeText(status(b),x0+width,y,width);g.fillText(status(b),x0+width,y,width);","g.strokeText(status(b),x0+width/2,y,width);g.fillText(status(b),x0+width/2,y,width);");
  rep("for(const k of [.34,.68]){g.fillStyle='#fff6b8';g.fillRect(x0+width*k,T-1,2,h+2)}","for(const k of [])0;");

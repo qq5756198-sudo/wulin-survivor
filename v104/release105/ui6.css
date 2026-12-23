@@ -48,6 +48,9 @@ body:has(#ui>*) #say105{opacity:0;visibility:hidden}
 .foe105 footer{flex:none;font-size:13px;line-height:1.4;color:#c9bfb2}
 @media(max-aspect-ratio:1/1){.foe105 .lst{grid-template-columns:minmax(0,1fr)}.foe105 header{flex-wrap:wrap;gap:10px 12px}.foe105 .ttl{flex:1 1 0}.foe105 nav{order:3;width:100%}}
 /* 观众的话不压在血条和武功图标上 */
+body.cast105 #dm{opacity:.4!important}
+body.sweep105 #dm,body.ult105 #dm{opacity:0!important}
+#dm{transition:opacity .15s}
 body.duel87 #dm{top:max(calc(88px + env(safe-area-inset-top,0px)),var(--dmy105,0px))!important}
 /* ================= 先选中，再确认 ================= */
 .sel105 .ok105{min-width:112px;font-size:17px!important}

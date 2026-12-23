@@ -28,6 +28,8 @@ const Dev105=(()=>{const F=Fx105,im=img105('objs'),{PI,sin,cos,min,max,abs,hypot
  function gauge(g,x,y,r,v,c){g.save();g.lineCap='round';if(g!==EC&&g!==PC){g.lineWidth=7;g.strokeStyle='rgba(11,10,15,.85)';g.beginPath();g.arc(x,y,r,0,TAU);g.stroke()}g.lineWidth=4.5;g.strokeStyle=c;g.beginPath();g.arc(x,y,r,-PI/2,-PI/2+TAU*max(.001,min(1,v)));g.stroke();g.restore()}
  // 屏幕上的名字和指向：走近才报名字；出屏只留一枚小图标
  function hud(b,g,m,place,desc){if(!ok())return false;const N=CTX105,t=b.time,p=player,pins=[],unit=PX/WU,f=b.shr89;let shown=0;
+  // 让开头顶的招名牌子
+  for(const k of Cast105.boxes())(b.filled89||(b.filled89=[])).push({x:k.x+k.w/2,y:k.y+k.h/2,w:k.w,h:k.h});
   const text=(s,x,y,sz,c,al='left',w=600)=>{g.font=w+' '+sz+'px '+FP;g.textAlign=al;g.textBaseline='middle';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='rgba(11,10,15,.9)';N.strokeText.call(g,s,x,y);g.fillStyle=c;N.fillText.call(g,s,x,y)};
   // 名牌不压住主角：撞上就挪到头顶，再不行挪到脚下
   const me=scr(p.x,p.y),pd=b.pd105!=null&&t-b.pd105<1.25,high=pd?max(36*PX,TOUCH.dev||H<520?108:142):36*PX,half=pd?70:16*PX,off=(yy,xx,w,h)=>{if(abs(me.x-xx)>w/2+half||yy+h/2<me.y-high||yy-h/2>me.y+16*PX)return yy;const up=me.y-high-4*PX-h/2;return up>80?up:me.y+20*PX+h/2};

@@ -31,9 +31,6 @@ const Hud105=(()=>{
    if(m&&lp>0&&!run.skills[m[1]]){const f=(min(5,lv)+min(5,lp))/10,per=s*4-s*.24*8+s*.24*PI*2;rr(.5,.5,s-1,s-1,s*.24);g.lineWidth=2;g.setLineDash([per*f,per]);g.strokeStyle=f>=1?(sin(t*7)>0?'#fff3cf':'#ffc64d'):'#e8b04bcc';g.stroke();g.setLineDash([])}
    const n=5,pw=(s-6)/n;for(let i=0;i<n;i++){rr(3+i*pw+.6,s+2.4,pw-1.2,3,1.4);g.fillStyle=i<min(5,lv)?c:'#0b0a0fbd';g.fill()}
    g.restore();x+=s+(s>30?7:5)}}
- // 躲法提示：借用每个强敌出招时登记的“招名 + 躲法”
- function tip(b,x,y,w,foes){const c=foes.map(e=>e.cast89).filter(c=>c&&c.end>b.time).sort((a,d)=>(d.ult?1:0)-(a.ult?1:0))[0];if(!c)return false;const k=cl((b.time-c.start)*7)*cl((c.end-b.time)*5);g.save();g.globalAlpha=k;
-  const n=c.name,h=c.hint||'',s=14,wn=wid(n,s),wh=h?wid(h,s):0,tw=wn+(h?wh+14:0)+26,X=x-tw/2;rr(X,y-15,tw,22,5);g.fillStyle=c.ult?'#5c1512e8':'#14121adb';g.fill();T(n,X+13,y+1,s,c.ult?'#ffb39f':'#ffd9a6','left',{st:0});if(h)T(h,X+13+wn+14,y+1,s,'#fff6e4','left',{st:0});g.restore();return true}
  let dmY=-1;
  // 天赋小牌子：放得下几个名字就写几个，放不下的写“还有几门”
  function chip(items,cx,y,w){const fs=12;let t='',n=0;for(const p of items){const q=t+(t?'　':'')+p.entry.n,rest=items.length-n-1;if(t&&wid(q+(rest?'　还有 '+rest+' 门':''),fs)>w-34)break;t=q;n++}
@@ -74,7 +71,7 @@ const Hud105=(()=>{
     // 天赋：一条小牌子，点一下看它有哪些天赋、怎么破
     r.y0=y;r.h0=y-fh-s-5;r.x0=x0;r.x1=x0+cw;{const items=FoeTalents102.palette(e).items;r.step=items.length?17:0;if(items.length){chip(items,cx,y+1,cw-24);y+=20}r.h1=y+7}yMax=max(yMax,y);
     pointer(e,c[0],boss?'crowned-skull':e===b.rival?'crossed-swords':'horned-skull')});
-   if(foes.length)y=yMax;if(b.bars89)b.bars89.bottom105=y;{const v=round((tall?max(y,ly)+66:foes.length?y+30:0));if(v!==dmY){dmY=v;document.documentElement.style.setProperty('--dmy105',v+'px')}}const told=foes.length?tip(b,cx,y+13,cw,foes):false;
+   if(foes.length)y=yMax;if(b.bars89)b.bars89.bottom105=y;{const v=round((tall?max(y,ly)+66:foes.length?y+30:0));if(v!==dmY){dmY=v;document.documentElement.style.setProperty('--dmy105',v+'px')}}
    if(!foes.length&&!b.trial88){const sc=b.a84?b.a84.c.scene:b.team83?b.team83.c.title:sceneOf(b.floor).n,s=round(22*(small?1:1.25));if(clock){T(clock,cx,y+s,s,b.won?'#a5f0da':rem<=8&&!b.open78?'#ff9a86':'#fff3da','center',{h:1,st:3.4});y+=s+5;if(!b.won&&timed)bar(cx-min(110,cw*.3),y,min(220,cw*.6),4,b.open78?Cargo81.meter(b):b.time/b.dur,'#ffdf9a','#e8b04b',0,null,1);y+=8}
     if(b.time<4.5){g.globalAlpha=cl(b.time*3)*cl((4.5-b.time)*1.4);T('第 '+b.floor+' 层　'+sc,cx,y+15,14,'#e6dccb','center',{st:2.6});g.globalAlpha=1}}
    // 右上
@@ -82,7 +79,7 @@ const Hud105=(()=>{
    T('斩 '+b.kills+'　晶 '+(run.crystals+b.crystals),rx,ry,13,'#d9cfc0','right',{st:2.4});
    const bt=b.bounty;if(bt){const t=bt.done?'悬赏完成':bt.fail?'':bt.k==='kill'?'悬赏 '+(bt.got||0)+' / '+bt.need+'　'+max(0,ceil(bt.lim-b.time+bt.t0))+' 秒':'不受伤 '+floor(bt.got||0)+' / '+bt.need+' 秒';if(t)T(t,rx,ry+16,12,bt.done?'#a5f0da':'#ffdf9a','right',{st:2.4})}
    // 底部武功
-   if(!SET.hideSk){const ks=Object.keys(run.skills).filter(k=>SK[k]),room=tall?W-28:W-(small?430:360),gap=7;let s=tall?26:small?36:44;s=max(20,min(s,floor((room-gap*(ks.length-1))/ks.length)));const tw=ks.length*s+(ks.length-1)*(s>30?7:5);tall?slots(b,s,L-2,max(y,ly)+(told?24:10),ks):slots(b,s,W/2-tw/2,H-sb-s-13-(b.twin?40:0),ks)}
+   if(!SET.hideSk){const ks=Object.keys(run.skills).filter(k=>SK[k]),room=tall?W-28:W-(small?430:360),gap=7;let s=tall?26:small?36:44;s=max(20,min(s,floor((room-gap*(ks.length-1))/ks.length)));const tw=ks.length*s+(ks.length-1)*(s>30?7:5);tall?slots(b,s,L-2,max(y,ly)+10,ks):slots(b,s,W/2-tw/2,H-sb-s-13-(b.twin?40:0),ks)}
    if(!TOUCH.dev&&!b.twin)dials(b);
    if(!Dev105.ok()){if(b.chest&&!b.chest.opened)pointer(b.chest,'#ffda62','open-treasure-chest');if(b.sup&&!b.sup.got)pointer(b.sup,'#85ffd0','medical-pack')}
    // 完美闪避：在人头上弹出来，说明好处
@@ -91,11 +88,13 @@ const Hud105=(()=>{
    if(b.open78)Cargo81.guide(b);if(b.team83)Team83.labels(b);if(b.a84)Act84.labels(b);
    const obj=Dev105.ok()&&!b.team83?null:b.team83?.aim?.goals[b.team83.aim.index]||b.a84?.goal||b.a84?.aim?.safe;if(obj)pointer(obj,'#78ffe3','bullseye');
    if(b.a84?.ready){const q=scr(player.x,player.y);g.strokeStyle='#ffe489';g.lineWidth=2.8;g.beginPath();g.arc(q.x,q.y-42,9+sin(b.time*5)*2,0,PI*2);g.stroke()}
+   // 强敌的招名、躲法和蓄力条，跟在它头顶（54-cast.js）
+   Cast105.draw(b,g,T,{small,top:max(foes.length?yMax:y,tall?max(y,ly)+44:0)});
   }catch(e){wlErr(e,'hud105')}finally{g.restore()}}
  // 伤害数字：挤在一起就合并成一个
  function nums(b){if(SET.digits97==='off')return;g=SC;const small=TOUCH.dev||H<520||W<650,cap=Perf85.busy?10:small?15:24,used=[];
   for(let i=b.nums.length-1;i>=0;i--){const n=b.nums[i];if(!n.hurt&&typeof n.v!=='number')continue;if(SET.digits97==='crit'&&!n.crit&&!n.hurt)continue;if(!Number.isFinite(+n.v)||+n.v===0||n.life<.2||b.a84?.unseal)continue;
-   const q=w2l(n.x,n.y),age=cl(((n.hurt?.8:.75)-n.life)/.55),x=q.x*PX+(n.dx??=(Math.random()-.5)*30)*age,y=q.y*PX-age*16-(n.hurt?12:4);if(x<0||x>W||y<20||y>H)continue;
+   const q=w2l(n.x,n.y),age=cl(((n.hurt?.8:.75)-n.life)/.55),x=q.x*PX+(n.dx??=(Math.random()-.5)*30)*age,y=q.y*PX-age*16-(n.hurt?12:4);if(x<0||x>W||y<20||y>H||!n.hurt&&Cast105.covers(x,y))continue;
    const u=n.hurt?null:used.find(v=>!v.hurt&&abs(v.x-x)<34&&abs(v.y-y)<26);if(u){u.v+=+n.v;u.crit=u.crit||n.crit;continue}if(used.length>=cap&&!n.hurt)continue;used.push({x,y,v:+n.v,age,hurt:n.hurt,crit:n.crit,col:n.col,raw:n.v})}
   g.save();g.setTransform(DPR,0,0,DPR,0,0);try{for(const u of used.reverse()){const pop=u.age<.16?1+(.16-u.age)*3.4:1,big=u.v>=400&&!u.hurt,s=(small?14:16)*(u.hurt?1.15:u.crit?1.42:big?1.2:1)*pop;g.save();g.translate(u.x,u.y);if(u.crit)g.rotate(-.09);g.globalAlpha=max(0,1-u.age**3)*(u.crit||u.hurt?1:.86);
     T(u.hurt?String(u.raw):String(round(u.v)),0,0,round(s),u.hurt?'#ff8a78':u.crit?'#ffe9a8':'#fff6ea','center',{h:1,st:u.crit?5:3.2,sc:u.hurt?'#4a0f12':u.crit?'#8a2f10':'#17131cd9'});g.restore()}}finally{g.restore()}}
