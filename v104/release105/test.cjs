@@ -50,9 +50,10 @@ console.log('V104 = V105 combat numbers:',n,'fights,',sec,'seconds,',ids.length,
 // 剧情：开头四个人都露面；重来几次都有话说；老存档没有陆行舟那一格也能聊；回忆里的话归到说话的人
 {const o=JSON.parse(b('?stage=4').call(`(()=>{const m=metaGet();m.camp={he:2,tz:1,yj:3,runs:4};metaSet(m);
  const L=c=>rebirthLines(c),R=[[1,0,{f:1,kind:'battle'}],[2,0,{f:4,kind:'elite'}],[3,1,null],[9,2,{f:22,kind:'boss'}],[0,1,null]].map(([n,wins,last])=>L({n,wins,last}));
- return JSON.stringify({pro:[...new Set(PROLOGUE.map(x=>x.who).filter(Boolean))],long:Math.max(...PROLOGUE.map(x=>x.t.length)),camp:Object.keys(CAMP),talks:Object.values(CAMP).map(c=>c.talks.length),cp:campGet(),R,mem:MEMS.map(memDialog)})})()`));
+ return JSON.stringify({pro:[...new Set(PROLOGUE.map(x=>x.who).filter(Boolean))],long:Math.max(...PROLOGUE.map(x=>x.t.length)),camp:Object.keys(CAMP),talks:Object.values(CAMP).map(c=>c.talks.length),cp:campGet(),face:['陆行舟','小石','小石（隔墙）'].map(faceFor),R,mem:MEMS.map(memDialog)})})()`));
  for(const n of ['陆行舟','小石','历飞雨','禾二丫','地球代表团长'])assert(o.pro.includes(n),'开头没有 '+n);assert(o.long<=60,'开头有一句太长');
  assert.deepEqual(o.camp,['he','tz','lx','yj']);assert(o.talks.every(n=>n===6));assert.equal(o.cp.lx,0);assert.equal(o.cp.yj,3);
+ for(const f of o.face)assert(/art105\/face\/\w+\.webp/.test(f||'')&&require('node:fs').existsSync(require('node:path').resolve(__dirname,'../dist/client',f)),'没有头像');
  for(const r of o.R){assert(r.length>=4&&r.every(x=>x.t&&!/undefined|NaN/.test((x.who||'')+x.t)));assert(r.some(x=>x.who==='陆行舟'))}
  for(const m of o.mem)for(const x of m)assert(typeof x.t==='string'&&x.t);
  console.log('Story: opening',o.pro.length,'voices, camp',o.camp.length,'people,',o.R.length,'replays,',o.mem.length,'memories')}

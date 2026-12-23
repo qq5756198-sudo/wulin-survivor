@@ -19,6 +19,6 @@ function sheet105(root,p){
   const p=root.querySelector(':scope>.panel');if(p&&p.matches('.prep100,.sheet98,.gear99')){root.classList.add('pg105','full105');root.classList.remove('dim','scrolly');return}if(!p||p.classList.contains('cdxp')||p.classList.contains('foe105')||p.querySelector('.title')||p.closest('.nosheet'))return;try{sheet105(root,p)}catch(e){wlErr(e,'sheet105')}}}
 // 名册的后几页是打开以后才换内容的，等它换完再排版
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,p=root&&root.querySelector(':scope>.panel.cdxp');if(p&&!root.classList.contains('pg105'))sheet105(root,p)}catch(e){wlErr(e,'codex105')}return r}}
-// 迫降之前：把四个人的头像放到按钮里（小石没有画像，放他那半个橘子）；天魔录的计数用残页数
-{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',lx:'lu',yj:'orange'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=Art105.load(new Image(),'./art105/face/'+s+'.webp');i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
+// 迫降之前：把四个人的头像放到按钮里；天魔录的计数用残页数
+{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',lx:'lu',yj:'xiaoshi'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=Art105.load(new Image(),'./art105/face/'+s+'.webp');i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);if(CDX_TAB==='tm'){const h=UI.querySelector('.cdxp h2');if(h)h.textContent='天魔录 '+Object.keys(pgHave()).length+' / '+PAGES.length}return r}}

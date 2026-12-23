@@ -10,7 +10,7 @@ module.exports=client=>{
   ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
   // 十六位大侠的立绘单独一包，进了标题再下载
   por:ls('art105/face',/^(zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/),
-  face:ls('art105/face',/^(erya|tuan|lu|orange|jian|yan|jun|chi|shi|he|yao|xing)\.webp$/).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
+  face:ls('art105/face',/^(erya|tuan|lu|xiaoshi|jian|yan|jun|chi|shi|he|yao|xing)\.webp$/).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
   bg:ls('art105',/^bg-(?!title|act1\.).*\.webp$/),
   font:ls('fonts',/\.woff2$/)
  };
