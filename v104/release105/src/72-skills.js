@@ -26,7 +26,7 @@
   else if(sk==='yunv'||sk==='zhemei'||sk==='f_yunvtaiji'){g.save();g.globalAlpha*=sat((1-u)*2);put(g,'ice',key,o.x,o.y,R*1.7*ease(u*2),R*1.5*ease(u*2),R);g.restore()}
   else if(sk==='bangfa'){g.save();g.globalAlpha*=1-u;put(g,'whirl',key,o.x,o.y,R*2.1,R*2.1,u*6);g.restore()}}
  const LOW={taiji:1,vortex:1};F.heroes=(g,b,t,low,floorOnly)=>{if(!F.ready())return;const p=player,al=A0(),many=low||b.atks.length>20;g.save();
-  // 玉女剑：真剑绕身
+  // 剑器舞：真剑绕身
   if(b.orbs?.length&&!floorOnly){for(const o of b.orbs){const X=p.x+cos(o.a)*72*S.area,Y=p.y-6+sin(o.a)*72*S.area*.85;g.globalAlpha=al*.55;g.save();g.translate(p.x,p.y-6);g.scale(1,.85);g.rotate(o.a);g.scale(1,.5);put(g,'slash','frost',0,0,74*S.area*1.05,74*S.area*2.1,0,0,0,.5);g.restore();g.globalAlpha=al;put(g,'sword','frost',X,Y,62,17,o.a+PI/2+.18)}}
   let budget=many?14:34;
   for(const o of b.atks){if(!(o.t>=0||o.t<0)||!!LOW[o.kind]!==!!floorOnly)continue;const x=o.x,y=o.y,v=o.t,k=sat(v/(o.life||.46)),R=o.R||28,key=rk(o);if(o.kind!=='beam'&&o.kind!=='line'&&o.kind!=='slash'&&x!=null&&y!=null&&!vis(x,y,R+150))continue;if(--budget<0)break;
@@ -54,7 +54,7 @@
     case 'beam':{const a={x:o.x0,y:o.y0},z={x:o.x2,y:o.y2},w=(o.w||9),q=min(1,(1-k)*2.6);if(!many){g.globalAlpha=A*q*.45;F.ribbon(g,[a,z],w*4.2*(1-.6*k),key,v*-1300)}g.globalAlpha=min(1,A*1.15)*q;F.ribbon(g,[a,z],w*2.7*(1-.75*k*k),key,v*-1300);if(!many){g.globalCompositeOperation='lighter';g.globalAlpha=A*q*.4;F.ribbon(g,[a,z],w*1.5*(1-.75*k*k),key,v*-1300);g.globalCompositeOperation='source-over';g.globalAlpha=A*q}F.flare(g,a.x,a.y,w*4,F.ramp(key)[1],.8);if(!many)put(g,'star',key,a.x,a.y,w*4,w*4,v*9);put(g,'burst',key,z.x,z.y,w*6,w*6,0,floor(1+k*6));break}
    }g.restore()}
   g.restore()};
- // 脚下那层：九阳的热浪、升级金光、蓄势
+ // 脚下那层：血气的热浪、升级金光、蓄势
  F.under=(g,b,t)=>{if(!F.ready()||b.dead)return;F.heroes(g,b,t,Perf85.busy,true);const p=player,al=A0();const jl=L('jiuyang');if(jl){const R=(55+jl*9)*S.area,h=b.v57?sat((b.v57.heat||0)/7):0;g.save();g.translate(p.x,p.y+16);g.scale(1,.62);g.globalAlpha=al*(.16+.2*h);F.area(g,'crust','sun',z=>{g.arc(0,0,R*z,0,TAU)});g.globalAlpha=al*(.5+.35*h);put(g,'rim','sun',0,0,R*2.1,R*2.1,t*.5);g.restore();g.save();g.globalAlpha=al*(.7+.3*h);flames(g,p.x,p.y+16,R*.97,Perf85.busy?6:11,26+12*h,'sun',t*.7,.62);g.restore()}
   if(b.lvT!=null&&t-b.lvT<.9){const u=(t-b.lvT)/.9;g.save();g.globalAlpha=1-u;g.translate(p.x,p.y+18);g.scale(1,.5);put(g,'nova','gold',0,0,250,250,0,floor(u*8));g.restore()}};
 }

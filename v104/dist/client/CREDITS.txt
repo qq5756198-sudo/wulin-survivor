@@ -11,6 +11,15 @@ https://github.com/game-icons/icons/blob/master/license.txt
 CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
 部分界面图标从矢量素材转换，按游戏需要缩放与着色。原作者及贡献者见上述图标库。
 
+Iki 2D 立绘动画引擎，zeikar（@ikijs/engine 0.16.0、@ikijs/format 0.15.0）
+https://github.com/zeikar/iki
+MIT License，全文写在 art105/iki.js 开头。江湖旧梦和对白里会动的立绘由它播放。
+
+Real-ESRGAN 动漫模型（BSD 3-Clause），取自 waifu2x（MIT）
+https://github.com/xinntao/Real-ESRGAN
+https://www.npmjs.com/package/waifu2x
+只在制作时用来放大游戏原画，成品里不含模型。
+
 得意黑 / Smiley Sans，atelierAnchor
 https://github.com/atelier-anchor/smiley-sans
 Noto Sans SC（思源黑体），Adobe 与 Google

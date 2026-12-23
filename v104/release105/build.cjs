@@ -31,10 +31,12 @@ html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/png
 html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
 const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
 html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
-html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css')))+'</style></head>');
+html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css'))+'\n'+read(here('ui7.css')))+'</style></head>');
 const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
 const boot='bootWulin().catch(window.WLStart.fail);';rep(boot,mods.join('\n')+'\n'+boot);
 rep('window.__wl={version:104,patch:0','window.__wl={version:105,patch:0');rep('<span>V104</span>','<span>V105</span>');rep('武林幸存者　／　V104','武林幸存者　／　V105');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:105,at:p.t})');
+// 最后一步：人名、武功、宝物、剧情全部换成不侵权的，漏一个就不让出包
+js=require('./words/apply.cjs')(js);
 new vm.Script(js,{filename:'v105.js'});
 const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V105 ·');
 for(const f of fs.readdirSync(client))if(/^wulin-[\da-f]{12}\.js$/.test(f)&&fs.readFileSync(path.join(client,f),'utf8').includes('window.__wl={version:105'))fs.unlinkSync(path.join(client,f));
@@ -43,4 +45,4 @@ console.log(file,(js.length/1e6).toFixed(2)+'MB');
 // 网页版四五幕图鉴 foes.html：同一套颜色、字体和卡通图
 {let page=read(here('base/foes.html')).replace('</head>','<style>'+read(here('foes.css'))+'</style></head>').replaceAll('?v=103','?v=105').replaceAll('?v=104','?v=105').replace('motion.js"','motion.js?v=105"').replace('第四幕 · 第五幕</small>','第四、五幕</small>');
  fs.writeFileSync(path.join(client,'foes.html'),page);
- for(const f of ['motion.js','paint.js']){const p=path.join(client,'foes100',f);let t=read(p);t=t.replace(/'\.\/foes100\/'\+(key|id)\+'\.png'/g,"'./art105/foes/'+$1+'.webp'");assert(t.includes('./art105/foes/'),f);fs.writeFileSync(p,t)}}
+ for(const f of ['motion.js','paint.js']){const p=path.join(client,'foes100',f);let t=read(p);t=t.replace(/'\.\/foes100\/'\+(key|id)\+'\.png'/g,"'./art105/foes/'+$1+'.webp'");t=t.replaceAll('降龙仿式','游龙仿式');assert(t.includes('./art105/foes/'),f);fs.writeFileSync(p,t)}}

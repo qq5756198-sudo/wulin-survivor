@@ -73,7 +73,7 @@ drawWorldFx=(f=>function(){return Skin105.run(true,f)})(drawWorldFx);
 // 残留的光斑、浮尘
 drawGoo=function(){const b=battle;if(!b.goo)return;const F=Fx105,go=F.ready();b.goo=b.goo.filter(q=>{const a=b.time-q.t0;if(a>9)return false;if(!go)return true;const p=w2l(q.x,q.y),r=q.r*Math.min(1,a*6)/WU*2.1;if(p.x+r<0||p.x-r>LW||p.y+r<0||p.y-r>LH)return true;EC.save();EC.translate(p.x,p.y);EC.scale(1,.46);EC.globalAlpha=Math.min(1,(9-a)/2)*.34;F.put(EC,'pool',q.col,0,0,r*2,r*2,q.seed);EC.restore();EC.globalAlpha=1;return true})};
 drawDust=function(t){if(!dust)dust=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),d:[.35,.6,1.25][i%3],s:Math.random()*6.28}));for(const d of dust){const x=((d.x*LW*1.3-CX*d.d+t*4*d.d)%(LW*1.3)+LW*1.3)%(LW*1.3)-LW*.15,y=((d.y*LH*1.3-CY*d.d-t*2)%(LH*1.3)+LH*1.3)%(LH*1.3)-LH*.15,r=d.d>1?1.9:1.1;EC.globalAlpha=(.3+.25*Math.sin(t*2+d.s))*(d.d>1?.8:.6);EC.drawImage(lightTex(d.d>1?'#ffd9a0':'#9fb0ff'),x-r,y-r,r*2,r*2)}EC.globalAlpha=1};
-// 武功留在场上的小物件：玉女飞剑、生死符、剑冢、游龙
+// 武功留在场上的小物件：剑器、招安符、剑冢、游龙
 const Bits105={yunv(p,x,y,t,five){if(!Fx105.ready())return false;const F=Fx105,a=ctx.globalAlpha;ctx.globalAlpha=.4;F.ribbon(ctx,[{x:p.x,y:p.y-6},{x,y}],five?12:8,'frost',t*-300);ctx.globalAlpha=1;F.put(ctx,'sword','frost',x,y,58,16,t*6);ctx.globalAlpha=a;return true},
  fu(e,t){if(!Fx105.ready())return false;const n=e.fu;for(let i=0;i<n;i++)Fx105.put(ctx,'ice','mint',e.x+(i-(n-1)/2)*13,e.y-(e.r||14)-22+Math.sin(t*4+i)*2,15,15,t*2+i);return true},
  tomb(q,a,t){if(!Fx105.ready())return false;const c=V59COL[q.id]||'#ffd23c';ctx.globalAlpha=a*.5;Fx105.put(ctx,'rim',c,q.x,q.y,70,40);ctx.globalAlpha=a;Fx105.put(ctx,'sword',c,q.x,q.y-34,76,20,Math.PI/2);return true},

@@ -24,7 +24,26 @@ for(const act of [1,2,3])for(const kind of ['battle','elite','boss'])for(let k=0
  const s=script(act,kind,skills,kind==='boss'?40:30),x=JSON.parse(a('?stage=4').call(s)),y=JSON.parse(b('?stage=4').call(s));
  assert(x.log.length>5,'fight too short '+act+kind);assert.deepEqual(y.err,x.err);assert.deepEqual(y,x,`act ${act} ${kind} ${skills}`);n++;sec+=x.log.length
 }
-// 所有数值表（天赋、武功、敌人、宝物）逐字相同；只允许文字说明和画法变化
+// 所有数值表（天赋、武功、敌人、宝物）：名字和文字可以改，数字一个都不能变
 const tables=['SK','TAL','MODS','ACHV','RELICS','SKN'],pick=t=>`(()=>{try{return JSON.stringify(${t},(k,v)=>typeof v==='function'?undefined:v)}catch(e){return ''}})()`;
-for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(x)assert.equal(y,x,t)}
+const nums=v=>typeof v==='string'?(v.match(/\d+(?:\.\d+)?/g)||[]).join(','):Array.isArray(v)?v.map(nums):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,nums(x)])):v;
+const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','x_lun','x_mao','x_jian','x_yao','x_chui','x_shi','x_lu','x_yan'];
+for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
+ if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
+ assert.deepEqual(nums(Y),nums(X),t)}
 console.log('V104 = V105 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+
+// 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
+{const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};
+ for(const k in RELICS)out.grade[k]=grade105(k);
+ for(const k in NEW105){run.relics=[k];out.fx[k]=NEW105[k][2].every(x=>R(x))&&NEW105[k][2].every(x=>!run.relics.includes(x))}
+ run.relics=['t_yuxi'];computeStats();const d=S.dmg;run.relics=['dagou'];computeStats();out.same=d===S.dmg;run.relics=[];computeStats();out.plain=S.dmg<d;
+ for(const n of out.who)out.face[n]=faceFor(n);
+ out.dream=[...DREAMS,...DREAMS3].map(d=>d.who);out.mem=MEMS.map(m=>m.who);return JSON.stringify(out)})()`));
+ assert.equal(o.who.length,16);assert.equal(new Set(o.who).size,16,'有人重复');assert.equal(new Set(o.name).size,16);
+ for(const n of o.who)assert(/art105\/face\/\w+\.webp/.test(o.face[n]||''),n+' 没有立绘');assert.equal(new Set(Object.values(o.face)).size,16,'立绘重复');
+ for(const g of Object.values(o.grade))assert(['C','B','A','S','SS','SSS','X'].includes(g));
+ for(const k in o.fx)assert(o.fx[k],k);assert(o.same&&o.plain);
+ const BAD=require('./words/apply.cjs').BAD,fs=require('node:fs'),path=require('node:path'),client=path.resolve(__dirname,'../dist/client'),html=fs.readFileSync(client+'/index.html','utf8'),js=fs.readFileSync(client+'/'+/wulin-[\da-f]{12}\.js/.exec(html)[0],'utf8');
+ for(const [n,t] of [['主程序',js],['首页',html],['图鉴',fs.readFileSync(client+'/foes.html','utf8')]])assert(!BAD.test(t),n+' 里还有旧名字：'+(BAD.exec(t)||[''])[0]);
+ console.log('Names:',o.who.length,'heroes, one skill each;',Object.keys(o.grade).length,'relics graded;',Object.keys(o.fx).length,'new treasures work')}

@@ -9,7 +9,7 @@ const Got105=(()=>{
   const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),i=document.createElement('i'),t=document.createElement('div');
   i.innerHTML=o.img?'<img alt="" src="'+o.img+'">':svg105(ICP[o.icon]?o.icon:icon(name))||'';const v=o.verb??verb(name);b.textContent=(v?v+'　':'')+name;s.textContent=eff;t.append(b,s);d.append(i,t);box.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),220)},o.ms||(battle&&state==='battle'?2300:3000))}
  // 战斗里捡到、吃到的东西。原来这些话在战斗里不显示
- const RE=/^(烤星兽肉|吸星珠|禾星金杯|补给舱?：|武林碑：|残缺秘籍|外星晶簇|悬赏完成|击败宿敌|旧冢|偷师谱|改造：|吸星大法 ·|前世记忆：|急救针剂|回光！|清场！|锁魂铃)/;
+ const RE=/^(烤星兽肉|聚宝珠|禾星金杯|补给舱?：|武林碑：|残缺秘籍|外星晶簇|悬赏完成|击败宿敌|旧冢|偷师谱|改造：|借命大法 ·|前世记忆：|急救针剂|回光！|清场！|锁魂铃)/;
  const life=()=>'，现在 '+Math.ceil(run.hp)+' / '+S.maxHp;
  function hear(t){
   let q,name='',eff='',v;

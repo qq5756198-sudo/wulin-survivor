@@ -1,11 +1,16 @@
 // ================= V105：页面组件 =================
 const CN105=['零','一','二','三','四','五','六','七','八','九'];
 const TONE105=[null,'#d9cdb9','#6fdcbb','#b9a6ff','#f4bd55'];
+const GTONE105={C:'#c9c1b2',B:'#7fd9ac',A:'#86bdff',S:'#c3a8ff',SS:'#ffcb57',SSS:'#ff9b3d',X:'#ff6f6f'};
 // 一张吊牌：打孔、斜角、平面图标、前后对比、推荐理由
 cardHtml=function(o){
  const m=/class="seal ([^"]*)"[^>]*>([^<]*)</.exec(o.seal||''),src=/background-image:url\((?:&quot;|["'])?([^)"'&]+)/.exec(o.seal||''),glyph=m?m[2].trim():(/^[^<]{1,2}$/.test(o.seal||'')?o.seal:'');
+ const gr=/data-gr="([A-Z]+)"/.exec(o.seal||"")?.[1]
  const lv=Smart105.ctx&&Smart105.ctx[o.i],key=lv&&lv.t!=='stat'&&lv.t!=='fuse'?lv.k:null;
- let icon=(key&&ICK[key])||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
+ let gain=null,gg=gr;if(!o.seal){const d=String(o.desc||''),q=/^觉醒 ([^（]+)/.exec(d)||/^(\S+?) \+1 重/.exec(d),r=/获得(?:遗物)? ([^：（，]+)/.exec(d);
+  if(q){const k=Object.keys(SK).find(k=>SK[k].n===q[1].trim());gain=k&&ICK[k]}
+  if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=icName(RELICS[k].ic);gg=grade105(k)}}}
+ let icon=(key&&ICK[key])||gain||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
  if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;
  const parts=String(o.desc||'').split('\n'),cmp=[],notes=[],lines=[];
  for(const s of parts){let q;
@@ -17,7 +22,7 @@ cardHtml=function(o){
  if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1]+' · '+q[2];step='新武功'}else kind=tag;
  const why=(lv&&lv.why)||'',rec=!!(lv&&lv.rec);
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
- return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art">${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
+ return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
 // ---------- 场景 ----------
 const Scene105={name:'title',by(el){
   const t=el.querySelector('.panel h2,.ev88 h2')?.textContent||'';

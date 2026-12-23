@@ -1,0 +1,24 @@
+/* ================= 遗物级别 ================= */
+[data-gr]{--gc:#c9c1b2}
+[data-gr=B]{--gc:#7fd9ac}[data-gr=A]{--gc:#86bdff}[data-gr=S]{--gc:#c3a8ff}[data-gr=SS]{--gc:#ffcb57}[data-gr=SSS]{--gc:#ff9b3d}[data-gr=X]{--gc:#ff6f6f}
+.seal[data-gr],.cgi[data-gr],.v86emblem[data-gr],.art[data-gr]{position:relative!important;overflow:visible!important}
+.seal[data-gr]::after,.cgi[data-gr]:not([data-gr=""])::after,.v86emblem[data-gr]::after,.art[data-gr]::after{content:attr(data-gr);position:absolute;right:-5px;bottom:-5px;z-index:2;min-width:9px;padding:2px 5px 3px;border-radius:6px;background:#14121a;color:var(--gc);font:800 12px/1 var(--font-body);letter-spacing:.02em;text-align:center;text-indent:0;text-shadow:none;box-shadow:0 0 0 1.5px var(--gc)}
+.seal[data-gr=SSS]::after,.cgi[data-gr=SSS]::after,.v86emblem[data-gr=SSS]::after,.art[data-gr=SSS]::after,.seal[data-gr=X]::after,.cgi[data-gr=X]::after,.v86emblem[data-gr=X]::after,.art[data-gr=X]::after{background:var(--gc);color:#17110f;box-shadow:0 0 0 1.5px #14121a,0 0 12px var(--gc)}
+.tk .art[data-gr]::after{right:-8px;bottom:-4px;font-size:16px;padding:3px 8px 4px;border-radius:8px}
+.cg.lock .cgi[data-gr]{opacity:1}
+/* ================= 会动的立绘 ================= */
+.live105{position:absolute!important;inset:0;width:100%!important;height:100%!important;display:block;pointer-events:none;background:none!important;border:0!important;animation:none!important}
+.lv105{background-image:none!important}
+.pg105 .hd105 .portrait{aspect-ratio:1;width:auto!important;max-width:none!important}
+.pg105 .hd105 .portrait.one105,.pg105 .hd105 .portrait.two105{height:min(54%,23vw)!important}
+.pg105 .hd105 .portrait.two105{translate:74% 0;pointer-events:none}
+.pg105 .hd105 .portrait.one105{z-index:0}
+@media(max-aspect-ratio:1/1){.pg105 .hd105 .portrait.one105,.pg105 .hd105 .portrait.two105{height:25vh!important}.pg105 .hd105 .portrait.two105{translate:82% 0}}
+.vst-img.f105{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
+/* 级别标记：各处的小修正 */
+#rtoasts [data-gr]{--gc:#c9c1b2}#rtoasts [data-gr=B]{--gc:#7fd9ac}#rtoasts [data-gr=A]{--gc:#86bdff}#rtoasts [data-gr=S]{--gc:#c3a8ff}#rtoasts [data-gr=SS]{--gc:#ffcb57}#rtoasts [data-gr=SSS]{--gc:#ff9b3d}#rtoasts [data-gr=X]{--gc:#ff6f6f}
+#rtoasts em[data-gr]{display:inline-block;margin-left:8px;padding:2px 7px 3px;border-radius:6px;font:800 12px/1 var(--font-body)!important;font-style:normal;letter-spacing:.02em;color:var(--gc);box-shadow:inset 0 0 0 1.5px var(--gc)}
+#rtoasts em:is([data-gr=SSS],[data-gr=X]){background:var(--gc);color:#17110f}
+.shop105 .shopitem .seal[data-gr]::after{bottom:0;right:-7px}
+.sheet .cg .cgi[data-gr]::after{right:-6px;bottom:-5px}
+@media(max-height:460px){.pg105.many .tk .art{flex:0 1 34px!important;min-height:26px}.pg105.many .tk .art .i105{max-height:36px!important}}

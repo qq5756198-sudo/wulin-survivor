@@ -13,7 +13,7 @@ const webImg=()=>{const i=new Image();if(/^https?:$/.test(location.protocol))i.c
 // ================= V105：取图 =================
 // 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
 const Art105=(()=>{
- const P={"core":["core-8da7104c8f.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"face":["face-83075ea5fd.js","art105/face/chi.webp","art105/face/duan.webp","art105/face/erya.webp","art105/face/feng.webp","art105/face/guo.webp","art105/face/he.webp","art105/face/hong.webp","art105/face/huangys.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/linghu.webp","art105/face/longnv.webp","art105/face/mei.webp","art105/face/ouyang.webp","art105/face/qiao.webp","art105/face/ren.webp","art105/face/rong.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xing.webp","art105/face/xuzhu.webp","art105/face/yan.webp","art105/face/yang.webp","art105/face/yao.webp","art105/face/yideng.webp","art105/face/zhang.webp","art105/face/zsf.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-ac61a5fddd.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ const P={"core":["core-8da7104c8f.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"por":["por-a113214f38.js","art105/face/baogong.webp","art105/face/caocao.webp","art105/face/damo.webp","art105/face/gongsun.webp","art105/face/huoqubing.webp","art105/face/jingke.webp","art105/face/lianpo.webp","art105/face/libai.webp","art105/face/luzhishen.webp","art105/face/mulan.webp","art105/face/peimin.webp","art105/face/wangxizhi.webp","art105/face/xiangyu.webp","art105/face/zhangfei.webp","art105/face/zhaoyun.webp","art105/face/zsf.webp"],"face":["face-843ec560da.js","art105/face/chi.webp","art105/face/erya.webp","art105/face/he.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xing.webp","art105/face/yan.webp","art105/face/yao.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-cc41857542.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
  for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
  const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
  const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
@@ -176,36 +176,36 @@ function toast(t){if(battle&&state==='battle'&&!battle.paused)return;document.qu
 const SK={
   wrench:{n:'扳手',ic:'扳',k:'杂物',max:3,seal:'ink',from:'后勤杂工',
     d:['自动挥动扳手，攻击身前的敌人','挥击范围扩大，伤害提高','抡得更快']},
-  xianglong:{n:'降龙十八掌',ic:'降',k:'外功',max:5,seal:'gold',from:'乔峰',
-    d:['向敌群推出一记龙形掌劲，穿透一切并重重击退','掌力更强，出掌更快','前后各出一掌','掌力再增，出掌更快','亢龙有悔：掌劲大一半，伤害大增']},
-  dugu:{n:'独孤九剑',ic:'剑',k:'外功',max:5,seal:'ink',from:'风清扬 · 令狐冲',
-    d:['自动朝最近的敌人劈出一道剑弧','剑弧更快更利','一次连出两剑','剑意更盛，范围更大','一次连出三剑，破尽天下招式']},
-  tanzhi:{n:'弹指神通',ic:'指',k:'外功',max:5,seal:'jade',from:'黄药师',
-    d:['弹出一枚石子，射向最近的敌人','弹得更快','一次弹两枚','石子伤害提高','一次弹三枚，可穿透一个敌人']},
-  hama:{n:'蛤蟆功',ic:'蛤',k:'外功',max:5,seal:'jade',from:'欧阳锋',
-    d:['蹲身蓄力，向四周震出一圈气浪','气浪更大','蓄力更快','气浪伤害大增','气浪范围再增，击退极强']},
-  yunv:{n:'玉女素心剑',ic:'玉',k:'外功',max:5,seal:'ink',from:'小龙女',
-    d:['两柄素剑绕身飞转，碰到的敌人都会受伤','三柄飞剑','飞剑更快更利','四柄飞剑','五柄飞剑，剑网绵密']},
-  qiankun:{n:'乾坤大挪移',ic:'坤',k:'内功',max:5,seal:'ink',from:'张无忌',
-    d:['在敌群中生出太极漩涡，把敌人卷进来，并把附近的敌方弹丸挪回去','漩涡更大','漩涡更久','卷入伤害大增','漩涡生得更快']},
-  jiuyang:{n:'九阳神功',ic:'阳',k:'内功',max:5,seal:'gold',from:'张无忌',
-    d:['生命上限 +8，持续回血，身周燃起灼热气场','回血更快，气场更大','气场每次灼烧的伤害提高','回血更快','九阳大成：气场与回血都到极致']},
-  lingbo:{n:'凌波微步',ic:'凌',k:'轻功',max:5,seal:'jade',from:'段誉',
+  xianglong:{n:'游龙十八爪',ic:'龙',k:'外功',max:5,seal:'gold',from:'赵子龙',
+    d:['向敌群甩出一记龙形爪劲，穿透一切并重重击退','爪力更强，出爪更快','前后各出一爪','爪力再增，出爪更快','七进七出：爪劲大一半，伤害大增']},
+  dugu:{n:'醉仙九剑',ic:'剑',k:'外功',max:5,seal:'ink',from:'李白',
+    d:['自动朝最近的敌人劈出一道剑弧','剑弧更快更利','一次连出两剑','酒劲上来，范围更大','喝一口出三剑，专破别人的招式']},
+  tanzhi:{n:'惊堂飞签',ic:'堂',k:'外功',max:5,seal:'jade',from:'包青天',
+    d:['甩出一枚令签，射向最近的敌人','甩得更快','一次甩两枚','令签伤害提高','一次甩三枚，可穿透一个敌人']},
+  hama:{n:'当阳大吼',ic:'吼',k:'外功',max:5,seal:'jade',from:'张飞',
+    d:['憋足一口气，向四周吼出一圈气浪','气浪更大','憋气更快','气浪伤害大增','气浪范围再增，击退极强']},
+  yunv:{n:'剑器舞',ic:'舞',k:'外功',max:5,seal:'ink',from:'公孙大娘',
+    d:['两柄剑绕着你起舞，碰到的敌人都会受伤','三柄飞剑','飞剑更快更利','四柄飞剑','五柄飞剑，剑网绵密']},
+  qiankun:{n:'飞剑归鞘',ic:'鞘',k:'内功',max:5,seal:'ink',from:'裴旻',
+    d:['在敌群里立起剑鞘漩涡，把敌人卷进来，并把附近的敌方弹丸甩回去','漩涡更大','漩涡更久','卷入伤害大增','漩涡生得更快']},
+  jiuyang:{n:'血气方刚',ic:'刚',k:'内功',max:5,seal:'gold',from:'霍去病',
+    d:['生命上限 +8，持续回血，身周燃起灼热气场','回血更快，气场更大','气场每次灼烧的伤害提高','回血更快','血气大成：气场与回血都到极致']},
+  lingbo:{n:'扑朔迷离步',ic:'步',k:'轻功',max:5,seal:'jade',from:'花木兰',
     d:['移速 +7%，冲刺冷却缩短 9%，闪避率 +4%。冲刺后留下会爆炸的残影','残影更多','移速与闪避再提升','残影爆炸更强','步法大成，残影满场']},
 };
 const SKILL_POOL=['xianglong','dugu','tanzhi','hama','yunv','qiankun','jiuyang','lingbo'];
 const RELICS={
-  dagou:{n:'打狗棒',ic:'棒',d:'所有伤害 +15%',lore:'丐帮帮主的竹棒。乔峰当年随手塞给你：“拿去，别说是我给的。”'},
-  yuxiao:{n:'玉箫',ic:'箫',d:'武功冷却 -12%',lore:'桃花岛的玉箫，吹起来有海浪声。'},
-  yitian:{n:'倚天剑',ic:'倚',d:'暴击率 +10 个百分点，基础暴击伤害从 1.8 倍提高到 2.3 倍。',lore:'倚天不出，谁与争锋。'},
-  tulong:{n:'屠龙刀',ic:'屠',d:'对精英和首领伤害 +30%',lore:'号令天下，莫敢不从。外星人也不例外。'},
-  ruanwei:{n:'软猬甲',ic:'甲',d:'护甲 +2，生命上限 +10。受伤时，倒刺会刺伤周围的敌人。',lore:'黄蓉的护身宝甲，摸上去全是倒刺。'},
-  xuantie:{n:'玄铁重剑',ic:'玄',d:'范围 +15%，击退 +40%',lore:'重剑无锋，大巧不工。'},
-  hulu:{n:'空酒葫芦',ic:'葫',d:'每场战斗开始时回复 20% 生命',lore:'令狐冲喝空的，里面还有酒香。'},
-  jinshe:{n:'金蛇锥',ic:'锥',d:'弹指神通、玉女素心剑各 +1 发',lore:'金蛇郎君的暗器，一出手就是一串。'},
-  bingpo:{n:'冰魄银针',ic:'针',d:'命中的敌人减速 30%',lore:'古墓派的银针，冰得刺骨。'},
-  shenghuo:{n:'圣火令',ic:'令',d:'冲刺冷却时间缩短 30%，冲刺时的基础无敌时间从 0.28 秒延长到 0.45 秒。',lore:'明教圣物，上面刻着古怪的步法。'},
-  heimu:{n:'黑木令',ic:'木',d:'晶石获取 +30%',lore:'日月神教的令牌，见令如见教主。'},
+  dagou:{n:'亮银枪',ic:'枪',d:'所有伤害 +15%',lore:'长坂坡杀了七个来回的那杆。赵子龙随手塞给你：“拿去，别说是我给的。”'},
+  yuxiao:{n:'张良的洞箫',ic:'箫',d:'武功冷却 -12%',lore:'吹一夜，项羽的八千子弟兵就想家了。'},
+  yitian:{n:'越王勾践剑',ic:'倚',d:'暴击率 +10 个百分点，基础暴击伤害从 1.8 倍提高到 2.3 倍。',lore:'埋了两千四百年，拔出来照样割手。'},
+  tulong:{n:'青龙偃月刀',ic:'屠',d:'对精英和首领伤害 +30%',lore:'关二爷那把。八十二斤，专砍名字响亮的。'},
+  ruanwei:{n:'荆条甲',ic:'甲',d:'护甲 +2，生命上限 +10。受伤时，倒刺会刺伤周围的敌人。',lore:'廉颇负荆请罪背的那捆荆条，编成了甲。谁碰扎谁。'},
+  xuantie:{n:'霸王戟',ic:'戟',d:'范围 +15%，击退 +40%',lore:'一百多斤。项羽单手抡了一辈子。'},
+  hulu:{n:'空酒葫芦',ic:'葫',d:'每场战斗开始时回复 20% 生命',lore:'李白喝空的，里面还有酒香。'},
+  jinshe:{n:'没羽箭的石子袋',ic:'石',d:'惊堂飞签、剑器舞各 +1 发',lore:'梁山张清的袋子。他不射箭，只扔石头，一扔一个准。'},
+  bingpo:{n:'公孙大娘的红绸',ic:'绸',d:'命中的敌人减速 30%',lore:'舞剑时系在剑柄上的。缠上谁，谁就慢半拍。'},
+  shenghuo:{n:'马踏飞燕',ic:'马',d:'冲刺冷却时间缩短 30%，冲刺时的基础无敌时间从 0.28 秒延长到 0.45 秒。',lore:'汉朝的铜马，一只脚踩着燕子跑。燕子都没反应过来。'},
+  heimu:{n:'陶朱公的令牌',ic:'木',d:'晶石获取 +30%',lore:'范蠡的。做生意的人见了它，都要叫一声祖师爷。'},
   xingtu:{n:'星图残片',ic:'星',d:'每 6 秒在强敌脚下落下一颗陨星，震伤附近敌人',lore:'从虫群残骸里捡到的外星碎片，会自己发光。'},
 };
 const STATS={
@@ -230,7 +230,7 @@ const ET={
 // ============================================================
 let state='title',run=null,battle=null,player=null,cam={x:0,y:0},S={};
 
-const L=id=>run.skills[id]||0, R=id=>run.relics.includes(id);
+const L=id=>run.skills[id]||0, XA105={},R=id=>{const a=run.relics;if(a.includes(id))return true;const x=XA105[id];if(x)for(const k of x)if(a.includes(k))return true;return false};
 
 const xpNeed=lv=>Math.floor((5+lv*3.4+lv*lv*.16)*1.18);
 function skillCountBase(){return Object.keys(run.skills).filter(k=>k!=='wrench').length;}
@@ -366,20 +366,20 @@ const skillReward=id=>{const has=run&&run.skills[id],maxed=has&&run.skills[id]>=
   return {d:run&&run.skills[id]?`${SK[id].n} +1 重`:`觉醒 ${SK[id].n}（${SK[id].k}）`,r:()=>{const lv=gainSkill(id,true);return `想起来了：${SK[id].n} · 第 ${lv} 重`;}};};
 const relicReward=id=>({d:run&&R(id)?'已有此物，换成 50 晶石':`获得遗物 ${RELICS[id].n}：${RELICS[id].d}`,r:()=>{const g=gainRelic(id);return g?`得到了 ${RELICS[id].n}。${RELICS[id].lore}`:'东西已经在你身上了，换成了 50 晶石。';}});
 const DREAMS=[
-  {id:'yanmen',who:'乔峰',place:'雁门关外',ic:'乔',text:'风雪里，一个大汉拍开酒坛，碗里的酒还冒着热气。“打了一天一夜，痛快！喝了这碗，你我就是兄弟。”',
-    o:()=>[{t:'接过酒碗，一饮而尽',...skillReward('xianglong')},{t:'“兄弟，你那根竹棒借我看看。”',...relicReward('dagou')}]},
-  {id:'siguo',who:'令狐冲',place:'华山思过崖',ic:'令',text:'崖边一个落拓青年递来一坛酒，笑嘻嘻地说：“风太师叔今天心情好，你在石头后面偷看了半天，不如喝一口再走？”',
+  {id:'yanmen',who:'赵子龙',place:'长坂坡',ic:'赵',text:'他在曹军里杀进杀出七个来回，怀里的娃娃还睡着。他把酒碗递过来，声音压得很低：“打了一天一夜，痛快！喝了这碗，你我就是兄弟。小声点，别吵醒他。”',
+    o:()=>[{t:'接过酒碗，一饮而尽',...skillReward('xianglong')},{t:'“兄弟，你那杆枪借我看看。”',...relicReward('dagou')}]},
+  {id:'siguo',who:'李白',place:'敬亭山',ic:'李',text:'山顶上，一个白发青年举着酒杯对着月亮，头也不回：“你在石头后面偷看了半天了。正好，我算上影子才三个人，缺一个。”',
     o:()=>[{t:'喝！顺便把剑招记下',...skillReward('dugu')},{t:'把葫芦收好，留着路上喝',d:R('hulu')?'回满生命（葫芦已有，另得 50 晶石）':'回满生命，获得遗物 空酒葫芦',r:()=>{const g=gainRelic('hulu');run.hp=S.maxHp;return g?'葫芦里还剩一点酒香。生命回满了。':'生命回满了，葫芦已经在你身上，换成了 50 晶石。';}}]},
-  {id:'huashan',who:'黄药师 · 欧阳锋',place:'华山之巅',ic:'华',text:'东邪、西毒一左一右同时出手。两位宗师都没想到，这个小贼还敢回头偷招。你只来得及先迎一个。',
-    o:()=>[{t:'先接黄药师的弹指',...skillReward('tanzhi')},{t:'先接欧阳锋的蛤蟆功',...skillReward('hama')}]},
-  {id:'gumu',who:'小龙女',place:'终南山古墓',ic:'龙',text:'古墓外，白衣女子冷冷地看着你。“偷看够了？”一剑刺来，剑光像月光一样冷。',
-    o:()=>[{t:'硬接这一剑，记住剑路',...skillReward('yunv')},{t:'后退，顺手捡起地上一枚银针',...relicReward('bingpo')}]},
-  {id:'guangming',who:'张无忌',place:'光明顶',ic:'张',text:'少年教主和你隔着十步对望。你们已经互相偷学了三天三夜，谁也没赢。他笑了：“再来？”',
-    o:()=>[{t:'偷他的乾坤大挪移',...skillReward('qiankun')},{t:'偷他的九阳神功',...skillReward('jiuyang')}]},
-  {id:'wuliang',who:'段誉',place:'无量山',ic:'段',text:'那书生脚下踩着古怪的步子，嘴里还念着“得罪得罪”。你追了三天三夜，连他的衣角都没摸到。',
-    o:()=>[{t:'再追一夜，偷他的步法',...skillReward('lingbo')},{t:'算了，顺走他掉下的钱袋',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '钱袋里是大理的金叶子。到了星海，它们变成了 60 枚晶石。';}}]},
-  {id:'xiangyang',who:'郭靖',place:'襄阳城头',ic:'郭',text:'蒙古大军压城。郭靖抱拳：“这位兄台，素不相识，为何出手相助？”你自己也说不清。',
-    o:()=>[{t:'陪他守完这一夜',d:'生命上限 +25，并回满生命',r:()=>{run.maxHpBase+=25;computeStats();run.hp=S.maxHp;return '天亮时城还在。你身上多了几道疤，也多了几分底气。';}},{t:'收下黄蓉塞来的软甲',...relicReward('ruanwei')}]},
+  {id:'huashan',who:'包青天 · 张飞',place:'当阳桥',ic:'华',text:'桥上一个黑大汉正在吼，桥下一个黑脸官正在升堂。两个人都没想到，你这个小贼还敢回头偷招。你只来得及先应付一个。',
+    o:()=>[{t:'先接包青天的飞签',...skillReward('tanzhi')},{t:'先顶住张飞这一嗓子',...skillReward('hama')}]},
+  {id:'gumu',who:'公孙大娘',place:'长安街头',ic:'公',text:'满街的人围成一圈看她舞剑，连房顶上都坐满了。剑尖忽然停在你鼻子前面。她收住步子，看了你一眼：“偷看够了？”',
+    o:()=>[{t:'硬接这一剑，记住剑路',...skillReward('yunv')},{t:'后退，顺手捡起地上那条红绸',...relicReward('bingpo')}]},
+  {id:'guangming',who:'霍去病 · 裴旻',place:'大漠',ic:'霍',text:'霍去病和你已经互相偷学了三天三夜，谁也没赢。他翻身上马：“再来！输了叫哥。”旁边的裴旻把剑往天上一扔，低头喝水，剑自己掉回了鞘里。',
+    o:()=>[{t:'偷裴旻的飞剑归鞘',...skillReward('qiankun')},{t:'偷霍去病的血气方刚',...skillReward('jiuyang')}]},
+  {id:'wuliang',who:'花木兰',place:'黄河边',ic:'花',text:'前面那个当兵的脚下踩着古怪的步子，一会儿像在东，一会儿像在西。你追了三天三夜，连是男是女都没看清。',
+    o:()=>[{t:'再追一夜，偷她的步法',...skillReward('lingbo')},{t:'算了，顺走她掉下的钱袋',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '钱袋里是十二年没花的军饷。到了星海，它们变成了 60 枚晶石。';}}]},
+  {id:'xiangyang',who:'廉颇',place:'长平城头',ic:'廉',text:'城下的人骂了一个月。老将军把城门一关，搬了张凳子坐下：“他骂他的，我守我的。”他背上还捆着一把荆条，说是要去给人赔不是。',
+    o:()=>[{t:'陪他守城，学他的棍法',...skillReward('bangfa')},{t:'接过他背上那捆荆条',...relicReward('ruanwei')}]},
 ];
 function showDreamBase(){
   let pool=DREAMS.filter(d=>!run.dreams.includes(d.id));if(!pool.length)pool=DREAMS;
@@ -421,14 +421,14 @@ function showShopBase(){
   const disc=(run.flags.fan?.8:1)*(R('suanpan')?.9:1)*(run.flags.he19?.85:1);
   const unlearned=SKILL_POOL.filter(k=>!run.skills[k]);
   const items=[
-    {n:'九花玉露丸',ic:'丸',ik:'shop_pill',d:'回复 40% 生命',p:30,a:()=>healPct(.4)},
-    {n:'黑玉断续膏',ic:'膏',ik:'shop_salve',d:'生命上限 +20',p:60,a:()=>{run.maxHpBase+=20;computeStats();run.hp+=20;}},
+    {n:'十全大补丸',ic:'丸',ik:'shop_pill',d:'回复 40% 生命',p:30,a:()=>healPct(.4)},
+    {n:'狗皮膏药',ic:'膏',ik:'shop_salve',d:'生命上限 +20',p:60,a:()=>{run.maxHpBase+=20;computeStats();run.hp+=20;}},
     {n:'推演残页',ic:'页',ik:'shop_page',d:'随机一门武功 +1 重',p:70,a:()=>{const ks=Object.keys(run.skills).filter(k=>run.skills[k]<SK[k].max);if(ks.length)gainSkill(pick(ks),true);}},
   ];
   if(!Object.keys(run.skills).some(k=>run.skills[k]<SK[k].max))items.splice(2,1);
   if(unlearned.length&&skillCount()<MAXSK){const k=pick(unlearned);items.push({n:`秘籍 · ${SK[k].n}`,ic:SK[k].ic,ik:'shop_book',d:`禾星人从废墟里捡的旧书。读了能想起 ${SK[k].n}（${SK[k].k}）`,p:110,a:()=>gainSkill(k,true)});}
-  const rp=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&relicUnlocked(r))).slice(0,2);
-  rp.forEach(r=>items.push({n:RELICS[r].n,ic:RELICS[r].ic,ik:r,d:RELICS[r].d,p:ri(115,150),a:()=>gainRelic(r),relic:true}));
+  const rp=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&relicUnlocked(r)&&rare105(r))).slice(0,2);
+  rp.forEach(r=>items.push({n:RELICS[r].n,ic:RELICS[r].ic,ik:r,d:RELICS[r].d,p:Math.round(ri(115,150)*price105(r)),a:()=>gainRelic(r),relic:true}));
   items.push(...shopExtra());items.forEach(it=>it.p=Math.round(it.p*disc*xmPrice()));
   const sold=new Set();
   function render(){
@@ -436,7 +436,7 @@ function showShopBase(){
       <p class="sub" style="font-size:22px">“${esc(pick(ERYA))}”${disc<1?'（粉丝价，八折）':''}</p>
       <div class="wallet"><div><span>晶石</span><b style="font-weight:400;color:var(--purple)">${run.crystals}</b></div><div><span>生命</span><b style="font-weight:400">${Math.ceil(run.hp)} / ${S.maxHp}</b></div></div>
       <div class="row" style="margin-top:18px"><button class="btn ghost" id="reroll" ${run.crystals<shopRerollCost()?'disabled style="opacity:.35"':''}>让禾二丫再翻翻货（${shopRerollCost()} 晶）</button><button class="btn" id="leave">离开商队</button></div></div>
-      <div>${items.map((it,i)=>`<div class="shopitem rar${it.relic?3:it.p>=100?2:1} ${sold.has(i)?'sold':run.crystals<it.p?'poor':''}">${icoSeal(it.ik,it.relic?'gold':'jade',it.ic)}<div class="info"><div class="nm">${esc(it.n)}${it.relic?' <span style="color:var(--yellow)">· 遗物</span>':''}</div><div class="ds">${esc(it.d)}</div></div><div class="price">${sold.has(i)?'已售':it.p+' 晶'}</div><button class="btn ghost" data-buy="${i}" ${sold.has(i)||run.crystals<it.p?'disabled':''}>买 ${i+1}</button></div>`).join('')}</div></div></div>`,'dim');
+      <div>${items.map((it,i)=>`<div class="shopitem rar${it.relic?3:it.p>=100?2:1} ${sold.has(i)?'sold':run.crystals<it.p?'poor':''}">${it.relic?relicSeal(it.ik):icoSeal(it.ik,'jade',it.ic)}<div class="info"><div class="nm">${esc(it.n)}${it.relic?' <span style="color:var(--yellow)">· 遗物</span>':''}</div><div class="ds">${esc(it.d)}</div></div><div class="price">${sold.has(i)?'已售':it.p+' 晶'}</div><button class="btn ghost" data-buy="${i}" ${sold.has(i)||run.crystals<it.p?'disabled':''}>买 ${i+1}</button></div>`).join('')}</div></div></div>`,'dim');
     el.querySelectorAll('[data-buy]').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.buy,it=items[i];if(sold.has(i)||run.crystals<it.p)return;run.crystals-=it.p;it.a();computeStats();sold.add(i);sfx('gem');render();}));
     const lv=el.querySelector('#leave');lv.addEventListener('click',nodeDone);{const rr=el.querySelector('#reroll');rr.addEventListener('click',()=>{const c=shopRerollCost();if(run.crystals<c)return;run.crystals-=c;run.shopRr++;sfx('gem');showShop();});}
     uiKey=e=>{if(e.code==='Escape')nodeDone();const n=parseInt(e.key,10);if(n>=1&&n<=items.length){const b=el.querySelector(`[data-buy="${n-1}"]`);if(b&&!b.disabled)b.click();}};
@@ -574,7 +574,7 @@ function A_vortexBase(o){o.kind='vortex';
     ctx.restore();ctx.globalAlpha=1;};
   return o;
 }
-function A_imageBase(o){o.kind='image'; // 凌波残影
+function A_imageBase(o){o.kind='image'; // 扑朔步残影
   o.t=0;o.boom=false;
   o.u=dt=>{o.t+=dt;if(!o.boom&&o.t>.45){o.boom=true;puff(o.x,o.y,10,'#3f6f8f',150,3,.4);battle.parts.push({ring:true,x:o.x,y:o.y,r:6,R:o.R,life:.28,max:.28,col:'rgba(50,90,120,'});
       for(const e of battle.enemies)if(!e.dead&&Math.hypot(e.x-o.x,e.y-o.y)<o.R+e.r)dmgEnemy(e,o.dmg,e.x-o.x,e.y-o.y,150);}
@@ -606,12 +606,12 @@ function updateSkillsBase(dt){
   const b=battle,p=player;
   for(const id in run.skills){const lv=run.skills[id];if(id==='yunv'||id==='jiuyang'||id==='lingbo'||id==='taiji')continue;
     b.skillT[id]=(b.skillT[id]??.5)-dt;if(b.skillT[id]<=0){const cd=fireSkill(id,lv);b.skillT[id]=(cd==null?1:cd)*(cd>.4?S.cd*evoCd(id):1);b.skillCd[id]=b.skillT[id];}}
-  // 玉女素心剑：环绕飞剑
+  // 剑器舞：环绕飞剑
   const yl=L('yunv');if(yl){const n=[0,2,3,3,4,5][yl]+S.proj+(run.evo&&run.evo.yunv?2:0),R0=72*S.area,spd=(2.6+(yl>=3?.8:0));b.orbAng+=dt*spd;b.orbs=[];
     for(let i=0;i<n;i++){const a=b.orbAng+i*Math.PI*2/n,x=p.x+Math.cos(a)*R0,y=p.y-6+Math.sin(a)*R0*.85;b.orbs.push({x,y,a});
       for(const e of b.enemies){if(e.dead||e.orbCd>b.time)continue;if(Math.hypot(e.x-x,e.y-y)<e.r+10){e.orbCd=b.time+.35;(CUR_SK='yunv',CUR_LV=yl,dmgEnemy)(e,(6+yl*3+(yl>=3?3:0))*lvMul(yl),e.x-p.x,e.y-p.y,70);}}}}
   else b.orbs=null;
-  // 九阳神功：气场
+  // 血气方刚：气场
   const jl=L('jiuyang');if(jl){b.auraT-=dt;if(b.auraT<=0){b.auraT=.5;const R0=(55+jl*9)*S.area;for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<R0+e.r)(CUR_SK='jiuyang',CUR_LV=jl,dmgEnemy)(e,(4+jl*2.6)*lvMul(jl),0,0,0);}
     if(Math.random()<.25)b.parts.push({x:p.x+rand(-30,30),y:p.y+rand(-10,14),vx:0,vy:-rand(20,50),life:.6,max:.6,size:rand(2,3.5),col:'#e0a13a'});}
 }
@@ -884,7 +884,7 @@ function bossAIBase(e,dt,d,ux,uy){
 function breakShield(){
   const e=battle.boss;e.shield=false;e.phase=2;e.stun=2.2;battle.msgs=[];
   const p=player;const a=Math.atan2(e.y-p.y,e.x-p.x);setPose('palm',a,.5);
-  stampFx('亢龙有悔');shake(26);battle.hitstop=.28;sfx('boom');sfx('palm');
+  stampFx('七进七出');shake(26);battle.hitstop=.28;sfx('boom');sfx('palm');
   battle.atks.push(A_palm({x:p.x,y:p.y-8,vx:Math.cos(a)*300,vy:Math.sin(a)*300,r:80,dmg:0,knock:0,life:.7}));
   const dmg=Math.round(e.maxHp*.14);e.hp-=dmg;e.flash=.3;addNum(e.x,e.y-e.r-10,dmg,true);
   puff(e.x,e.y,60,'#c9a24a',380,5,.8);puff(e.x,e.y,30,'#8fd0ff',300,3,.6);
@@ -913,7 +913,7 @@ function showPauseBase(){
 }
 
 // ---------- 结算 ----------
-const DANMU_EARLY=['地球又要丢人了？？','等等这杂工谁啊','扳手战神！！','这是在拍电影吧','我奶奶说这招是降龙十八掌','禾二丫我要看你直播带货','前排出售瓜子','三阶也有人能打？'];
+const DANMU_EARLY=['地球又要丢人了？？','等等这杂工谁啊','扳手战神！！','这是在拍电影吧','我奶奶说这招叫游龙十八爪','禾二丫我要看你直播带货','前排出售瓜子','三阶也有人能打？'];
 const DANMU_LATE=['飞雨哥稳住！！','四阶舰队跑了？？？笑死','岩甲族老哥也在刷屏','这波是三阶打四阶','我宣布这是地球之光','截图了，以后考古用','光幕后面的人看见了吗','武侠小说原来是纪录片'];
 function danmuHtml(){const pool=run.floorsDone>=4?DANMU_LATE.concat(DANMU_EARLY.slice(2,4)):DANMU_EARLY;return `<div class="danmaku">${shuffle(pool.slice()).slice(0,6).map((t,i)=>`<span style="top:${8+(i%4)*21}px;animation-delay:${i*.7}s;color:${['#ece2c8','#ff8a72','#7fe8c4','#c9a8ff'][i%4]}">${esc(t)}</span>`).join('')}</div>`;}
 function endBattleBase(){
@@ -1496,7 +1496,7 @@ function faceFor(who){if(!who||!SPRITE_DATA._faces)return null;for(const k in SP
 function faceSeal(L0){if(L0.sys)return sealHtml(L0.ic||'系','alien');if(L0.who&&L0.who.includes('历飞雨'))return sealHtml('历','ink');const f=faceFor(L0.who);
   if(f)return `<div class="seal face${L0.mem||(L0.who||'').includes('回忆')?' mem':''}" style="background-image:url(${f})"></div>`;return sealHtml(L0.ic||(L0.who?L0.who[0]:'旁'),'');}
 // 卡牌
-const COMBOS=[['xianglong','jiuyang','至刚至阳'],['dugu','lingbo','剑走轻灵'],['tanzhi','yunv','漫天花雨'],['hama','qiankun','逆转乾坤']];
+const COMBOS=[['xianglong','jiuyang','至刚至阳'],['dugu','lingbo','剑走轻灵'],['tanzhi','yunv','飞签剑雨'],['hama','qiankun','一吼归鞘']];
 function comboOf(k){for(const c of COMBOS)if(c[0]===k||c[1]===k)return c;return null;}
 function comboActive(c){return run.skills[c[0]]&&run.skills[c[1]];}
 function cardHtml(o){return `<button class="card rar${o.rar}${o.combo?' combo':''}${o.seal?'':' opt'}" data-i="${o.i}" style="--d:${o.i*.07}s">${o.rar===4?'<i class="shine"></i>':''}${o.seal?`<div class="bigic">${o.seal}</div>`:''}<div class="name">${esc(o.name)}</div>${o.tag?`<div class="tag">${esc(o.tag)}</div>`:''}<div class="desc">${esc(o.desc)}</div>${o.combo?`<div class="combotag">组合技 · ${esc(o.combo)}</div>`:''}<div class="key">${o.i+1}</div></button>`;}
@@ -1520,7 +1520,7 @@ const BLADE_R=170;
 function bladeHit(e){const p=player,f=p.fxT<0?-1:1,fx=(e.x-p.x)*f,fy=e.y-p.y;return fx>-14-e.r&&fx<BLADE_R+e.r&&fy>-92-e.r&&fy<34+e.r;}
 // 获得遗物提示
 function relicToast(id){const R0=RELICS[id];if(!R0)return;run._newRelic=id;let box=document.getElementById('rtoasts');if(!box){box=document.createElement('div');box.id='rtoasts';document.body.appendChild(box);}
-  const d=document.createElement('div');d.className='rtoast';d.innerHTML=`${relicSeal(id)}<div><div class="rt-h">获 得 遗 物</div><div class="rt-n">${esc(R0.n)}</div><div class="rt-d">${esc(R0.d)}</div></div>`;
+  const d=document.createElement('div');d.className='rtoast';d.innerHTML=`${relicSeal(id)}<div><div class="rt-h">获 得 遗 物<em data-gr="${grade105(id)}">${grade105(id)} 级</em></div><div class="rt-n">${esc(R0.n)}</div><div class="rt-d">${esc(R0.d)}</div></div>`;
   box.appendChild(d);setTimeout(()=>d.classList.add('out'),3600);setTimeout(()=>d.remove(),4000);}
 // 武功、遗物的完整列表（地图侧栏、行囊共用）
 function skillRows(){return Object.entries(run.skills).map(([k,v])=>{const s=SK[k];return `<div class="irow"><div class="seal ${s.seal}">${esc(s.ic)}</div><div class="ib"><div class="in"><span>${esc(s.n)}</span><span class="pips">${Array.from({length:s.max},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('')}</span></div><div class="id">${esc(s.d[v-1])}</div></div></div>`;}).join('');}
@@ -1574,7 +1574,7 @@ const ART={
     wspr('fx_circlep',2+Math.sin(o.t*6),o.x,o.y,o.R/16/WU*1.1,0,al*.6);},
 };
 function drawAtk(a){const f=ART[a.kind];if(f)f(a);else a.d();}
-// 玉女素心剑：真正的小飞剑
+// 剑器舞：真正的小飞剑
 function drawOrbs(){const b=battle,p=player;if(!b.orbs)return;for(const o of b.orbs){ctx.strokeStyle='rgba(180,220,255,.2)';ctx.lineWidth=4;ctx.beginPath();ctx.ellipse(p.x,p.y-6,72*S.area,72*S.area*.85,0,o.a-.5,o.a);ctx.stroke();
   wspr('ico_flysword',0,o.x,o.y,1.3,o.a+Math.PI,1);}}
 // 首领护盾：六边形能量罩
@@ -1597,7 +1597,7 @@ function drawHeroExtra(){const b=battle,p=player,q=p._q;if(!q||!p._spr)return;co
 // 物品图标（遗物、商品）：Ninja Adventure 像素道具，统一描边配色
 function icoSrc(k){return null;}
 function icoSeal(k,cls,fb){const u=icoSrc(k);return u?`<div class="seal ico ${cls||''}" style="background-image:url(${u}),radial-gradient(circle at 50% 40%,var(--icbg,var(--ack)) 0,var(--k1) 75%)"></div>`:sealHtml(fb||'?',cls);}
-function relicSeal(k){return icoSeal(k,'gold',RELICS[k]&&RELICS[k].ic);}
+function relicSeal(k){return icoSeal(k,'gold',RELICS[k]&&RELICS[k].ic).replace('<div ','<div data-gr="'+grade105(k)+'" ');}
 
 // ===== v8 十个场景：第一幕从迫降点一路打进虫巢母舰 =====
 // ---- 地面：每个场景一张无缝 192 像素地砖 ----
@@ -1913,7 +1913,7 @@ function dropChestBase(e,boss){const b=battle;b.chest={x:e.x,y:e.y+e.r*.6,t:0,op
 function chestRewardsBase(boss){if(battle&&battle.mod==='bao')boss=true;const f=DF(battle.floor),out=[];const cr=Math.round(ri(30,50)+f*8+(boss?60:0));run.crystals+=cr;out.push({seal:sealHtml('晶','alien'),name:`晶石 × ${cr}`,desc:'噬星族体内结出来的晶石，禾二丫最爱收这个',rar:1});
   const pool=[['heal',3],['stat',2],['book',3],['relic',boss?99:2]];const got=new Set();
   const NR=chestRolls(boss);for(let n=0;n<NR;n++){let left=pool.filter(([k])=>!got.has(k));if(!left.length){got.clear();left=pool;}const k=wpick(left,Math.random());got.add(k);
-    if(k==='heal'){const h=Math.round(S.maxHp*.4);run.hp=Math.min(S.maxHp,run.hp+h);out.push({seal:icoSeal('shop_pill','jade','丸'),name:'九花玉露丸',desc:`回复 ${h} 点生命`,rar:2});}
+    if(k==='heal'){const h=Math.round(S.maxHp*.4);run.hp=Math.min(S.maxHp,run.hp+h);out.push({seal:icoSeal('shop_pill','jade','丸'),name:'十全大补丸',desc:`回复 ${h} 点生命`,rar:2});}
     else if(k==='stat'){const sk=pick(Object.keys(STATS)),s=STATS[sk];s.a();computeStats();out.push({seal:sealHtml(s.ic,''),name:`${s.n}丹`,desc:`服下后 ${s.d}`,rar:2});}
     else if(k==='book'){const un=SKILL_POOL.filter(x=>!run.skills[x]),up=Object.keys(run.skills).filter(x=>x!=='wrench'&&run.skills[x]<SK[x].max);
       if(un.length&&skillCount()<MAXSK){const x=pick(un);gainSkill(x,true);out.push({seal:icoSeal('shop_book','jade',SK[x].ic),name:`秘籍 · ${SK[x].n}`,desc:`想起来了：${SK[x].n}（${SK[x].k}）`,rar:3});}
@@ -2005,25 +2005,25 @@ function nitaiSaveBase(){const b=battle;if(!R('nitai')||b.nitaiUsed)return false
 
 // ---- 8 门新武功 ----
 Object.assign(SK,{
-  yiyang:{n:'一阳指',ic:'一',k:'外功',max:5,seal:'gold',from:'一灯大师',
-    d:['指尖射出一道纯阳指劲，贯穿一条线上的所有敌人','指劲更强','点得更快','一次点出两指','一阳大成：指劲贯穿全场，伤害大增']},
-  liumai:{n:'六脉神剑',ic:'六',k:'外功',max:5,seal:'jade',from:'段誉',
-    d:['向前方扇形射出三道无形剑气，可穿透一个敌人','四道剑气','剑气更利','五道剑气','六脉齐发：六道剑气，射得更快']},
+  yiyang:{n:'一指禅',ic:'禅',k:'外功',max:5,seal:'gold',from:'达摩',
+    d:['指尖射出一道指劲，贯穿一条线上的所有敌人','指劲更强','点得更快','一次点出两指','禅指大成：指劲贯穿全场，伤害大增']},
+  liumai:{n:'永字剑气',ic:'永',k:'外功',max:5,seal:'jade',from:'王羲之',
+    d:['大笔一挥，向前方甩出三道剑气，可穿透一个敌人','四道剑气','剑气更利','五道剑气','六笔齐下：六道剑气，写得更快']},
   taiji:{n:'太极拳',ic:'太',k:'内功',max:5,seal:'ink',from:'张三丰',
     d:['护甲 +1。每隔几秒画一个太极圈，把身边的敌人推开、敌方弹丸化掉','圈更大，推得更远','护甲 +2，画圈更快','化掉的弹丸改为反弹回去伤敌','太极大成：护甲 +3，圈更大更狠']},
-  zhemei:{n:'天山折梅手',ic:'梅',k:'外功',max:5,seal:'jade',from:'虚竹',
-    d:['朝身边的敌人快速连抓三下','抓得更快','每下伤害更高','连抓四下','折梅大成：连抓五下，范围更大']},
-  bangfa:{n:'打狗棒法',ic:'棒',k:'外功',max:5,seal:'jade',from:'洪七公',
-    d:['绕身横扫一圈棒影，打退所有贴身的敌人','棒影更大','出棒更快','横扫两圈','天下无狗：横扫三圈，击退极强']},
-  jiuyin:{n:'九阴白骨爪',ic:'爪',k:'外功',max:5,seal:'ink',from:'梅超风',
-    d:['隔空一爪抓向生命最多的敌人，造成重伤','抓得更狠','每抓中一次回复 2 生命','一次抓两个','白骨大成：一次抓三个，伤害大增']},
-  xixing:{n:'吸星大法',ic:'吸',k:'内功',max:5,seal:'ink',from:'任我行',
-    d:['定期吸取附近最多 3 个敌人的生命，为自己回血','吸四个','吸得更多','范围更大，吸六个','吸星大成：吸八个，回血翻倍']},
-  anran:{n:'黯然销魂掌',ic:'黯',k:'外功',max:5,seal:'gold',from:'杨过',
-    d:['在敌群最密处拍下一记巨大掌印。生命越低，掌力越强','掌印更大','掌力更强','出掌更快','黯然大成：一次拍下两掌']},
+  zhemei:{n:'招安符',ic:'符',k:'外功',max:5,seal:'jade',from:'鲁智深',
+    d:['朝身边的敌人快速连抓三下','抓得更快','每下伤害更高','连抓四下','招安大成：连抓五下，范围更大']},
+  bangfa:{n:'负荆棍法',ic:'棍',k:'外功',max:5,seal:'jade',from:'廉颇',
+    d:['绕身横扫一圈棍影，打退所有贴身的敌人','棍影更大','出棍更快','横扫两圈','老当益壮：横扫三圈，击退极强']},
+  jiuyin:{n:'黑虎掏心',ic:'爪',k:'外功',max:5,seal:'ink',from:'荆轲',
+    d:['隔空一爪抓向生命最多的敌人，造成重伤','抓得更狠','每抓中一次回复 2 生命','一次抓两个','掏心大成：一次抓三个，伤害大增']},
+  xixing:{n:'借命大法',ic:'借',k:'内功',max:5,seal:'ink',from:'曹操',
+    d:['隔一会儿就向附近最多 3 个敌人借命，给自己回血','借四个','借得更多','范围更大，借六个','借命大成：借八个，回血翻倍']},
+  anran:{n:'霸王掌',ic:'霸',k:'外功',max:5,seal:'gold',from:'项羽',
+    d:['在敌群最密处拍下一记巨大掌印。生命越低，掌力越强','掌印更大','掌力更强','出掌更快','霸王大成：一次拍下两掌']},
 });
 SKILL_POOL.push('yiyang','liumai','taiji','zhemei','bangfa','jiuyin','xixing','anran');
-COMBOS.push(['yiyang','liumai','段氏指剑'],['taiji','zhemei','以柔克刚'],['jiuyin','xixing','阴风吸髓'],['bangfa','anran','棒掌双绝']);
+COMBOS.push(['yiyang','liumai','指剑双绝'],['taiji','zhemei','以柔克刚'],['jiuyin','xixing','掏心借命'],['bangfa','anran','棍掌双绝']);
 
 // 新招式的绘制对象
 function segDist(px,py,x1,y1,x2,y2){const dx=x2-x1,dy=y2-y1,l2=dx*dx+dy*dy||1;let t=((px-x1)*dx+(py-y1)*dy)/l2;t=clamp(t,0,1);return Math.hypot(px-x1-dx*t,py-y1-dy*t);}
@@ -2113,18 +2113,18 @@ function updV11(dt){const b=battle,p=player;if(!b||b.won)return;
 
 // ---- 江湖旧梦：新武功的来路 ----
 DREAMS.push(
-  {id:'tianlong',who:'一灯大师 · 段誉',place:'大理天龙寺',ic:'灯',text:'天龙寺的古松下，老和尚和书生在下一盘没有终局的棋。老和尚抬起一根手指：“施主偷看了三十年，今日让你看个明白。”',
-    o:()=>[{t:'看一灯大师的手指',...skillReward('yiyang')},{t:'看段公子的六根手指',...skillReward('liumai')}]},
-  {id:'wudang',who:'张三丰',place:'武当山',ic:'张',text:'百岁老道在山门前慢慢地打拳，打完一遍，问你：“记住了几成？”你说一成都没记住。他哈哈大笑：“好，好，忘得干净。”',
-    o:()=>[{t:'“再打一遍给我看”',...skillReward('taiji')},{t:'讨一杯武当的茶',d:'生命上限 +20，回满生命',r:()=>{run.maxHpBase+=20;computeStats();run.hp=S.maxHp;return '茶很苦，喝完浑身都通了。';}}]},
-  {id:'meizhuang',who:'任我行',place:'西湖梅庄地牢',ic:'任',text:'地牢深处，一个披头散发的老人隔着铁栏抓住你的手腕。你的内力像水一样往外流。“好小子，敢来偷老夫的功夫？”',
-    o:()=>[{t:'反过来吸他的',...skillReward('xixing')},{t:'甩开他，顺走墙上的钥匙',d:'获得 70 晶石',r:()=>{run.crystals+=70;return '钥匙是纯金的。到了星海，它值 70 晶石。';}}]},
-  {id:'jueqing',who:'杨过',place:'绝情谷',ic:'杨',text:'断臂的青年站在谷底，一身落寞。他看了你很久：“你也在等一个人？”你想不起来，但心口一阵发疼。',
-    o:()=>[{t:'陪他喝一夜酒',...skillReward('anran')},{t:'接过他递来的重剑',...relicReward('xuantie')}]},
-  {id:'junshan',who:'洪七公 · 虚竹',place:'君山丐帮大会',ic:'洪',text:'老叫花子啃着鸡腿，旁边一个小和尚正被一群丐帮弟子围着。老叫花子冲你挤眼：“帮那小和尚一把，教你两招。”',
-    o:()=>[{t:'跟洪七公学棒法',...skillReward('bangfa')},{t:'跟小和尚学生死符',...skillReward('zhemei')}]},
-  {id:'heifeng',who:'梅超风',place:'桃花岛外',ic:'梅',text:'月光下，一个瞎眼的女人在沙滩上练爪，十根指甲白得发青。她忽然转头：“谁？”',
-    o:()=>[{t:'站着不动，看清她的爪路',...skillReward('jiuyin')},{t:'悄悄退走，捡起她掉下的软鞭',d:'获得 55 晶石，回复 20% 生命',r:()=>{run.crystals+=55;healPct(.2);return '你一口气跑出三里地才停下。';}}]},
+  {id:'tianlong',who:'达摩 · 王羲之',place:'嵩山石壁',ic:'灯',text:'老和尚对着石壁坐了九年，头也不回：“施主，你挡着光了。”王羲之提着笔在旁边等，想在那面墙上写字。两个人谁也不让谁。',
+    o:()=>[{t:'看达摩抬起的那根手指',...skillReward('yiyang')},{t:'看王羲之落下的那一笔',...skillReward('liumai')}]},
+  {id:'wudang',who:'张三丰',place:'武当山',ic:'张',text:'百岁老道在山门前慢慢地打拳。一片树叶落在他袖子上，转了半天也没掉下来。他冲你招招手：“小伙子，来，推我一把试试。”',
+    o:()=>[{t:'推他一把',...skillReward('taiji')},{t:'讨一杯武当的茶',d:'生命上限 +20，回满生命',r:()=>{run.maxHpBase+=20;computeStats();run.hp=S.maxHp;return '茶很苦，喝完浑身都通了。';}}]},
+  {id:'meizhuang',who:'曹操',place:'许昌后院',ic:'任',text:'曹操请你喝酒，喝着喝着，一把抓住你的手腕，笑眯眯地说：“借你的命一用。”你的力气像水一样往外流。',
+    o:()=>[{t:'反过来借他的',...skillReward('xixing')},{t:'甩开他，顺走桌上的金杯',d:'获得 70 晶石',r:()=>{run.crystals+=70;return '杯子是纯金的。到了星海，它值 70 晶石。';}}]},
+  {id:'jueqing',who:'项羽',place:'乌江边',ic:'项',text:'船来了三回，他一回也没上。他背着手站在水边，看了你很久：“你也在等一个人？”你想不起来，但心口一阵发疼。',
+    o:()=>[{t:'陪他喝一夜酒',...skillReward('anran')},{t:'接过他递来的大戟',...relicReward('xuantie')}]},
+  {id:'junshan',who:'鲁智深',place:'五台山下',ic:'鲁',text:'一个胖大和尚刚拔完一棵柳树，坐在树坑边上喝酒，旁边蹲着一群服服帖帖的泼皮。他冲你招手：“来，陪洒家喝到天亮，教你两手。”',
+    o:()=>[{t:'学他怎么把人收服',...skillReward('zhemei')},{t:'什么也不学，陪他喝到天亮',d:'生命上限 +25，并回满生命',r:()=>{run.maxHpBase+=25;computeStats();run.hp=S.maxHp;return '天亮时酒坛子全空了。他拍拍你的背，你一口气顺到了脚底。';}}]},
+  {id:'heifeng',who:'荆轲',place:'易水边',ic:'荆',text:'风很冷。河边有个蒙面人在磨一把匕首，磨几下，就抬手朝空气里抓一把。他忽然回头：“谁？”',
+    o:()=>[{t:'站着不动，看清他这一抓',...skillReward('jiuyin')},{t:'悄悄退走，捡起他掉下的钱袋',d:'获得 55 晶石，回复 20% 生命',r:()=>{run.crystals+=55;healPct(.2);return '你一口气跑出三里地才停下。他没有追，他还有别的事要办。';}}]},
 );
 
 // ---- 20 个星海奇遇（其中“旧时代的信号”三连） ----
@@ -2134,7 +2134,7 @@ const relicOr=(id,alt)=>R(id)?alt:`获得遗物 ${RELICS[id].n}：${RELICS[id].d
 function giveRelic(id,pre){const g=gainRelic(id);return g?`${pre}得到了 ${RELICS[id].n}。${RELICS[id].lore}`:`${pre}东西你已经有了，换成了 50 晶石。`;}
 EVENTS.push(
   // 三连：旧时代的信号
-  {id:'sig1',chain:1,t:'旧时代的信号',ic:'讯',text:'通讯器里忽然串进一段极旧的地球信号，夹着沙沙的古琴声。你听出来了，是《笑傲江湖》。信号源就在这颗星球上。',
+  {id:'sig1',chain:1,t:'旧时代的信号',ic:'讯',text:'通讯器里忽然串进一段极旧的地球信号，夹着沙沙的古琴声。你听出来了，是《高山流水》。信号源就在这颗星球上。',
     o:[{t:'记下信号坐标',d:'记下探测器的位置，之后可能找到它',r:()=>{run.flags.sig=1;return '你把坐标刻在扳手柄上。琴声断断续续，像有人在很远的地方等你。';}},
        {t:'关掉通讯器',d:'回复 10 生命',r:()=>{run.hp=Math.min(S.maxHp,run.hp+10);return '通讯器自动存下了坐标。你关掉声音，睡了个好觉。';}}]},
   {id:'sig2',chain:2,req:'sig1',t:'坠落的探测器',ic:'探',text:'坐标的尽头是一台锈穿的探测器，外壳上刻着四个汉字：华夏 · 寻星。舱里有一只上了锁的铁匣，还有一块没耗尽的能源核心。',
@@ -2354,7 +2354,7 @@ function v12Kill(e,noDrop){const b=battle;if(noDrop||!b)return;
   if(!e.big){const r=Math.random();if(r<.006)dropV12(e,'meat');else if(r<.009)dropV12(e,'vac');else if(r<.015)dropV12(e,'gold');}}
 function dropV12(e,k){const b=battle,s=SPR['ico_drop_'+k];if(s&&!GEMS[k])GEMS[k]=s.fr[0];if(!GEMS[k])return;b.gems.push({x:e.x,y:e.y,v:0,k,fly:false,vx:0,vy:0});}
 function pickV12(g){const b=battle;if(g.k==='meat'){run.hp=Math.min(S.maxHp,run.hp+25);addNum(player.x,player.y-44,'+25',false);note('烤星兽肉！回复 25 生命');return true;}
-  if(g.k==='vac'){for(const o of b.gems)o.fly=true;note('吸星珠：满地的晶石都飞过来了');sfx('lv');return true;}
+  if(g.k==='vac'){for(const o of b.gems)o.fly=true;note('聚宝珠：满地的晶石都飞过来了');sfx('lv');return true;}
   if(g.k==='gold'){b.crystals+=15;note('禾星金杯：+15 晶石');return true;}return false;}
 
 // ---------- 2 完美闪避 ----------
@@ -2420,8 +2420,8 @@ function levelChoicesBase(){
 function openLevelUpBase(){
   const b=battle;b.paused=true;sfx('lv');
   if(!run.systemOn){run.systemOn=true;
-    dialog([{sys:true,who:'系 统',ic:'系',t:b.first81?'检测到残留掌力。来源，地球选手陆行舟。':(cicGet().n||cicGet().wins)?'光阴倒流后的第一战。记忆库重新接入。':'检测到宿主濒临死亡。'},{sys:true,who:'系 统',ic:'系',t:'偷天换日 · 记忆库，启动。'},{sys:true,who:'系 统',ic:'系',t:'解锁：降龙十八掌 · 第一重。'},{sys:true,who:'系 统',ic:'系',t:'斩杀攒满充能后，'+(TOUCH.dev?'点「偷」':'按 E')+'释放「偷天换日」：你学过的全部武功暴涨 8 秒，伤害和出招速度都翻好几倍。再次发动需要攒满斩杀值，并运气 60 秒。'},{who:'历飞雨',ic:'历',t:b.first81?(b.open78.dead?'陆行舟，你那一掌，我记住了。':'陆行舟，剩下半掌，我替你打完。'):'……这一掌，我打过很多次。打谁都一样，一掌的事。'}],
-      ()=>{gainSkill('xianglong');b.pendingLv--;stampFx('降龙');if(b.pendingLv>0)openLevelUp();else resume();});
+    dialog([{sys:true,who:'系 统',ic:'系',t:b.first81?'检测到残留掌力。来源，地球选手陆行舟。':(cicGet().n||cicGet().wins)?'光阴倒流后的第一战。记忆库重新接入。':'检测到宿主濒临死亡。'},{sys:true,who:'系 统',ic:'系',t:'偷天换日 · 记忆库，启动。'},{sys:true,who:'系 统',ic:'系',t:'解锁：游龙十八爪 · 第一重。'},{sys:true,who:'系 统',ic:'系',t:'斩杀攒满充能后，'+(TOUCH.dev?'点「偷」':'按 E')+'释放「偷天换日」：你学过的全部武功暴涨 8 秒，伤害和出招速度都翻好几倍。再次发动需要攒满斩杀值，并运气 60 秒。'},{who:'历飞雨',ic:'历',t:b.first81?(b.open78.dead?'陆行舟，你那一掌，我记住了。':'陆行舟，剩下半掌，我替你打完。'):'……这一招，我打过很多次。打谁都一样，一爪的事。'}],
+      ()=>{gainSkill('xianglong');b.pendingLv--;stampFx('游龙');if(b.pendingLv>0)openLevelUp();else resume();});
     return;}
   const ch=levelChoices();
   const el=setUI(`<div class="panel"><div class="sub lv105">${sysHead()}</div><h2>升到 ${run.level-b.pendingLv+1} 重</h2><p class="sysv">${esc(sysVoice())}</p>
@@ -2669,10 +2669,10 @@ function drawCiv(){const b=battle,t=b.time;if(!b.cv)return;
 function ring0(q,col){EC.strokeStyle=col;EC.lineWidth=1;EC.beginPath();EC.ellipse(q.x+.5,q.y+.5,10,4,0,0,7);EC.stroke();}
 
 // ---- 嗜血变身：随机化身一位高手 5 秒 ----
-const MORPH={xianglong:['乔峰','#ffc040','降龙十八掌 · 亢龙有悔'],dugu:['令狐冲','#8ad0ff','独孤九剑 · 破尽万法'],tanzhi:['黄药师','#7fffd0','弹指神通 · 漫天星雨'],hama:['欧阳锋','#a0ff60','蛤蟆功 · 逆转经脉'],
-  yunv:['小龙女','#e8f4ff','玉女素心剑 · 万剑归宗'],qiankun:['张无忌','#c0a0ff','乾坤大挪移 · 第七层'],jiuyang:['觉远大师','#ff9a3c','九阳神功 · 金刚不坏'],lingbo:['无崖子','#9affe0','凌波微步 · 逍遥游'],
-  yiyang:['一灯大师','#ffd860','一阳指 · 先天功'],liumai:['段誉','#9affe0','六脉神剑 · 六脉齐发'],taiji:['张三丰','#e8e0ff','太极拳 · 四两拨千斤'],zhemei:['虚竹','#96ffd2','天山折梅手 · 生死符'],
-  bangfa:['洪七公','#78dc6e','打狗棒法 · 天下无狗'],jiuyin:['梅超风','#c080ff','九阴白骨爪 · 摧心掌'],xixing:['任我行','#9a6aff','吸星大法 · 吸尽八荒'],anran:['杨过','#ffb070','黯然销魂掌 · 魂断']};
+const MORPH={xianglong:['赵子龙','#ffc040','游龙十八爪 · 七进七出'],dugu:['李白','#8ad0ff','醉仙九剑 · 但愿长醉'],tanzhi:['包青天','#7fffd0','惊堂飞签 · 铁面无私'],hama:['张飞','#a0ff60','当阳大吼 · 喝断桥梁'],
+  yunv:['公孙大娘','#e8f4ff','剑器舞 · 一舞动四方'],qiankun:['裴旻','#c0a0ff','飞剑归鞘 · 掷剑入云'],jiuyang:['霍去病','#ff9a3c','血气方刚 · 封狼居胥'],lingbo:['花木兰','#9affe0','扑朔迷离步 · 关山飞度'],
+  yiyang:['达摩','#ffd860','一指禅 · 面壁九年'],liumai:['王羲之','#9affe0','永字剑气 · 六笔齐下'],taiji:['张三丰','#e8e0ff','太极拳 · 四两拨千斤'],zhemei:['鲁智深','#96ffd2','招安符 · 都跟洒家走'],
+  bangfa:['廉颇','#78dc6e','负荆棍法 · 老当益壮'],jiuyin:['荆轲','#c080ff','黑虎掏心 · 图穷匕见'],xixing:['曹操','#9a6aff','借命大法 · 天下归心'],anran:['项羽','#ffb070','霸王掌 · 破釜沉舟']};
 function hexA(h){const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${(n>>8)&255},${n&255},`;}
 function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;if(M.t>=M.dur||b.won){b.morph=null;note('变身结束','#a8a2c0');return;}
   M.fire-=dt;if(Math.random()<.5)b.ghosts.push({x:p.x,y:p.y,fx:p.fx,life:.25});
@@ -2700,17 +2700,17 @@ function big16(){const b=battle;for(const e of b.enemies){if(e._b16||e.dead||!(e
 
 // ---- 偷天换日：借来故人的一缕武意，化身五位高手之一，由他自己打 5 秒 ----
 const MORPH5={
-  qiaofeng:{n:'乔峰',col:'#ffc040',move:'降龙十八掌 · 亢龙有悔',ai:'冲进人最多的地方，一路推掌'},
-  yangguo:{n:'杨过',col:'#ffb070',move:'黯然销魂掌 · 玄铁重剑',ai:'专找最强的敌人，重剑横扫'},
-  linghu:{n:'令狐冲',col:'#8ad0ff',move:'独孤九剑 · 破尽万法',ai:'在敌群里来回穿刺'},
-  longnv:{n:'小龙女',col:'#e8f4ff',move:'玉女素心剑 · 万剑归宗',ai:'绕场飘飞，剑网护身'},
-  wuji:{n:'张无忌',col:'#c0a0ff',move:'乾坤大挪移 · 九阳护体',ai:'站定吸怪，把弹丸原样挪回去'}};
+  qiaofeng:{n:'赵子龙',col:'#ffc040',move:'游龙十八爪 · 七进七出',ai:'冲进人最多的地方，一路挥爪'},
+  yangguo:{n:'项羽',col:'#ffb070',move:'霸王掌 · 霸王戟',ai:'专找最强的敌人，大戟横扫'},
+  linghu:{n:'李白',col:'#8ad0ff',move:'醉仙九剑 · 但愿长醉',ai:'在敌群里来回穿刺'},
+  longnv:{n:'公孙大娘',col:'#e8f4ff',move:'剑器舞 · 一舞动四方',ai:'绕场飘飞，剑网护身'},
+  wuji:{n:'裴旻',col:'#c0a0ff',move:'飞剑归鞘 · 掷剑入云',ai:'站定吸怪，把弹丸原样甩回去'}};
 function aiMove(M,tx,ty,spd,dt){const p=player;p.x-=p.vx*dt;p.y-=p.vy*dt;const dx=tx-p.x,dy=ty-p.y,d=Math.hypot(dx,dy);
   if(d<6){p.vx=p.vy=0;return d;}const s=Math.min(spd,d/dt);p.vx=dx/d*s;p.vy=dy/d*s;p.x+=p.vx*dt;p.y+=p.vy*dt;if(Math.abs(p.vx)>8)p.fxT=p.vx>0?1:-1;return d;}
 function densest16(r){const b=battle;let best=null,bc=-1;for(let i=0;i<10;i++){const e=pick(b.enemies);if(!e||e.dead)continue;let c=0;for(const o of b.enemies)if(!o.dead&&Math.abs(o.x-e.x)<r&&Math.abs(o.y-e.y)<r)c++;if(c>bc){bc=c;best=e;}}return best;}
 function strongest16(){const b=battle;let best=null;for(const e of b.enemies)if(!e.dead&&(!best||(e.big?1e7:0)+e.hp>(best.big?1e7:0)+best.hp))best=e;return best;}
 function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;
-  if(M.t>=M.dur||b.won){if(M.id==='qiaofeng'&&!b.won){withLvm(6,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:320*S.area,dmg:60,knock:600,delay:.05})));stampFx('亢龙有悔');shake(20);}
+  if(M.t>=M.dur||b.won){if(M.id==='qiaofeng'&&!b.won){withLvm(6,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:320*S.area,dmg:60,knock:600,delay:.05})));stampFx('七进七出');shake(20);}
     b.morph=null;note('武意散去','#a8a2c0');return;}
   if(Math.random()<.6)b.ghosts.push({x:p.x,y:p.y,fx:p.fx,life:.25});
   if(Math.random()<.7)b.parts.push({x:p.x+rand(-26,26),y:p.y+rand(-10,20),vx:rand(-20,20),vy:-rand(60,140),life:.7,max:.7,size:rand(2,3.5),col:Math.random()<.6?M.col:'#ffffff'});
@@ -2737,8 +2737,8 @@ function updV16(dt){big16();}
 const CAST={织星:['烬海 · 引渡人','#8ae3df','L'],历飞雨:['地球代表团 · 后勤杂工','#ff6a5a','R'],禾二丫:['三阶 · 禾星商队老板','#7fe8c4'],地球代表团长:['三阶 · 地球代表团','#8ab0ff'],护航舰长:['四阶 · 护航舰队','#9aa8c0'],
   曜衡:['大会主持 · 七阶星神族','#f0e6ff'],星神族:['七阶 · 星神族','#f0e6ff'],白昼议长:['议长 · 光之文明','#fff2b0'],赤曜议长:['议长 · 战争机械帝国','#ff6a4a'],万相议长:['议长 · 生命改造文明','#9aff7a'],沧溟议长:['议长 · 海洋意识','#6ac8ff'],玄穹议长:['首席议长 · 星图文明','#d8d0ff'],
   岩甲族:['一阶 · 岩甲族','#c8c0e0'],菌语族:['二阶 · 菌语族','#c080ff'],赤鳞族:['四阶 · 赤鳞族','#ff5040'],噬星族:['噬星族','#a0ff50'],荷官:['五阶 · 星际解说席','#ffd23c'],
-  乔峰:['《天龙八部》'],杨过:['《神雕侠侣》'],令狐冲:['《笑傲江湖》'],小龙女:['《神雕侠侣》'],张无忌:['《倚天屠龙记》'],郭靖:['《射雕英雄传》'],段誉:['《天龙八部》'],黄药师:['《射雕英雄传》'],欧阳锋:['《射雕英雄传》'],
-  风清扬:['《笑傲江湖》'],黄蓉:['《射雕英雄传》'],一灯:['《射雕英雄传》'],张三丰:['《倚天屠龙记》'],洪七公:['《射雕英雄传》'],虚竹:['《天龙八部》'],任我行:['《笑傲江湖》'],梅超风:['《射雕英雄传》']};
+  赵子龙:['三国 · 常山'],项羽:['楚汉 · 西楚霸王'],李白:['大唐 · 青莲居士'],公孙大娘:['大唐 · 剑舞第一'],霍去病:['大汉 · 冠军侯'],裴旻:['大唐 · 剑圣'],廉颇:['战国 · 赵国老将'],王羲之:['东晋 · 书圣'],包青天:['大宋 · 开封府'],张飞:['三国 · 燕人'],
+  花木兰:['北魏 · 替父从军'],达摩:['北魏 · 少林祖师'],张三丰:['武当 · 祖师'],鲁智深:['水浒 · 花和尚'],曹操:['三国 · 魏王'],荆轲:['战国 · 刺客'],武则天:['大周 · 女皇帝']};
 function castOf(who){if(!who)return null;for(const k in CAST)if(who.includes(k))return k;return null;}
 function dialogBase(lines,done){let i=0,typing=null,shown=0;const prevKey=uiKey;const stg={L:null,R:null};
   const wrap=document.createElement('div');wrap.className='layer vnlayer';UI.appendChild(wrap);
@@ -2822,20 +2822,20 @@ let HERO_FC=null;
   try{document.documentElement.style.setProperty('--hero-face',`url(${src})`);}catch(e){wlErr(e,9)}};im.src=src;})();
 function heroPortrait(){return HERO_FC||PORT||(SPR.hero_idle?(()=>{const s=SPR.hero_idle,c=mk(24,24),g=c.getContext('2d');g.drawImage(s.fr[0],s.ax-12,1,24,24,0,0,24,24);return c;})():null);}
 
-// ================= v19：春秋蝉、扳手、台下反应、打脸回响、光幕、系统口吻 =================
+// ================= v19：光阴蝉、扳手、台下反应、打脸回响、光幕、系统口吻 =================
 const HOST19='曜衡（主持）';
 function cicGet(){const m=metaGet();return m.cic||{n:0,wins:0,last:null};}
 function cicSet(c){const m=metaGet();m.cic=c;metaSet(m);}
 
-// ---- 春秋蝉：倒下即重来，记忆保留 ----
+// ---- 光阴蝉：倒下即重来，记忆保留 ----
 const CIC_SYS=[
-  '检测到蛊虫：春秋蝉。宿主身死，光阴倒流至蛊虫苏醒之时，记忆保留。',
-  '春秋蝉 · 第二次。宿主心率正常。……宿主好像已经习惯了。',
-  '春秋蝉 · 第三次。记忆库多出一行旧记录：这只蝉，是当年从别人手里偷来的。',
-  '春秋蝉 · 第四次。旧记录：“偷天换日，偷的是武功。春秋蝉，偷的是光阴。所以这副身子，一直停在二十岁。”',
-  '春秋蝉 · 第五次。旧记录：“它陪我在冰洞里睡了几百年，一次都没叫过。”',
-  '春秋蝉 · 第六次。旧记录：“能用春秋蝉的人，命都很硬。”'];
-const CIC_MORE=['春秋蝉振翅。光阴倒流。','春秋蝉 · 又一次。记忆完好。','春秋蝉 · 宿主请注意：蝉翼上的裂纹，又多了一道。','春秋蝉振翅。……这一次，别再死在同一个地方。'];
+  '检测到蛊虫：光阴蝉。宿主身死，光阴倒流至蛊虫苏醒之时，记忆保留。',
+  '光阴蝉 · 第二次。宿主心率正常。……宿主好像已经习惯了。',
+  '光阴蝉 · 第三次。记忆库多出一行旧记录：这只蝉，是当年从别人手里偷来的。',
+  '光阴蝉 · 第四次。旧记录：“偷天换日，偷的是武功。光阴蝉，偷的是光阴。所以这副身子，一直停在二十岁。”',
+  '光阴蝉 · 第五次。旧记录：“它陪我在冰洞里睡了几百年，一次都没叫过。”',
+  '光阴蝉 · 第六次。旧记录：“能用光阴蝉的人，命都很硬。”'];
+const CIC_MORE=['光阴蝉振翅。光阴倒流。','光阴蝉 · 又一次。记忆完好。','光阴蝉 · 宿主请注意：蝉翼上的裂纹，又多了一道。','光阴蝉振翅。……这一次，别再死在同一个地方。'];
 const CIC_HE=['飞雨，你昨晚说梦话，喊了一晚上“乔大哥”。','你又在梦里数数，数到第几层了？','你刚才醒过来的第一句话是“这次走左边”。左边是哪儿？','你手心那只玉蝉，刚才是不是动了一下？','飞雨，你看我的眼神怪怪的，好像我们很久没见了。','你怎么知道我要说什么？……你又在笑什么？'];
 function cicWhere(l){if(!l)return null;
   if(l.kind==='boss')return '上回拦住我的那家伙，这次连本带利。';
@@ -2844,7 +2844,7 @@ function cicWhere(l){if(!l)return null;
   if(l.f<=8)return `第 ${l.f} 层。路我记得，这回换条路，顺便把上回欠的都讨回来。`;
   return `第 ${l.f} 层，差一口气。这一次，谁也别想拦。`;}
 function rebirthLines(c){const L0=[];
-  L0.push({t:c.n?'光阴倒流。历飞雨猛地睁开眼：自己还坐在货舱里，飞船还没迫降，掌心的玉蝉微微发烫。':'春秋蝉又振了一次翅膀。光阴倒流，回到了出发之前。'});
+  L0.push({t:c.n?'光阴倒流。历飞雨猛地睁开眼：自己还坐在货舱里，飞船还没迫降，掌心的玉蝉微微发烫。':'光阴蝉又振了一次翅膀。光阴倒流，回到了出发之前。'});
   if(c.n)L0.push({sys:true,who:'系 统',t:c.n<=CIC_SYS.length?CIC_SYS[c.n-1]:pick(CIC_MORE)});
   const w=cicWhere(c.last);if(w)L0.push({who:'历飞雨',t:w});
   L0.push({who:'禾二丫',t:CIC_HE[(c.n+c.wins)%CIC_HE.length]});
@@ -2876,8 +2876,8 @@ const MORPH_REACT={qiaofeng:['赤鳞族解说','那一掌……我们的护盾�
 if(DM14&&DM14.win)DM14.win.push('【禾星】扳手侠！扳手侠！','【岩甲】那把扳手我也想要一把');
 
 // ---- 禾二丫看你身上带了什么 ----
-const HE_RELIC={dagou:'这根破棍子你当宝贝？……行吧，看着是挺顺手。',yuxiao:'你还会吹箫？吹一个听听。……算了，别吹了。',hulu:'酒葫芦里的酒，记得分我一口。',yitian:'这把剑看着比我们整艘船都值钱。卖不卖？',tulong:'屠龙刀？这名字一听就不好卖。',
-  ruanwei:'这件刺猬似的衣服，你穿着不扎吗？',xuantie:'这么重的剑你也背得动？你到底是不是搬货的？',heimu:'黑木令？我总觉得拿着它的人，以前都不是好人。',xingtu:'星图残片！……上面那颗星，好像是地球？',suanpan:'你拿我们禾星的算盘干什么？你会打吗？',chonghou:'虫后的晶核，你就这么揣兜里？',yanjiaxin:'岩甲族把护心石都送你了？他们可从来不送人东西。',tongxing:'四阶舰队的通行证，你从哪儿弄来的？'};
+const HE_RELIC={dagou:'这杆枪都磨成这样了，你还当宝贝？……行吧，看着是挺顺手。',yuxiao:'你还会吹箫？吹一个听听。……算了，别吹了。',hulu:'酒葫芦里的酒，记得分我一口。',yitian:'这把剑看着比我们整艘船都值钱。卖不卖？',tulong:'八十二斤的刀？光运费我就得亏死。',
+  ruanwei:'这件刺猬似的衣服，你穿着不扎吗？',xuantie:'这么重的大戟你也背得动？你到底是不是搬货的？',heimu:'陶朱公的令牌？我爷爷过年都给他上香！借我供两天。',xingtu:'星图残片！……上面那颗星，好像是地球？',suanpan:'你拿我们禾星的算盘干什么？你会打吗？',chonghou:'虫后的晶核，你就这么揣兜里？',yanjiaxin:'岩甲族把护心石都送你了？他们可从来不送人东西。',tongxing:'四阶舰队的通行证，你从哪儿弄来的？'};
 const HE_HI=['你这次来得好快，好像早知道我在这儿。','又见面了。……我怎么觉得，我们见过很多次了？','今天的货都是好货，你随便挑。','扳手还是不卖？行，我就问问。'];
 
 
@@ -2944,17 +2944,17 @@ const LOW_OUT=[
 
 // ---- 回忆碎片与历飞雨生平 ----
 const MEMS=[
-  {id:'qf',era:'北宋 · 雁门关',who:'乔峰',ti:'一天一夜',L:['雁门关外，两个人从日出打到日落，又从日落打到天亮。','“痛快！你这偷学的毛病，什么时候能改？”乔峰把酒碗递了过来。','那一夜他第一次觉得，偷来的掌法，也可以不丢它的脸。']},
-  {id:'dy',era:'北宋 · 大理',who:'段誉',ti:'追不上的人',L:['“你别追了！我不会武功！”那书生一边喊，一边走出了谁也看不懂的步子。','他追了三天三夜，没追上。','后来他想明白了：步子是偷不来的。所以他自己走出了一套，比那书生还快。']},
-  {id:'hy',era:'南宋 · 华山之巅',who:'黄药师',ti:'两个打一个',L:['东邪和西毒难得联手，只为了围一个偷了各派绝学的小贼。','三百招之后，弹指神通和蛤蟆功，都在他手里走了一遍。','黄药师冷笑：“你偷得了招，偷不了心。”','他也笑：“心？我要你的心做什么。”']},
-  {id:'gj',era:'南宋 · 襄阳',who:'郭靖',ti:'城头',L:['蒙古大军压城那一夜，城头多了一个不该在那儿的魔头。','郭靖没有赶他走，只递给他一张弓：“守城的，都是兄弟。”','那是他唯一一次，没偷任何东西就走了。']},
-  {id:'xln',era:'南宋 · 终南山',who:'小龙女',ti:'半套剑法',L:['古墓外，一个白衣女子只出了一剑，他就退了十步。','“走吧。你学去的，只有半套。”','另外半套，要两个人一起练。他没有那个人。']},
-  {id:'yg',era:'南宋 · 绝情谷',who:'杨过',ti:'等一个人',L:['“你偷了一辈子的东西，有没有一样，是想还的？”独臂的年轻人问他。','他答不上来。','杨过等了十六年。他后来等了几百年。']},
-  {id:'zwj',era:'元末 · 光明顶',who:'张无忌',ti:'谁也没赢',L:['光明顶上，两个人一个挪，一个偷，打了整整一天。','“你挪我的力，我偷你的招，这么打下去没完。”','张无忌笑了：“那就不打了，喝酒去。”']},
-  {id:'fqy',era:'明 · 思过崖',who:'风清扬',ti:'偷看',L:['他趴在崖顶偷看了三天，风清扬早就知道。','“看了这么久，看懂了几成？”','“一成。剩下九成，我自己破。”','风清扬第一次笑了：“狂。不过，你配。”']},
-  {id:'lhc',era:'明 · 衡山',who:'令狐冲',ti:'酒友',L:['“你也是被正道追着砍的？巧了，我也是。”','两个被追杀的人，在衡山城的屋顶上喝光了三坛酒。','令狐冲说：“江湖上最好的东西，都是偷着喝的。”']},
-  {id:'cqc',era:'不详 · 苗疆',who:'历飞雨',ti:'春秋蝉',L:['那只蝉原本在一个老蛊师手里，据说能让人带着记忆，回到过去。','他偷了。老蛊师追出十里，最后停下来叹了口气。','“偷吧。它会让你后悔很多次，又回来很多次。”']},
-  {id:'df',era:'明 · 黑木崖',who:'东方不败',ti:'宿怨',L:['……（这段记忆被封得很深。）','只想起一根绣花针，和一句“你偷不走我”。']},
+  {id:'qf',era:'三国 · 长坂坡',who:'赵子龙',ti:'一天一夜',L:['长坂坡上，两个人从日出杀到日落，又从日落杀到天亮。','“痛快！你这偷学的毛病，什么时候能改？”赵子龙把酒碗递了过来，怀里的娃娃还睡着。','那一夜他第一次觉得，偷来的爪法，也可以不丢它的脸。']},
+  {id:'dy',era:'北魏 · 黄河边',who:'花木兰',ti:'追不上的人',L:['“兄弟，你别追了！我就是个当兵的！”那人一边喊，一边走出了谁也看不懂的步子。','他追了三天三夜，没追上。','后来他想明白了：步子是偷不来的。所以他自己走出了一套，比花木兰还快。']},
+  {id:'hy',era:'三国 · 当阳桥',who:'包青天',ti:'两个打一个',L:['包青天和张飞难得联手，只为了围一个偷了各家绝学的小贼。','三百招之后，飞签和大吼，都在他手里走了一遍。','包青天把惊堂木一拍：“你偷得了招，偷不了心。”','他也笑：“心？我要你的心做什么。”']},
+  {id:'gj',era:'战国 · 长平',who:'廉颇',ti:'城头',L:['大军压城那一夜，城头多了一个不该在那儿的魔头。','廉颇没有赶他走，只往旁边挪了挪，给他让出半张凳子：“守城的，都是兄弟。”','那是他唯一一次，没偷任何东西就走了。']},
+  {id:'xln',era:'大唐 · 长安',who:'公孙大娘',ti:'半套剑法',L:['长安街头，那个红衣女子只出了一剑，他就退了十步。','“走吧。你学去的，只有半套。”','另外半套，要两个人一起跳。他没有那个人。']},
+  {id:'yg',era:'楚汉 · 乌江',who:'项羽',ti:'等一个人',L:['“你偷了一辈子的东西，有没有一样，是想还的？”江边的大汉问他。','他答不上来。','项羽只等了一夜。他后来等了几百年。']},
+  {id:'zwj',era:'大唐 · 大漠',who:'裴旻',ti:'谁也没赢',L:['大漠里，两个人一个往回甩，一个往外偷，打了整整一天。','“你甩我的力，我偷你的招，这么打下去没完。”','裴旻把剑往鞘里一收：“那就不打了，喝酒去。”']},
+  {id:'fqy',era:'北魏 · 嵩山',who:'达摩',ti:'偷看',L:['他趴在石头后面偷看了三天，达摩早就知道。','“看了这么久，看懂了几成？”','“一成。剩下九成，我自己破。”','达摩第一次回过头，笑了：“狂。不过，你配。”']},
+  {id:'lhc',era:'大唐 · 长安',who:'李白',ti:'酒友',L:['“你也是被人赶出来的？巧了，我也是。”','两个没处去的人，在长安城的屋顶上喝光了三坛酒。','李白说：“天底下最好的月亮，都是偷着看的。”']},
+  {id:'cqc',era:'不详 · 苗疆',who:'历飞雨',ti:'光阴蝉',L:['那只蝉原本在一个老蛊师手里，据说能让人带着记忆，回到过去。','他偷了。老蛊师追出十里，最后停下来叹了口气。','“偷吧。它会让你后悔很多次，又回来很多次。”']},
+  {id:'df',era:'大唐 · 大明宫',who:'武则天',ti:'宿怨',L:['……（这段记忆被封得很深。）','只想起一支朱笔，和珠帘后面的一句“你偷不走朕”。']},
   {id:'ice',era:'清初 · 雪山',who:'历飞雨',ti:'天外陨火',L:['天上落下来的不是火，是虫子。','正道、邪道、朝廷、江湖，那一夜都站在同一座山上。','最后站着的只有他。他把自己的记忆“换”了出去，然后在冰里睡着了。'],need:'通关第一幕 3 次'}];
 function memGet(){const m=metaGet();return m.mem||[];}
 function memAdd(id){const m=metaGet();m.mem=m.mem||[];if(m.mem.includes(id))return false;m.mem.push(id);metaSet(m);return true;}
@@ -2968,7 +2968,7 @@ function showLifeBase(back){state='story';const have=memGet();
   el.querySelector('#bk').addEventListener('click',back);uiKey=e=>{if(e.code==='Escape'||e.code==='Enter')back();};}
 
 
-const DREAM_MEM=[['乔峰','qf'],['段誉','dy'],['黄药师','hy'],['欧阳锋','hy'],['郭靖','gj'],['小龙女','xln'],['杨过','yg'],['张无忌','zwj'],['风清扬','fqy'],['令狐冲','lhc']];
+const DREAM_MEM=[['赵子龙','qf'],['花木兰','dy'],['包青天','hy'],['张飞','hy'],['廉颇','gj'],['公孙大娘','xln'],['项羽','yg'],['裴旻','zwj'],['达摩','fqy'],['李白','lhc']];
 
 // ================= v22：武功状态效果（流血、中毒、灼烧、寒气冰冻、眩晕、破甲、迷乱、恐惧、操控） =================
 let CUR_SK=null,CUR_LV=0;
@@ -2982,20 +2982,20 @@ function withSk(id,lv,fn){const st=window.setTimeout,o=CUR_SK,ol=CUR_LV;CUR_SK=i
 // 每门武功的状态说明：下标 = 练到第几重（1..5）
 const ST_D={
   wrench:[null,'破甲：命中的敌人 2 秒内受伤 +10%','破甲加深到 +15%','三重：25% 把敌人敲晕 0.8 秒'],
-  xianglong:[null,'一重只有掌劲震退，二重起命中眩晕','二重：命中眩晕 0.4 秒','三重：眩晕 0.7 秒','四重：眩晕 1 秒，并破甲 +15%','五重 · 亢龙有悔：被掌打死的敌人炸开一圈掌劲，波及身边'],
-  dugu:[null,'流血：每剑叠 1 层，每层持续掉血（最多 5 层）','流血伤害提高','三重：每剑叠 2 层流血','流血伤害再提高','五重 · 破剑式：剑砍在叠满 5 层流血的敌人身上，一次引爆全部流血'],
+  xianglong:[null,'一重只有爪劲震退，二重起命中眩晕','二重：命中眩晕 0.4 秒','三重：眩晕 0.7 秒','四重：眩晕 1 秒，并破甲 +15%','五重 · 七进七出：被爪打死的敌人炸开一圈爪劲，波及身边'],
+  dugu:[null,'流血：每剑叠 1 层，每层持续掉血（最多 5 层）','流血伤害提高','三重：每剑叠 2 层流血','流血伤害再提高','五重 · 飞流直下：剑砍在叠满 5 层流血的敌人身上，一次引爆全部流血'],
   tanzhi:[null,'定身：15% 让敌人定住 0.6 秒','定身更稳','三重：定身几率 30%，定住 1 秒','定身更久','五重：打中被定住的敌人，必定暴击'],
-  hama:[null,'中毒：气浪让敌人中毒 3 秒','毒性加深','三重：毒更猛，持续 4 秒','毒性再加深','五重 · 毒发：中毒的敌人死时炸出毒雾，传染身边 3 个敌人'],
+  hama:[null,'中毒：酒气太冲，熏得敌人中毒 3 秒','毒性加深','三重：毒更猛，持续 4 秒','毒性再加深','五重 · 酒气冲天：中毒的敌人死时炸出毒雾，传染身边 3 个敌人'],
   yunv:[null,'寒气：剑刃叠寒气，敌人减速','寒气更重','三重：寒气叠满 3 层，敌人冻住 1 秒','冰冻更久','五重 · 冰心：被冻住的敌人受到的伤害 +50%'],
-  qiankun:[null,'迷乱：卷进漩涡的敌人晕头乱走','迷乱更久','三重 · 挪移：15% 把卷进来的小兵挪为己用，替你打 6 秒','挪移几率提高','五重：30% 挪为己用，替你打 10 秒，伤害翻倍'],
-  jiuyang:[null,'灼烧：气场点燃身边的敌人','火势更旺','三重：灼烧可叠 2 层','灼烧更烫','五重 · 纯阳：烧死敌人时回复 1 生命'],
-  lingbo:[null,'一重只有残影爆炸，二重起残影让敌人迷乱','二重：残影爆炸让敌人迷乱 1.5 秒','迷乱更久','四重：迷乱 2.5 秒','五重 · 逍遥：20% 被残影迷住，替你打 4 秒'],
-  yiyang:[null,'点穴：25% 点中穴道，定住 0.8 秒','点穴更准','三重：50% 点穴，定住 1.2 秒','点穴更久','五重 · 先天功：被点穴的敌人受伤 +40%'],
+  qiankun:[null,'迷乱：卷进漩涡的敌人晕头乱走','迷乱更久','三重 · 收服：15% 把卷进来的小兵收为己用，替你打 6 秒','收服几率提高','五重：30% 收为己用，替你打 10 秒，伤害翻倍'],
+  jiuyang:[null,'灼烧：气场点燃身边的敌人','火势更旺','三重：灼烧可叠 2 层','灼烧更烫','五重 · 热血：烧死敌人时回复 1 生命'],
+  lingbo:[null,'一重只有残影爆炸，二重起残影让敌人迷乱','二重：残影爆炸让敌人迷乱 1.5 秒','迷乱更久','四重：迷乱 2.5 秒','五重 · 迷离：20% 被残影迷住，替你打 4 秒'],
+  yiyang:[null,'点穴：25% 点中穴道，定住 0.8 秒','点穴更准','三重：50% 点穴，定住 1.2 秒','点穴更久','五重 · 入定：被点穴的敌人受伤 +40%'],
   liumai:[null,'破甲：剑气每中一次，敌人受伤 +6%（最多 3 层）','破甲更深','三重：最多叠 5 层','破甲更持久','五重：每层 +10%，最多 +50%'],
   taiji:[null,'借力：被推开的敌人晕头乱走 1 秒','借力更巧','三重：被推开的敌人眩晕 0.8 秒','眩晕更久','五重 · 四两拨千斤：15% 把小兵化为己用，替你打 5 秒'],
-  zhemei:[null,'寒毒：抓中叠寒气，敌人减速','寒毒加深','三重 · 生死符：中符的敌人持续掉血，不时发作乱跑','生死符更毒','五重：中符的敌人死时，符飞向身边 2 个敌人'],
-  bangfa:[null,'绊：横扫后敌人站不稳，眩晕 0.4 秒','棒法更快','三重：眩晕 0.8 秒','横扫更多','五重 · 天下无狗：被扫到的敌人破甲 +30%'],
-  jiuyin:[null,'重伤流血：一爪叠 3 层流血（最多 9 层）','流血更狠','三重：抓中回血','流血更狠','五重 · 白骨傀儡：被抓死的小兵爬起来，替你打 8 秒'],
+  zhemei:[null,'寒毒：抓中叠寒气，敌人减速','寒毒加深','三重 · 招安符：贴上符的敌人持续掉血，不时发酒疯乱跑','招安符更灵','五重：中符的敌人死时，符飞向身边 2 个敌人'],
+  bangfa:[null,'绊：横扫后敌人站不稳，眩晕 0.4 秒','棍法更快','三重：眩晕 0.8 秒','横扫更多','五重 · 老当益壮：被扫到的敌人破甲 +30%'],
+  jiuyin:[null,'重伤流血：一爪叠 3 层流血（最多 9 层）','流血更狠','三重：抓中回血','流血更狠','五重 · 死士：被抓死的小兵爬起来，替你打 8 秒'],
   xixing:[null,'虚弱：被吸的敌人减速 2 秒','吸得更多','三重：减速 3 秒','吸得更远','五重 · 吸干：被吸死的小兵变成傀儡，替你打 8 秒'],
   anran:[null,'震慑：掌下的敌人眩晕 0.5 秒','掌力更沉','三重 · 恐惧：掌下的敌人吓得逃跑 2 秒','掌力更沉','五重 · 魂断：恐惧 3 秒，并破甲 +20%']};
 function stTxtBase(k,lv){const a=ST_D[k],t=a&&a[lv+1];return t?`\n【状态】${t}`:'';}
@@ -3065,13 +3065,13 @@ const ST_COL={bl:'#ff4040',po:'#8aff4a',bu:'#ff9a30',ch:'#9ae8ff',stun:'#ffe060'
 
 // ---------- 1. 流派遗物 ----------
 Object.assign(RELICS,{
-  duxin:{n:'毒心散',ic:'毒',d:'中毒伤害 +30%；中毒的敌人死时炸出毒雾，传染身边 3 个敌人',lore:'欧阳锋炼废的一炉毒。废品也够毒死一船外星人。',st:'毒'},
-  xueyin:{n:'血饮刀',ic:'饮',d:'流血上限提高 3 层。附近每有 3 个流血的敌人，你的伤害就提高 5%，最多提高 25%。',lore:'刀身是暗红的。不是锈，是喝够了血。',st:'血'},
-  hanyu:{n:'寒玉床碎片',ic:'寒',d:'冰冻时间 +50%；打中被冻住的敌人时冰碎，冻伤身边一圈敌人',lore:'古墓里那张床的一角。你记得上面睡着很舒服。',st:'寒'},
-  liehuo:{n:'圣火旗',ic:'焰',d:'灼烧伤害 +40%；烧着的敌人死时，火会跳到身边 2 个敌人身上',lore:'明教的旗。烧了七百年，还没灭。',st:'火'},
+  duxin:{n:'孙二娘的蒙汗药',ic:'毒',d:'中毒伤害 +30%；中毒的敌人死时炸出毒雾，传染身边 3 个敌人',lore:'十字坡开店剩下的，早过期了。过期的也够放倒一船外星人。',st:'毒'},
+  xueyin:{n:'庖丁的刀',ic:'饮',d:'流血上限提高 3 层。附近每有 3 个流血的敌人，你的伤害就提高 5%，最多提高 25%。',lore:'用了十九年没磨过。它知道骨头缝在哪儿。',st:'血'},
+  hanyu:{n:'四百年老冰',ic:'寒',d:'冰冻时间 +50%；打中被冻住的敌人时冰碎，冻伤身边一圈敌人',lore:'你在里面睡了四百年。躺过的那一块，冰得最狠。',st:'寒'},
+  liehuo:{n:'圣火旗',ic:'焰',d:'灼烧伤害 +40%；烧着的敌人死时，火会跳到身边 2 个敌人身上',lore:'不知道是哪朝的旗。烧了七百年，还没灭。',st:'火'},
   shehun:{n:'摄魂铃',ic:'铃',d:'受你操控的小兵多帮你打 50% 的时间，伤害翻倍。操控结束后，小兵会自爆。',lore:'摇一下，外星虫子就分不清谁是主人了。',st:'控'},
-  lianshi:{n:'炼尸丹',ic:'尸',d:'每打死 20 个敌人，下一个死掉的小兵会爬起来当傀儡，替你打 8 秒',lore:'白骨爪的门道，你偷来时顺手把配方也偷了。',st:'尸'},
-  tongren:{n:'针灸铜人',ic:'穴',d:'眩晕、定身时间 +40%；打中眩晕中的敌人伤害 +25%',lore:'一阳指的练功铜人，穴位都被你点亮了。',st:'晕'},
+  lianshi:{n:'湘西赶尸丹',ic:'尸',d:'每打死 20 个敌人，下一个死掉的小兵会爬起来当傀儡，替你打 8 秒',lore:'湘西老师傅的方子。你偷来时，顺手把铃铛也偷了。',st:'尸'},
+  tongren:{n:'针灸铜人',ic:'穴',d:'眩晕、定身时间 +40%；打中眩晕中的敌人伤害 +25%',lore:'宋朝太医院考试用的铜人，穴位都被你点亮了。',st:'晕'},
   chuanxin:{n:'穿心锥',ic:'穿',d:'破甲效果 +50%',lore:'专破外星甲壳。四阶护航舰的装甲也挨过一锥。',st:'甲'},
   lianhuan:{n:'连环暗器匣',ic:'匣',d:'连锁：敌人被冻住或眩晕时，匣子自动补一发暗器',lore:'机括一响，七根针连着出去。',st:'连'},
   yinyang:{n:'阴阳蛊',ic:'蛊',d:'敌人同时中毒和着火时，每秒额外受到一次伤害。',lore:'一只冷，一只热，养在同一个罐子里。',st:'连'},
@@ -3086,7 +3086,7 @@ function styleFit(r){return (STYLE_FOR[r]||[]).some(k=>run.skills[k]);}
 const relicOk=r=>relicUnlocked(r)&&(!STYLE_R.includes(r)||styleFit(r));
 
 // 精英战利品：只出能用上的遗物，三件里至少一件是配得上你武功的流派遗物
-function relicPick3Base(){const all=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&relicOk(r)));const fit=all.filter(r=>STYLE_R.includes(r));
+function relicPick3Base(){const all=shuffle(Object.keys(RELICS).filter(r=>!R(r)&&relicOk(r)&&rare105(r)));const fit=all.filter(r=>STYLE_R.includes(r));
   const out=all.slice(0,3);if(fit.length&&!out.some(r=>fit.includes(r)))out[out.length>2?2:out.length]=fit[0];return out.filter((r,i)=>r&&out.indexOf(r)===i);}
 
 // 状态加成
@@ -3102,11 +3102,11 @@ function relicPick3Base(){const all=shuffle(Object.keys(RELICS).filter(r=>!R(r)&
 function chainShot(e){const b=battle;if(!b||!R('lianhuan')||e.dead||e.charmT>0)return;if((b.chainCd||0)>b.time)return;b.chainCd=b.time+.18;
   b.atks.push(A_line({e,col:'#ffe060',w:2,life:.22}));rawDmg(e,(10+DF(b.floor)*1.8)*S.dmg,'#ffe060');puff(e.x,e.y-6,5,'#ffe060',160,2,.25);}
 
-// 伤害修正：铁甲词缀、穴位铜人、寒玉碎冰
+// 伤害修正：铁甲词缀、穴位铜人、老冰碎冰
 
 
 
-// 死亡连锁：烈火跳火、炼尸丹、虫潮计数
+// 死亡连锁：烈火跳火、湘西赶尸丹、虫潮计数
 
 
 // 每帧：流血计数、阴阳蛊、摄魂铃自爆、精英词缀、大虫潮、首领新招式
@@ -3171,11 +3171,11 @@ EVENTS.push(
   {id:'scout',t:'五阶的星探',ic:'探',text:'一个五阶星探拦住你：“你的数据我看了。运气不错，可惜三阶的天花板就在那儿。”',
     o:[{t:'当场让他看看天花板',d:'暴击率 +5%',r:()=>{run.stat.crit+=.05;return '你一指弹碎了他身边的护盾，又弹碎了他手里的数据板。“天花板？”星探的记录笔掉在了地上。';}},
        {t:'收下他的名片',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '名片背面是 60 晶石的兑换码。他说等你输了，可以来五阶当陪练。';}}]},
-  {id:'gupool',t:'噬星族的蛊池',ic:'蛊',text:'虫巢深处有一池冒泡的绿水，里面的东西还活着。你认得这种气味。当年在白驼山闻过。',
+  {id:'gupool',t:'噬星族的蛊池',ic:'蛊',text:'虫巢深处有一池冒泡的绿水，里面的东西还活着。你认得这种气味。当年在苗疆闻过。',
     o:[{t:'把手伸进去',d:'失去 12 生命，获得一件毒系流派遗物',r:()=>styleGive('毒','池子里的东西咬了你一口，又松开了，像认出了老主人。',12)},
        {t:'舀一瓢带走',d:'获得遗物 阴阳蛊（已有则得 60 晶石）',r:()=>{if(R('yinyang')){run.crystals+=60;return '你已经有一罐了，这瓢换了 60 晶石。';}gainRelic('yinyang');return '一瓢里冷热两只蛊，正打得难解难分。得到了 阴阳蛊。';}}]},
   {id:'icecave',t:'冰洞的回声',ic:'冰',text:'这颗星的冰原底下，有一个和雪山里一模一样的冰洞。你走进去，回声在喊你的名字。',
-    o:[{t:'在冰里坐一会儿',d:'获得遗物 寒玉床碎片（已有则得 60 晶石）',r:()=>{if(R('hanyu')){run.crystals+=60;return '你坐了一会儿，在冰缝里抠出 60 晶石。';}gainRelic('hanyu');return '冰很冷，你却觉得很熟悉。冰床的一角被你掰了下来：寒玉床碎片。';}},
+    o:[{t:'在冰里坐一会儿',d:'获得遗物 四百年老冰（已有则得 60 晶石）',r:()=>{if(R('hanyu')){run.crystals+=60;return '你坐了一会儿，在冰缝里抠出 60 晶石。';}gainRelic('hanyu');return '冰很冷，你却觉得很熟悉。你掰下了自己躺过的那一块：四百年老冰。';}},
        {t:'一拳把冰洞砸塌',d:'招式范围 +8%',r:()=>{run.stat.area+=.08;return '冰洞塌了。不管里面藏着什么，等我想起来，自己会回来拿。';}}]},
   {id:'puppets',t:'万相族的傀儡戏班',ic:'偶',text:'一个万相族傀儡师在星港演戏，台上的傀儡演的是“三阶地球人被五阶一招打趴”。观众笑成一片。',
     o:[{t:'上台改戏',d:'获得一件控制系流派遗物',r:()=>{const c=['shehun','lianshi'].filter(r=>!R(r));if(!c.length){run.crystals+=60;return '傀儡都被你演坏了，傀儡师赔了 60 晶石。';}const g=gainRelic(c[0]);return `你接过提线，让五阶傀儡给地球傀儡磕了三个头。全场安静了。傀儡师把吃饭的家伙塞给你：${RELICS[g].n}。`;}},
@@ -3192,15 +3192,15 @@ EVENTS.push(
 // ---------- 7. 前世残卷 ----------
 const SCROLLS=[
   {id:'none',ic:'扳',n:'空手上路',d:'不带残卷，只有扳手。多拿 40 晶石',a:()=>{run.crystals+=40;}},
-  {id:'xianglong',ic:'龙',n:'降龙残卷',d:'开局 降龙十八掌 2 重；生命上限 -15',a:()=>{run.maxHpBase-=15;}},
-  {id:'hama',ic:'蛤',n:'毒经残卷',d:'开局 蛤蟆功 2 重；开局没有晶石',a:()=>{run.crystals=0;}},
-  {id:'dugu',ic:'剑',n:'独孤残卷',d:'开局 独孤九剑 2 重；护甲 -1',a:()=>{run.stat.armor-=1;},need:['fqy'],hint:'在江湖旧梦里想起风清扬'},
-  {id:'yunv',ic:'玉',n:'玉女残卷',d:'开局 玉女素心剑 2 重；移速 -6%',a:()=>{run.stat.speed-=.06;},need:['xln','yg'],hint:'想起小龙女或杨过'},
-  {id:'jiuyang',ic:'阳',n:'九阳残卷',d:'开局 九阳神功 2 重；武功冷却 +8%',a:()=>{run.stat.cd-=.08;},need:['zwj'],hint:'想起张无忌'},
-  {id:'tanzhi',ic:'指',n:'弹指残卷',d:'开局 弹指神通 2 重；生命上限 -10',a:()=>{run.maxHpBase-=10;},need:['hy'],hint:'想起黄药师'},
-  {id:'liumai',ic:'脉',n:'六脉残卷',d:'开局 六脉神剑 2 重；生命上限 -15',a:()=>{run.maxHpBase-=15;},need:['dy'],hint:'想起段誉'},
-  {id:'xixing',ic:'吸',n:'吸星残卷',d:'开局 吸星大法 2 重；生命上限 -20',a:()=>{run.maxHpBase-=20;},need:['lhc'],hint:'想起令狐冲'},
-  {id:'jiuyin',ic:'阴',n:'九阴残卷',d:'开局 九阴白骨爪 2 重；每场战斗开始失去 5% 生命',a:()=>{run.flags.jyScroll=1;},wins:1,hint:'通关一次'},
+  {id:'xianglong',ic:'龙',n:'游龙残卷',d:'开局 游龙十八爪 2 重；生命上限 -15',a:()=>{run.maxHpBase-=15;}},
+  {id:'hama',ic:'吼',n:'大吼残卷',d:'开局 当阳大吼 2 重；开局没有晶石',a:()=>{run.crystals=0;}},
+  {id:'dugu',ic:'剑',n:'醉仙残卷',d:'开局 醉仙九剑 2 重；护甲 -1',a:()=>{run.stat.armor-=1;},need:['fqy'],hint:'在江湖旧梦里想起达摩'},
+  {id:'yunv',ic:'玉',n:'剑器残卷',d:'开局 剑器舞 2 重；移速 -6%',a:()=>{run.stat.speed-=.06;},need:['xln','yg'],hint:'想起公孙大娘或项羽'},
+  {id:'jiuyang',ic:'刚',n:'血气残卷',d:'开局 血气方刚 2 重；武功冷却 +8%',a:()=>{run.stat.cd-=.08;},need:['zwj'],hint:'想起裴旻'},
+  {id:'tanzhi',ic:'堂',n:'飞签残卷',d:'开局 惊堂飞签 2 重；生命上限 -10',a:()=>{run.maxHpBase-=10;},need:['hy'],hint:'想起包青天'},
+  {id:'liumai',ic:'永',n:'永字残卷',d:'开局 永字剑气 2 重；生命上限 -15',a:()=>{run.maxHpBase-=15;},need:['dy'],hint:'想起花木兰'},
+  {id:'xixing',ic:'吸',n:'借命残卷',d:'开局 借命大法 2 重；生命上限 -20',a:()=>{run.maxHpBase-=20;},need:['lhc'],hint:'想起李白'},
+  {id:'jiuyin',ic:'阴',n:'掏心残卷',d:'开局 黑虎掏心 2 重；每场战斗开始失去 5% 生命',a:()=>{run.flags.jyScroll=1;},wins:1,hint:'通关一次'},
 ];
 function scrollOpen(){return true;}   // v40 起残卷开局全部能选（原来按记忆碎片/通关次数解锁）
 function showScroll(next){state='story';const open=SCROLLS.filter(scrollOpen),locked=SCROLLS.filter(s=>!scrollOpen(s));
@@ -3234,17 +3234,17 @@ const EV_POOL={
   {t:'在台下起哄',d:'获得 30 晶石',r:()=>{run.crystals+=30;return '你喊得最响。赤鳞族的观众往你手里塞了 30 晶石，求你别喊了。';}},
   {t:'替岩甲族小石报名',d:'失去 10 生命，获得 70 晶石',r:()=>{hurtRaw(10);run.crystals+=70;return '小石上台三秒就被扔了下来，是你接住的（-10 生命）。公主觉得好笑，赏了 70 晶石。';}},
   {t:'站在台下不出手，只看',d:'随机一门武功 +1 重',r:()=>upRandSkill('擂主出了十二招，你记下了十一招。')},
-  {t:'用一根手指把擂主推下台',d:'需要会一阳指：伤害 +6%',need:()=>HAS('yiyang'),r:()=>{run.stat.dmg+=.06;return '一指点在擂主胸口，他自己退下了台。全场安静。伤害 +6%。';}},
+  {t:'用一根手指把擂主推下台',d:'需要会一指禅：伤害 +6%',need:()=>HAS('yiyang'),r:()=>{run.stat.dmg+=.06;return '一指点在擂主胸口，他自己退下了台。全场安静。伤害 +6%。';}},
   {t:'跟公主讨价还价',d:'获得一件遗物，失去 40 晶石',r:()=>payOr(40,()=>{const g=gainRelic();return g?`公主嫌你烦，挑了一件扔给你：${RELICS[g].n}。`:'公主的宝贝你都有了，她把 40 晶石退给了你。';})},
   {t:'把擂台拆了当柴烧',d:'获得 45 晶石，移速 +4%',r:()=>{run.crystals+=45;run.stat.speed+=.04;return '跑得比赤鳞族护卫快。木头卖了 45 晶石，腿脚也活泛了。';}},
   {t:'当众宣布：这台子太矮',d:'生命上限 +12',r:()=>{run.maxHpBase+=12;computeStats();run.hp+=12;return '弹幕刷了一整屏“狂”。你挺直了腰：生命上限 +12。';}},
   {t:'挑战公主本人',d:'失去 20 生命，获得遗物 + 50 晶石',r:()=>{hurtRaw(20);run.crystals+=50;const g=gainRelic();return `公主的鞭子很快，你挨了两下（-20 生命）。她认输时把家传的东西和 50 晶石一起给了你${g?'：'+RELICS[g].n:''}。`;}},
-  {t:'把吸星大法用在擂主身上',d:'需要会吸星大法：生命上限 +15，回满生命',need:()=>HAS('xixing'),r:()=>{run.maxHpBase+=15;computeStats();run.hp=S.maxHp;return '擂主的力气一点点流进你身体里。他站不住了，你精神百倍。';}}],
+  {t:'找擂主借点命',d:'需要会借命大法：生命上限 +15，回满生命',need:()=>HAS('xixing'),r:()=>{run.maxHpBase+=15;computeStats();run.hp=S.maxHp;return '擂主的力气一点点流进你身体里。他站不住了，你精神百倍。';}}],
  blackdoc:[
   {t:'让他扎针',d:'生命上限 -10，随机一门武功 +1 重',r:()=>{run.maxHpBase-=10;computeStats();run.hp=Math.min(run.hp,S.maxHp);return upRandSkill('针扎进去的时候，你想起来一招。');}},
   {t:'买一贴止血膏',d:'花 30 晶石，回复 40% 生命',r:()=>payOr(30,()=>{healPct(.4);return '药膏凉丝丝的。郎中嘀咕：“三阶的也懂行。”';})},
   {t:'买一瓶来路不明的药',d:'花 50 晶石，随机获得一项加成。伤害 +15%、移速 +12% 或生命上限与当前生命各 +25',r:()=>payOr(50,()=>{const k=pick(['dmg','speed','maxhp']);STATS[k].a();computeStats();return `一口闷了。${STATS[k].n}涨了：${STATS[k].d}。`;})},
-  {t:'让他看看你的蛊',d:'需要会蛤蟆功或生死符：获得 毒心散',need:styleNeed('duxin'),r:()=>styleOpt('duxin','郎中看完脸都白了，把压箱底的毒药塞给你求你快走。')},
+  {t:'让他看看你的蛊',d:'需要会当阳大吼或招安符：获得 孙二娘的蒙汗药',need:styleNeed('duxin'),r:()=>styleOpt('duxin','郎中看完脸都白了，把压箱底的毒药塞给你求你快走。')},
   {t:'换血',d:'现在失去 25 点生命。之后每场开战时回复 10% 生命',r:()=>{hurtRaw(25);run.flags.bloodSwap=1;return '新血是外星的，热得发烫。以后每场开打你都会先回一口气。';}},
   {t:'教他认中原穴位',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '他学得很认真，付了 60 晶石学费。';}},
   {t:'点他的穴，自己动手治',d:'回满生命，生命上限 -5',r:()=>{run.maxHpBase-=5;computeStats();run.hp=S.maxHp;return '你点了他的穴，自己动手。手法糙了点，伤是好了。';}},
@@ -3254,13 +3254,13 @@ const EV_POOL={
  trapped:[
   {t:'砸了拖曳光束',d:'失去 15 生命，获得一件遗物',r:()=>{hurtRaw(15);const g=gainRelic();return g?`光束发生器被你一扳手砸烂了。二阶的人把传家宝塞给你：${RELICS[g].n}。`:'光束发生器被你砸烂了。他们凑了 60 晶石给你。';}},
   {t:'把画面发上直播',d:'获得 40 晶石，伤害 +3%',r:()=>{run.crystals+=40;run.stat.dmg+=.03;return '直播间炸了，四阶舰队灰溜溜地关了光束。打赏 40 晶石。';}},
-  {t:'用乾坤大挪移把光束挪回去',d:'需要会乾坤大挪移：获得 摄魂铃',need:styleNeed('shehun'),r:()=>styleOpt('shehun','光束拐了个弯，把四阶舰长自己的船吊了起来。二阶的人送你一只铃。')},
+  {t:'用飞剑归鞘把光束甩回去',d:'需要会飞剑归鞘：获得 摄魂铃',need:styleNeed('shehun'),r:()=>styleOpt('shehun','光束拐了个弯，把四阶舰长自己的船吊了起来。二阶的人送你一只铃。')},
   {t:'冲上四阶的船',d:'失去 25 生命，获得 120 晶石',r:()=>{hurtRaw(25);run.crystals+=120;return '舰桥上没人拦得住你。舰长交出 120 晶石赎回了他的椅子。';}},
   {t:'教二阶的人怎么反抗',d:'生命上限 +10',r:()=>{run.maxHpBase+=10;computeStats();run.hp+=10;return '他们学会了砸发生器的位置。你觉得这比打赢一场还痛快。';}},
   {t:'当没看见',d:'获得 20 晶石（从残骸里捡）',r:()=>{run.crystals+=20;return '你转身走了。走出很远，还能听到拍舷窗的声音。';}},
   {t:'要四阶给个说法',d:'随机一门武功 +1 重',r:()=>upRandSkill('你在频道里骂了三分钟。四阶舰长回了一句“三阶也配”。你气得出手比平时快。')},
   {t:'把二阶的船拖去禾星商队',d:'本局在禾星商队购物打八折',r:()=>{run.flags.fan=true;return '二阶的人成了禾二丫的新客人。禾二丫给你记了一笔人情。';}},
-  {t:'用降龙掌把光束震断',d:'需要会降龙十八掌：伤害 +6%',need:()=>HAS('xianglong'),r:()=>{run.stat.dmg+=.06;return '一掌出去，光束像琴弦一样断了。伤害 +6%。';}},
+  {t:'用游龙爪把光束抓断',d:'需要会游龙十八爪：伤害 +6%',need:()=>HAS('xianglong'),r:()=>{run.stat.dmg+=.06;return '一爪出去，光束像琴弦一样断了。伤害 +6%。';}},
   {t:'向领航员学踏风诀',d:'冲刺落地时射出穿敌风刃',r:()=>{STATS.wind86.a();return '踏风诀又进了一重。';}}],
  scout:[
   {t:'让他看看天花板',d:'暴击率 +5%',r:()=>{run.stat.crit+=.05;return '你一指弹碎了他的护盾，又弹碎了他的数据板。“天花板？”';}},
@@ -3269,35 +3269,35 @@ const EV_POOL={
   {t:'把他的数据改成“七阶”',d:'伤害 +5%，以后的精英更凶',r:()=>{run.stat.dmg+=.05;run.flags.scoutBuff=1;return '星探的报告传回五阶，所有人都在问七阶的地球人是谁。';}},
   {t:'问他五阶的弱点',d:'对精英和首领伤害 +10%',r:()=>{run.flags.bigHunt=Math.min(2,(run.flags.bigHunt||0)+1);return '他说漏了嘴：五阶的甲壳，关节处最薄。';}},
   {t:'让他陪你练一场',d:'失去 15 生命，护甲 +1',r:()=>{hurtRaw(15);run.stat.armor+=1;return '他的拳头很重。挨了几下，你知道怎么卸力了。';}},
-  {t:'用凌波微步在他身边转三圈',d:'需要会凌波微步：移速 +7%',need:()=>HAS('lingbo'),r:()=>{run.stat.speed+=.07;return '他的仪器跟不上你。报告上写着：无法测量。';}},
+  {t:'用扑朔迷离步在他身边转三圈',d:'需要会扑朔迷离步：移速 +7%',need:()=>HAS('lingbo'),r:()=>{run.stat.speed+=.07;return '他的仪器跟不上你。报告上写着：无法测量。';}},
   {t:'没收他的扫描仪',d:'获得遗物 星图残片（已有得 60 晶石）',r:()=>{if(R('xingtu')){run.crystals+=60;return '扫描仪拆了卖了 60 晶石。';}gainRelic('xingtu');return '扫描仪里有一块会发光的碎片：星图残片。';}},
   {t:'问他见没见过冰洞',d:'回复 20 生命，好像想起点什么',r:()=>{run.hp=Math.min(S.maxHp,run.hp+20);return '他说五阶档案里有一个冰洞坐标，就在地球。你没再问。';}},
   {t:'一句话也不说，转身就走',d:'获得 30 晶石，生命上限 +5',r:()=>{run.crystals+=30;run.maxHpBase+=5;computeStats();return '他追了你半条街，硬塞给你 30 晶石：“签个名吧。”';}}],
  gupool:[
-  {t:'把手伸进去',d:'需要会毒功：失去 12 生命，获得 毒心散',need:styleNeed('duxin'),r:()=>styleOpt('duxin','池子里的东西咬了你一口，又松开了，像认出了老主人。',12)},
+  {t:'把手伸进去',d:'需要会毒功：失去 12 生命，获得 孙二娘的蒙汗药',need:styleNeed('duxin'),r:()=>styleOpt('duxin','池子里的东西咬了你一口，又松开了，像认出了老主人。',12)},
   {t:'舀一瓢带走',d:'需要会毒功和火功：获得 阴阳蛊',need:styleNeed('yinyang'),r:()=>styleOpt('yinyang','一瓢里冷热两只蛊，正打得难解难分。')},
   {t:'放一把火烧了蛊池',d:'获得 50 晶石，招式范围 +5%',r:()=>{run.crystals+=50;run.stat.area+=.05;return '池子烧干了，底下结着 50 晶石。';}},
-  {t:'喝一口',d:'70% 生命上限 +15，并回复 15 点生命。30% 失去 25 点生命',r:()=>gamble(.7,()=>{run.maxHpBase+=15;computeStats();run.hp+=15;return '一股热流从喉咙冲到脚底：生命上限 +15。';},()=>{hurtRaw(25);return '你吐了半天（-25 生命）。白驼山的东西果然不能乱喝。';})},
-  {t:'用九阳神功把蛊逼出来',d:'需要会九阳神功：获得 圣火旗',need:styleNeed('liehuo'),r:()=>styleOpt('liehuo','蛊虫被烫得满池乱窜，池底露出一面烧了七百年的旗。')},
+  {t:'喝一口',d:'70% 生命上限 +15，并回复 15 点生命。30% 失去 25 点生命',r:()=>gamble(.7,()=>{run.maxHpBase+=15;computeStats();run.hp+=15;return '一股热流从喉咙冲到脚底：生命上限 +15。';},()=>{hurtRaw(25);return '你吐了半天（-25 生命）。苗疆的东西果然不能乱喝。';})},
+  {t:'仗着血气方刚，把蛊硬逼出来',d:'需要会血气方刚：获得 圣火旗',need:styleNeed('liehuo'),r:()=>styleOpt('liehuo','蛊虫被烫得满池乱窜，池底露出一面烧了七百年的旗。')},
   {t:'把蛊卵卖给黑市',d:'获得 80 晶石',r:()=>{run.crystals+=80;return '黑市的人出价很爽快：80 晶石。';}},
   {t:'养一只在袖子里',d:'中毒和灼烧伤害 +20%',r:()=>{run.flags.guSleeve=1;return '它很乖，只咬别人。';}},
   {t:'用池水淬一遍扳手',d:'扳手 +1 重（满了得 60 晶石）',r:()=>{if(run.skills.wrench>=SK.wrench.max){run.crystals+=60;return '扳手已经练到头，淬下来一层毒渣卖了 60 晶石。';}const lv=gainSkill('wrench',true);return `扳手泛起绿光。扳手到了第 ${lv} 重。`;}},
   {t:'走开',d:'回复 10 生命',r:()=>{run.hp=Math.min(S.maxHp,run.hp+10);return '有些东西，不碰最好。';}},
   {t:'把直播镜头对准蛊池',d:'获得 40 晶石，伤害 +3%',r:()=>{run.crystals+=40;run.stat.dmg+=.03;return '观众吓坏了，打赏刷屏，让你快离开。';}}],
  icecave:[
-  {t:'在冰里坐一会儿',d:'需要会寒气武功：获得 寒玉床碎片',need:styleNeed('hanyu'),r:()=>styleOpt('hanyu','冰很冷，你却觉得很熟悉。冰床的一角被你掰了下来。')},
+  {t:'在冰里坐一会儿',d:'需要会寒气武功：获得 四百年老冰',need:styleNeed('hanyu'),r:()=>styleOpt('hanyu','冰很冷，你却觉得很熟悉。你掰下了自己躺过的那一块。')},
   {t:'一拳把冰洞砸塌',d:'招式范围 +8%',r:()=>{run.stat.area+=.08;return '冰洞塌了。等我想起来，自己会回来拿。';}},
   {t:'顺着回声往里走',d:'失去 15 生命，想起一门新武功',r:()=>{hurtRaw(15);return newSkillMsg('越往里越冷。走到尽头，墙上刻着一套招式，是你自己的字迹。');}},
   {t:'在冰墙上刻下名字',d:'生命上限 +10',r:()=>{run.maxHpBase+=10;computeStats();run.hp+=10;return '历飞雨。刻完你才发现，墙上原本就有这三个字。';}},
   {t:'凿冰卖钱',d:'获得 70 晶石',r:()=>{run.crystals+=70;return '这种冰在外星能卖好价钱：70 晶石。';}},
-  {t:'用玉女素心剑削一面冰镜',d:'需要会玉女素心剑：暴击率 +5%',need:()=>HAS('yunv'),r:()=>{run.stat.crit+=.05;return '冰镜里的你，二十岁。剑意更准了。';}},
+  {t:'舞一段剑器，削出一面冰镜',d:'需要会剑器舞：暴击率 +5%',need:()=>HAS('yunv'),r:()=>{run.stat.crit+=.05;return '冰镜里的你，二十岁。剑意更准了。';}},
   {t:'冻一会儿，冷静冷静',d:'武功冷却 -6%',r:()=>{run.stat.cd+=.06;return '心静了，出手也快了。';}},
   {t:'把玉蝉放在冰上',d:'回满生命',r:()=>{run.hp=S.maxHp;return '玉蝉轻轻响了一声。你身上的伤，好像倒回了几天前。';}},
   {t:'带一块冰回船上',d:'每场战斗开局多 3 秒无敌',r:()=>{run.flags.iceGuard=1;return '那块冰一直不化，放在胸口很安心。';}},
   {t:'喊一声，听回声',d:'获得 30 晶石，移速 +3%',r:()=>{run.crystals+=30;run.stat.speed+=.03;return '回声喊的不是“历飞雨”，是另一个名字。你没听清，只捡到冰里的 30 晶石。';}}],
  puppets:[
   {t:'上台改戏',d:'需要会操控类武功：获得 摄魂铃',need:styleNeed('shehun'),r:()=>styleOpt('shehun','你接过提线，让五阶傀儡给地球傀儡磕了三个头。傀儡师把吃饭的家伙塞给你。')},
-  {t:'学他的炼尸手法',d:'需要会白骨爪、吸星或乾坤：获得 炼尸丹',need:styleNeed('lianshi'),r:()=>styleOpt('lianshi','傀儡师的配方很粗糙，你改了两味药。')},
+  {t:'学他的赶尸手法',d:'需要会黑虎掏心、借命大法或飞剑归鞘：获得 湘西赶尸丹',need:styleNeed('lianshi'),r:()=>styleOpt('lianshi','傀儡师的配方很粗糙，你改了两味药。')},
   {t:'拆了他的台子',d:'获得 60 晶石',r:()=>{run.crystals+=60;return '傀儡师抱着钱箱跑了，落下 60 晶石。';}},
   {t:'让他照你的样子做一个傀儡',d:'每场战斗开局有一只傀儡替你打 8 秒',r:()=>{run.flags.puppetBuddy=1;return '傀儡做得不太像，太老了。你让他改年轻点。';}},
   {t:'坐在台下看完',d:'随机一门武功 +1 重',r:()=>upRandSkill('戏里五阶的那一招，破绽有三处。你记下了。')},
@@ -3315,7 +3315,7 @@ const EV_POOL={
   {t:'让他回放精英战',d:'对精英和首领伤害 +10%',r:()=>{run.flags.bigHunt=Math.min(2,(run.flags.bigHunt||0)+1);return '一帧一帧看下来，统领的破绽全在关节。';}},
   {t:'把镜头转向四阶观众席',d:'获得 50 晶石',r:()=>{run.crystals+=50;return '四阶的人在打哈欠。全星域都看见了。四阶的赞助商赔了 50 晶石了事。';}},
   {t:'不看了，去睡觉',d:'回复 30% 生命',r:()=>{healPct(.3);return '回放是给看客的。你睡得很香。';}},
-  {t:'回放独孤九剑那一段',d:'需要会独孤九剑：获得 血饮刀',need:styleNeed('xueyin'),r:()=>styleOpt('xueyin','慢镜头里，剑尖每一下都带着血雾。主持送来一把刀，说这才配你。')},
+  {t:'回放醉仙九剑那一段',d:'需要会醉仙九剑：获得 庖丁的刀',need:styleNeed('xueyin'),r:()=>styleOpt('xueyin','慢镜头里，剑尖每一下都带着血雾。主持送来一把刀，说这才配你。')},
   {t:'要他道歉',d:'70% 得一件遗物，30% 被罚 30 晶石',r:()=>gamble(.7,()=>{const g=gainRelic();return g?`曜衡没道歉，送来一件东西：${RELICS[g].n}。`:'曜衡没道歉，送来 60 晶石。';},()=>{run.crystals=Math.max(0,run.crystals-30);return '大会说你扰乱秩序，罚 30 晶石。你记下了。';})}],
  smith:[
   {t:'让他打磨扳手',d:'扳手 +1 重（满了得 60 晶石）',r:()=>{if(run.skills.wrench>=SK.wrench.max){run.crystals+=60;return '没什么可磨的了，老铁匠倒找你 60 晶石。';}const lv=gainSkill('wrench',true);return `磨了一夜，扳手亮得能照人。扳手到了第 ${lv} 重。`;}},
@@ -3416,7 +3416,7 @@ const BOON10=[
   {ic:'骨',n:'雪山里冻出来的筋骨',d:'生命上限 +25',a:()=>{run.maxHpBase+=25;computeStats();run.hp=S.maxHp;return '骨头咯咯作响。';}},
   {ic:'私',n:'团长的私房钱',d:'获得 160 晶石，但生命上限 -15',a:()=>{run.crystals+=160;run.maxHpBase-=15;computeStats();run.hp=Math.min(run.hp,S.maxHp);return '团长：“省着点花。”';}},
   {ic:'悟',n:'一夜没睡',d:'多 2 次重新推演，另得 40 晶石',a:()=>{run.rerolls=(run.rerolls||0)+2;run.crystals+=40;return '你把记忆里的招式翻来覆去想了一夜。';}},
-  {ic:'丸',n:'一瓶九花玉露丸',d:'每场战斗开局回复 10% 生命',a:()=>{run.flags.bloodSwap=1;return '药香很淡，够用一路。';}},
+  {ic:'丸',n:'一瓶十全大补丸',d:'每场战斗开局回复 10% 生命',a:()=>{run.flags.bloodSwap=1;return '药香很淡，够用一路。';}},
   {ic:'扳',n:'磨一磨扳手',d:'扳手 +1 重',a:()=>{const lv=gainSkill('wrench',true);return `扳手到了第 ${lv} 重。`;}},
   {ic:'冰',n:'冰洞里带出的冰',d:'每场战斗开局 3 秒无敌，移速 +5%',a:()=>{run.flags.iceGuard=1;run.stat.speed+=.05;return '那块冰一直不化，放在胸口很安心。';}},
 ];
@@ -3595,8 +3595,8 @@ const ACT2_PRO=[
   {sys:true,who:'系 统',t:'万星大会 · 海选开始。当前分组：垫底组。海选积分达到 30 升入普通组，达到 70 进入种子组。'},
   {who:'历飞雨',t:'种子组？我要的是冠军站的那个位置。'}];
 const ACT2_RE=[
-  {t:'春秋蝉振翅。光阴倒流，回到了海选开始的那一刻。'},
-  {sys:true,who:'系 统',t:'春秋蝉 · 回溯至第二幕开头。武功、遗物、记忆，全部保留。'},
+  {t:'光阴蝉振翅。光阴倒流，回到了海选开始的那一刻。'},
+  {sys:true,who:'系 统',t:'光阴蝉 · 回溯至第二幕开头。武功、遗物、记忆，全部保留。'},
   {who:'曜衡（主持）',t:'海选分组公布。三阶地球……垫底组。'},
   {who:'历飞雨',t:'（这句话我听过了。下一句是“浪费场地”。）……这一次，换我先说：曜衡，给我留个前排的位子。'}];
 
@@ -3631,7 +3631,7 @@ const EV2=[
     {t:'研究针剂的原理',d:'伤害 +6%',r:()=>{run.stat.dmg+=.06;return '四阶的基因强化，原来就是逼着身体透支。……内力也能这么用，只是不伤根。伤害 +6%。';}}]},
  {id:'a2fung',t:'菌语族被围',ic:'菌',text:'候场区里，几个赤鳞族选手把菌语族的小选手围在墙角，一根一根掰他们的菌盖玩。',
   pool:[{t:'出手',d:'失去 12 生命，海选积分 +10',r:()=>{hurtRaw(12);addScore(10);return '赤鳞族选手跑了。菌语族的小选手把一朵发光的小蘑菇塞进你手里：“谢、谢谢！”积分 +10。';}},
-    {t:'只用一根手指',d:'需要弹指神通。积分 +12，弹指神通 +1 重',need:()=>HAS('tanzhi'),r:()=>{addScore(12);const lv=gainSkill('tanzhi',true);return `你弹了三下，赤鳞族选手倒了三个。弹指神通 · 第 ${lv} 重。`;}},
+    {t:'只用一根手指',d:'需要惊堂飞签。积分 +12，惊堂飞签 +1 重',need:()=>HAS('tanzhi'),r:()=>{addScore(12);const lv=gainSkill('tanzhi',true);return `你甩了三枚签，赤鳞族选手倒了三个。惊堂飞签 · 第 ${lv} 重。`;}},
     {t:'给菌语族买药',d:'花 40 晶石，生命上限 +15，积分 +4',need:()=>run.crystals>=40,r:()=>{run.crystals-=40;run.maxHpBase+=15;computeStats();addScore(4);return '菌语族长老亲自来道谢，送了你一碗蘑菇汤。这次汤里没有东西在游。';}},
     {t:'当没看见',d:'无事发生',r:()=>'你走过去了。身后传来细细的哭声。'}]},
  {id:'a2ref',t:'裁判的黑哨',ic:'哨',text:'上一场的计分板上，地球的积分被裁判扣掉了一截，理由一栏写着：“三阶，疑似作弊。”',
@@ -3739,7 +3739,7 @@ const BOSS2_KNEEL=[
   {t:'整座擂台的重力翻了十几倍，地板一寸一寸往下陷。看台上有人站了起来，等着看三阶的人跪下去。'},
   {sys:true,who:'系 统',t:'警告：四阶重力场。宿主双腿负重十二倍。目标展开基因铠甲，常规伤害降至 20%。'},
   {who:'历飞雨',t:'……腿是沉了点。手，还没沉。'},
-  {sys:true,who:'系 统',t:'检索记忆库……亢龙有悔，力从地起。站稳别动，真气蓄得最快。蓄满一掌，打三掌，把他拍出擂台。'}];
+  {sys:true,who:'系 统',t:'检索记忆库……七进七出，力从地起。站稳别动，真气蓄得最快。蓄满一爪，打三爪，把他拍出擂台。'}];
 const ARENA_R=400;
 function boss2StartBase(){const b=battle;b.paused=true;b.hz=b.hz||[];run.boss2Seen=(run.boss2Seen||0)+1;
   dialog(BOSS2_PRE,()=>{b.paused=false;player.needRelease=true;const p=spawnPos(380);
@@ -3771,7 +3771,7 @@ function boss2AI(e,dt,d,ux,uy){const b=battle,p=player;
     puff(e.x,e.y,24,'#ff6a3a',220,4,.5);note('冠军亲卫上台了','#ff8a6a');}}
 function startKneel(e){const b=battle;e.kneel=true;e.armor=.2;e.charge=0;b.paused=true;for(const bl of b.ebul)bl.life=0;b.hz=[];
   stampFx('跪 下');shake(24);sfx('boom');
-  dialog(BOSS2_KNEEL,()=>{b.paused=false;player.needRelease=true;b.kneelT=0;msg('站稳别动，蓄满真气 → 亢龙有悔！（还差 3 掌）',6,true);});}
+  dialog(BOSS2_KNEEL,()=>{b.paused=false;player.needRelease=true;b.kneelT=0;msg('站稳别动，蓄满真气 → 七进七出！（还差 3 爪）',6,true);});}
 function upd26BossBase(dt){const b=battle,e=b.boss,p=player;if(!e||e.dead)return;
   // 曲速/三连斩的爪击判定（复用异种的 triple 执行逻辑）
   if(e.claw&&e.act!=='wind'&&e.act!=='exec')e.claw=false;
@@ -3787,12 +3787,12 @@ function upd26BossBase(dt){const b=battle,e=b.boss,p=player;if(!e||e.dead)return
     e.charge=Math.min(1,e.charge+dt*(moving?.11:.9));
     if(e.charge>=1&&dd<720)kneelPalm(e);}}
 function kneelPalm(e){const b=battle,p=player;e.charge=0;b.msgs=[];e.palms++;const a=Math.atan2(e.y-p.y,e.x-p.x);setPose('palm',a,.5);
-  stampFx(e.palms>=3?'亢龙有悔 · 出界':'亢龙有悔');shake(e.palms>=3?30:18);b.hitstop=e.palms>=3?.32:.16;sfx('boom');sfx('palm');
+  stampFx(e.palms>=3?'七进七出 · 出界':'七进七出');shake(e.palms>=3?30:18);b.hitstop=e.palms>=3?.32:.16;sfx('boom');sfx('palm');
   b.atks.push(A_palm({x:p.x,y:p.y-8,vx:Math.cos(a)*420,vy:Math.sin(a)*420,r:90,dmg:0,knock:0,life:.7}));
   const dmg=Math.round(e.maxHp*(e.palms>=3?.12:.06));e.hp-=dmg;e.flash=.3;addNum(e.x,e.y-e.r-10,dmg,true);e.stun=e.palms>=3?3.2:.9;
   puff(e.x,e.y,60,'#ffd070',380,5,.8);puff(e.x,e.y,30,'#ff6a3a',300,3,.6);
   for(const o of b.enemies)if(!o.big&&!o.dead)dmgEnemy(o,80,o.x-p.x,o.y-p.y,600);for(const bl of b.ebul)bl.life=0;
-  if(e.palms<3){const kb=260;e.x+=Math.cos(a)*kb;e.y+=Math.sin(a)*kb;msg(`还差 ${3-e.palms} 掌！`,2.5,true);dm(['【赤鳞】冠军被推开了？？','【岩甲】一掌！','【解说】这次我不猜了，我坐下看。','【光翼】重力场里还能出掌？'],2);}
+  if(e.palms<3){const kb=260;e.x+=Math.cos(a)*kb;e.y+=Math.sin(a)*kb;msg(`还差 ${3-e.palms} 爪！`,2.5,true);dm(['【赤鳞】冠军被推开了？？','【岩甲】一爪！','【解说】这次我不猜了，我坐下看。','【光翼】重力场里还能出爪？'],2);}
   else{e.kneel=false;e.armor=null;e.out=true;e.phase=2;e.p3=true;const kb=ARENA_R+260;e.ox=e.x;e.oy=e.y;e.x=Math.cos(a)*(ARENA_R+70);e.y=Math.sin(a)*(ARENA_R+70)*.55;
     b.ringOut={t:0,x0:e.ox,y0:e.oy,x1:e.x,y1:e.y};
     dm(['【全场】出界！！！','【赤鳞】冠军……被拍出擂台了','【解说】三阶把四阶的座位打飞了！','【岩甲】恩人！！！','【光翼】把录像给我，现在','【禾星】跪下的是谁啊？？'],6);
@@ -3831,7 +3831,7 @@ function boss2WinBase(){const b=battle;state='story';b.paused=true;run.floorsDon
     el.querySelector('#go3').addEventListener('click',startAct3);el.querySelector('#home').addEventListener('click',()=>{metaAward();showTitle();});uiKey=e=>{if(e.code==='Enter'||e.code==='Space')startAct3();};setTimeout(()=>el.querySelector('#go3').focus(),30);});}
 
 
-// ---------- 进入第二幕 / 春秋蝉回到第二幕开头 ----------
+// ---------- 进入第二幕 / 光阴蝉回到第二幕开头 ----------
 function startAct2Base(){if(!run)return;
   run.act=2;run.base=15;NF=10;run.pos=null;run.map=genMap();run.scenes=run.scenes.slice(0,15).concat([15,...shuffle([16,17,18,19,20,21,22,23]),24]);
   run.score2=0;run.rank2=0;run.evs=run.evs||[];run.metaGot=null;run.caravanLock=0;computeStats();run.hp=S.maxHp;battle=null;
@@ -4019,12 +4019,12 @@ function goFull(){const d=document.documentElement;try{const r=(d.requestFullscr
 TOUCH.rotOk=true;document.documentElement.classList.add('rotok');
 applyMob();mobPX();
 
-// ================= v28：生死符替换天山折梅手；偷天换日改为「武功暴涨」 =================
-// ---- 生死符（沿用 zhemei 这个编号，存档、遗物、连招自动对上） ----
-Object.assign(SK.zhemei,{n:'生死符',ic:'符',k:'内功',from:'虚竹 · 天山童姥',
-  d:['弹出一枚生死符。中符的小兵听你号令，替你打 2.5 秒（同时最多 2 个）','两枚符，号令 3.5 秒（最多 3 个）','三重 · 符毒发作：号令结束时，中符的小兵当场爆开，炸伤身边的敌人','三枚符，被号令的小兵冲得更快、打得更狠（最多 5 个）','生死符大成：四枚符，号令 7 秒；精英首领中符会中毒破甲；你的兵打死的敌人 35% 也被种上符']});
+// ================= v28：招安符替换招安符；偷天换日改为「武功暴涨」 =================
+// ---- 招安符（沿用 zhemei 这个编号，存档、遗物、连招自动对上） ----
+Object.assign(SK.zhemei,{n:'招安符',ic:'符',k:'内功',from:'鲁智深',
+  d:['甩出一道招安符。贴上的小兵听你号令，替你打 2.5 秒（同时最多 2 个）','两道符，号令 3.5 秒（最多 3 个）','三重 · 散伙：号令结束时，贴着符的小兵当场爆开，炸伤身边的敌人','三道符，被号令的小兵冲得更快、打得更狠（最多 5 个）','招安大成：四道符，号令 7 秒；精英首领贴上符会中毒破甲；你的兵打死的敌人 35% 也被贴上符']});
 ST_D.zhemei=[null,'号令：中符的小兵替你打 2.5 秒，最多 2 个','号令 3.5 秒，最多 3 个','三重 · 发作：号令结束时爆开，炸伤身边敌人','号令的小兵更快更狠，最多 5 个','五重：精英首领中符会中毒破甲；被你的兵打死的敌人 35% 也被种上符'];
-if(typeof MORPH!=='undefined'&&MORPH.zhemei)MORPH.zhemei=['虚竹','#96ffd2','生死符 · 号令群豪'];
+if(typeof MORPH!=='undefined'&&MORPH.zhemei)MORPH.zhemei=['鲁智深','#96ffd2','招安符 · 都跟洒家走'];
 if(typeof STYLE_FOR!=='undefined'&&STYLE_FOR.shehun&&!STYLE_FOR.shehun.includes('zhemei'))STYLE_FOR.shehun.push('zhemei');
 const SS_N=[0,1,2,2,3,4],SS_CAP=[0,2,3,4,5,7],SS_T=[0,2.5,3.5,4.5,5.5,7],SS_P=[0,.6,.8,1,1.35,1.6],SS_CD=[0,3.2,2.9,2.6,2.3,2.0];
 function ssCount(){let n=0;for(const e of battle.enemies)if(!e.dead&&e.charmT>0&&e.ssC)n++;return n;}
@@ -4136,7 +4136,7 @@ function reportHtml(full){const R0=rep(),tot=Object.values(R0.dmg).reduce((a,b)=
 const XM=[null,
  ['精英多一个词缀'],['小怪生命 +15%'],['商队涨价 25%'],['调息和回血效果 -30%'],['首领和冠军生命 +20%、攻击 +15%'],
  ['开局少 30 晶石'],['小怪移速 +10%'],['小怪伤害 +15%'],['精英再多一个词缀、生命 +20%'],['心魔附体：所有敌人生命再 +20%']];
-const XM_LINE=[null,'心魔？我当魔头那些年，心魔见了我得绕道走。','又是你。上回压下去，这回还敢冒头？','心魔说我会输。它上一次说这话，是在华山之巅。',
+const XM_LINE=[null,'心魔？我当魔头那些年，心魔见了我得绕道走。','又是你。上回压下去，这回还敢冒头？','心魔说我会输。它上一次说这话，是在当阳桥上。',
  '吵。打完这场再收拾你。','你变强了，我也不差。','少了几块晶石而已。我历飞雨缺过钱？','快？我的脚比你的念头还快。','痛一点才知道自己还活着。',
  '精英多几个本事，正好多偷几招。','十重心魔……行，今天让你看看什么叫魔头。'];
 function xm(){return (run&&run.xm)||0;}
@@ -4231,32 +4231,32 @@ function drawShrHud(){const b=battle;if(!b||!b.shr||state!=='battle')return;cons
 
 // ================= v30：武功合璧 =================
 const FUSE={
- f_longxiao:{a:'xianglong',b:'jiuyang',n:'龙啸九天',ic:'龙',col:'#ff9a3c',d:'一掌打出三条火龙，穿透并灼烧沿途的敌人',
+ f_longxiao:{a:'xianglong',b:'jiuyang',n:'龙啸九天',ic:'龙',col:'#ff9a3c',d:'一爪甩出三条火龙，穿透并灼烧沿途的敌人',
    cast(){const p=player,e=densest(520);const a0=e?Math.atan2(e.y-p.y,e.x-p.x):p.fx>0?0:Math.PI;setPose('palm',a0,.3);
      for(const da of [-.5,0,.5]){const a=a0+da;battle.atks.push(A_palm({x:p.x+Math.cos(a)*16,y:p.y-8+Math.sin(a)*16,vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:62*S.area,dmg:78,knock:460,life:1.1}));}
      sfx('palm');shake(4);return 2.8;},st(e){burn(e,10,4);}},
- f_jianying:{a:'dugu',b:'lingbo',n:'剑影凌波',ic:'影',col:'#8ad0ff',d:'残影瞬间闪到六个敌人身边各刺一剑，叠满流血',
+ f_jianying:{a:'dugu',b:'lingbo',n:'醉影迷离',ic:'影',col:'#8ad0ff',d:'残影瞬间闪到六个敌人身边各刺一剑，叠满流血',
    cast(){const b=battle,p=player,used=new Set();let n=0;for(let i=0;i<6;i++){const e=nearest(p.x,p.y,520,used);if(!e)break;used.add(e);n++;
        setTimeout(()=>{if(battle!==b||b.won)return;b.atks.push(A_image({x:e.x,y:e.y,fx:e.x>p.x?1:-1,R:80*S.area,dmg:92}));sfx('slash');},i*70);}
      return n?2.1:.4;},st(e){bleed(e,3,6,6);}},
- f_shengsi:{a:'zhemei',b:'qiankun',n:'生死挪移',ic:'挪',col:'#bfefff',d:'用漩涡卷住敌人。漩涡消失后，被卷入的小兵会为你作战 5 秒',
+ f_shengsi:{a:'zhemei',b:'qiankun',n:'招安归鞘',ic:'挪',col:'#bfefff',d:'用漩涡卷住敌人。漩涡消失后，被卷入的小兵会为你作战 5 秒',
    cast(){const b=battle,e=densest(520);if(!e)return .5;const x=e.x,y=e.y;b.atks.push(A_vortex({x,y,R:150*S.area,life:1.4,dmg:30}));
      setTimeout(()=>{if(battle!==b||b.won)return;let c=0;for(const o of b.enemies){if(o.dead||isBig(o)||o.charmT>0)continue;if(Math.hypot(o.x-x,o.y-y)<170*S.area&&c<8&&ssCount()<10){if(charm(o,5,1.4)){o.ssC=1;o.shBoom=1;c++;}}}
        b.parts.push({ring:true,x,y,r:10,R:180,life:.4,max:.4,col:'rgba(190,240,255,'});if(c)addNum(x,y-40,`倒戈 ×${c}`,true);},1400);return 5.2;},st(e){chill(e,0);}},
- f_liumai:{a:'yiyang',b:'liumai',n:'六脉一阳',ic:'脉',col:'#ffe890',d:'十二道纯阳剑气向四面八方贯穿全场，打中定身',
+ f_liumai:{a:'yiyang',b:'liumai',n:'永字一指',ic:'脉',col:'#ffe890',d:'十二道金色剑气向四面八方贯穿全场，打中定身',
    cast(){const p=player,b=battle,a0=rand(0,6.28);for(let i=0;i<12;i++){const a=a0+i/12*6.28;b.atks.push(A_beam({x0:p.x,y0:p.y-14,ang:a,len:620*S.area,w:10,dmg:80,col:'#ffe890',core:'#fffbe0',life:.32}));}
      setPose('flick',a0,.2);sfx('slash');shake(3);return 2.6;},st(e){stun(e,.6);}},
- f_yunvtaiji:{a:'yunv',b:'taiji',n:'太极剑阵',ic:'阵',col:'#e8f4ff',d:'十六柄素剑旋成太极往外飞，连中两剑的敌人冻住',
+ f_yunvtaiji:{a:'yunv',b:'taiji',n:'太极剑阵',ic:'阵',col:'#e8f4ff',d:'十六柄剑旋成太极往外飞，连中两剑的敌人冻住',
    cast(){const p=player,b=battle,a0=rand(0,6.28);for(let i=0;i<16;i++){const a=a0+i/16*6.28,sp=i%2?520:380;b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:8,dmg:40,life:.9,pierce:4,col:'#e8f4ff'}));}
      sfx('slash');return 2.2;},st(e){chill(e,2,1.2,true);}},
- f_duwu:{a:'hama',b:'xixing',n:'毒雾吸髓',ic:'髓',col:'#a0ff60',d:'释放一圈能传染的毒雾。每命中一个敌人，你就回复 1 点生命',
+ f_duwu:{a:'hama',b:'xixing',n:'瘴气借命',ic:'髓',col:'#a0ff60',d:'释放一圈能传染的毒雾。每命中一个敌人，你就回复 1 点生命',
    cast(){const p=player,b=battle;if(!nearest(p.x,p.y,260))return .4;b.atks.push(A_ring({x:p.x,y:p.y,R:260*S.area,dmg:85,knock:180,delay:.05}));puff(p.x,p.y,24,'#a0ff60',260,3,.6);sfx('palm');return 3.2;},
    st(e){poison(e,20,4,true);run.hp=Math.min(S.maxHp,run.hp+1);}},
- f_bangzhang:{a:'bangfa',b:'anran',n:'棒打销魂',ic:'魂',col:'#ffb070',d:'朝敌人最密集的三处各拍一掌，击中后使敌人眩晕',
+ f_bangzhang:{a:'bangfa',b:'anran',n:'霸王请罪',ic:'魂',col:'#ffb070',d:'朝敌人最密集的三处各拍一掌，击中后使敌人眩晕',
    cast(){const b=battle;let n=0;const used=[];for(let i=0;i<3;i++){const e=densest(560);if(!e)break;if(used.some(u=>Math.hypot(u.x-e.x,u.y-e.y)<120)&&i)continue;used.push(e);n++;
        setTimeout(()=>{if(battle!==b||b.won)return;b.atks.push(A_bigpalm({x:e.x,y:e.y,R:120*S.area,dmg:96,delay:.25}));},i*160);}
      if(n){setPose('palm',0,.3);sfx('palm');}return n?2.9:.5;},st(e){stun(e,1);}},
- f_jiuyin:{a:'jiuyin',b:'tanzhi',n:'九阴神弹',ic:'弹',col:'#c080ff',d:'弹出五枚阴劲石子，专找血最厚的敌人，打中破甲 30% 并流血',
+ f_jiuyin:{a:'jiuyin',b:'tanzhi',n:'掏心飞签',ic:'弹',col:'#c080ff',d:'甩出五枚带阴劲的飞签，专找血最厚的敌人，打中破甲 30% 并流血',
    cast(){const b=battle,p=player,c=b.enemies.filter(e=>!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-p.x,e.y-p.y)<560).sort((x,y)=>y.hp-x.hp).slice(0,5);if(!c.length)return .4;
      c.forEach((e,i)=>{const a=Math.atan2(e.y-p.y,e.x-p.x);b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*760,vy:Math.sin(a)*760,r:9,dmg:72,life:.9,pierce:1,col:'#c080ff'}));});
      setPose('flick',Math.atan2(c[0].y-p.y,c[0].x-p.x),.16);sfx('slash');return 1.8;},st(e){vuln(e,.3,3,.3);bleed(e,2,5,6);}},
@@ -4270,7 +4270,7 @@ const FUSE={
    cast(){const b=battle,p=player,used=new Set();let n=0;for(let i=0;i<6;i++){const e=nearest(p.x,p.y,480,used);if(!e)break;used.add(e);n++;const a=Math.atan2(e.y-p.y,e.x-p.x);
        b.atks.push(A_qi({x:p.x,y:p.y-12,vx:Math.cos(a)*640,vy:Math.sin(a)*640,dmg:55,pierce:1,life:.8}));}return n?2.4:.4;},
    st(e){poison(e,12,4,true);if(!isBig(e)&&e.charmT<=0&&ssCount()<10&&charm(e,4,1.2)){e.ssC=1;}}},
- f_xuantie:{a:'dugu',b:'anran',n:'玄铁重剑',ic:'铁',col:'#ffb070',d:'抡起玄铁重剑横扫一整圈，范围极大，打中破甲',
+ f_xuantie:{a:'dugu',b:'anran',n:'陌刀横扫',ic:'铁',col:'#ffb070',d:'抡起陌刀横扫一整圈，范围极大，打中破甲',
    cast(){const p=player,b=battle;if(!nearest(p.x,p.y,240))return .4;setPose('wrench',0,.3);b.atks.push(A_slash({ang:rand(0,6.28),R:230*S.area,arc:6.28,dmg:150,knock:520,life:.3,col:'rgba(255,170,90,.55)',edge:'rgba(255,240,210,1)'}));sfx('palm');shake(5);return 2.7;},
    st(e){vuln(e,.25,3,.25);}}};
 const FUSE_IDS=Object.keys(FUSE);
@@ -4358,16 +4358,16 @@ function qInc(k,n,life){const q=qd();if(q)q[k]=(q[k]||0)+(n||1);if(life){CDX.st[
 function lifeInc(k,n){CDX.st[k]=(CDX.st[k]||0)+(n||1);}
 // ---- 新遗物：完成任务才会进入掉落池 ----
 const NEW_RELICS={
- r_bixue:{n:'碧血丹心',ic:'丹',d:'生命低于 30% 时，伤害 +30%',lore:'袁崇焕的旧物，越到绝境越烫手。',ico:'yinxin'},
- r_chunqiu:{n:'春秋扇',ic:'扇',d:'冲刺冷却 -25%',lore:'一扇扇出去，光阴都慢了半拍。',ico:'xiangwei'},
- r_jinzhui:{n:'金蛇锥',ic:'锥',d:'暴击率 +8%',lore:'金蛇郎君的暗器，专打要害。',ico:'jinshe'},
- r_xuanbing:{n:'玄冰碧火酒',ic:'酒',d:'每场战斗开始回复 15% 生命',lore:'一口冰一口火，喝完浑身通泰。',ico:'hulu'},
- r_tiancan:{n:'天蚕丝甲',ic:'甲',d:'护甲 +2',lore:'刀枪不入的天蚕丝，穿在里面看不出来。',ico:'ruanwei'},
- r_daoqiao:{n:'屠龙刀鞘',ic:'鞘',d:'对精英、冠军和首领伤害 +25%',lore:'刀没了，鞘还在。鞘里还留着号令天下的杀气。',ico:'tulong'},
- r_xiangnang:{n:'九花香囊',ic:'囊',d:'每击败 15 人，回复 4.5% 生命',lore:'缝在内层的花瓣，闻起来还有三分春意。',ico:'baonang'},
- r_qishang:{n:'七伤拳谱',ic:'伤',d:'每斩杀一个敌人，回复 0.5 生命',lore:'先伤己再伤人。你偷学的时候把伤己那页撕了。',ico:'chonghou'},
- r_lvzhu:{n:'绿竹琴',ic:'琴',d:'发动「偷天换日」后，武功强化时间延长 3 秒。',lore:'笑傲江湖曲谱的琴，弹起来手上的劲都顺了。',ico:'yuxiao'},
- r_tongmu:{n:'童姥令',ic:'令',d:'倒戈的小兵为你作战的时间延长 50%。',lore:'灵鹫宫的令牌，见令如见天山童姥。',ico:'xinbiao'}};
+ r_bixue:{n:'石灰吟',ic:'丹',d:'生命低于 30% 时，伤害 +30%',lore:'粉骨碎身浑不怕。写这句的于谦，后来真没怕。',ico:'yinxin'},
+ r_chunqiu:{n:'诸葛亮的羽扇',ic:'扇',d:'冲刺冷却 -25%',lore:'他摇了一辈子，从来没见他出过汗。',ico:'xiangwei'},
+ r_jinzhui:{n:'柳叶镖',ic:'锥',d:'暴击率 +8%',lore:'薄得像片柳叶，专打要害。',ico:'jinshe'},
+ r_xuanbing:{n:'杜康酒',ic:'酒',d:'每场战斗开始回复 15% 生命',lore:'何以解忧，唯有杜康。曹操说的，不是广告。',ico:'hulu'},
+ r_tiancan:{n:'金缕玉衣',ic:'衣',d:'护甲 +2',lore:'两千多片玉，一根金线穿到底。汉朝王爷穿着它睡了两千年。',ico:'ruanwei'},
+ r_daoqiao:{n:'青龙刀鞘',ic:'鞘',d:'对精英、冠军和首领伤害 +25%',lore:'刀借走了，鞘还在。鞘里还留着过五关的杀气。',ico:'tulong'},
+ r_xiangnang:{n:'贵妃的香囊',ic:'囊',d:'每击败 15 人，回复 4.5% 生命',lore:'杨贵妃随身戴的银香囊。人不在了，香还在。',ico:'baonang'},
+ r_qishang:{n:'杀敌一千拳谱',ic:'伤',d:'每斩杀一个敌人，回复 0.5 生命',lore:'杀敌一千，自损八百。你偷学的时候，把自损那页撕了。',ico:'chonghou'},
+ r_lvzhu:{n:'高山流水琴',ic:'琴',d:'发动「偷天换日」后，武功强化时间延长 3 秒。',lore:'伯牙摔掉的那张，你捡回来粘好了。弹起来，手上的劲都顺了。',ico:'yuxiao'},
+ r_tongmu:{n:'信陵君的虎符',ic:'虎',d:'倒戈的小兵为你作战的时间延长 50%。',lore:'偷来的那半块。两半合上，别人的兵就听你的。',ico:'xinbiao'}};
 for(const k in NEW_RELICS){const r=NEW_RELICS[k];RELICS[k]={n:r.n,ic:r.ic,d:r.d,lore:r.lore};if(SPRITE_DATA['ico_'+r.ico]&&!SPRITE_DATA['ico_'+k])SPRITE_DATA['ico_'+k]=SPRITE_DATA['ico_'+r.ico];}
 const RELIC_LOCK={};
 function relicUnlockedBase(r){return !RELIC_LOCK[r]||!!CDX.q[RELIC_LOCK[r]];}
@@ -4444,7 +4444,7 @@ const QUESTS=[
  ['xm1','压住心魔','压一重心魔通关第一幕',()=>!!run.a1win&&(run.xm||0)>=1,{rep:60}],
  ['xm5','心魔五重','压五重心魔通关第一幕',()=>!!run.a1win&&(run.xm||0)>=5,{rep:150}],
  ['xm10','魔头本色','压十重心魔通关第一幕',()=>!!run.a1win&&(run.xm||0)>=10,{rep:300}],
- ['pd','凌波无影','一局完美闪避 20 次',()=>QN('pd')>=20,{relic:'r_chunqiu'}],
+ ['pd','来去无影','一局完美闪避 20 次',()=>QN('pd')>=20,{relic:'r_chunqiu'}],
  ['low','绝境翻盘','生命低于 10% 时赢下一场',()=>QN('lowwin')>=1,{rep:40}],
  ['wr','一把扳手走天下','只用扳手走到第 5 层',()=>gF()>=5&&SKN().length===0,{rep:60}],
  ['seed','种子选手','海选升入种子组',()=>(run.rank2||0)>=2,{rep:50}],
@@ -4462,7 +4462,7 @@ function showCodexBase(){seenSync();const tabs=[['q','任务'],['sk','武功'],[
   const done=Object.keys(CDX.q).length;let body='';
   if(CDX_TAB==='q')body=`<div class="cdxq">${QUESTS.map(q=>{const ok=CDX.q[q[0]],rw=q[4];return `<div class="cq ${ok?'ok':''}"><b>${ok?'✓':'○'} ${esc(q[1])}</b><span>${esc(q[2])}</span><em>${rw.relic?'解锁遗物 · '+esc(RELICS[rw.relic].n):'声望 +'+rw.rep}</em></div>`;}).join('')}</div>`;
   else if(CDX_TAB==='sk')body=`<div class="cdxg">${Object.keys(SK).map(k=>{const s=SK[k],ok=CDX.seen.sk[k]||k==='wrench';return `<div class="cg ${ok?'':'lock'}"><span class="cgi">${ok?s.ic:'？'}</span><b>${ok?esc(s.n):'？？？'}</b><small>${ok?esc(s.from||''):(s.fuse?'合璧绝学':'未遇见')}</small></div>`;}).join('')}</div>`;
-  else if(CDX_TAB==='relic')body=`<div class="cdxg">${[...Object.keys(RELICS),...Object.keys(Quest88.drops)].map(k=>{const r=RELICS[k],ok=CDX.seen.relic[k],lk=!relicUnlocked(k);return `<div class="cg ${ok?'':'lock'}"><span class="cgi">${ok?r.ic:lk?'锁':'？'}</span><b>${ok?esc(r.n):lk?'未解锁':'？？？'}</b><small>${ok?esc(r.d):lk?'完成名册任务解锁':'还没拿到过'}</small></div>`;}).join('')}</div>`;
+  else if(CDX_TAB==='relic')body=`<div class="cdxg">${[...Object.keys(RELICS),...Object.keys(Quest88.drops)].map(k=>{const r=RELICS[k],ok=CDX.seen.relic[k],lk=!relicUnlocked(k);return `<div class="cg ${ok?'':'lock'}"><span class="cgi" data-gr="${lk?'':grade105(k)}">${ok?r.ic:lk?'锁':'？'}</span><b>${ok?esc(r.n):lk?'未解锁':'？？？'}</b><small>${ok?esc(r.d):lk?'完成名册任务解锁':'还没拿到过'}</small></div>`;}).join('')}</div>`;
   else if(CDX_TAB==='mon'){const champs=[...Object.values(CHAMPS||{}),...(typeof ELITE2!=='undefined'?ELITE2:[]),...Object.values(RIVALS).map(r=>({n:r.n,k:r.k,rival74:true,d:r.civ+' · '+r.d}))];
     body=`<div class="cdxg">${MONS.map(m=>{const ok=CDX.seen.mon[m.k];const s=SPRITE_DATA[m.k+'_run'];return `<div class="cg ${ok?'':'lock'}"><span class="cgi spr" style="${s?`background-image:url(${s.src});background-size:${s.n*100}% 100%;`:''}${ok?'':'filter:brightness(0)'}"></span><b>${ok?esc(m.n):'？？？'}</b><small>${ok?esc(m.d):'还没遇见'}</small></div>`;}).join('')}
      ${champs.map(c=>{const ok=CDX.seen.champ[c.n];return `<div class="cg ${ok?'':'lock'}"><span class="cgi">${ok?Art74.badge(c):'？'}</span><b>${ok?esc(c.n):'？？？'}</b><small>${ok?esc(c.d||''):'强敌 · 还没交手'}</small></div>`;}).join('')}</div>`;}
@@ -4601,7 +4601,7 @@ function regV(k,sh,col,fly){EVIS[k]={w:k+'_run',h:k+'_hit',d:k+'_death',sh:sh||1
 Object.assign(AFX,{
   xing:{n:'星环',d:'两颗星核绕身旋转，碰到就痛'},
   lei:{n:'雷引',d:'每 7 秒在你脚下引三道天雷'},
-  xi2:{n:'吸星',d:'每 9 秒把你往它身边拽'},
+  xi2:{n:'拽人',d:'每 9 秒把你往它身边拽'},
   fsh:{n:'分身',d:'半血时分出一个分身'},
   hao:{n:'号令',d:'每 12 秒叫来四个重甲亲卫'},
   mo:{n:'魔音',d:'每 10 秒震出一圈音波'}});
@@ -4693,7 +4693,7 @@ const BX={
      {who:'曜衡（主持）',t:'三阶杀了一只女皇？……运气。海选见。'},
      {sys:true,who:'系 统',t:'检测到女皇脑中残留的指令印记：光。与护航舰黑匣子里的印记一致。'},
      {who:'历飞雨',t:'……有人在喂她吃星。好，那就从光开始查。'}],
-   h2:'历飞雨一个人杀了虫族女皇',p:'吞过七颗星的母巢女皇出巢了。四阶舰队绕着走，三阶的搬货杂工先砸了她的卵，再拍碎了她的头。第一个想起来的人，是乔峰。',
+   h2:'历飞雨一个人杀了虫族女皇',p:'吞过七颗星的母巢女皇出巢了。四阶舰队绕着走，三阶的搬货杂工先砸了她的卵，再拍碎了她的头。第一个想起来的人，是赵子龙。',
    dm:['【噬星】女皇亲临！','【四阶】三阶的，跪吧','【解说】给我看刚才那一掌的回放！','【禾星】大哥别冲啊！'],
    dmWin:['【全场】女皇死了？？','【四阶】……刚才谁说跪的','【解说】这不是特效，三号机也拍到了！','【禾星】扳手侠！！！']},
  capt:{act:1,n:'四阶护航舰长 · 塞洛斯',sub:'四阶 · 护航舰队指挥官',k:'b_capt',x:'x_drone',ult:'轨道齐射',
@@ -4712,7 +4712,7 @@ const BX={
      {who:'曜衡（主持）',t:'……护航舰长失联。三阶地球，准时报到海选。'},
      {sys:true,who:'系 统',t:'检测到战甲核心印记：光。与护航舰黑匣子里的印记一致。'},
      {who:'历飞雨',t:'光。好。看门狗打完了，下回我去敲主人的门。'}],
-   h2:'历飞雨拆了四阶护航舰长的战甲',p:'护航舰长回来灭口，四阶战甲加满天无人机。三阶的搬货杂工一架一架拍下无人机，再把舰长从战甲里拎了出来。第一个想起来的人，是乔峰。',
+   h2:'历飞雨拆了四阶护航舰长的战甲',p:'护航舰长回来灭口，四阶战甲加满天无人机。三阶的搬货杂工一架一架拍下无人机，再把舰长从战甲里拎了出来。第一个想起来的人，是赵子龙。',
    dm:['【四阶】护航舰长亲自出手了','【星焰】三阶要没了','【解说】我改口。地球有机会。','【禾星】那是我们的护航舰啊……'],
    dmWin:['【全场】舰长倒了？？','【四阶】战甲……被扳手拆了','【解说】前排别挡，孩子想看那把扳手。','【禾星】活该！！！']},
  flame:{act:2,n:'星焰族 · 正赛四强 · 炎煌',sub:'五阶 · 星焰族',k:'b_flame',x:'x_corona',ult:'超新星',
@@ -4724,10 +4724,10 @@ const BX={
      {who:'历飞雨',t:'正赛四强？正好，省得我以后一个一个去找。'},
      {who:'星焰族 · 炎煌',t:'站在我面前还敢说话的三阶，你是第一个。也是最后一个。'},
      {sys:true,who:'系 统',t:'目标：炎煌。五阶，体表六千度，能引爆小型超新星。宿主胜率 0.9%。'},
-     {who:'历飞雨',t:'六千度？当年练九阳神功的时候，比这烫。'}],
+     {who:'历飞雨',t:'六千度？当年跟霍去病在大漠里跑的时候，比这烫。'}],
    win:[{who:'星焰族 · 炎煌',t:'……我的火，灭了？被一个三阶……'},
      {who:'历飞雨',t:'回去告诉星焰族：正赛四强，以后少一个。'}],
-   h2:'三阶地球，海选冠军',p:'五阶的炎煌亲自下场，要在决赛里烧死三阶。超新星炸完，站着的是历飞雨。这一次想起来的，是华山之巅。',
+   h2:'三阶地球，海选冠军',p:'五阶的炎煌亲自下场，要在决赛里烧死三阶。超新星炸完，站着的是历飞雨。这一次想起来的，是当阳桥。',
    dm:['【星焰】四强亲自下场！','【五阶】海选打完了，散了吧','【解说】这次我不猜了，我坐下看。','【禾星】议会这是要他的命……'],
    dmWin:['【全场】四强……输了？？','【星焰】这不可能','【解说】三阶把四阶的座位打飞了！','【岩甲】恩人！！！']},
  zero:{act:2,n:'机械族 · 裁决者 · 零式',sub:'五阶 · 机械族',k:'b_zero',x:'x_calc',ult:'绝对演算',
@@ -4741,7 +4741,7 @@ const BX={
      {who:'历飞雨',t:'零？好数字。等会儿它剩下的血，也是这个数。'}],
    win:[{who:'机械族 · 零式',t:'演算……错误。对象……不可……预测……'},
      {who:'历飞雨',t:'这就叫武功。你们的演算里，没有这两个字。'}],
-   h2:'三阶地球，海选冠军',p:'机械族的裁决者算尽了你的每一招，还是算不到下一招。这一次想起来的，是华山之巅。',
+   h2:'三阶地球，海选冠军',p:'机械族的裁决者算尽了你的每一招，还是算不到下一招。这一次想起来的，是当阳桥。',
    dm:['【机械】裁决者上线','【五阶】演算结果：三阶出局','【解说】这段留着，明天我们全队跟着练。','【禾星】它连飞雨哥的招都学了……'],
    dmWin:['【全场】裁决者……宕机了？？','【机械】演算错误演算错误','【解说】先等等，地球换人了！','【光翼】把录像给我，现在']}};
 for(const id in BX){BX[id].id=id;regV(BX[id].k,BX[id].cfg.sh,BX[id].cfg.col);ELITE2.push({n:BX[id].n,d:'首领 · '+BX[id].sub});}
@@ -4831,7 +4831,7 @@ function v35Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused)return;b.hz=b
     if(a.includes('xing')){e.xgA=(e.xgA||0)+dt*2.4;e.xgT=(e.xgT||0)-dt;for(let i=0;i<2;i++){const g=e.xgA+i*Math.PI,ox=e.x+Math.cos(g)*130,oy=e.y+Math.sin(g)*95;
       if(e.xgT<=0&&Math.hypot(p.x-ox,p.y-oy)<30&&!(p.dashT>0)){e.xgT=.6;hurt(Math.round((e.dmg||16)*.8),'area');}}}
     if(a.includes('lei')){e.leT=(e.leT??4)-dt;if(e.leT<=0){e.leT=7;for(let i=0;i<3;i++){const g=rand(0,6.28),r=i?rand(50,140):0;b.hz.push({k:'storm',x:p.x+Math.cos(g)*r,y:p.y+Math.sin(g)*r,r:44,t:-i*.12,land:1.0,dmg:(e.adm||e.dmg)*.8});}}}
-    if(a.includes('xi2')){e.x2T=(e.x2T??5)-dt;if(e.x2T<=0){e.x2T=9;e.pullT=1.2;note('吸星！它在把你往身边拽','#b080ff');}
+    if(a.includes('xi2')){e.x2T=(e.x2T??5)-dt;if(e.x2T<=0){e.x2T=9;e.pullT=1.2;note('拽人！它在把你往身边拽','#b080ff');}
       if(e.pullT>0){e.pullT-=dt;if(!(p.dashT>0)){const dx=e.x-p.x,dy=e.y-p.y,l=Math.hypot(dx,dy)||1;if(l>90){p.x+=dx/l*170*dt;p.y+=dy/l*170*dt;}}if(Math.random()<dt*20)puff(p.x,p.y,1,'#b080ff',80,2,.3);}}
     if(a.includes('hao')){e.haT=(e.haT??6)-dt;if(e.haT<=0){e.haT=12;for(let i=0;i<4;i++){const g=i/4*6.28,m=spawnEnemy('shell',e.x+Math.cos(g)*80,e.y+Math.sin(g)*80);m.hp*=2.5;m.maxHp*=2.5;m.armor=.6;m.sc=1.2;m.born=b.time;}puff(e.x,e.y,16,'#ffb060',200,3,.4);}}
     if(a.includes('mo')){e.moT=(e.moT??5)-dt;if(e.moT<=0){e.moT=10;b.hz.push({k:'wave',x:e.x,y:e.y+10,r:0,t:0,v:250,R:420,dmg:(e.adm||e.dmg)*.7,col:'#ff60c0'});}}}
@@ -5013,7 +5013,7 @@ const TAL_RAW=[
  ['b19','B','荆棘','近身打它会被反弹 10% 伤害',null,null,'p','被打时反震身边敌人'],
  ['b20','B','集结尖啸','每 12 秒把身边小怪叫到身边',null,null,'a','把附近的敌人吼到一起，定住 1.5 秒'],
  ['hui','A','回光','生命第一次跌破三成时回复四分之一','hui',null,'p','每场第一次跌破三成生命时回复 25%'],
- ['xi2','A','吸星','每 9 秒把你往它身边拽','xi2',null,'a','把身边敌人吸过来，吸走它们的血'],
+ ['xi2','A','拽人','每 9 秒把你往它身边拽','xi2',null,'a','把身边敌人吸过来，吸走它们的血'],
  ['fsh','A','分身','半血时分出一个分身','fsh',null,'a','分出三道身影，各砍附近敌人一刀'],
  ['mo','A','魔音','每 10 秒震出一圈音波','mo',null,'a','震出一圈魔音，重伤并震退身边敌人'],
  ['xi','A','噬血','打中你时回复 3% 生命','xi',null,'p','打出伤害的 2% 变成生命'],
@@ -5861,10 +5861,10 @@ const ACT3_PRO=[
   {who:'地球代表团长',t:'飞雨，正赛跟海选不一样。六阶的人，一出手就是折维度、玩黑洞、捏生命……'},
   {who:'历飞雨',t:'折维度？玩黑洞？好。我打了几百年的架，还没打过会折纸的。'},
   {sys:true,who:'系 统',t:'天穹正赛开始。当前地位：正赛末席。正赛积分达到 40 升入中席，达到 90 成为天骄候补。'},
-  {sys:true,who:'系 统',t:'春秋蝉振翅：此刻已被记住。倒下时，可以回到第三幕开头。'}];
+  {sys:true,who:'系 统',t:'光阴蝉振翅：此刻已被记住。倒下时，可以回到第三幕开头。'}];
 const ACT3_RE=[
-  {t:'春秋蝉振翅。光阴倒流，回到了天穹环的码头上。'},
-  {sys:true,who:'系 统',t:'春秋蝉 · 回溯至第三幕开头。武功、遗物、天赋囊，全部保留。'},
+  {t:'光阴蝉振翅。光阴倒流，回到了天穹环的码头上。'},
+  {sys:true,who:'系 统',t:'光阴蝉 · 回溯至第三幕开头。武功、遗物、天赋囊，全部保留。'},
   {who:'曜衡（主持）',t:'……三阶，地球。末席。'},
   {who:'历飞雨',t:'（又是这句。）曜衡，这次念慢一点。下回你念我名字的时候，要念得清清楚楚。'}];
 function startAct3Base(){if(!run)return;
@@ -6006,7 +6006,7 @@ function r3Mech(e,dt){const b=battle,p=player,D=(e.adm||20),i=e.rvI||0;
 // ================= v42：第三幕三位首领 · 两套攻击 · 三个技能 · 三个绝技 · 武功破解 =================
 const B3={
  lingkong:{n:'虚灵族 · 天骄 · 绫空',short:'绫空',sub:'六阶 · 虚灵族',k:'b3_ling',from:'r_lie',flt:'hue-rotate(220deg) saturate(.6) brightness(1.35)',hp:17000,
-  cfg:{k:'b3_ling',n:'绫空',sc:2.2,r:40,spd:120,ab:[],col:'#d8c8ff',sh:20},mem:'zwj',memWho:'张无忌（回忆）',
+  cfg:{k:'b3_ling',n:'绫空',sc:2.2,r:40,spd:120,ab:[],col:'#d8c8ff',sh:20},mem:'zwj',memWho:'裴旻（回忆）',
   pre:[{t:'第七夹层的墙一层一层亮了起来。下一秒，天穹环上所有的光幕，都切到了这里。'},
    {who:'曜衡（主持）',t:'……信号恢复，继续转播。'},{t:'地球直播间安静了七层，然后像决堤一样炸开。'},
    {who:'绫空',t:'看得到又如何。我在四百层维度里叠着，你碰到的每一个我，都是假的……你也只能打到我的影子。'},
@@ -6015,12 +6015,12 @@ const B3={
    {who:'历飞雨',t:'算不出来？那就别算了。看着。'}],
   win:[{who:'绫空',t:'你……碰到我了。'},{who:'历飞雨',t:'衣角？我碰的是脸。'},
    {t:'绫空的四百层维度一层一层塌下来。第七夹层的墙碎了，外面是整座天穹环的欢呼。'}],
-  memEnd:'乾坤大挪移……那天在光明顶，我们谁也没赢。今天，我赢了。',
-  h2:'折不住的三阶',p:'她把地球的比赛折进了第七夹层，把整颗星球的眼睛关在门外。他一层一层打穿，最后连维度锁都被他挪了回去。这一次想起来的，是光明顶。',
+  memEnd:'飞剑归鞘……那天在大漠，我和裴旻谁也没赢。今天，我赢了。',
+  h2:'折不住的三阶',p:'她把地球的比赛折进了第七夹层，把整颗星球的眼睛关在门外。他一层一层打穿，最后连维度锁都被他甩了回去。这一次想起来的，是大漠。',
   dm:['【虚灵】天骄亲自守层','【六阶】三阶碰不到她的','【解说】我改口。地球有机会。','【禾星】飞雨哥！我们看得到你了！'],
   dmWin:['【全场】绫空……输了？？','【虚灵】维度塌了！维度塌了！','【解说】前排别挡，孩子想看那把扳手。','【地球】我们看到了！！全看到了！！']},
  tianmo:{n:'育形族 · 神胚 · 第七号',short:'第七号',sub:'六阶 · 育形族作品',k:'b3_tm',from:'e_priest',flt:'hue-rotate(300deg) saturate(1.5) brightness(.9)',hp:17000,
-  cfg:{k:'b3_tm',n:'神胚 · 第七号',sc:2.1,r:42,spd:104,ab:[],col:'#ff7090',sh:22},mem:'gj',memWho:'郭靖（回忆）',
+  cfg:{k:'b3_tm',n:'神胚 · 第七号',sc:2.1,r:42,spd:104,ab:[],col:'#ff7090',sh:22},mem:'gj',memWho:'廉颇（回忆）',
   pre:[{who:'蔓陀（光幕）',t:'第七号，起来。原件来了。'},{t:'最大的培养槽里站起来一个人。没有脸，身形和你一模一样。'},
    {who:'神胚 · 第七号',t:'……原……件。'},{who:'蔓陀（光幕）',t:'它看过你的每一场比赛。你会的，它都会。你偷来的，它也偷。'},
    {who:'历飞雨',t:'都会？那它知道我下一招打哪儿吗？我自己都不知道。'},
@@ -6029,11 +6029,11 @@ const B3={
   win:[{who:'神胚 · 第七号',t:'原来……出招，是为了护着谁。'},{who:'历飞雨',t:'下辈子，自己长一张脸。'},
    {t:'培养间的门开了。小石从里面跑出来，一头扑进禾二丫怀里。'},{who:'小石',t:'大哥哥！他们问的我一个字都没说！'}],
   memEnd:'守城的，都是兄弟。……那个孩子，也是。',
-  h2:'原件到了',p:'育形族拿他四百年前的血，养出了一个会偷他招式的复制体。复制体偷得走招，偷不走出招的理由。这一次想起来的，是襄阳城头。',
+  h2:'原件到了',p:'育形族拿他四百年前的血，养出了一个会偷他招式的复制体。复制体偷得走招，偷不走出招的理由。这一次想起来的，是长平城头。',
   dm:['【育形】第七号，激活','【六阶】复制体比原件强','【解说】这次我不猜了，我坐下看。','【禾星】小石还在里面！'],
   dmWin:['【全场】复制体……败了？？','【育形】数据库拒绝写入','【解说】三阶把四阶的座位打飞了！','【禾星】小石出来了！！']},
  moheng:{n:'渊衡族 · 首席法官 · 墨衡',short:'墨衡',sub:'六阶 · 渊衡族',k:'b3_mh',from:'b_capt',flt:'grayscale(.7) brightness(.55) sepia(.9) hue-rotate(10deg)',hp:18000,
-  cfg:{k:'b3_mh',n:'墨衡',sc:2.0,r:50,spd:76,ab:[],col:'#d0b070',sh:26},mem:'dy',memWho:'段誉（回忆）',
+  cfg:{k:'b3_mh',n:'墨衡',sc:2.0,r:50,spd:76,ab:[],col:'#d0b070',sh:26},mem:'dy',memWho:'花木兰（回忆）',
   pre:[{who:'墨衡',t:'被告禾星商队，走私噬星虫卵一案，终审。'},
    {who:'墨衡',t:'三阶的辩护人，本庭允许你站着听判。……你也可以选择跪着听。'},
    {who:'历飞雨',t:'跪着听？行啊。我把你打趴下，咱俩平视着说。'},
@@ -6043,8 +6043,8 @@ const B3={
   win:[{who:'墨衡',t:'本庭……撤回判决。'},{who:'历飞雨',t:'不够。当着全场，说她无罪。'},
    {who:'曜衡（主持）',t:'……被告禾星商队，无罪。'},{t:'禾二丫从光幕后面走出来，第一件事是掏出算盘。'},
    {who:'禾二丫',t:'墨衡大人，出庭费、误工费、精神损失费，一共三千晶石。您是现结，还是分期？'}],
-  memEnd:'北冥神功……当年追了那书生三天三夜，原来偷到的是这个。',
-  h2:'无罪',p:'渊衡族的首席法官说本庭不审三阶，只宣判。他用一记北冥神功吸干了法官的黑洞，让整座法庭当众改了判决。这一次想起来的，是无量山。',
+  memEnd:'百川诀……当年追了花木兰三天三夜，原来偷到的是这个。',
+  h2:'无罪',p:'渊衡族的首席法官说本庭不审三阶，只宣判。他用一记百川诀吸干了法官的黑洞，让整座法庭当众改了判决。这一次想起来的，是黄河边。',
   dm:['【渊衡】首席法官出庭','【六阶】判决书已经写好了','【解说】这段留着，明天我们全队跟着练。','【禾星】飞雨……'],
   dmWin:['【全场】法官……被打趴了？？','【渊衡】判决……撤回？？','【解说】先等等，地球换人了！','【禾星】无罪！！我们无罪！！']}};
 for(const id in B3){const D=B3[id];D.id=id;rc3(D.k,D.from,D.flt);regV(D.k,D.cfg.sh,D.cfg.col);ELITE2.push({n:D.n,d:'首领 · '+D.sub});}
@@ -6081,7 +6081,7 @@ function b3Clone(e,hpK,name,life){const m=tnClone(e,hpK,name);if(!m)return null;
 function b3OnLine(sx,sy,a,px,py,w){const dx=px-sx,dy=py-sy,t=dx*Math.cos(a)+dy*Math.sin(a);if(t<0)return false;return Math.abs(-dx*Math.sin(a)+dy*Math.cos(a))<w;}
 function b3TopSk(ex){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&!(ex||[]).includes(k));return ks.sort((x,y)=>run.skills[y]-run.skills[x])[0];}
 const B3K={
- lingkong:{brkHint:'维度锁缩到最小以后，贴着边界被弹回 3 次，乾坤大挪移会自己出手，把她反锁在里面（没学过也能借来用一次）',
+ lingkong:{brkHint:'维度锁缩到最小以后，贴着边界被弹回 3 次，飞剑归鞘会自己出手，把她反锁在里面（没学过也能借来用一次）',
   atk:[{n:'叠刃',f(e,D){const p=player;e._dr=(e._dr||0)+1;const back=e._dr%3===0,g0=back?b3Far():rand(0,6.28);
       for(let i=0;i<3;i++){const g=back?g0+(i-1)*.32:g0+i*2.09,sx=p.x+Math.cos(g)*430,sy=p.y+Math.sin(g)*330;bkLaser(sx,sy,Math.atan2(p.y-sy,p.x-sx),.85,D*.55,22,860);}
       if(back)msg('叠刃 · 这一轮从背后来！',1.2);}},
@@ -6107,7 +6107,7 @@ const B3K={
     const Lk=b.lock3;if(Lk){Lk.t+=dt;Lk.R=Lk.R0-(Lk.R0-Lk.min)*Math.min(1,Lk.t/Lk.shrink);const dx=p.x-Lk.x,dy=p.y-Lk.y,d=Math.hypot(dx,dy)||1;
       if(d>Lk.R-16){p.x=Lk.x+dx/d*(Lk.R-60);p.y=Lk.y+dy/d*(Lk.R-60);if(b.time>(Lk.hT||0)){Lk.hT=b.time+.45;hurtRaw(Math.min(Math.round(D*.3),Math.max(0,run.hp-1)));addNum(p.x,p.y-40,'弹！',true);shake(6);
         if(Lk.t>=Lk.shrink){Lk.bn++;if(!e._brk)note(`被弹回 ${Lk.bn} / 3`,'#ffb030');}}}
-      if(Lk.bn>=3&&!e._brk){e._brk=1;b.lock3=null;b3Break(e,'乾坤大挪移',`你的${run.skills.qiankun?'':'（借来一用）'}乾坤大挪移一转，把维度锁原样挪回了她身上！`);
+      if(Lk.bn>=3&&!e._brk){e._brk=1;b.lock3=null;b3Break(e,'飞剑归鞘',`你的${run.skills.qiankun?'':'（借来一用）'}剑鞘一转，把维度锁原样甩回了她身上！`);
         e.x=Lk.x;e.y=Lk.y;e.trap3={x:Lk.x,y:Lk.y,R:Lk.min,t:12};e.dtm=2;e.busy=0;bkSay(e,['……锁，反过来了？','这是……我的锁。']);setTimeout(()=>{if(battle===b)council('历飞雨','你的锁，你自己住。');},1600);}
       else if(Lk.t>Lk.dur)b.lock3=null;}
     if(e.trap3){e.trap3.t-=dt;if(e.trap3.t<=0){e.trap3=null;e.dtm=1;note('绫空挣脱了维度锁','#c8b0ff');}}}},
@@ -6146,7 +6146,7 @@ const B3K={
         else{if(r===0){b.v3dmg=.7;note('改造：伤害 -30%（5 秒）','#ff7090');}else if(r===1){player._slowT=Math.max(player._slowT||0,tCtl(4));note('改造：变慢 4 秒','#ff7090');}else{hurtRaw(Math.min(Math.round(D*.4),Math.max(0,run.hp-1)));note('改造：血肉排异，掉血','#ff7090');}}}
       if(W.t>W.dur){b.wx3=null;b.v3dmg=1;}}
     const F=b.flesh3;if(F){F.t+=dt;F.R=F.R0*Math.max(0,1-F.t/F.dur);if(Math.hypot(p.x-F.x,p.y-F.y)>F.R&&(F.k=(F.k||0)-dt)<=0){F.k=.5;hurt(F.D*.4,'zone');}}}},
- moheng:{brkHint:'他第一次放「黑洞·收押」时，站在黑洞边缘那一圈别动 3 秒，北冥神功会把黑洞吸干（没学过也能借来用一次）',
+ moheng:{brkHint:'他第一次放「黑洞·收押」时，站在黑洞边缘那一圈别动 3 秒，百川诀会把黑洞吸干（没学过也能借来用一次）',
   atk:[{n:'法槌',f(e,D){const b=battle,p=player,x=p.x+(p.vx||0)*.25,y=p.y+(p.vy||0)*.25;tZone({x,y,r:100,warn:.9,col:'#d0b070',dmg:D*.9,kind:'nade'});e.lastHam={x,y};
       setTimeout(()=>{if(battle!==b||e.dead||b.won)return;for(let w=0;w<3;w++)b.hz.push({k:'wave',x,y:y+8,r:0,t:-w*.35,v:250,R:340,dmg:D*.4,col:'#d0b070'});
         tZone({x,y,r:95,warn:0,life:6,slow:.5,col:'#806020',kind:'mark'});},900);}},
@@ -6180,8 +6180,8 @@ const B3K={
       for(const o of b.enemies){if(o.dead||o.big||o===e)continue;const od=Math.hypot(o.x-H.x,o.y-H.y);if(od<620){o.x=lerp(o.x,H.x,dt*.9);o.y=lerp(o.y,H.y,dt*.9);}if(od<40){killEnemy(o,true);e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.012);}}
       if(H.first&&!e._brk){const still=Math.hypot(p.vx||0,p.vy||0)<25&&d>=150&&d<=280;H.still=still?H.still+dt:Math.max(0,H.still-dt*2);
         if(H.still>=3){e._brk=1;b.hole3=null;const lost=Math.round(e.maxHp*.15);e.hp-=lost;addNum(e.x,e.y-e.r,lost,true);tStun(e,2);
-          b3Break(e,'北冥 · 反哺',`你的${R('beiming')?'':'（借来一用）'}北冥神功把黑洞吸得干干净净，又原样灌回了他身上！`);bkSay(e,['……本庭的黑洞，被吸走了？','这是……什么功法？']);
-          setTimeout(()=>{if(battle===b)council('历飞雨','北冥神功。百川归海。你的黑洞，也是川。');},1600);if(e.hp<=0)killEnemy(e);return;}}
+          b3Break(e,'百川 · 反哺',`你的${R('beiming')?'':'（借来一用）'}百川诀把黑洞吸得干干净净，又原样灌回了他身上！`);bkSay(e,['……本庭的黑洞，被吸走了？','这是……什么功法？']);
+          setTimeout(()=>{if(battle===b)council('历飞雨','百川诀。百川归海。你的黑洞，也是川。');},1600);if(e.hp<=0)killEnemy(e);return;}}
       if(H.t>H.dur)b.hole3=null;}
     const Sc=b.scale3;if(Sc){Sc.a+=dt*1.1;if(!(p.dashT>0)){p.x-=(p.vx||0)*dt*.25;p.y-=(p.vy||0)*dt*.25;}
       if(Math.hypot(p.x-e.x,p.y-e.y)<140&&(Sc.k=(Sc.k||0)-dt)<=0){Sc.k=.5;hurt(D*.3,'zone');}
@@ -6223,7 +6223,7 @@ function b3DrawBase(){const b=battle,p=player,t=b.time;ctx.save();
   const H=b.hole3;if(H){ctx.globalAlpha=.2;ctx.fillStyle='#3a2a10';ctx.beginPath();ctx.arc(H.x,H.y,620,0,7);ctx.fill();ctx.globalAlpha=.95;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(H.x,H.y,62,0,7);ctx.fill();
     ctx.strokeStyle='#ffd080';ctx.lineWidth=3;ctx.globalAlpha=.8;ctx.beginPath();ctx.ellipse(H.x,H.y,90,34,t*.9,0,7);ctx.stroke();
     if(H.first&&e&&!e._brk){ctx.globalAlpha=.6+.3*Math.sin(t*5);ctx.strokeStyle='#ffe080';ctx.lineWidth=4;ctx.setLineDash([10,10]);ctx.beginPath();ctx.arc(H.x,H.y,150,0,7);ctx.stroke();ctx.beginPath();ctx.arc(H.x,H.y,280,0,7);ctx.stroke();ctx.setLineDash([]);
-      if(H.still>0){ctx.globalAlpha=1;ctx.font=`32px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`北冥 ${Math.min(3,H.still).toFixed(1)} / 3`,p.x,p.y-90);}}}
+      if(H.still>0){ctx.globalAlpha=1;ctx.font=`32px ${FP}`;ctx.textAlign='center';ctx.fillStyle='#ffe080';ctx.fillText(`百川 ${Math.min(3,H.still).toFixed(1)} / 3`,p.x,p.y-90);}}}
   const Sc=b.scale3;if(Sc&&Sc.e&&!Sc.e.dead){const E=Sc.e;ctx.globalAlpha=.25+.1*Math.sin(t*8);ctx.fillStyle='#fff0c0';ctx.beginPath();ctx.arc(E.x,E.y-20,140,0,7);ctx.fill();
     for(const o of [0,Math.PI]){const x=E.x+Math.cos(Sc.a+o)*230,y=E.y+Math.sin(Sc.a+o)*170;ctx.globalAlpha=.95;ctx.fillStyle='#000';ctx.beginPath();ctx.arc(x,y,30,0,7);ctx.fill();ctx.strokeStyle='#ffd080';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,38,0,7);ctx.stroke();}}
   ctx.restore();}
@@ -6247,7 +6247,7 @@ Object.assign(RELICS,{
   z3_zhenguan:{n:'第七号的针管',ic:'管',d:'击败精英、异种或宿敌后，30 秒内伤害 +30%',lore:'抽过你血的那支针管。现在轮到你用它了。'},
   z3_yijiao:{n:'绫空的衣角',ic:'衣',d:'移动速度 +15%。受到攻击时有 20% 的机会躲开这次伤害。',lore:'一角虚灵的衣袖，摸上去像摸着一层薄薄的夜色。'},
   z3_lanjin:{n:'蓝金战术模块',ic:'模',d:'激光和天赋攻击预警延长 30%',lore:'五阶机械族天才蓝金扔过来的模块。附言：别输给别人。'},
-  beiming:{n:'北冥真气',ic:'冥',d:'生命上限 +20；每击杀 12 个敌人回复 2% 生命',lore:'无量山的石洞里，玉像脚下刻着四个字：百川归海。'}});
+  beiming:{n:'百川诀',ic:'冥',d:'生命上限 +20；每击杀 12 个敌人回复 2% 生命',lore:'黄河边的山洞里，石壁上刻着四个字：百川归海。'}});
 const RELICS3=['z3_zhezhi','z3_luopan','z3_cell','z3_canpian','z3_fachui','z3_zhenguan','z3_yijiao','z3_lanjin'];
 function relic3PickBase(n){return shuffle(RELICS3.filter(r=>!R(r)&&r!=='z3_lanjin')).slice(0,n);}
 
@@ -6312,12 +6312,12 @@ function showEvent3(){const seen=run.evs||(run.evs=[]);const pool=EV3.filter(e=>
 // ---------- 江湖旧梦（第三幕） ----------
 MEMS.push({id:'tm3',era:'不详 · 四百年前',who:'历飞雨',ti:'天魔',L:['那一年，各派各族给他列了十七条罪名，刻在一块碑上。','偷学、夺宝、闯山门、废武功……十六条，条条属实。','第十七条写着：私放天外来客，祸乱人间。','他看完碑，笑了一声：“前十六条我认。最后一条，我不后悔。”']});
 const DREAMS3=[
- {id:'g3_gmd',ln:0,who:'张无忌',place:'光明顶',ic:'张',text:'光明顶的风很大。少年教主站在圣火台前，掌心的力道一转，把你打出的一拳原样送了回来。“你偷我的招，我挪你的力。今天谁先停手？”',
-  o:()=>[{t:'接着偷，偷他的乾坤大挪移',...skillReward('qiankun')},{t:'顺手摘下圣火台上的令牌',...relicReward('shenghuo')}]},
- {id:'g3_xy',ln:1,who:'郭靖',place:'襄阳城头',ic:'郭',text:'城下是望不到头的火把。郭靖把一张弓递给你，又把身后一个孩子往你身边推了推：“兄台，这孩子交给你。守城的，都是兄弟。”',
-  o:()=>[{t:'守到天亮，记下黄蓉教的爪法',...skillReward('jiuyin')},{t:'把孩子护在身后，一步不退',d:'生命上限 +40，并回满生命',r:()=>{run.maxHpBase+=40;computeStats();run.hp=S.maxHp;return '天亮的时候，孩子在你背后睡着了。你身上多了几道疤，心里多了一点什么。';}}]},
- {id:'g3_wl',ln:2,who:'段誉',place:'无量山石洞',ic:'段',text:'你追着那书生追进了一个石洞。洞里有一尊玉像，玉像脚下刻着字：“百川归海。”书生回头冲你作揖：“兄台，这功夫我不会用，你要不要？”',
-  o:()=>[{t:'跟着他的步子学凌波微步',...skillReward('lingbo')},{t:'照着石壁学北冥神功',...relicReward('beiming')}]},
+ {id:'g3_gmd',ln:0,who:'裴旻',place:'大漠',ic:'裴',text:'大漠的风很大。裴旻把剑往天上一扔，低头喝水。你打出的一拳被他的剑鞘一转，原样送了回来。“你偷我的招，我还你的力。今天谁先停手？”',
+  o:()=>[{t:'接着偷，偷他的飞剑归鞘',...skillReward('qiankun')},{t:'顺手牵走他那匹铜马',...relicReward('shenghuo')}]},
+ {id:'g3_xy',ln:1,who:'荆轲',place:'燕国城头',ic:'荆',text:'城下是望不到头的火把。荆轲把匕首别在腰上，又把身后一个孩子往你身边推了推：“兄台，这孩子交给你。我去去就回。”你们都知道，他不会回来了。',
+  o:()=>[{t:'守到天亮，记下他留下的那一抓',...skillReward('jiuyin')},{t:'把孩子护在身后，一步不退',d:'生命上限 +40，并回满生命',r:()=>{run.maxHpBase+=40;computeStats();run.hp=S.maxHp;return '天亮的时候，孩子在你背后睡着了。你身上多了几道疤，心里多了一点什么。';}}]},
+ {id:'g3_wl',ln:2,who:'花木兰',place:'黄河边的山洞',ic:'花',text:'你追着花木兰追进了一个山洞。石壁上刻着四个字：“百川归海。”她靠着墙喘气，冲你摆摆手：“兄弟，别追了。这墙上的功夫我用不上，你要不要？”',
+  o:()=>[{t:'跟着她学扑朔迷离步',...skillReward('lingbo')},{t:'照着石壁学百川诀',...relicReward('beiming')}]},
  {id:'g3_tm',ln:-1,who:'历飞雨',place:'天魔之名',ic:'魔',text:'梦里有一块碑，碑上刻着十七条罪名，落款处写着两个字：天魔。你认得那笔迹，是你自己的。',
   o:()=>[{t:'把十七条一条一条看完',d:'想起一门武功，并记入「前世」',r:()=>{const n=memAdd('tm3');return newSkillMsg('碑上的字一个一个亮了起来。')+(n?' 前世里多了一段：天魔。':'');}},
     {t:'不看了，醒来打架',d:'获得 60 晶石，回复 20% 生命',r:()=>{run.crystals+=60;healPct(.2);return '你一拳砸碎了那块碑。醒来的时候，拳头还是热的。';}}]}];
@@ -6532,16 +6532,16 @@ function qEndSub(){const n=qCleared().length,marks=[0,1,2].map(i=>`<span style="
     :`这一段经历走完了。${run&&run.qNew?'新的结局已记下。':'这段结局你走过了。'}江湖上还有 ${3-n} 段不一样的经历在等你。三段结局都走完，第四幕「天骄战」才会开启。`;
   return `<div style="margin:12px 0 4px">${marks}</div><p class="sub">${t}</p>`;}
 
-// ================= v44：30 件新遗物（10 件春秋蝉，开局三选一） =================
+// ================= v44：30 件新遗物（10 件光阴蝉，开局三选一） =================
 Object.assign(RELICS,{
- // ---- 春秋蝉带来的遗物（只在开局三选一出现） ----
- cq_tui:{n:'蝉蜕',ic:'蜕',d:'每场战斗第一次受到致命伤时，光阴倒流：生命回到 3 秒前，并无敌 1.5 秒',lore:'春秋蝉蜕下的一层壳。穿上它，死过的那三秒就不算数。'},
+ // ---- 光阴蝉带来的遗物（只在开局三选一出现） ----
+ cq_tui:{n:'蝉蜕',ic:'蜕',d:'每场战斗第一次受到致命伤时，光阴倒流：生命回到 3 秒前，并无敌 1.5 秒',lore:'光阴蝉蜕下的一层壳。穿上它，死过的那三秒就不算数。'},
  cq_ying:{n:'昨日之影',ic:'影',d:'每隔 6 秒，你在 2 秒前站过的地方会出现残影，震伤附近的敌人。',lore:'过去的你还没走远，顺手帮现在的你打一架。'},
- cq_ji:{n:'前世记忆',ic:'忆',d:'拿到时和每次进入新一幕时，当前重数最低且未满重的武功 +1 重（不含扳手）',lore:'春秋蝉每振一次翅，就有一段功夫从前世回来。'},
+ cq_ji:{n:'前世记忆',ic:'忆',d:'拿到时和每次进入新一幕时，当前重数最低且未满重的武功 +1 重（不含扳手）',lore:'光阴蝉每振一次翅，就有一段功夫从前世回来。'},
  cq_ming:{n:'蝉鸣',ic:'鸣',d:'每击杀 40 个敌人，蝉鸣一声：全场小怪受到伤害并减速 3 秒',lore:'一声蝉鸣，整片战场慢了半拍。'},
  cq_lou:{n:'光阴漏',ic:'漏',d:'战斗中每过 20 秒，伤害 +6%（最多 +30%）',lore:'沙漏里漏下来的不是沙，是别人的光阴。'},
  cq_ni:{n:'逆流',ic:'逆',d:'每次冲刺回复 1.5% 生命',lore:'往回冲一步，伤口也跟着往回长一点。'},
- cq_zhi:{n:'停摆的怀表',ic:'表',d:'每 18 秒，时间停止 1.5 秒：敌人和弹幕全部定住，你照常出手',lore:'春秋蝉停在表盘上的那一刻，指针再也没动过。'},
+ cq_zhi:{n:'停摆的怀表',ic:'表',d:'每 18 秒，时间停止 1.5 秒：敌人和弹幕全部定住，你照常出手',lore:'光阴蝉停在表盘上的那一刻，指针再也没动过。'},
  cq_lie:{n:'蝉翼裂纹',ic:'裂',d:'生命上限 -15%；生命第一次掉到 25% 以下时，无敌 1 秒，之后 6 秒伤害翻倍（每场一次）',lore:'翅膀上又多了一道裂纹。每一道，都是一次差点没回来。'},
  cq_tou:{n:'偷来的光阴',ic:'偷',d:'每升 4 级，多得 1 次重新推演；生命上限 +10',lore:'那只蝉本来就是偷来的。偷来的光阴，用着最不心疼。'},
  cq_lun:{n:'轮回印',ic:'轮',d:'每一幕第一次倒下时，满血站起来（每幕一次）',lore:'额头上一道淡淡的印子。这一幕的死，已经有人替你记过账了。'},
@@ -6549,7 +6549,7 @@ Object.assign(RELICS,{
  v4_jiu:{n:'女儿红',ic:'酒',d:'生命低于 50% 时，伤害 +20%',lore:'埋了十八年的酒，越喝越不怕疼。'},
  v4_dou:{n:'旧斗笠',ic:'笠',d:'站着不动 1 秒后，受到的伤害 -30%',lore:'压低帽檐，雨就淋不到眼睛。'},
  v4_ling:{n:'风铃',ic:'铃',d:'每累计移动 650 个距离单位，脚下就会爆发一圈气劲，击伤附近敌人。',lore:'挂在剑柄上，跑得越快，响得越凶。'},
- v4_zhen:{n:'绣花针',ic:'针',d:'暴击率 +8%',lore:'东方不败用过的那种。据说。'},
+ v4_zhen:{n:'铁杵磨成的针',ic:'针',d:'暴击率 +8%',lore:'老太太磨了很多年。李白看见了，扭头回去念书。'},
  v4_tie:{n:'铁布衫',ic:'铁',d:'护甲 +2，移动速度 -5%',lore:'穿上像背了一口锅，可锅底是真的硬。'},
  v4_bei:{n:'背水',ic:'背',d:'生命上限 -30，伤害 +18%',lore:'船都烧了，只能往前。'},
  v4_pen:{n:'聚宝盆',ic:'盆',d:'晶石获取 +25%',lore:'禾二丫做梦都想要的东西。'},
@@ -6560,8 +6560,8 @@ Object.assign(RELICS,{
  v4_duan:{n:'断魂刀',ic:'断',d:'对生命低于 25% 的敌人伤害 +35%',lore:'剩一口气的，最好别让他喘过来。'},
  v4_tiao:{n:'心跳',ic:'跳',d:'受伤后 3 秒内，暴击率 +30%',lore:'疼一下，脑子反倒清醒了。'},
  v4_hu:{n:'外星微缩反应堆',ic:'堆',d:'武功冷却 -8%',lore:'四阶舰队的备用电池，塞进丹田里正合适。'},
- v4_xx:{n:'吸星残页',ic:'吸',d:'击败精英、异种或宿敌时，回复 10% 生命',lore:'只剩半页，吸不了内力，吸点血还行。'},
- v4_yao:{n:'火药桶',ic:'桶',d:'精英、异种、宿敌倒下时，炸开一圈大爆炸',lore:'霹雳堂的老手艺，外星人也没见过。'},
+ v4_xx:{n:'借命残页',ic:'吸',d:'击败精英、异种或宿敌时，回复 10% 生命',lore:'只剩半页，借不了命，借点血还行。'},
+ v4_yao:{n:'火药桶',ic:'桶',d:'精英、异种、宿敌倒下时，炸开一圈大爆炸',lore:'浏阳老师傅的手艺，外星人也没见过。'},
  v4_gong:{n:'守宫砂',ic:'砂',d:'每场战斗第一次受到的伤害无效',lore:'一点朱砂，替你挨第一下。'},
  v4_mi:{n:'迷踪步',ic:'踪',d:'冲刺后 1 秒内，伤害 +25%',lore:'人还没站稳，刀已经到了。'},
  v4_qin:{n:'焦尾琴',ic:'琴',d:'每 10 秒奏响一声：回复 2% 生命，震退身边的敌人',lore:'琴尾烧焦了一截，声音反而更透。'},
@@ -6572,11 +6572,11 @@ const CQ=['cq_tui','cq_ying','cq_ji','cq_ming','cq_lou','cq_ni','cq_zhi','cq_lie
 function cqJi(){const ks=Object.keys(run.skills).filter(k=>k!=='wrench'&&SK[k]&&run.skills[k]<SK[k].max);if(!ks.length)return;ks.sort((a,b)=>run.skills[a]-run.skills[b]);gainSkill(ks[0],true);
   setTimeout(()=>{try{note(`前世记忆：${SK[ks[0]].n} +1 重`,'#ffd23c');}catch(_){wlErr(_,41)}},400);}
 
-// ---------- 开局：春秋蝉三选一 ----------
+// ---------- 开局：光阴蝉三选一 ----------
 function cqPickBase(after){const pool=shuffle(CQ.filter(r=>!R(r))).slice(0,3);if(!pool.length)return after();
   const el=setUI(`<div class="panel"><div class="sub" style="letter-spacing:.03em">第一关 · 赴会试炼</div><h2>光阴带回来的东西</h2>
     <p class="sub">掌心的玉蝉轻轻振了一下翅膀。几样不属于这一世的东西，落在了你面前。挑一件，迎战裂锋。</p>
-    <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:'春秋蝉遗物 · '+RELICS[r].lore,desc:RELICS[r].d})).join('')}</div></div>`,'dim');
+    <div class="cards">${pool.map((r,i)=>cardHtml({i,rar:4,seal:relicSeal(r),name:RELICS[r].n,tag:'光阴蝉遗物 · '+RELICS[r].lore,desc:RELICS[r].d})).join('')}</div></div>`,'dim');
   bindCards(el,i=>{gainRelic(pool[i]);computeStats();run.hp=S.maxHp;clearUI();after();});}
 
 // 每进入新的一幕：前世记忆再 +1；轮回印重置
@@ -6817,16 +6817,16 @@ const PAGES=[
  ['旧时代的江湖，有人给一个魔头立了十七条罪。第十七条被人用指甲刮掉了。','……十七条罪……'],
  ['他偷过别人的武功，偷过别人的蛊，偷过别人的光阴。他最后偷的东西，碑上没写。','……碑上没写的东西……'],
  ['冰洞里睡着一个人，手里攥着一只蝉。一攥就是几百年。','……冰洞……'],
- ['春秋蝉的上一个主人说：这只蝉，是从天上掉下来的。','……蝉的来历……'],
+ ['光阴蝉的上一个主人说：这只蝉，是从天上掉下来的。','……蝉的来历……'],
  ['偷天换日，第一页：天，也是能偷的。','……第一页……'],
  ['偷天换日，第二页：换日，不是换掉太阳，是换掉看太阳的人。','……第二页……'],
  ['议会公开记录：地球，三阶。非公开附注：评定人签名处，盖着一层光。','……评定人的签名……'],
  ['所有低阶文明的评级都由同一位议长复核。只有地球那一份，被复核了四百次。','……复核了四百次……'],
  ['无名者的封印每三万年松动一次。算一算，就是今年。','……三万年……'],
  ['外星人都说你像他。可你记得的，全是江湖。','……像他……'],
- ['光明顶上，有个年轻人问你从哪里来。你没回答。你自己也不知道。','……光明顶……'],
- ['襄阳城头有人请你一起守城。你说城不是我的。后来，你还是留下了。','……襄阳城头……'],
- ['无量山的石洞里，玉像的眼睛看着洞口。洞口外面，是星空。','……无量山……'],
+ ['大漠里，有个年轻人问你从哪里来。你没回答。你自己也不知道。','……大漠……'],
+ ['长平城头有人请你一起守城。你说城不是我的。后来，你还是留下了。','……长平城头……'],
+ ['黄河边的山洞里，石像的眼睛看着洞口。洞口外面，是星空。','……黄河边……'],
  ['四百年前，一块天外陨火落在地球。从陨火里走出来的，不是人。','……天外陨火……'],
  ['也有人说，那块陨火是被人从天上一脚踢下来的。踢它的人，那天心情很好。','……被踢下来的……'],
  ['“无名者”和“天魔”。档案里只有前两个字，江湖里只有后两个字。','……前两个字，后两个字……'],
@@ -6891,7 +6891,7 @@ const XN=[
  ['x_act2','打穿第二幕的海选',()=>run.act>=3||!!run.a2win],
  ['x_page','集齐 10 张前世残页',()=>Object.keys(pgHave()).length>=10,()=>`${Object.keys(pgHave()).length} / 10`],
  ['x_fast','3 分钟内打完一场首领战',()=>!!run.bossFast],
- ['x_cq','被春秋蝉遗物从鬼门关拉回来一次',()=>!!run.cqSaved],
+ ['x_cq','被光阴蝉遗物从鬼门关拉回来一次',()=>!!run.cqSaved],
  ['x_max','把一门武功练到大成',()=>Object.keys(run.skills).some(k=>k!=='wrench'&&SK[k]&&run.skills[k]>=SK[k].max)]];
 function xnState(){const X=CDX.xn||(CDX.xn={on:[],done:{}});X.on=X.on.filter(id=>XN.some(x=>x[0]===id)&&!X.done[id]);
   const left=XN.filter(x=>!X.done[x[0]]&&!X.on.includes(x[0]));while(X.on.length<3&&left.length){const i=ri(0,left.length-1);X.on.push(left.splice(i,1)[0][0]);}return X;}
@@ -6903,7 +6903,7 @@ function xnHtml(head){const X=xnState();cdxSave();return `<div class="xn7"><div 
 
 
 
-// ---------- 5 每幕在最高点收尾 / 死亡时春秋蝉倒流 ----------
+// ---------- 5 每幕在最高点收尾 / 死亡时光阴蝉倒流 ----------
 
 const SEAT7={1:['……地球？','让那颗星的选手，上来。'],2:['……三阶，到正赛了？','三万年了。'],3:['……像。太像了。','把天骄战的位子，给他留着。']};
 function peakEnd(e){const b=battle;b.slow7=1.1;b.ebul=[];b.lasers=[];b.hz=[];if(b.tz)b.tz=[];b.flashes.push({x:e.x,y:e.y,r:1400,col:'#ffffff',life:.5,max:.5});stampFx('胜');shake(26);vib([60,40,140]);sfx('boom');
@@ -7674,8 +7674,8 @@ function paceMon(F,Z){if(!SET.paceMon)return;const b=battle;if(!b||!b._pace||sta
 
 
 
-// ================= v54：春秋蝉遗物 +20（共 30 件），宿敌遗物 +20（共 50 件） =================
-// 灵感来自别的肉鸽的经典机制（先苦后甜、赌倍率、存钱生息、随从、替身诱饵、回响、抽签、延迟成长……），全部改成武侠/春秋蝉/擂台的说法。
+// ================= v54：光阴蝉遗物 +20（共 30 件），宿敌遗物 +20（共 50 件） =================
+// 灵感来自别的肉鸽的经典机制（先苦后甜、赌倍率、存钱生息、随从、替身诱饵、回响、抽签、延迟成长……），全部改成武侠/光阴蝉/擂台的说法。
 Object.assign(RELICS,{
  cq_hun:{n:'混沌经',ic:'混',d:'接下来 3 场战斗，你受到的伤害增加 30%。打完这 3 场后，你的伤害提高 25%，持续到本局结束。',lore:'前世练岔了气的那一卷。先挨三场打，经脉自己会通。'},
  cq_yong:{n:'蝉蛹',ic:'蛹',d:'第一幕伤害 -20%，第二幕改为 +25%，第三幕改为 +50%。从第二幕起，生命上限额外 +40。',lore:'蝉要在土里埋很多年。出来的那个夏天，整片林子都是它的。'},
@@ -7688,11 +7688,11 @@ Object.assign(RELICS,{
  cq_ding:{n:'定风珠',ic:'珠',d:'冲刺穿过的小怪定身 1.5 秒，大怪定身 0.4 秒',lore:'珠子一亮，连风都停在半空。'},
  cq_bai:{n:'百步穿杨',ic:'箭',d:'离敌人越远，伤害越高。相距 200 时伤害 +10%，相距 500 及以上时达到上限 +40%。',lore:'前世在城头上射落过一面帅旗。距离，从来不是问题。'},
  cq_huang:{n:'黄粱一梦',ic:'梦',d:'下一场开战时立刻升 4 级，可连续选 4 次升级奖励。代价是经验获取量减少 25%。',lore:'一锅小米还没煮熟，你已经把半辈子的功夫练完了。'},
- cq_tian:{n:'天机签',ic:'签',d:'每层开打前抽一支签：大吉（本层伤害 +30%）、中吉（回满血）、小吉（+60 晶石）、凶（本层小怪血 +20%，打赢多拿 100 晶石）',lore:'签筒是春秋蝉从某座破庙里叼出来的。凶签反而最赚。'},
+ cq_tian:{n:'天机签',ic:'签',d:'每层开打前抽一支签：大吉（本层伤害 +30%）、中吉（回满血）、小吉（+60 晶石）、凶（本层小怪血 +20%，打赢多拿 100 晶石）',lore:'签筒是光阴蝉从某座破庙里叼出来的。凶签反而最赚。'},
  cq_suo:{n:'锁魂铃',ic:'铃',d:'精英、异种、宿敌倒下时，魂被铃收走，绕着你转 20 秒，碰到的敌人受伤',lore:'铃一响，倒下的就站不起来了，只能跟着你走。'},
  cq_zi:{n:'子午钟',ic:'午',d:'每场战斗第 25 秒，钟响一声：全场小怪受到重击，大怪掉 6% 生命（首领 3%）',lore:'子午一到，钟必响。响给整个擂台听。'},
  cq_fan:{n:'反噬镜',ic:'镜',d:'你每损失 1 点生命，附近敌人就受到 5 点反伤。',lore:'打你的人，会在镜子里先疼一下。'},
- cq_yu:{n:'玉蝉随从',ic:'蝉',d:'一只小玉蝉跟着你飞，每秒朝最近的敌人射一道光',lore:'春秋蝉的分身。小，但是记仇。'},
+ cq_yu:{n:'玉蝉随从',ic:'蝉',d:'一只小玉蝉跟着你飞，每秒朝最近的敌人射一道光',lore:'光阴蝉的分身。小，但是记仇。'},
  cq_hua:{n:'化蝶',ic:'蝶',d:'生命上限降低 25%。每场第一次受到致命伤时，化蝶 4 秒，期间无敌且伤害翻倍。结束时恢复到 25% 生命。',lore:'梁祝化的是蝶，你化的是不肯死的那一口气。'},
  cq_xiang:{n:'回响',ic:'响',d:'每次命中有 12% 的机会在 0.3 秒后再打同一目标一次，威力为原来的 80%。',lore:'山谷里打一拳，山会替你再打一拳。'},
  cq_zhe:{n:'惊蛰',ic:'蛰',d:'受伤后 3 秒内伤害 +35%，并且受伤后的无敌时间 +0.4 秒',lore:'春雷一响，冬眠的东西全醒了。被打一下，你也醒了。'},
@@ -7925,7 +7925,7 @@ function v55Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||state!=='bat
 
 
 // ================= v56：武功平衡（按实测：36 只小怪围身 20 秒的输出、单体木桩输出，各重数对比） =================
-// 偏强的压一点，偏弱的单体/功能型抬一点；生死符、九阳、凌波、太极另有控场/回血/闪避价值，伤害不必拉平
+// 偏强的压一点，偏弱的单体/功能型抬一点；招安符、血气、扑朔步、太极另有控场/回血/闪避价值，伤害不必拉平
 const SKMUL={dugu:.4,bangfa:.5,xianglong:.8,tanzhi:1.4,yunv:1.3,jiuyin:1.8,yiyang:1.8,liumai:1.2,taiji:1.7,xixing:2.2,jiuyang:1.15,lingbo:1.2};
 
 
@@ -7935,27 +7935,27 @@ function V57S(){const b=battle;return b.v57||(b.v57={still:0,gas:0,heat:0,lb:[],
 function v57Do(id,lv,fn){return withSk(id,lv,()=>withLvm(lvMul(lv),fn));}
 const V57FOES=()=>battle.enemies.filter(e=>!e.dead&&!(e.charmT>0));
 const V57PAS={yunv:1,jiuyang:1,lingbo:1,taiji:1};
-const LMN=['少商剑','商阳剑','中冲剑','关冲剑','少冲剑','少泽剑'];
+const LMN=['一横','一竖','一点','一撇','一钩','一捺'];
 const LMD=['一道巨剑气，贯穿一整排','连发两轮','每道剑气各追一个敌人','剑气数量翻倍，扇面更宽','剑气带破甲 +20%','剑气之外回血，其他武功冷却 -0.6 秒'];
 function v57Seg(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/l2;t=Math.max(0,Math.min(1,t));return Math.hypot(px-(ax+dx*t),py-(ay+dy*t));}
 
 // ---------- 新规则说明（接在卡牌的【状态】后面） ----------
 const V57D={
-  xianglong:{1:'站定 1 秒蓄力，下一掌化龙：更大、穿透、伤害 ×1.8',5:'五重 · 亢龙有悔：蓄满时连出三掌，再把敌人吸到一处炸开'},
-  dugu:{1:'破招：强敌放招后 2.5 秒内被剑砍中，招式被打断、剑气反弹',3:'三重：出剑时斩落身边的敌方子弹',5:'五重 · 破气式：打断强敌后它硬直 2 秒，下一招推迟'},
-  tanzhi:{1:'专挑血最少的敌人；弹死后石子跳向下一个（最多 3 跳）',5:'五重：打中被定住的敌人会碎裂，碎片再弹三颗'},
-  hama:{1:'鼓气：越久没挨打，气越足（最多伤害 ×1.8）；挨打就泄气',3:'鼓满 8 秒：下一口吐出大毒浪，范围 ×1.6'},
+  xianglong:{1:'站定 1 秒蓄力，下一爪化龙：更大、穿透、伤害 ×1.8',5:'五重 · 七进七出：蓄满时连出三爪，再把敌人吸到一处炸开'},
+  dugu:{1:'破招：强敌放招后 2.5 秒内被剑砍中，招式被打断、剑气反弹',3:'三重：出剑时斩落身边的敌方子弹',5:'五重 · 一剑断招：打断强敌后它硬直 2 秒，下一招推迟'},
+  tanzhi:{1:'专挑血最少的敌人；打死后令签跳向下一个（最多 3 跳）',5:'五重：打中被定住的敌人会碎裂，碎片再飞三片'},
+  hama:{1:'憋气：越久没挨打，气越足（最多伤害 ×1.8）；挨打就泄气',3:'憋满 8 秒：下一嗓子吼出大毒浪，范围 ×1.6'},
   yunv:{1:'剑影：身后跟着一道剑影，你和剑影之间的剑线割伤敌人、叠寒气',5:'五重 · 冰墙：剑线挡下穿过的敌方子弹'},
-  qiankun:{1:'挪移：漩涡吸走的敌方子弹，结束时原样反射回去'},
-  jiuyang:{1:'热度：身边敌人越多升温越快，满了全身爆一圈纯阳火并回 6% 血；离开敌人会降温',3:'热度越高，气场伤害越高'},
+  qiankun:{1:'归鞘：漩涡吸走的敌方子弹，结束时原样甩回去'},
+  jiuyang:{1:'热度：身边敌人越多升温越快，满了全身爆一圈血气火并回 6% 血；离开敌人会降温',3:'热度越高，气场伤害越高'},
   lingbo:{1:'步法印：跑动留下 8 个印，踩满连成卦阵，阵里敌人迷乱并受伤',3:'三重：卦阵更大',5:'五重：卦阵伤害 ×1.5'},
   yiyang:{1:'点穴：同一个强敌被点满 7 下，封住它一个天赋 5 秒（没天赋就点中死穴，受伤 +30%）',3:'三重：点满 6 下',5:'五重：点满 5 下，封 7 秒'},
-  liumai:{1:'六剑轮换：少商贯穿、商阳连发、中冲追踪、关冲广扇、少冲破甲、少泽回气'},
+  liumai:{1:'六笔轮换：一横贯穿、一竖连发、一点追踪、一撇广扇、一钩破甲、一捺回气'},
   taiji:{1:'借力：贴身的小怪被自动摔出去，撞到别的敌人一起受伤',5:'五重：首领、精英贴身也会被借力定住 1 秒，受伤 ×3'},
   zhemei:{1:'种符：抓中的敌人身上留符（最多 3 道）；攒满 12 个、或每 5 秒（至少 4 个），全部自动引爆，同时引爆越多越痛',3:'三重：引爆时有机会把小兵化为己用'},
-  bangfa:{1:'绊字诀：横扫后敌人站不稳',3:'三重 · 挑字诀：被扫中的小怪被挑飞，落地砸伤身边敌人',5:'五重 · 转字诀：每次出棒，棒子绕身狂转 2.5 秒'},
-  jiuyin:{1:'白骨军：三重起，抓死的小兵会爬起来替你打',3:'三重：每爪顺手再抓一个身边小兵；抓死的小兵变傀儡（同时最多 3 个），傀儡死时爆一团血雾',5:'五重：同时最多 8 个傀儡'},
-  xixing:{1:'吸取：被吸过的精英、宿敌、首领死时，永久吸走它一点力道、气血或身法（本局有效）；吸死 25 个小兵也涨一点',5:'五重：吸得更多'},
+  bangfa:{1:'扫堂棍：横扫后敌人站不稳',3:'三重 · 一棍挑飞：被扫中的小怪被挑飞，落地砸伤身边敌人',5:'五重 · 荆条乱舞：每次出棍，棍子绕身狂转 2.5 秒'},
+  jiuyin:{1:'死士：三重起，抓死的小兵会爬起来替你打',3:'三重：每爪顺手再抓一个身边小兵；抓死的小兵变傀儡（同时最多 3 个），傀儡死时爆一团血雾',5:'五重：同时最多 8 个傀儡'},
+  xixing:{1:'借命：被借过的精英、宿敌、首领死时，永久借走它一点力道、气血或身法（本局有效）；吸死 25 个小兵也涨一点',5:'五重：吸得更多'},
   anran:{1:'越惨越强：血越少掌力越大（最多约 ×3）',3:'三重：血越少出掌越快；血量低于四成时掌风带恐惧，吓跑身边小怪'}};
 
 
@@ -7966,11 +7966,11 @@ const V57ULT={
   lian:{n:'连',d:k=>V57PAS[k]?'打中时 15% 再打一次':'每次出招 35% 立刻再出一次'},
   shi:{n:'噬',d:k=>'每次打中回 0.3 点血（每秒最多回 6 点）'},
   po:{n:'破',d:k=>'打中的敌人受伤 +15%，持续 3 秒'}};
-const V57UN={xianglong:['龙战于野','飞龙在天','神龙摆尾','震惊百里','见龙在田'],dugu:['无招胜有招','破剑式','总诀式','破刀式','破气式'],tanzhi:['弹无虚发','指通玄','碧海潮生','落英','石破天惊'],
-  hama:['逆练','蛤蟆吞天','鼓荡','毒发攻心','倒立'],yunv:['素心','玉女双剑','冰魄','古墓寒玉','心有灵犀'],qiankun:['第七层','挪移万物','借力打力','移花接玉','乾坤一掷'],
-  jiuyang:['纯阳','烈日','金刚不坏','九阳回转','生生不息'],lingbo:['逍遥','御风','步步生莲','洛神','神行'],yiyang:['先天功','一指乾坤','南帝','点苍','金刚指'],
-  liumai:['六剑齐出','无形剑气','剑气纵横','天龙','大理'],taiji:['四两拨千斤','云手','揽雀尾','太极生两仪','以柔克刚'],zhemei:['灵鹫','天山折梅','生死不由己','万符','逍遥'],
-  bangfa:['天下无狗','缠字诀','转字诀','封字诀','打狗棍'],jiuyin:['白骨爪','摧心掌','九阴白骨','移魂大法','易筋'],xixing:['北冥','化功','吞天','吸干','星宿'],anran:['魂断','心惊肉跳','倒行逆施','拖泥带水','面无人色']};
+const V57UN={xianglong:['龙爪抓将','金龙绕身','龙尾一甩','一身是胆','越战越勇'],dugu:['醉里挥剑','举杯邀月','对影三人','抽刀断水','一日千里'],tanzhi:['签无虚发','铁面','威武','开铡','明镜高悬'],
+  hama:['暴脾气','喝断桥梁','声震百里','吓破苦胆','横矛'],yunv:['心静','双剑','剑光','江海凝光','心有灵犀'],qiankun:['鞘深如井','万物入鞘','借力打力','借剑还剑','掷剑入云'],
+  jiuyang:['热血','烈日','铁骑护身','回马再战','生生不息'],lingbo:['扑朔','快马','万里赴戎机','雌雄难辨','飞度'],yiyang:['当头一棒','一指定山河','怒目','一苇渡江','断臂立雪'],
+  liumai:['六笔齐下','意在笔先','泼墨成雨','龙跳天门','兰亭'],taiji:['四两拨千斤','云手','揽雀尾','太极生两仪','以柔克刚'],zhemei:['梁山','倒拔垂杨柳','前仆后继','万符','扑朔'],
+  bangfa:['老当益壮','将相连手','荆条乱舞','坚壁不出','荆条棍'],jiuyin:['虎爪','一击毙命','掏心','献图诈降','匕首'],xixing:['借寿','头风','唯才是举','借干','铜雀'],anran:['盖世','四面楚歌','八千子弟','乌江水寒','破釜沉舟']};
 
 
 // ---------- 出招：改写或加料 ----------
@@ -7979,38 +7979,38 @@ const V57UN={xianglong:['龙战于野','飞龙在天','神龙摆尾','震惊百�
 // ---------- 乾坤：记下吸走的子弹，结束时反射 ----------
 
 
-// ---------- 独孤九剑：给强敌的招式打上主人，便于破招 ----------
+// ---------- 醉仙九剑：给强敌的招式打上主人，便于破招 ----------
 
 function v57Break(e,lv){const b=battle,p=player;e.v57Int=1;const n0=(b.v55||[]).length;b.v55=(b.v55||[]).filter(h=>h.own!==e);b.v55q=(b.v55q||[]).filter(q=>q.e!==e);
   if(e.v55Gold>0)e.v55Gold=.01,e.v55GoldN=0;if(e.v55Rage>0)e.v55Rage=.01;e.v54Hold=lv>=5?2:0;if(lv>=5&&e.v55T!=null)e.v55T+=3;
-  msg(lv>=5?'独孤九剑 · 破气式！招式被打断':'独孤九剑 · 破招！招式被打断',1.8,true);sfx('boom');shake(5);if(b.slowT!=null)b.slowT=Math.max(b.slowT||0,.25);
+  msg(lv>=5?'醉仙九剑 · 一剑断招！招式被打断':'醉仙九剑 · 破招！招式被打断',1.8,true);sfx('boom');shake(5);if(b.slowT!=null)b.slowT=Math.max(b.slowT||0,.25);
   st0().fx.push({k:'ring',x:e.x,y:e.y,t:0,life:.5,R:(e.r||30)*3,c:'200,230,255'});
   v57Do('dugu',lv,()=>{const ts=V57FOES().filter(o=>o!==e).sort((x,y)=>Math.hypot(x.x-e.x,x.y-e.y)-Math.hypot(y.x-e.x,y.y-e.y)).slice(0,3);
     for(const t of ts.length?ts:[e]){const a=Math.atan2(t.y-e.y,t.x-e.x);b.atks.push(A_bolt({x:e.x,y:e.y,vx:Math.cos(a)*700,vy:Math.sin(a)*700,r:6,dmg:(15+lv*6)*1.5,life:.8,pierce:2,col:'#cfe8ff'}));}});}
 const st0=()=>V57S();
 
 // ---------- 伤害：各门的新规则、合璧连锁、绝式 ----------
-const V57CH=[['碎冰','六脉、弹指、一阳、独孤打中被冻住的敌人，冰碎溅伤身边'],['冰火','九阳灼烧打在冻住的敌人身上，伤害 ×2'],['毒火','又中毒又着火的敌人死时炸开'],
-  ['掌风入涡','降龙、黯然的掌力打进乾坤漩涡里的敌人，伤害 ×1.5'],['血债','独孤、九阴打在流血 5 层以上的敌人身上，伤害 ×1.3'],['借力引符','太极摔出去的敌人身上有生死符，当场引爆并把符传给撞到的敌人']];
+const V57CH=[['碎冰','永字剑气、飞签、一指禅、醉仙剑打中被冻住的敌人，冰碎溅伤身边'],['冰火','血气灼烧打在冻住的敌人身上，伤害 ×2'],['毒火','又中毒又着火的敌人死时炸开'],
+  ['掌风入涡','游龙爪、霸王掌打进剑鞘漩涡里的敌人，伤害 ×1.5'],['血债','醉仙剑、黑虎掏心打在流血 5 层以上的敌人身上，伤害 ×1.3'],['借力引符','太极摔出去的敌人身上有招安符，当场引爆并把符传给撞到的敌人']];
 const V57CHK={'碎冰':[['liumai','yunv'],['tanzhi','yunv'],['yiyang','yunv'],['dugu','yunv']],'冰火':[['jiuyang','yunv']],'毒火':[['hama','jiuyang'],['zhemei','jiuyang']],'掌风入涡':[['xianglong','qiankun'],['anran','qiankun']],'血债':[['dugu','jiuyin']],'借力引符':[['taiji','zhemei']]};
 function v57Chain(fn){const o=CUR_SK,ol=CUR_LV;CUR_SK='chain';CUR_LV=0;try{fn();}finally{CUR_SK=o;CUR_LV=ol;}}
 
 
 function v57SealBase(e,lv){const b=battle,dur=lv>=5?7:5;const ks=(e.tal||[]).filter(t=>!(e.tBroke&&e.tBroke[t]));
-  if(ks.length){const t=pick(ks);e.tBroke=e.tBroke||{};e.tBroke[t]=1;(b.v57seal=b.v57seal||[]).push({e,t,until:b.time+dur});msg(`一阳指 · 封住了「${(TAL[t]&&TAL[t].n)||'天赋'}」${dur} 秒`,1.8,true);}
-  else{vuln(e,.3,dur,.3);msg('一阳指 · 点中死穴，受伤 +30%',1.6,true);}
+  if(ks.length){const t=pick(ks);e.tBroke=e.tBroke||{};e.tBroke[t]=1;(b.v57seal=b.v57seal||[]).push({e,t,until:b.time+dur});msg(`一指禅 · 封住了「${(TAL[t]&&TAL[t].n)||'天赋'}」${dur} 秒`,1.8,true);}
+  else{vuln(e,.3,dur,.3);msg('一指禅 · 点中死穴，受伤 +30%',1.6,true);}
   sfx('hit');st0().fx.push({k:'ring',x:e.x,y:e.y,t:0,life:.5,R:(e.r||30)*2.5,c:'255,216,96'});}
 
-// ---------- 击杀：弹指跳弹、白骨军、吸星、毒火 ----------
+// ---------- 击杀：飞签跳弹、死士、借命、毒火 ----------
 
 
 
 
-// ---------- 生死符引爆 ----------
+// ---------- 招安符引爆 ----------
 function v57Fu(auto){const b=battle,lv=L('zhemei');if(!lv)return 0;const list=V57FOES().filter(e=>e.fu>0);const N=list.length;if(!N)return 0;const mult=1+Math.min(N,25)*.06;
   v57Do('zhemei',lv,()=>{for(const e of list){const f=e.fu;e.fu=0;const big=isBig(e);v57Chain(()=>dmgEnemy(e,(14+lv*6)*lvMul(lv)*f*mult,0,0,0));puff(e.x,e.y-14,6,'#bfe8ff',120,3,.35);
     if(lv>=3&&!big&&!e.dead&&Math.random()<Math.min(.5,.1+N*.015))charm(e,5,1);}});
-  msg(`生死符 · 齐发 ×${N}`,1.4,true);sfx('boom');shake(Math.min(8,3+N/4));return N;}
+  msg(`招安符 · 齐发 ×${N}`,1.4,true);sfx('boom');shake(Math.min(8,3+N/4));return N;}
 
 // ---------- 每帧 ----------
 function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!=='battle'||!p)return;const st=V57S(),t=b.time;
@@ -8018,21 +8018,21 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   const sp=Math.hypot(p.vx||0,p.vy||0);
   st.still=sp<25?st.still+dt:0;
   if(L('hama'))st.gas=Math.min(8,st.gas+dt);
-  // F 键：引爆生死符
+  // F 键：引爆招安符
   
   if(L('zhemei')){let c=0;for(const e of b.enemies)if(!e.dead&&e.fu>0&&!(e.charmT>0))c++;st.fuT=(st.fuT||0)+dt;if(c>=12||(c>=4&&st.fuT>=5)){st.fuT=0;v57Fu(true);}}
-  // 玉女剑影
+  // 剑器剑影
   const yl=L('yunv');if(yl){if(st.ysx==null){st.ysx=p.x;st.ysy=p.y;}const D=110*S.area;let tx,ty;
     if(sp>30){tx=p.x-p.vx/sp*D;ty=p.y-p.vy/sp*D;}else{const a=t*.9;tx=p.x+Math.cos(a)*D;ty=p.y+Math.sin(a)*D*.8;}
     const k=Math.min(1,dt*4);st.ysx+=(tx-st.ysx)*k;st.ysy+=(ty-st.ysy)*k;
     for(const e of b.enemies){if(e.dead||e.charmT>0||e.ysCd>t)continue;if(v57Seg(e.x,e.y,p.x,p.y-6,st.ysx,st.ysy)<e.r+8){e.ysCd=t+.45;CUR_SK='yunv';CUR_LV=yl;try{dmgEnemy(e,(5+yl*2.5)*lvMul(yl),0,0,30);}finally{CUR_SK=null;}}}
     if(yl>=5)for(const bl of b.ebul)if(!bl.own&&bl.life>0&&v57Seg(bl.x,bl.y,p.x,p.y-6,st.ysx,st.ysy)<10){bl.life=0;puff(bl.x,bl.y,3,'#d8f6ff',60,2,.25);}}
   else st.ysx=null;
-  // 九阳热度
+  // 血气热度
   const jl=L('jiuyang');if(jl){const R0=(55+jl*9)*S.area*1.4;let c=0;for(const e of b.enemies)if(!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-p.x,e.y-p.y)<R0+e.r)c++;
     st.heat=c>=3?st.heat+dt*(1+Math.min(c,12)/12):Math.max(0,st.heat-dt*.6);
     if(st.heat>=7){st.heat=0;v57Do('jiuyang',jl,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:170*S.area,dmg:30+jl*12,knock:300,delay:0})));run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.06);addNum(p.x,p.y-64,'纯阳爆发',true);st.fx.push({k:'ring',x:p.x,y:p.y,t:0,life:.5,R:170*S.area,c:'255,160,60'});}}
-  // 凌波步法印
+  // 扑朔步步法印
   const ll=L('lingbo');if(ll){st.lbD+=sp*dt;st.lb=st.lb.filter(m=>t-m.t<8);if(st.lbD>=85){st.lbD=0;st.lb.push({x:p.x,y:p.y+20,t});
     if(st.lb.length>=8){const cx=st.lb.reduce((s,m)=>s+m.x,0)/8,cy=st.lb.reduce((s,m)=>s+m.y,0)/8;let R0=0;for(const m of st.lb)R0=Math.max(R0,Math.hypot(m.x-cx,m.y-cy));R0=Math.max(130,Math.min(340,R0+40))*(ll>=3?1.15:1);
       v57Do('lingbo',ll,()=>{for(const e of V57FOES())if(Math.hypot(e.x-cx,e.y-cy)<R0+e.r){dmgEnemy(e,(18+ll*8)*(ll>=5?1.5:1),0,0,0);confuse(e,2);}});
@@ -8044,12 +8044,12 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
       if(e.fu>0&&L('zhemei')){const zl=L('zhemei');v57Do('zhemei',zl,()=>v57Chain(()=>dmgEnemy(e,(14+zl*6)*e.fu*1.3,0,0,0)));e.fu=0;e.tjFu=1;}
       st.fx.push({k:'ring',x:e.x,y:e.y,t:0,life:.3,R:50,c:'232,224,255'});}
     for(const e of b.enemies){if(!(e.tjFly>t)||e.dead)continue;for(const o of b.enemies){if(o===e||o.dead||o.charmT>0||o.tjHit>t)continue;if(Math.hypot(o.x-e.x,o.y-e.y)<o.r+e.r){o.tjHit=t+.5;v57Do('taiji',tl,()=>dmgEnemy(o,6+tl*3,o.x-e.x,o.y-e.y,260));if(e.tjFu){o.fu=Math.min(3,(o.fu||0)+1);}}}}}
-  // 打狗棒：挑飞落地、转字诀
+  // 负荆棍棒：挑飞落地、转字诀
   const bl=L('bangfa');if(bl){for(const e of b.enemies){if(!e.bfUp||e.bfUp>t)continue;e.bfUp=0;if(e.dead)continue;puff(e.x,e.y+10,8,'#8a7a5a',120,3,.35);
       v57Do('bangfa',bl,()=>{for(const o of V57FOES())if(o!==e&&Math.hypot(o.x-e.x,o.y-e.y)<60+o.r){dmgEnemy(o,6+bl*3,o.x-e.x,o.y-e.y,120);}});}
     if(st.bfSpin>t){st.bfA=(st.bfA||0)+dt*10;const R0=100*S.area,tx=p.x+Math.cos(st.bfA)*R0,ty=p.y-6+Math.sin(st.bfA)*R0*.85;
       for(const e of b.enemies){if(e.dead||e.charmT>0||e.bfCd>t)continue;if(v57Seg(e.x,e.y,p.x,p.y-6,tx,ty)<e.r+10){e.bfCd=t+.35;v57Do('bangfa',bl,()=>dmgEnemy(e,8+bl*3,e.x-p.x,e.y-p.y,220));}}}}
-  // 一阳指：封印到时
+  // 一指禅：封印到时
   if(b.v57seal&&b.v57seal.length)b.v57seal=b.v57seal.filter(s=>{if(t<s.until&&!s.e.dead)return true;if(s.e.tBroke)delete s.e.tBroke[s.t];return false;});
   if(b.v57vx)b.v57vx=b.v57vx.filter(o=>o.t<o.life);
   st.fx=st.fx.filter(x=>(x.t+=dt)<x.life);
@@ -8057,8 +8057,8 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
   run.v57chSeen=run.v57chSeen||{};for(const [nm,pairs] of Object.entries(V57CHK)){if(run.v57chSeen[nm])continue;if(pairs.some(([a,c])=>L(a)&&L(c))){run.v57chSeen[nm]=1;const d=V57CH.find(x=>x[0]===nm);note(`合璧连锁「${nm}」：${d[1]}`,'#ffd36a');break;}}
   // 第一次学到新规则的提示
   run.v57tip=run.v57tip||{};for(const k of ['xianglong','hama','zhemei','lingbo','liumai','yiyang','dugu','xixing']){if(!L(k)||run.v57tip[k])continue;run.v57tip[k]=1;
-    const tip={xianglong:'降龙：站定 1 秒，下一掌化龙',hama:'蛤蟆功：别挨打，气越鼓越狠',zhemei:'生死符：中符的敌人会一起自动引爆',lingbo:'凌波微步：跑满 8 个步法印成卦阵',liumai:'六脉神剑：六剑轮换出手',yiyang:'一阳指：点满一个强敌，封它的天赋',dugu:'独孤九剑：强敌放招时砍它，能破招',xixing:'吸星大法：吸过的强敌死了，永久吸走它一点本事'}[k];note(tip,'#9fe8ff');break;}}
-// 打狗棒：被扫中的小怪挑飞（三重），出棒时转字诀（五重）
+    const tip={xianglong:'游龙十八爪：站定 1 秒，下一爪化龙',hama:'当阳大吼：别挨打，气越憋越狠',zhemei:'招安符：贴着符的敌人会一起自动引爆',lingbo:'扑朔迷离步：跑满 8 个步法印成卦阵',liumai:'永字剑气：六笔轮换出手',yiyang:'一指禅：点满一个强敌，封它的天赋',dugu:'醉仙九剑：强敌放招时砍它，能破招',xixing:'借命大法：借过的强敌死了，永久借走它一点本事'}[k];note(tip,'#9fe8ff');break;}}
+// 负荆棍棒：被扫中的小怪挑飞（三重），出棒时转字诀（五重）
 
 
 
@@ -8066,7 +8066,7 @@ function v57Upd(dt){const b=battle,p=player;if(!b||b.won||b.paused||!run||state!
 // ---------- 画 ----------
 
 
-// ---------- 被操控的敌人整只染青（生死符、乾坤挪移、白骨傀儡等都算），一眼看出是你的兵 ----------
+// ---------- 被操控的敌人整只染青（招安符、飞剑归鞘、死士等都算），一眼看出是你的兵 ----------
 var V57TINT=0;
 function cyanOf(s,i){if(!s._cy)s._cy=[];if(!s.fr[i])i=0;return s._cy[i]||(s._cy[i]=tint(s.fr[i],'#35f0d2'));}
 
@@ -8102,7 +8102,7 @@ LINES[2][1].beats={
  24:[SY('小石的体检单已归档。委托方：████'),{t:'涂黑的那一栏底下，透出一点光。'},B('炎煌（光幕）','决赛的擂台我替你烧好了。三阶，别让我等太久。'),B('历飞雨','等着。顺便问问你，那张体检单是谁签的。')]};
 LINES[2][2].beats[16]=[B('曜衡（主持）','本届海选引入机械族“裁决者”。表现异常的选手，判定出局。'),B('机械族裁判','已标记异常选手一名：三阶，历飞雨。'),B('禾二丫','飞雨，它身上的密钥格式……正好是黑匣子缺的那一级。'),B('历飞雨','送上门的钥匙。收了。')];
 LINES[2][2].beats[18]=[SY('截获裁判内部频道：“三阶第 7 号招式无法判定。建议：别判了。”'),B('机械族裁判','（公开频道）三阶选手，表现正常。'),{t:'历飞雨的嘴角动了一下。'}];
-LINES[2][2].beats[24]=[B('零式（光幕）','演算完成。你的胜率：0.03%。'),B('历飞雨','当年思过崖上那个老头，也从不给我算胜率。'),B('历飞雨','他只教了一个字：破。')];
+LINES[2][2].beats[24]=[B('零式（光幕）','演算完成。你的胜率：0.03%。'),B('历飞雨','当年嵩山面壁的那个老和尚，也从不给我算胜率。'),B('历飞雨','他只教了一个字：破。')];
 
 // ---------- 第三幕：去掉“上帝”，七阶以下只知道“不许问” ----------
 LINES[3][0].beats[31]=[B('年老的虚灵','三万年前的事？七阶以下，不许问。'),B('年老的虚灵','我只知道，有一年我给一位七阶大人倒茶。他看了一眼地球的旧录像，把杯子捏碎了。'),B('历飞雨','……录像里是我？'),B('年老的虚灵','不是你，是更早的那个。可那位大人今天看你的眼神，和那天一模一样。')];
@@ -8166,7 +8166,7 @@ const V58T2=[
  [B('地球代表团长','飞雨……小石那张体检单，委托方一栏被涂黑了。涂黑的底下，透出一点光。'),B('地球代表团长','五阶星焰，也只是个跑腿的。')],
  [B('地球代表团长','飞雨……裁决者后台的最高优先级，我们抄下来了。'),B('地球代表团长','落款是一道光。机械族自己，也改不动它。')]];
 const V58MEM={queen:'gj',flame:'zwj',zero:'fqy'};
-const V58MEND={gj:'守城那一夜，我什么都没偷。今天，也是来守的。',zwj:'光明顶上谁也没赢。今天，有人要输了。',fqy:'一成看，九成自己破。你那一万次演算，也就是在看。'};
+const V58MEND={gj:'守城那一夜，我什么都没偷。今天，也是来守的。',zwj:'大漠里谁也没赢。今天，有人要输了。',fqy:'一成看，九成自己破。你那一万次演算，也就是在看。'};
 function v58Mem(id){const M=MEMS.find(m=>m.id===id);if(!M)return [];try{memAdd(id);}catch(_){wlErr(_,57)}return [{sys:true,who:'系 统',t:`记忆碎片解封：${M.era}。`},...M.L.map(t=>({mem:true,who:M.who+'（回忆）',t})),B('历飞雨',V58MEND[id])];}
 function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):'';
   // 第一幕结尾
@@ -8178,7 +8178,7 @@ function v58Post(lines){const k=routeK(),txt=l=>l?((l.who||'')+'|'+(l.t||'')):''
   // 第二幕结尾
   const iRank=lines.findIndex(l=>l&&/垫底组 → 正赛席位/.test(l.t||''));
   if(iRank>=0&&!run._v58a2){run._v58a2=1;const id=V58MEM[bPick(2)];
-    if(id){const a=lines.findIndex(l=>l&&l.sys&&/华山之巅/.test(l.t||'')),b=lines.findIndex(l=>l&&/东邪西毒两个打一个/.test(l.t||''));
+    if(id){const a=lines.findIndex(l=>l&&l.sys&&/当阳桥/.test(l.t||'')),b=lines.findIndex(l=>l&&/包青天和张飞两个打一个/.test(l.t||''));
       if(a>=0&&b>a)lines=[...lines.slice(0,a),...v58Mem(id),...lines.slice(b+1)];}
     const t1=lines.findIndex(l=>l&&/封印上是光的印记/.test(l.t||''));if(t1>=0)lines=[...lines.slice(0,t1),...V58T2[k],...lines.slice(t1+2)];
     lines=[...lines,...V58H2[k]];}
@@ -8220,14 +8220,14 @@ const V58HALF={queen:['菌语族看台','……女皇在往后退？'],capt:['�
  fix(BX.zero.pre,/零？好数字/,B('历飞雨','不肯输出？也好。等会儿，让它自己算给全场听。'));
  BX.zero.win=[{who:'机械族 · 零式',t:'演算结果……修正为……'},{who:'机械族 · 零式',t:'我的胜率，0%。'},{who:'历飞雨',t:'这就叫武功。你们的演算里，没有这两个字。'}];
  BX.flame.win.push({who:'小石（第一排）',t:'大哥哥——！你看到我了吗！我在第一排！'},{t:'历飞雨抬起手，朝第一排挥了一下。'});
- BX.queen.p=BX.queen.p.replace('第一个想起来的人，是乔峰。','第一个想起来的，是襄阳城头。');
- BX.flame.p=BX.flame.p.replace('这一次想起来的，是华山之巅。','这一次想起来的，是光明顶。');
- BX.zero.p=BX.zero.p.replace('这一次想起来的，是华山之巅。','这一次想起来的，是思过崖。');
+ BX.queen.p=BX.queen.p.replace('第一个想起来的人，是赵子龙。','第一个想起来的，是长平城头。');
+ BX.flame.p=BX.flame.p.replace('这一次想起来的，是当阳桥。','这一次想起来的，是大漠。');
+ BX.zero.p=BX.zero.p.replace('这一次想起来的，是当阳桥。','这一次想起来的，是嵩山石壁。');
  BX.queen.h2='历飞雨一个人杀了虫族女皇';
  const dmFix={'【解说】我改口。地球有机会。':'【菌语】孢子都吓炸了','【解说】前排别挡，孩子想看那把扳手。':'【星焰】……熄火了','【解说】这次我不猜了，我坐下看。':'【虚灵】折、折不住了'};
  for(const D of [...Object.values(BX),...Object.values(B3)])if(D.dmWin)D.dmWin=D.dmWin.map(x=>dmFix[x]||x);
- // 第三幕：路线二的复制体换成杨过的回忆（女皇已用郭靖）
- if(B3.tianmo){B3.tianmo.mem='yg';B3.tianmo.memWho='杨过（回忆）';B3.tianmo.memEnd='有没有一样，是想还的？……有。那个孩子。';B3.tianmo.p=B3.tianmo.p.replace('这一次想起来的，是襄阳城头。','这一次想起来的，是绝情谷。');
+ // 第三幕：路线二的复制体换成项羽的回忆（女皇已用廉颇）
+ if(B3.tianmo){B3.tianmo.mem='yg';B3.tianmo.memWho='项羽（回忆）';B3.tianmo.memEnd='有没有一样，是想还的？……有。那个孩子。';B3.tianmo.p=B3.tianmo.p.replace('这一次想起来的，是长平城头。','这一次想起来的，是乌江边。');
    fix(B3.tianmo.pre,/用宿主的血样培育/,SY('目标：神胚 · 第七号。用宿主的血样培育，复刻原型：P-0（七阶以上可见）。会仿招、抽取武功、适应异常。'));}
  if(B3.lingkong){for(const L of [B3.lingkong.win,B3.lingkong.pre])if(L)fix(L,/决堤/,{t:'第七夹层外，屏幕一块一块亮起来，一直亮到天穹环的最高处。'});}
  // 13 七阶：曜衡统一星神族；判决书不是他签的；七阶才说得出“无名者”
@@ -8303,8 +8303,8 @@ function dualOf(){return false;};
 
 // ---------- 合招 ----------
 const V59PAS={yunv:1,jiuyang:1,lingbo:1,taiji:1};
-const V59ESS={xianglong:'亢龙',dugu:'孤剑',tanzhi:'碧海',hama:'蟾毒',yunv:'寒玉',qiankun:'乾坤',jiuyang:'纯阳',lingbo:'凌波',yiyang:'一阳',liumai:'六脉',taiji:'太极',zhemei:'生死',bangfa:'绊棒',jiuyin:'白骨',xixing:'吸星',anran:'黯然'};
-const V59FORM={xianglong:'龙掌',dugu:'剑式',tanzhi:'神弹',hama:'蟾劲',qiankun:'漩涡',yiyang:'指',liumai:'剑气',zhemei:'符爪',bangfa:'棒影',jiuyin:'鬼爪',xixing:'吸劲',anran:'销魂掌',yunv:'剑轮',jiuyang:'日轮',lingbo:'步轮',taiji:'阴阳轮'};
+const V59ESS={xianglong:'游龙',dugu:'醉仙',tanzhi:'惊堂',hama:'怒吼',yunv:'剑舞',qiankun:'归鞘',jiuyang:'热血',lingbo:'迷离',yiyang:'禅定',liumai:'永字',taiji:'太极',zhemei:'招安',bangfa:'荆条',jiuyin:'掏心',xixing:'借命',anran:'霸王'};
+const V59FORM={xianglong:'龙爪',dugu:'剑式',tanzhi:'飞签',hama:'吼劲',qiankun:'漩涡',yiyang:'指',liumai:'剑气',zhemei:'符爪',bangfa:'棍影',jiuyin:'虎爪',xixing:'借劲',anran:'霸王掌',yunv:'剑轮',jiuyang:'日轮',lingbo:'步轮',taiji:'阴阳轮'};
 const V59COL={xianglong:'#ffb040',dugu:'#c8e0ff',tanzhi:'#80e0ff',hama:'#a0ff60',yunv:'#e8f4ff',qiankun:'#bfefff',jiuyang:'#ffb060',lingbo:'#8ad0ff',yiyang:'#ffe890',liumai:'#fff0a0',taiji:'#e8f4ff',zhemei:'#9affd8',bangfa:'#ffc070',jiuyin:'#c080ff',xixing:'#b090ff',anran:'#ff9a7a'};
 const V59MAXF=3;
 function v59Form(a,b){const la=run.skills[a]||0,lb=run.skills[b]||0;if(V59PAS[a]&&!V59PAS[b])return [b,a];if(V59PAS[b]&&!V59PAS[a])return [a,b];return la>=lb?[a,b]:[b,a];}
@@ -8342,22 +8342,22 @@ for(const id of Object.keys(FUSE)){if(SK[id]){SK[id].k='合招';const d=FUSE[id]
 for(const k of Object.keys(SK)){const m=v62Mate(k);if(m&&SK[k].d)SK[k].mate=`合招搭档：${SK[m[0]].n}（两门都到五重，合成「${FUSE[m[1]].n}」）`;}
 // ---------- 五重变招 ----------
 const V59B={
- xianglong:['飞龙在天','每第三掌，一条金龙绕你盘旋一整圈，沿途的敌人全被拍飞'],
- dugu:['无招胜有招','每次冲刺都顺势一剑扫一整圈'],
- tanzhi:['漫天花雨','每次弹指再撒出八颗石子，飞出去后会绕回你手里，来回各打一次'],
- hama:['蛤蟆倒立','气鼓到一半以上时，挨的下一击被反震回去：不掉血，还震出一圈毒浪（6 秒一次）'],
- yunv:['飞剑出鞘','环绕的飞剑每 3 秒各自脱手，扎向最近的敌人再飞回来'],
- qiankun:['乾坤一掷','漩涡收束时，把卷进去的敌人揉成一团，砸向最近的强敌（卷得越多越疼）'],
- jiuyang:['烈日当空','纯阳爆发时，原地留下一轮小太阳 6 秒：烧伤附近敌人，你站在里面每秒回血'],
- lingbo:['洛神','卦阵成形时，8 个步法印同时炸开，你化作残影 1.5 秒刀枪不入'],
- yiyang:['一指乾坤','点满封穴的一瞬间，指劲顺着穴道传遍全场：附近所有敌人被定住'],
- liumai:['六剑齐出','六剑轮完一圈后，下一次六剑同时出手'],
+ xianglong:['金龙绕身','每第三爪，一条金龙绕你盘旋一整圈，沿途的敌人全被拍飞'],
+ dugu:['醉里挥剑','每次冲刺都顺势一剑扫一整圈'],
+ tanzhi:['满堂飞签','每次出签再撒出八枚飞签，飞出去后会绕回你手里，来回各打一次'],
+ hama:['怒发冲冠','气憋到一半以上时，挨的下一击被反震回去：不掉血，还震出一圈毒浪（6 秒一次）'],
+ yunv:['一舞动四方','环绕的飞剑每 3 秒各自脱手，扎向最近的敌人再飞回来'],
+ qiankun:['掷剑入云','漩涡收束时，把卷进去的敌人揉成一团，砸向最近的强敌（卷得越多越疼）'],
+ jiuyang:['大漠孤日','血气爆发时，原地留下一轮小太阳 6 秒：烧伤附近敌人，你站在里面每秒回血'],
+ lingbo:['雌雄难辨','卦阵成形时，8 个步法印同时炸开，你化作残影 1.5 秒刀枪不入'],
+ yiyang:['一指定山河','点满封穴的一瞬间，指劲顺着穴道传遍全场：附近所有敌人被定住'],
+ liumai:['六笔齐下','六笔轮完一圈后，下一次六笔同时写下'],
  taiji:['太极生两仪','太极圈一阴一阳交替：阴圈把敌人吸到身边，阳圈打出双倍伤害'],
- zhemei:['生死不由己','带符的敌人死了，身上的符跳到身边两个敌人身上'],
- bangfa:['天下无狗','转棒的时候，扫到的敌方子弹全被打回去'],
- jiuyin:['移魂大法','每 7 秒迷住身边一个精英或宿敌 2.5 秒，让它找自己人出手'],
- xixing:['吞天','每 6 秒把身边的小怪全吸到脚下，每吸一个打一下、回一点血'],
- anran:['面无人色','生命跌破三成时，全场敌人迟缓 5 秒，黯然掌出得快一倍（20 秒一次）']};
+ zhemei:['前仆后继','带符的敌人死了，身上的符跳到身边两个敌人身上'],
+ bangfa:['老当益壮','转棍的时候，扫到的敌方子弹全被打回去'],
+ jiuyin:['献图诈降','每 7 秒献上一张假地图，骗身边一个精英或宿敌 2.5 秒，让它找自己人出手'],
+ xixing:['唯才是举','每 6 秒把身边的小怪全吸到脚下，每吸一个打一下、回一点血'],
+ anran:['破釜沉舟','生命跌破三成时，全场敌人迟缓 5 秒，霸王掌出得快一倍（20 秒一次）']};
 const L5=k=>run&&(run.skills[k]||0)>=5&&run.v59b&&run.v59b[k]==='sig';
 function V59S(){const b=battle;return b.v59||(b.v59={n:{},sun:[],lbPrev:[],dash:0});}
 
@@ -8373,9 +8373,9 @@ let V59TJ2=0;
 
 // 生死不由己
 
-// 蛤蟆倒立
+// 怒吼倒立
 
-// 每帧：独孤冲刺剑、飞剑出鞘、烈日、洛神、打狗反弹、移魂、吞天、黯然
+// 每帧：醉仙剑冲刺剑、飞剑出鞘、烈日、洛神、负荆棍反弹、移魂、吞天、霸王掌
 
 // 被移魂的强敌：不朝你走，原地乱转（简单处理：减速并染紫）
 
@@ -8401,7 +8401,7 @@ const V59K={
  buff:{n:'气势',d:s=>`${s}每打中 6 下，全身气势 +1 层（最多 10 层，每层所有伤害 +3%），4 秒没打中就散`},
  dash:{n:'随身',d:s=>`冲刺时立刻顺手打出一记${s}（1.2 秒一次）`}};
 // v62：每门十种（用户 12-11 要求“每个功夫升到五层三选一要有十种不一样的效果，可以借鉴小说”）。
-// 名字取自金庸原著里这门武功的招式名（降龙十八掌的“亢龙有悔”“履霜冰至”、打狗棒法八字诀、黯然销魂掌十七招、六脉神剑六剑……），
+// 名字取自金庸原著里这门武功的招式名（游龙十八爪的“七进七出”、负荆棍法八字诀、霸王掌十七招、永字剑气六剑……），
 // 效果在原来 14 种之外新加 15 种：参考 Hades 的祝福（先手重击、处决）、Noita 的法术修饰（追踪、回旋）、
 // 《吸血鬼幸存者》《苦痛殿堂》的升级（冷却、吸血、聚财、天降），流放之路的辅助宝石（连锁、蓄势爆发）。
 Object.assign(V59K,{
@@ -8422,22 +8422,22 @@ Object.assign(V59K,{
  crit:{n:'会心',d:s=>`${s}每一下有两成概率打出会心一击，多打一倍半`}});
 // 每门十种：[效果, 原著招式名]，第一种是这门武功独有的专属变招
 const V62V={
- xianglong:[['sig','飞龙在天'],['big','亢龙有悔'],['echo','双龙取水'],['dragon','时乘六龙'],['nova','震惊百里'],['stun','突如其来'],['buff','见龙在田'],['frost','履霜冰至'],['kill','羝羊触藩'],['rain','或跃在渊']],
- dugu:[['sig','无招胜有招'],['first','破剑式'],['exec','破气式'],['crit','破箭式'],['split','破刀式'],['chain','破鞭式'],['pull','破索式'],['stun','破掌式'],['echo','总诀式'],['haste','破枪式']],
- tanzhi:[['sig','漫天花雨'],['home','弹无虚发'],['split','落英缤纷'],['frost','碧海潮生'],['stun','兰花拂穴手'],['chain','奇门五转'],['totem','桃花岛阵'],['crit','石破天惊'],['rain','桃花影落'],['haste','旋风扫叶']],
- hama:[['sig','蛤蟆倒立'],['poison','白驼蛇毒'],['trail','蛇形游走'],['kill','毒发攻心'],['big','蛤蟆吞天'],['nova','鼓荡'],['fear','西毒疯魔'],['totem','灵蛇杖'],['bleed','灵蛇吐信'],['echo','蛙鸣回荡']],
- yunv:[['sig','飞剑出鞘'],['frost','寒玉床'],['split','木兰回射'],['chain','浪迹天涯'],['orbit','花前月下'],['home','冰魄银针'],['mark','心有灵犀'],['stun','抚琴按箫'],['echo','柳荫联句'],['haste','扫雪烹茶']],
- qiankun:[['sig','乾坤一掷'],['big','第七层'],['totem','光明顶'],['pull','挪移万物'],['kill','圣火燎原'],['echo','借力打力'],['rain','圣火令'],['charm','乾坤颠倒'],['nova','斗转星移'],['fear','狮子吼']],
- jiuyang:[['sig','烈日当空'],['burn','至阳'],['trail','赤地千里'],['buff','生生不息'],['kill','烈日焚身'],['vamp','九阳护体'],['nova','他强由他强'],['orbit','金刚不坏'],['rain','大日如来'],['haste','清风拂山冈']],
- lingbo:[['sig','洛神'],['trail','步步生莲'],['orbit','逍遥游'],['buff','御风而行'],['dash','神行百变'],['haste','罗袜生尘'],['echo','镜花水月'],['totem','翩若惊鸿'],['vamp','北冥神功'],['dragon','婉若游龙']],
- yiyang:[['sig','一指乾坤'],['chain','点苍'],['burn','纯阳指力'],['mark','南帝一怒'],['totem','天龙寺'],['stun','截脉'],['exec','一指断魂'],['first','先天功'],['crit','金刚指'],['home','隔空点穴']],
- liumai:[['sig','六剑齐出'],['split','少商剑'],['chain','商阳剑'],['big','中冲剑'],['crit','关冲剑'],['home','少冲剑'],['haste','少泽剑'],['dragon','天龙'],['buff','无形剑气'],['rain','剑气纵横']],
+ xianglong:[['sig','金龙绕身'],['big','七进七出'],['echo','回马一枪'],['dragon','游龙出海'],['nova','一身是胆'],['stun','单骑救主'],['buff','越战越勇'],['frost','白马踏霜'],['kill','杀透重围'],['rain','从天而降']],
+ dugu:[['sig','醉里挥剑'],['first','举杯邀月'],['exec','一日千里'],['crit','飞流直下'],['split','抽刀断水'],['chain','轻舟过山'],['pull','天门中断'],['stun','床前明月'],['echo','对影三人'],['haste','扶摇直上']],
+ tanzhi:[['sig','满堂飞签'],['home','签无虚发'],['split','一案三签'],['frost','威武'],['stun','惊堂木响'],['chain','顺藤摸瓜'],['totem','三口铡刀'],['crit','明镜高悬'],['rain','签如雨下'],['haste','日审千案']],
+ hama:[['sig','怒发冲冠'],['poison','酒气熏天'],['trail','踏平当阳'],['kill','吓破苦胆'],['big','喝断桥梁'],['nova','声震百里'],['fear','燕人在此'],['totem','丈八蛇矛'],['bleed','蛇矛一挑'],['echo','余音震耳']],
+ yunv:[['sig','一舞动四方'],['frost','江海凝光'],['split','来如雷霆'],['chain','满堂飞剑'],['orbit','绛唇珠袖'],['home','剑穗寻人'],['mark','心有灵犀'],['stun','满座失色'],['echo','徒弟跟跳'],['haste','急拍快舞']],
+ qiankun:[['sig','掷剑入云'],['big','鞘深如井'],['totem','剑鞘立地'],['pull','万物入鞘'],['kill','剑光燎原'],['echo','借力打力'],['rain','天上掉剑'],['charm','反客为主'],['nova','回旋剑风'],['fear','一剑惊场']],
+ jiuyang:[['sig','大漠孤日'],['burn','热血沸腾'],['trail','千里奔袭'],['buff','生生不息'],['kill','一战破敌'],['vamp','少年胆气'],['nova','封狼居胥'],['orbit','铁骑护身'],['rain','落日熔金'],['haste','匈奴未灭']],
+ lingbo:[['sig','雌雄难辨'],['trail','万里赴戎机'],['orbit','关山若飞'],['buff','快马长鞭'],['dash','关山飞度'],['haste','东市买马'],['echo','对镜贴花'],['totem','替父从军'],['vamp','十年归来'],['dragon','寒光铁衣']],
+ yiyang:[['sig','一指定山河'],['chain','一苇渡江'],['burn','佛前香火'],['mark','怒目金刚'],['totem','面壁石影'],['stun','点穴截脉'],['exec','只履西归'],['first','当头一棒'],['crit','断臂立雪'],['home','隔空点穴']],
+ liumai:[['sig','六笔齐下'],['split','一撇如刀'],['chain','笔走龙蛇'],['big','力透纸背'],['crit','入木三分'],['home','点睛一笔'],['haste','一挥而就'],['dragon','龙跳天门'],['buff','意在笔先'],['rain','泼墨成雨']],
  taiji:[['sig','太极生两仪'],['orbit','揽雀尾'],['pull','云手'],['chain','连绵不绝'],['stun','单鞭'],['frost','如封似闭'],['echo','圆转如意'],['nova','野马分鬃'],['vamp','抱虎归山'],['totem','真武法相']],
- zhemei:[['sig','生死不由己'],['frost','天山寒冰'],['kill','符毒攻心'],['orbit','灵鹫护法'],['echo','天山折梅'],['charm','群奴俯首'],['poison','痒入骨髓'],['fear','求死不能'],['stun','天山六阳掌'],['mark','生死簿']],
- bangfa:[['sig','天下无狗'],['stun','绊字诀'],['big','劈字诀'],['chain','缠字诀'],['crit','戳字诀'],['split','挑字诀'],['pull','引字诀'],['mark','封字诀'],['orbit','转字诀'],['dash','棒打双犬']],
- jiuyin:[['sig','移魂大法'],['bleed','九阴白骨爪'],['kill','摧心掌'],['dragon','白蟒鞭'],['totem','骷髅阵'],['fear','九阴鬼影'],['exec','大伏魔拳'],['haste','蛇行狸翻'],['stun','易筋锻骨'],['mark','五指穿骨']],
- xixing:[['sig','吞天'],['vamp','吸星'],['pull','隔空吸物'],['poison','化功大法'],['charm','一统江湖'],['exec','吸干内力'],['orbit','众星拱月'],['buff','百川归海'],['gold','黑木崖'],['nova','天魔解体']],
- anran:[['sig','面无人色'],['fear','心惊肉跳'],['stun','呆若木鸡'],['frost','拖泥带水'],['echo','徘徊空谷'],['exec','穷途末路'],['totem','孤形只影'],['rain','杞人忧天'],['charm','倒行逆施'],['vamp','饮恨吞声']]};
+ zhemei:[['sig','前仆后继'],['frost','风雪山神庙'],['kill','反水内讧'],['orbit','兄弟护身'],['echo','倒拔垂杨柳'],['charm','聚义水泊'],['poison','心痒难耐'],['fear','落荒而逃'],['stun','三拳打闷'],['mark','好汉座次']],
+ bangfa:[['sig','老当益壮'],['stun','扫堂棍'],['big','一棍劈山'],['chain','将相连手'],['crit','专戳痛处'],['split','一棍两挑'],['pull','诱敌入城'],['mark','坚壁不出'],['orbit','荆条乱舞'],['dash','老将冲阵']],
+ jiuyin:[['sig','献图诈降'],['bleed','图穷匕见'],['kill','一击毙命'],['dragon','易水寒风'],['totem','死士守灯'],['fear','秦王绕柱'],['exec','一去不还'],['haste','五步之内'],['stun','舞阳变色'],['mark','督亢地图']],
+ xixing:[['sig','唯才是举'],['vamp','借命'],['pull','青梅煮酒'],['poison','头风发作'],['charm','天下归心'],['exec','借头一用'],['orbit','文武百官'],['buff','老骥伏枥'],['gold','铜雀金台'],['nova','横槊赋诗']],
+ anran:[['sig','破釜沉舟'],['fear','四面楚歌'],['stun','喝退千军'],['frost','乌江水寒'],['echo','垓下悲歌'],['exec','宁死不渡'],['totem','霸王别姬'],['rain','巨鹿天降'],['charm','八千子弟'],['vamp','鸿门饮酒']]};
 // 八门合招各十种（第一种是“合招极意”：同一招连出两遍）
 const V62FV={
  f_longxiao:['sig','dragon','burn','big','nova','rain','echo','buff','kill','haste'],
@@ -8496,107 +8496,107 @@ function u64Rate(k,n){const b=battle,st=V64S(),r=st.r||(st.r={});const c=r[k]||(
 function u64Near(x,y,R){return battle.enemies.filter(e=>!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-x,e.y-y)<R+e.r);}
 function u64Big(){const b=battle;let best=null;for(const e of b.enemies)if(!e.dead&&e.big&&!(e.charmT>0)&&(!best||e.hp>best.hp))best=e;return best;}
 const V64U={
- // ---- 降龙十八掌 ----
- u_xl_ql:{n:'潜龙勿用',d:s=>`站着不动蓄劲：每站定 1 秒，下一掌多打四成（最多多打两倍）`,
+ // ---- 游龙十八爪 ----
+ u_xl_ql:{n:'藏龙蓄势',d:s=>`站着不动蓄劲：每站定 1 秒，下一爪多打四成（最多多打两倍）`,
   tick(dt,id,b,st){const p=player;const m=Math.hypot(p.x-(st.qx||p.x),p.y-(st.qy||p.y));st.qx=p.x;st.qy=p.y;st.ql=m<.5?Math.min(5,(st.ql||0)+dt):0;},
-  cast(id,cd,b){const st=V64S();st.qlM=Math.min(2,(st.ql||0)*.4);st.qlU=b.time+.6;if(st.qlM>.5)addNum(player.x,player.y-60,'潜龙',true);return cd;},
+  cast(id,cd,b){const st=V64S();st.qlM=Math.min(2,(st.ql||0)*.4);st.qlU=b.time+.6;if(st.qlM>.5)addNum(player.x,player.y-60,'藏龙',true);return cd;},
   hit(e,base,id,b){const st=V64S();if(b.time<st.qlU&&st.qlM>0)dmgA(e,base*st.qlM,0,0,0);}},
- u_xl_bw:{n:'神龙摆尾',d:s=>`被围住时（身边 6 个以上敌人）自动甩尾，把一圈敌人全扫飞（5 秒一次）`,
-  tick(dt,id,b,st){const p=player;if(b.time<(st.bw||0))return;if(u64Near(p.x,p.y,130).length>=6){st.bw=b.time+5;u64Ring(id,p.x,p.y,170,60,520,'255,190,80');shake(5);addNum(p.x,p.y-70,'神龙摆尾',true);}}},
- u_xl_lz:{n:'龙战于野',d:s=>`${s}打强敌时，每第 3 掌从天上落下一记龙爪，砸伤强敌和它身边的一圈敌人`,
+ u_xl_bw:{n:'龙尾一甩',d:s=>`被围住时（身边 6 个以上敌人）自动甩尾，把一圈敌人全扫飞（5 秒一次）`,
+  tick(dt,id,b,st){const p=player;if(b.time<(st.bw||0))return;if(u64Near(p.x,p.y,130).length>=6){st.bw=b.time+5;u64Ring(id,p.x,p.y,170,60,520,'255,190,80');shake(5);addNum(p.x,p.y-70,'龙尾一甩',true);}}},
+ u_xl_lz:{n:'龙爪抓将',d:s=>`${s}打强敌时，每第 3 爪从天上落下一记大龙爪，砸伤强敌和它身边的一圈敌人`,
   hit(e,base,id,b){if(!e.big)return;e.v64lz=(e.v64lz||0)+1;if(e.v64lz>=3){e.v64lz=0;u64Ring(id,e.x,e.y,110,55,200,'255,170,60');shake(3);}}},
- u_xl_hj:{n:'鸿渐于陆',d:s=>`掌劲推过的地面留下龙鳞 3 秒，踩上去的敌人受伤并被定住片刻`,
+ u_xl_hj:{n:'满地龙鳞',d:s=>`爪劲扫过的地面留下龙鳞 3 秒，踩上去的敌人受伤并被定住片刻`,
   tick(dt,id,b,st){st.hj=(st.hj||0)-dt;if(st.hj>0)return;st.hj=.12;for(const a of b.atks)if(a.sk===id&&a.kind==='palm'&&a.dmg>0)u64Zone(id,a.x,a.y,46,3,6,{fn:e=>{if(!e.big&&Math.random()<.3)stun(e,.4);},c:'255,200,90',quiet:1});}},
- // ---- 独孤九剑 ----
- u_dg_ld:{n:'料敌机先',d:s=>`飞向你的子弹被一剑劈碎（1.5 秒一次，一次劈光身边的）；每劈碎一颗，下一剑多打一成半`,
-  tick(dt,id,b,st){if(b.time<(st.ld||0))return;const p=player;let n=0;b.ebul=b.ebul.filter(bl=>{if(!bl.own&&!bl.boss&&Math.hypot(bl.x-p.x,bl.y-p.y)<100){n++;puff(bl.x,bl.y,4,'#c8e0ff',140,2,.25);return false;}return true;});if(n){st.ld=b.time+1.5;st.ldN=Math.min(10,(st.ldN||0)+n);u64fx(p.x,p.y,100,'200,224,255',.3);addNum(p.x,p.y-60,'料敌机先',true);}},
+ // ---- 醉仙九剑 ----
+ u_dg_ld:{n:'拨云寻道',d:s=>`飞向你的子弹被一剑劈碎（1.5 秒一次，一次劈光身边的）；每劈碎一颗，下一剑多打一成半`,
+  tick(dt,id,b,st){if(b.time<(st.ld||0))return;const p=player;let n=0;b.ebul=b.ebul.filter(bl=>{if(!bl.own&&!bl.boss&&Math.hypot(bl.x-p.x,bl.y-p.y)<100){n++;puff(bl.x,bl.y,4,'#c8e0ff',140,2,.25);return false;}return true;});if(n){st.ld=b.time+1.5;st.ldN=Math.min(10,(st.ldN||0)+n);u64fx(p.x,p.y,100,'200,224,255',.3);addNum(p.x,p.y-60,'拨云寻道',true);}},
   cast(id,cd,b){const st=V64S();st.ldM=(st.ldN||0)*.15;st.ldN=0;st.ldU=b.time+.5;return cd;},
   hit(e,base,id,b){const st=V64S();if(b.time<st.ldU&&st.ldM>0)dmgA(e,base*st.ldM,0,0,0);}},
- u_dg_jz:{n:'剑冢',d:s=>`每用${s}杀 9 个敌人，在原地插下一柄剑，8 秒内自己刺附近的敌人`,
-  kill(e,id,b){if(u64Cnt('jz',9)){u64Zone(id,e.x,e.y,90,8,16,{c:'200,224,255',sword:1});addNum(e.x,e.y-30,'剑冢',true);}}},
- u_dg_qb:{n:'独孤求败',d:s=>`遇强则强：打精英、宿敌、首领多打四成，每一剑还多劈出一道剑气`,
+ u_dg_jz:{n:'铁杵成剑',d:s=>`每用${s}杀 9 个敌人，在原地插下一柄剑，8 秒内自己刺附近的敌人`,
+  kill(e,id,b){if(u64Cnt('jz',9)){u64Zone(id,e.x,e.y,90,8,16,{c:'200,224,255',sword:1});addNum(e.x,e.y-30,'铁杵成剑',true);}}},
+ u_dg_qb:{n:'十步一人',d:s=>`遇强则强：打精英、宿敌、首领多打四成，每一剑还多劈出一道剑气`,
   hit(e,base,id,b){if(!e.big)return;dmgA(e,base*.4,0,0,0);if(Math.random()<.5){const o=nearest(e.x,e.y,200,new Set([e]));if(o){dmgA(o,base*.5,0,0,0);u64line(e.x,e.y,o.x,o.y,'200,224,255');}}}},
  u_dg_gy:{n:'九剑归一',d:s=>`每出 9 剑，第 9 剑化成一道横贯全场的剑气，穿透一切`,
   cast(id,cd,b){if(u64Cnt('gy',9)){const p=player,e=nearest(p.x,p.y,900);const tx=e?e.x:p.x+1,ty=e?e.y:p.y;u64Bolt(id,p.x,p.y-8,tx,ty,{sp:1400,r:16,dmg:80,life:.75,pierce:99,col:'#e8f4ff'});addNum(p.x,p.y-70,'九剑归一',true);sfx('palm');}return cd;}},
- // ---- 弹指神通 ----
- u_tz_bh:{n:'碧海潮生曲',d:s=>`每 8 秒一圈潮声往外扩，听到的敌人 5 秒内被${s}打中多受四成伤害`,
-  tick(dt,id,b,st){st.bh=(st.bh||0)+dt;if(st.bh<8)return;st.bh=0;const p=player;for(const e of u64Near(p.x,p.y,360))e.v64bh=b.time+5;u64fx(p.x,p.y,360,'128,224,255',.8);addNum(p.x,p.y-70,'碧海潮生',true);},
+ // ---- 惊堂飞签 ----
+ u_tz_bh:{n:'升堂威武',d:s=>`每 8 秒喊一声「威武」往外传，听到的敌人 5 秒内被${s}打中多受四成伤害`,
+  tick(dt,id,b,st){st.bh=(st.bh||0)+dt;if(st.bh<8)return;st.bh=0;const p=player;for(const e of u64Near(p.x,p.y,360))e.v64bh=b.time+5;u64fx(p.x,p.y,360,'128,224,255',.8);addNum(p.x,p.y-70,'威武',true);},
   hit(e,base,id,b){if((e.v64bh||0)>b.time)dmgA(e,base*.4,0,0,0);}},
- u_tz_qm:{n:'奇门五转',d:s=>`石子打中后会拐弯弹向下一个敌人，最多再弹两次`,
+ u_tz_qm:{n:'顺藤摸瓜',d:s=>`令签打中后会拐弯飞向下一个敌人，最多再拐两次`,
   hit(e,base,id,b){const g=e._v64qm||0;if(g>=2||Math.random()<.4)return;if(!u64Rate('qm',20))return;const o=nearest(e.x,e.y,260,new Set([e]));if(!o)return;o._v64qm=g+1;u64Bolt(id,e.x,e.y,o.x,o.y,{sp:760,dmg:Math.max(8,base*.6),life:.5,pierce:0});}},
- u_tz_lj:{n:'落英神剑掌',d:s=>`被${s}打死的敌人化成落花，三片花瓣射向周围的敌人`,
+ u_tz_lj:{n:'斩立决',d:s=>`被${s}打死的敌人身上蹦出三枚飞签，射向周围的敌人`,
   kill(e,id,b){if(!u64Rate('lj',6))return;for(let i=0;i<3;i++){const a=rand(0,6.28);u64Bolt(id,e.x,e.y,e.x+Math.cos(a),e.y+Math.sin(a),{sp:520,dmg:14,life:.55,col:'#ffb0d0'});}}},
- u_tz_jl:{n:'弹指惊雷',d:s=>`每弹第 5 下，弹出一颗重石：落点炸开一圈，把敌人定住 1 秒`,
+ u_tz_jl:{n:'惊堂木',d:s=>`每甩第 5 下，拍出一块惊堂木：落点炸开一圈，把敌人定住 1 秒`,
   cast(id,cd,b){if(u64Cnt('jl',5)){const p=player,e=densest(520)||nearest(p.x,p.y,560);if(e){const x=e.x,y=e.y;u64line(p.x,p.y,x,y,'128,224,255');u64Later(.2,()=>{u64Ring(id,x,y,95,50,160,'128,224,255');for(const o of u64Near(x,y,95))stun(o,1);});}}return cd;}},
- // ---- 蛤蟆功 ----
- u_hm_nl:{n:'逆练九阴',d:s=>`越伤越狠：每少一成生命，${s}多打一成`,
+ // ---- 当阳大吼 ----
+ u_hm_nl:{n:'越疼越吼',d:s=>`越伤越狠：每少一成生命，${s}多打一成`,
   hit(e,base,id,b){const miss=1-run.hp/S.maxHp;if(miss>.05)dmgA(e,base*miss,0,0,0);}},
- u_hm_gq:{n:'蛤蟆鼓气',d:s=>`每震一次气浪鼓一口气，鼓满 5 口，下一次在原地再炸一圈两倍半的大气浪，并留下毒雾`,
-  cast(id,cd,b){if(u64Cnt('gq',5)){const p=player;u64Later(.25,()=>{u64Ring(id,p.x,p.y,240,110,520,'160,255,96');u64Zone(id,p.x,p.y,180,4,8,{fn:e=>poison(e,4,3),c:'120,220,80'});shake(6);addNum(p.x,p.y-70,'鼓气',true);});}return cd;}},
- u_hm_sz:{n:'灵蛇杖',d:s=>`每震一次气浪，杖头放出两条毒蛇，扑向最近的敌人并让它中毒`,
+ u_hm_gq:{n:'憋一口气',d:s=>`每吼一嗓子憋一口气，憋满 5 口，下一次在原地再炸一圈两倍半的大气浪，并留下一团酒气`,
+  cast(id,cd,b){if(u64Cnt('gq',5)){const p=player;u64Later(.25,()=>{u64Ring(id,p.x,p.y,240,110,520,'160,255,96');u64Zone(id,p.x,p.y,180,4,8,{fn:e=>poison(e,4,3),c:'120,220,80'});shake(6);addNum(p.x,p.y-70,'憋气',true);});}return cd;}},
+ u_hm_sz:{n:'丈八蛇矛',d:s=>`每吼一嗓子，矛尖窜出两道蛇影，扑向最近的敌人并让它中毒`,
   cast(id,cd,b){const p=player,used=new Set();for(let i=0;i<2;i++){const e=nearest(p.x,p.y,480,used);if(!e)break;used.add(e);u64Bolt(id,p.x,p.y,e.x,e.y,{sp:480,dmg:20,life:1,col:'#a0ff60'});e.v64sz=b.time+1.2;}return cd;},
   hit(e,base,id,b){if((e.v64sz||0)>b.time)poison(e,5,4);}},
- u_hm_bt:{n:'白驼山庄',d:s=>`中毒的敌人死时毒雾炸开，让周围的敌人也中毒`,
+ u_hm_bt:{n:'一坛不够',d:s=>`中毒的敌人死时酒气炸开，让周围的敌人也中毒`,
   kill(e,id,b){if(!(e.poT>0))return;if(!u64Rate('bt',6))return;for(const o of u64Near(e.x,e.y,110))poison(o,4,4);u64fx(e.x,e.y,110,'140,240,90',.4);}},
- // ---- 玉女素心剑 ----
- u_yn_yf:{n:'玉蜂',d:s=>`每 5 秒放出 3 只古墓玉蜂，各自追着一个敌人蛰，蛰中的敌人中毒、变慢`,
+ // ---- 剑器舞 ----
+ u_yn_yf:{n:'三尺红绸',d:s=>`每 5 秒甩出 3 条红绸，各自追上一个敌人，缠中的敌人中毒、变慢`,
   tick(dt,id,b,st){st.yf=(st.yf||0)+dt;if(st.yf<5)return;st.yf=0;const p=player,used=new Set();for(let i=0;i<3;i++){const e=nearest(p.x,p.y,520,used);if(!e)break;used.add(e);e.v64yf=b.time+1.5;u64Bolt(id,p.x,p.y-10,e.x,e.y,{sp:420,dmg:14,life:1.4,col:'#ffe060'});}},
   hit(e,base,id,b){if((e.v64yf||0)>b.time){poison(e,3,3);chill(e,1,.6);}}},
- u_yn_hb:{n:'双剑合璧',d:s=>`两柄剑前后脚打中同一个敌人（0.2 秒内），第二剑多打一倍`,
-  hit(e,base,id,b){if(b.time-(e.v64hb||-9)<.2){dmgA(e,base,0,0,0);e.v64hb=-9;if(Math.random()<.2)addNum(e.x,e.y-e.r-12,'合璧',false);}else e.v64hb=b.time;}},
- u_yn_sx:{n:'素心',d:s=>`心静剑快：每 3 秒没挨打，${s}多打一成半（最多六成），挨一下就清零`,
+ u_yn_hb:{n:'双剑对舞',d:s=>`两柄剑前后脚打中同一个敌人（0.2 秒内），第二剑多打一倍`,
+  hit(e,base,id,b){if(b.time-(e.v64hb||-9)<.2){dmgA(e,base,0,0,0);e.v64hb=-9;if(Math.random()<.2)addNum(e.x,e.y-e.r-12,'对舞',false);}else e.v64hb=b.time;}},
+ u_yn_sx:{n:'心静剑快',d:s=>`越静越快：每 3 秒没挨打，${s}多打一成半（最多六成），挨一下就清零`,
   tick(dt,id,b,st){if(st.sxT==null)st.sxT=b.time;},hurt(L,id,b){V64S().sxT=b.time;},
   hit(e,base,id,b){const st=V64S(),k=Math.min(4,Math.floor((b.time-(st.sxT||b.time))/3));if(k>0)dmgA(e,base*.15*k,0,0,0);}},
- u_yn_tl:{n:'天罗地网势',d:s=>`每 10 秒剑网往外一张，罩住的敌人全被定住 1 秒`,
+ u_yn_tl:{n:'剑网一收',d:s=>`每 10 秒剑网往外一张，罩住的敌人全被定住 1 秒`,
   tick(dt,id,b,st){st.tl=(st.tl||0)+dt;if(st.tl<10)return;st.tl=0;const p=player;u64Ring(id,p.x,p.y,180,24,40,'232,244,255');for(const e of u64Near(p.x,p.y,180))stun(e,1);addNum(p.x,p.y-70,'天罗地网',true);}},
- // ---- 乾坤大挪移 ----
- u_qk_ny:{n:'挪移乾坤',d:s=>`挨打时把这一下挪给身边的敌人：附近敌人受到六倍于你掉血的伤害（1.5 秒一次）`,
-  hurt(L,id,b){const st=V64S();if(b.time<(st.ny||0)||L<=0)return;st.ny=b.time+1.5;const p=player;u64Do(id,()=>{for(const e of u64Near(p.x,p.y,240))dmgEnemy(e,L*6,e.x-p.x,e.y-p.y,200);});u64fx(p.x,p.y,240,'191,239,255',.4);addNum(p.x,p.y-60,'挪移',true);}},
- u_qk_lh:{n:'烈火旗',d:s=>`漩涡散掉的一瞬间炸开圣火，把卷在里面的敌人全点着`,
+ // ---- 飞剑归鞘 ----
+ u_qk_ny:{n:'原样奉还',d:s=>`挨打时把这一下还给身边的敌人：附近敌人受到六倍于你掉血的伤害（1.5 秒一次）`,
+  hurt(L,id,b){const st=V64S();if(b.time<(st.ny||0)||L<=0)return;st.ny=b.time+1.5;const p=player;u64Do(id,()=>{for(const e of u64Near(p.x,p.y,240))dmgEnemy(e,L*6,e.x-p.x,e.y-p.y,200);});u64fx(p.x,p.y,240,'191,239,255',.4);addNum(p.x,p.y-60,'奉还',true);}},
+ u_qk_lh:{n:'剑火四溅',d:s=>`剑鞘合上的一瞬间火星四溅，把卷在里面的敌人全点着`,
   tick(dt,id,b,st){for(const a of b.atks)if(a.sk===id&&a.kind==='vortex'&&!a._v64lh&&a.life-a.t<dt*1.5){a._v64lh=1;u64Ring(id,a.x,a.y,a.R*.8/S.area,40,200,'255,140,60');for(const e of u64Near(a.x,a.y,a.R*.8))burn(e,6,4);}}},
- u_qk_lp:{n:'一人敌六派',d:s=>`被 5 个以上敌人围住时，在你身边再生出一个漩涡（6 秒一次）`,
-  tick(dt,id,b,st){const p=player;if(b.time<(st.lp||0))return;if(u64Near(p.x,p.y,180).length>=5){st.lp=b.time+6;v59Fire(id,.8,p.x,p.y);addNum(p.x,p.y-70,'一人敌六派',true);}}},
- u_qk_hw:{n:'大挪移 · 换位',d:s=>`冲刺时和身边最强的敌人互换位置，把它震晕 1.5 秒（8 秒一次）`,
+ u_qk_lp:{n:'马背舞剑',d:s=>`被 5 个以上敌人围住时，在你身边再生出一个漩涡（6 秒一次）`,
+  tick(dt,id,b,st){const p=player;if(b.time<(st.lp||0))return;if(u64Near(p.x,p.y,180).length>=5){st.lp=b.time+6;v59Fire(id,.8,p.x,p.y);addNum(p.x,p.y-70,'马背舞剑',true);}}},
+ u_qk_hw:{n:'飞身换位',d:s=>`冲刺时和身边最强的敌人互换位置，把它震晕 1.5 秒（8 秒一次）`,
   tick(dt,id,b,st){const p=player;const on=p.dashT>0;if(on&&!st.hwD&&b.time>=(st.hw||0)){let e=null;for(const o of u64Near(p.x,p.y,420))if(o!==b.boss&&(!e||(o.big?1e7:0)+o.hp>(e.big?1e7:0)+e.hp))e=o;
     if(e){st.hw=b.time+8;const x=p.x,y=p.y;u64line(x,y,e.x,e.y,'191,239,255');p.x=e.x;p.y=e.y;e.x=x;e.y=y;stun(e,1.5);u64Ring(id,x,y,90,40,100,'191,239,255');addNum(p.x,p.y-60,'换位',true);}}st.hwD=on;}},
- // ---- 九阳神功 ----
- u_jy_tq:{n:'他强由他强',d:s=>`挨的打越重，气场越烫：挨打后 3 秒内${s}多打，最多多打两倍`,
+ // ---- 血气方刚 ----
+ u_jy_tq:{n:'年少气盛',d:s=>`挨的打越重，气场越烫：挨打后 3 秒内${s}多打，最多多打两倍`,
   hurt(L,id,b){const st=V64S();st.tq=Math.min(2,(L/S.maxHp)*15+(b.time<(st.tqU||0)?st.tq||0:0));st.tqU=b.time+3;},
   hit(e,base,id,b){const st=V64S();if(b.time<(st.tqU||0)&&st.tq>0)dmgA(e,base*st.tq,0,0,0);}},
- u_jy_ht:{n:'九阳护体',d:s=>`每 15 秒生出一层护体真气，挡下一次伤害，同时震开身边的敌人`,
+ u_jy_ht:{n:'少年胆气',d:s=>`每 15 秒生出一层胆气，挡下一次伤害，同时震开身边的敌人`,
   tick(dt,id,b,st){if(!st.htOn&&b.time>=(st.ht||0)){st.htOn=1;addNum(player.x,player.y-60,'护体',false);}},
-  block(d,id,b){const st=V64S();if(!st.htOn)return false;st.htOn=0;st.ht=b.time+15;const p=player;p.inv=Math.max(p.inv||0,.5);u64Ring(id,p.x,p.y,150,30,360,'255,176,96');addNum(p.x,p.y-60,'九阳护体',true);return true;}},
- u_jy_hz:{n:'纯阳火种',d:s=>`被${s}烧死的敌人留下一团火种 3 秒，踩上去的敌人着火`,
+  block(d,id,b){const st=V64S();if(!st.htOn)return false;st.htOn=0;st.ht=b.time+15;const p=player;p.inv=Math.max(p.inv||0,.5);u64Ring(id,p.x,p.y,150,30,360,'255,176,96');addNum(p.x,p.y-60,'少年胆气',true);return true;}},
+ u_jy_hz:{n:'一腔热血',d:s=>`被${s}烧死的敌人留下一团火种 3 秒，踩上去的敌人着火`,
   kill(e,id,b){if(!u64Rate('hz',5))return;u64Zone(id,e.x,e.y,55,3,6,{fn:o=>burn(o,4,4),c:'255,150,60'});}},
- u_jy_my:{n:'阳气满溢',d:s=>`生命满的时候，多出来的真气化作阳炎，每 1.2 秒射向最近的敌人`,
+ u_jy_my:{n:'血气满溢',d:s=>`生命满的时候，多出来的血气化作火苗，每 1.2 秒射向最近的敌人`,
   tick(dt,id,b,st){if(run.hp<S.maxHp-.5)return;st.my=(st.my||0)+dt;if(st.my<1.2)return;st.my=0;const p=player,e=nearest(p.x,p.y,520);if(e)u64Bolt(id,p.x,p.y-10,e.x,e.y,{sp:680,dmg:30,r:9,life:.9,col:'#ffb060'});}},
- // ---- 凌波微步 ----
- u_lb_bm:{n:'北冥神功',d:s=>`每次冲刺吸走身边敌人的内力：每吸一个回 0.5% 生命（最多 5%），被吸的敌人变慢 2 秒`,
-  tick(dt,id,b,st){const p=player,on=p.dashT>0;if(on&&!st.bmD){let n=0;for(const e of u64Near(p.x,p.y,160)){chill(e,1,2);e.slowT=Math.max(e.slowT||0,2);u64line(p.x,p.y,e.x,e.y,'138,208,255');if(++n>=10)break;}if(n){healPct(.005*n);addNum(p.x,p.y-60,'北冥',false);}}st.bmD=on;}},
+ // ---- 扑朔迷离步 ----
+ u_lb_bm:{n:'顺手牵羊',d:s=>`每次冲刺顺走身边敌人的力气：每顺一个回 0.5% 生命（最多 5%），被顺走的敌人变慢 2 秒`,
+  tick(dt,id,b,st){const p=player,on=p.dashT>0;if(on&&!st.bmD){let n=0;for(const e of u64Near(p.x,p.y,160)){chill(e,1,2);e.slowT=Math.max(e.slowT||0,2);u64line(p.x,p.y,e.x,e.y,'138,208,255');if(++n>=10)break;}if(n){healPct(.005*n);addNum(p.x,p.y-60,'顺走',false);}}st.bmD=on;}},
  u_lb_gz:{n:'六十四卦',d:s=>`每走满 64 步，脚下炸开一卦，震伤身边的敌人`,
   tick(dt,id,b,st){const p=player;const m=Math.hypot(p.x-(st.gx??p.x),p.y-(st.gy??p.y));st.gx=p.x;st.gy=p.y;st.gz=(st.gz||0)+m;if(st.gz>=64*18){st.gz=0;u64Ring(id,p.x,p.y,150,55,220,'138,208,255');addNum(p.x,p.y-70,'卦',true);}}},
- u_lb_sb:{n:'凌波闪避',d:s=>`挨打时四分之一的概率一步闪开，这一下不掉血，原地留个残影炸开（2 秒一次）`,
+ u_lb_sb:{n:'一晃没了',d:s=>`挨打时四分之一的概率一步闪开，这一下不掉血，原地留个残影炸开（2 秒一次）`,
   block(d,id,b){const st=V64S();if(b.time<(st.sb||0)||Math.random()>.25)return false;st.sb=b.time+2;const p=player;p.inv=Math.max(p.inv||0,.35);u64Ring(id,p.x,p.y,110,40,200,'138,208,255');addNum(p.x,p.y-60,'闪',true);return true;}},
- u_lb_yx:{n:'无量玉像',d:s=>`每 12 秒在原地留下一尊玉像 5 秒，把附近的小怪都引过去，最后炸开`,
-  tick(dt,id,b,st){st.yx=(st.yx||0)+dt;if(st.yx<12)return;st.yx=0;const p=player;u64Zone(id,p.x,p.y,260,5,0,{lure:1,c:'200,230,255',end:z=>u64Ring(id,z.x,z.y,170,80,300,'200,230,255')});addNum(p.x,p.y-70,'玉像',true);}},
- // ---- 一阳指 ----
- u_yy_lx:{n:'一阳疗伤',d:s=>`每用${s}点倒一个敌人回 0.4% 生命（每秒最多 2%）`,
+ u_lb_yx:{n:'空铠甲',d:s=>`每 12 秒在原地留下一副空铠甲 5 秒，把附近的小怪都引过去，最后炸开`,
+  tick(dt,id,b,st){st.yx=(st.yx||0)+dt;if(st.yx<12)return;st.yx=0;const p=player;u64Zone(id,p.x,p.y,260,5,0,{lure:1,c:'200,230,255',end:z=>u64Ring(id,z.x,z.y,170,80,300,'200,230,255')});addNum(p.x,p.y-70,'空铠甲',true);}},
+ // ---- 一指禅 ----
+ u_yy_lx:{n:'慈悲为怀',d:s=>`每用${s}点倒一个敌人回 0.4% 生命（每秒最多 2%）`,
   kill(e,id,b){const st=V64S();if(b.time-(st.lxT||0)>1){st.lxT=b.time;st.lxA=0;}if(st.lxA<.02){st.lxA+=.004;healPct(.004);}}},
- u_yy_sy:{n:'三阳开泰',d:s=>`同一个敌人被点中第 3 下时定身 1.5 秒（每个敌人只一次）`,
+ u_yy_sy:{n:'三指入定',d:s=>`同一个敌人被点中第 3 下时定身 1.5 秒（每个敌人只一次）`,
   hit(e,base,id,b){if(e.v64sy===-1)return;e.v64sy=(e.v64sy||0)+1;if(e.v64sy>=3){e.v64sy=-1;stun(e,1.5);addNum(e.x,e.y-e.r-12,'定',false);}}},
- u_yy_zc:{n:'一指禅',d:s=>`同一个敌人每被点一指，之后${s}对它多打 3%（最多多打四成五）`,
+ u_yy_zc:{n:'滴水穿石',d:s=>`同一个敌人每被点一指，之后${s}对它多打 3%（最多多打四成五）`,
   hit(e,base,id,b){const n=Math.min(15,e.v64zc||0);if(n)dmgA(e,base*.03*n,0,0,0);e.v64zc=n+1;}},
- u_yy_ly:{n:'六脉同源',d:s=>`每点第 4 指，指力化作一道剑气直直贯穿出去`,
+ u_yy_ly:{n:'指剑同源',d:s=>`每点第 4 指，指力化作一道剑气直直贯穿出去`,
   cast(id,cd,b){if(u64Cnt('ly',4)){const p=player,e=nearest(p.x,p.y,700);if(e)u64Bolt(id,p.x,p.y-8,e.x,e.y,{sp:1200,r:10,dmg:55,life:.7,pierce:99,col:'#ffe890'});}return cd;}},
- // ---- 六脉神剑 ----
- u_lm_sl:{n:'时灵时不灵',d:s=>`每次出剑看运气：三成机会威力翻三倍；连着两次不灵，第三次一定灵`,
-  cast(id,cd,b){const st=V64S();if(Math.random()<.3||(st.slX||0)>=2){st.slX=0;st.slU=b.time+.5;addNum(player.x,player.y-60,'灵！',true);}else{st.slX=(st.slX||0)+1;st.slU=0;}return cd;},
+ // ---- 永字剑气 ----
+ u_lm_sl:{n:'醉书兰亭',d:s=>`每次落笔看状态：三成机会写出神品，威力翻三倍；连着两次平平，第三次一定是神品`,
+  cast(id,cd,b){const st=V64S();if(Math.random()<.3||(st.slX||0)>=2){st.slX=0;st.slU=b.time+.5;addNum(player.x,player.y-60,'神品！',true);}else{st.slX=(st.slX||0)+1;st.slU=0;}return cd;},
   hit(e,base,id,b){if(b.time<(V64S().slU||0))dmgA(e,base*2,0,0,0);}},
- u_lm_wx:{n:'无形剑气',d:s=>`剑气穿过的敌人身上留下剑痕，1 秒后剑痕炸开，再打六成`,
+ u_lm_wx:{n:'余墨未干',d:s=>`剑气穿过的敌人身上留下墨痕，1 秒后墨痕炸开，再打六成`,
   hit(e,base,id,b){if((e.v64wx||0)>b.time)return;e.v64wx=b.time+1;u64Later(1,()=>{if(!e.dead){u64Do(id,()=>dmgEnemy(e,base*.6,0,0,0));puff(e.x,e.y,5,'#fff0a0',140,2,.3);}});}},
- u_lm_tl:{n:'天龙寺剑阵',d:s=>`每出满 6 剑，在身边布下六柄剑阵 3 秒，刺伤靠近的敌人`,
+ u_lm_tl:{n:'六笔成阵',d:s=>`每写满 6 笔，在身边布下六道剑阵 3 秒，刺伤靠近的敌人`,
   cast(id,cd,b){if(u64Cnt('tl',6)){const p=player;for(let i=0;i<6;i++){const a=i/6*6.283;u64Zone(id,p.x+Math.cos(a)*110,p.y+Math.sin(a)*110,50,3,14,{c:'255,240,160',sword:1});}addNum(p.x,p.y-70,'剑阵',true);}return cd;}},
- u_lm_wy:{n:'王姑娘指点',d:s=>`每 10 秒王语嫣点出一个强敌的破绽：5 秒内${s}打它伤害翻倍`,
+ u_lm_wy:{n:'卫夫人指点',d:s=>`每 10 秒老师卫夫人点出一个强敌的破绽：5 秒内${s}打它伤害翻倍`,
   tick(dt,id,b,st){st.wy=(st.wy||0)+dt;if(st.wy<10)return;const e=u64Big()||nearest(player.x,player.y,600);if(!e)return;st.wy=0;e.v64wy=b.time+5;u64fx(e.x,e.y,e.r+30,'255,120,160',.8);addNum(e.x,e.y-e.r-20,'破绽',true);},
   hit(e,base,id,b){if((e.v64wy||0)>b.time)dmgA(e,base,0,0,0);}},
  // ---- 太极 ----
@@ -8604,76 +8604,76 @@ const V64U={
   hurt(L,id,b){V64S().hfU=b.time+2;},hit(e,base,id,b){if(b.time<(V64S().hfU||0))dmgA(e,base,0,0,0);}},
  u_tj_sl:{n:'四两拨千斤',d:s=>`飞到身边的敌方子弹被拨回去，反打敌人（0.4 秒拨一颗）`,
   tick(dt,id,b,st){if(b.time<(st.sl||0))return;const p=player;for(const bl of b.ebul){if(bl.own||bl.boss)continue;if(Math.hypot(bl.x-p.x,bl.y-p.y)<110){bl.own=true;bl.vx*=-1.3;bl.vy*=-1.3;bl.dmg=34;st.sl=b.time+.4;puff(bl.x,bl.y,4,'#e8f4ff',120,2,.25);break;}}}},
- u_tj_jq:{n:'太极剑圈',d:s=>`每 8 秒用剑画一个大圆，圆里的敌人 3 秒内不停受伤`,
+ u_tj_jq:{n:'剑画大圆',d:s=>`每 8 秒用剑画一个大圆，圆里的敌人 3 秒内不停受伤`,
   tick(dt,id,b,st){st.jq=(st.jq||0)+dt;if(st.jq<8)return;st.jq=0;const p=player;u64Zone(id,p.x,p.y,170,3,18,{c:'232,244,255'});addNum(p.x,p.y-70,'剑圈',true);}},
  u_tj_yy:{n:'阴阳调和',d:s=>`太极一阴一阳交替：阴时回 1% 生命，阳时这一轮多打三成`,
   cast(id,cd,b){const st=V64S();st.yyY=!st.yyY;st.yyU=b.time+.8;if(!st.yyY)healPct(.01);return cd;},
   hit(e,base,id,b){const st=V64S();if(st.yyY&&b.time<st.yyU)dmgA(e,base*.3,0,0,0);}},
- // ---- 生死符 ----
- u_zm_wz:{n:'唯我独尊',d:s=>`${s}每打中 20 下，本场所有伤害 +4%（最多 +40%）`,
-  hit(e,base,id,b){const st=V64S();st.wzH=(st.wzH||0)+1;if(st.wzH>=20&&(st.wz||0)<10){st.wzH=0;st.wz=(st.wz||0)+1;if(st.wz===10)addNum(player.x,player.y-60,'唯我独尊',true);}},
+ // ---- 招安符 ----
+ u_zm_wz:{n:'名震江湖',d:s=>`${s}每打中 20 下，本场所有伤害 +4%（最多 +40%）`,
+  hit(e,base,id,b){const st=V64S();st.wzH=(st.wzH||0)+1;if(st.wzH>=20&&(st.wz||0)<10){st.wzH=0;st.wz=(st.wz||0)+1;if(st.wz===10)addNum(player.x,player.y-60,'名震江湖',true);}},
   mul(){const st=V64S();return .04*(st.wz||0);}},
- u_zm_fz:{n:'生死符发作',d:s=>`带符的敌人每秒有一成五的机会发作：痒得乱跑 1.5 秒，还掉血`,
+ u_zm_fz:{n:'酒后闹事',d:s=>`带符的敌人每秒有一成五的机会发酒疯：乱跑 1.5 秒，还掉血`,
   tick(dt,id,b,st){st.fz=(st.fz||0)+dt;if(st.fz<1)return;st.fz=0;u64Do(id,()=>{for(const e of b.enemies)if(!e.dead&&(e.fu||0)>0&&Math.random()<.15){fear(e,1.5);dmgEnemy(e,14,0,0,0);puff(e.x,e.y-6,4,'#9affd8',100,2,.3);}});}},
- u_zm_hb:{n:'寒冰为符',d:s=>`带符的敌人死时，符化成寒冰，冻住身边的敌人`,
+ u_zm_hb:{n:'雪夜上山',d:s=>`带符的敌人死时，符化成寒冰，冻住身边的敌人`,
   killAny(e,id,b){if(!((e.fu||e._v64fu||0)>0)||!u64Rate('hb',8))return;for(const o of u64Near(e.x,e.y,100))chill(o,3,1.2);u64fx(e.x,e.y,100,'191,239,255',.4);}},
- u_zm_jt:{n:'九天九部',d:s=>`每 12 秒灵鹫宫九部女弟子出手：最多九道剑光落在带符的敌人身上`,
+ u_zm_jt:{n:'九条好汉',d:s=>`每 12 秒九条好汉一起出手：最多九道刀光落在带符的敌人身上`,
   tick(dt,id,b,st){st.jt=(st.jt||0)+dt;if(st.jt<12)return;const L=b.enemies.filter(e=>!e.dead&&(e.fu||0)>0).slice(0,9);if(!L.length)return;st.jt=0;
-    L.forEach((e,i)=>u64Later(i*.08,()=>{if(!e.dead){u64Ring(id,e.x,e.y,60,40,80,'154,255,216');}}));addNum(player.x,player.y-70,'九天九部',true);}},
- // ---- 打狗棒法 ----
- u_bf_jy:{n:'丐帮聚义',d:s=>`每 15 秒叫来两个丐帮弟子 8 秒，在你两边抡棒打附近的敌人`,
-  tick(dt,id,b,st){st.jy=(st.jy||0)+dt;if(st.jy<15)return;st.jy=0;const p=player;for(const dx of [-120,120])u64Zone(id,p.x+dx,p.y,90,8,16,{c:'255,192,112',follow:dx});addNum(p.x,p.y-70,'丐帮弟子',true);}},
- u_bf_gz:{n:'打狗阵法',d:s=>`被绊倒（定住）的敌人会绊倒身边的同伴`,
+    L.forEach((e,i)=>u64Later(i*.08,()=>{if(!e.dead){u64Ring(id,e.x,e.y,60,40,80,'154,255,216');}}));addNum(player.x,player.y-70,'九条好汉',true);}},
+ // ---- 负荆棍法 ----
+ u_bf_jy:{n:'门客上阵',d:s=>`每 15 秒叫来两个门客 8 秒，在你两边抡棍打附近的敌人`,
+  tick(dt,id,b,st){st.jy=(st.jy||0)+dt;if(st.jy<15)return;st.jy=0;const p=player;for(const dx of [-120,120])u64Zone(id,p.x+dx,p.y,90,8,16,{c:'255,192,112',follow:dx});addNum(p.x,p.y-70,'门客',true);}},
+ u_bf_gz:{n:'绊马阵法',d:s=>`被绊倒（定住）的敌人会绊倒身边的同伴`,
   hit(e,base,id,b){if(!(e.stunT>0)||(b._v64gz||0)>b.time)return;b._v64gz=b.time+.3;for(const o of u64Near(e.x,e.y,80))if(o!==e&&!o.big)stun(o,.5);u64fx(e.x,e.y,80,'255,192,112',.3);}},
  u_bf_ls:{n:'痛打落水狗',d:s=>`打定住、变慢、吓跑的敌人多打六成`,
   hit(e,base,id,b){if(e.stunT>0||e.slowT>0||e.fearT>0||e.frozenT>0)dmgA(e,base*.6,0,0,0);}},
- u_bf_jh:{n:'叫化鸡',d:s=>`每用${s}打死 30 个敌人，捡到一只叫化鸡，回 5% 生命`,
-  kill(e,id,b){if(u64Cnt('jh',30)){healPct(.05);addNum(player.x,player.y-60,'叫化鸡',true);}}},
- // ---- 九阴白骨爪 ----
- u_jn_wz:{n:'五指洞穿',d:s=>`连抓同一个敌人 5 下，第 5 下抓穿：精英掉 5% 生命、首领掉 1.5%，小怪直接毙命`,
+ u_bf_jh:{n:'一斗米饭',d:s=>`每用${s}打死 30 个敌人，捡到一斗白米饭，回 5% 生命`,
+  kill(e,id,b){if(u64Cnt('jh',30)){healPct(.05);addNum(player.x,player.y-60,'一斗米饭',true);}}},
+ // ---- 黑虎掏心 ----
+ u_jn_wz:{n:'虎爪掏穿',d:s=>`连抓同一个敌人 5 下，第 5 下抓穿：精英掉 5% 生命、首领掉 1.5%，小怪直接毙命`,
   hit(e,base,id,b){e.v64wz=(e.v64wz||0)+1;if(e.v64wz<5)return;e.v64wz=0;if(!e.big){u64Hit(e,e.hp+1);return;}u64Hit(e,e.maxHp*(e===b.boss?.015:.05));puff(e.x,e.y,8,'#c080ff',160,3,.35);}},
- u_jn_zg:{n:'九阴总纲',d:s=>`每 20 秒参悟一次总纲：你会的所有武功立刻各出一招`,
-  tick(dt,id,b,st){st.zg=(st.zg||0)+dt;if(st.zg<20)return;st.zg=0;addNum(player.x,player.y-70,'九阴总纲',true);for(const k of Object.keys(run.skills)){if(k==='wrench'||!SK[k])continue;const lv=run.skills[k];try{withSk(k,lv,()=>withLvm(lvMul(lv),()=>fireSkillBase(k,lv)));}catch(err){wlErr(err,'v64.zg');}}}},
- u_jn_ts:{n:'铜尸铁尸',d:s=>`每一爪有一成五的概率，暗处再补一爪（七成威力，带流血）`,
+ u_jn_zg:{n:'孤注一掷',d:s=>`每 20 秒豁出去一次：你会的所有武功立刻各出一招`,
+  tick(dt,id,b,st){st.zg=(st.zg||0)+dt;if(st.zg<20)return;st.zg=0;addNum(player.x,player.y-70,'孤注一掷',true);for(const k of Object.keys(run.skills)){if(k==='wrench'||!SK[k])continue;const lv=run.skills[k];try{withSk(k,lv,()=>withLvm(lvMul(lv),()=>fireSkillBase(k,lv)));}catch(err){wlErr(err,'v64.zg');}}}},
+ u_jn_ts:{n:'暗处有人',d:s=>`每一爪有一成五的概率，暗处再补一爪（七成威力，带流血）`,
   hit(e,base,id,b){if(Math.random()<.15){dmgA(e,base*.7,0,0,0);bleed(e,1,4,8);}}},
  u_jn_yz:{n:'夜战',d:s=>`敌人越多越凶：身边每有一个敌人，${s}多打 2%（最多四成）`,
   hit(e,base,id,b){const st=V64S();if(b.time>(st.yzT||0)){st.yzT=b.time+.5;st.yzN=Math.min(20,u64Near(player.x,player.y,300).length);}if(st.yzN)dmgA(e,base*.02*st.yzN,0,0,0);}},
- // ---- 吸星大法 ----
- u_xx_fs:{n:'异种真气',d:s=>`每吸一下积一点异种真气，积满 50 点控制不住，一口气全打回敌群`,
-  hit(e,base,id,b){const st=V64S();st.fs=(st.fs||0)+1;if(st.fs>=50){st.fs=0;const p=player;u64Later(0,()=>{u64Ring(id,p.x,p.y,230,90,400,'176,144,255');shake(6);addNum(p.x,p.y-70,'异种真气',true);});}}},
- u_xx_xg:{n:'吸干内力',d:s=>`被${s}打中的敌人越吸越弱：每中一下伤害 -3%，最多 -45%`,
+ // ---- 借命大法 ----
+ u_xx_fs:{n:'疑心病',d:s=>`每借一下多一分疑心，攒满 50 分按不住，一口气全打回敌群`,
+  hit(e,base,id,b){const st=V64S();st.fs=(st.fs||0)+1;if(st.fs>=50){st.fs=0;const p=player;u64Later(0,()=>{u64Ring(id,p.x,p.y,230,90,400,'176,144,255');shake(6);addNum(p.x,p.y-70,'疑心发作',true);});}}},
+ u_xx_xg:{n:'借头一用',d:s=>`被${s}打中的敌人越吸越弱：每中一下伤害 -3%，最多 -45%`,
   hit(e,base,id,b){if(e.v64d0==null)e.v64d0=e.dmg;if(e.dmg>e.v64d0*.55)e.dmg*=.97;}},
- u_xx_ql:{n:'吸星擒龙',d:s=>`每 15 秒把场上最强的精英或宿敌一口吸到身前，定住 1 秒`,
-  tick(dt,id,b,st){st.ql=(st.ql||0)+dt;if(st.ql<15)return;let e=null;for(const o of b.enemies)if(!o.dead&&o.big&&o!==b.boss&&!(o.charmT>0)&&(!e||o.hp>e.hp))e=o;if(!e)return;st.ql=0;const p=player,a=Math.atan2(e.y-p.y,e.x-p.x);u64line(p.x,p.y,e.x,e.y,'176,144,255');e.x=p.x+Math.cos(a)*90;e.y=p.y+Math.sin(a)*90;stun(e,1);u64fx(e.x,e.y,e.r+30,'176,144,255',.5);addNum(e.x,e.y-e.r-20,'擒龙',true);}},
- u_xx_hn:{n:'海纳百川',d:s=>`每用${s}吸死一个敌人，本局${s}永久多打 0.2%（最多三成）`,
+ u_xx_ql:{n:'请君入帐',d:s=>`每 15 秒把场上最强的精英或宿敌一把请到身前，定住 1 秒`,
+  tick(dt,id,b,st){st.ql=(st.ql||0)+dt;if(st.ql<15)return;let e=null;for(const o of b.enemies)if(!o.dead&&o.big&&o!==b.boss&&!(o.charmT>0)&&(!e||o.hp>e.hp))e=o;if(!e)return;st.ql=0;const p=player,a=Math.atan2(e.y-p.y,e.x-p.x);u64line(p.x,p.y,e.x,e.y,'176,144,255');e.x=p.x+Math.cos(a)*90;e.y=p.y+Math.sin(a)*90;stun(e,1);u64fx(e.x,e.y,e.r+30,'176,144,255',.5);addNum(e.x,e.y-e.r-20,'请来了',true);}},
+ u_xx_hn:{n:'海不厌深',d:s=>`每用${s}吸死一个敌人，本局${s}永久多打 0.2%（最多三成）`,
   kill(e,id,b){run.v64hn=Math.min(150,(run.v64hn||0)+1);},hit(e,base,id,b){const n=run.v64hn||0;if(n)dmgA(e,base*.002*n,0,0,0);}},
- // ---- 黯然销魂掌 ----
- u_ar_sd:{n:'神雕',d:s=>`每 10 秒神雕从天上扑下，重击场上最强的敌人，把它身边的小怪扇飞`,
-  tick(dt,id,b,st){st.sd=(st.sd||0)+dt;if(st.sd<10)return;const e=u64Big()||densest(560);if(!e)return;st.sd=0;const x=e.x,y=e.y;u64fx(x,y,120,'255,154,122',.6);u64Later(.35,()=>{u64Ring(id,x,y,120,90,420,'255,154,122');shake(5);});addNum(x,y-60,'神雕',true);}},
- u_ar_sl:{n:'十六年',d:s=>`等得越久越狠：每过 16 秒，${s}多打 8%（本场最多 64%）`,
+ // ---- 霸王掌 ----
+ u_ar_sd:{n:'乌骓马',d:s=>`每 10 秒乌骓马冲出来，踏向场上最强的敌人，把它身边的小怪撞飞`,
+  tick(dt,id,b,st){st.sd=(st.sd||0)+dt;if(st.sd<10)return;const e=u64Big()||densest(560);if(!e)return;st.sd=0;const x=e.x,y=e.y;u64fx(x,y,120,'255,154,122',.6);u64Later(.35,()=>{u64Ring(id,x,y,120,90,420,'255,154,122');shake(5);});addNum(x,y-60,'乌骓马',true);}},
+ u_ar_sl:{n:'虞兮虞兮',d:s=>`等得越久越狠：每过 16 秒，${s}多打 8%（本场最多 64%）`,
   hit(e,base,id,b){const n=Math.min(8,Math.floor((b.time||0)/16));if(n)dmgA(e,base*.08*n,0,0,0);}},
- u_ar_hb:{n:'魂不守舍',d:s=>`打中的小怪两成概率魂飞魄散：呆立 2 秒，这期间再挨${s}伤害翻倍`,
+ u_ar_hb:{n:'吓丢了魂',d:s=>`打中的小怪两成概率魂飞魄散：呆立 2 秒，这期间再挨${s}伤害翻倍`,
   hit(e,base,id,b){if((e.v64hb||0)>b.time){dmgA(e,base,0,0,0);return;}if(!e.big&&Math.random()<.2){e.v64hb=b.time+2;stun(e,2);}}},
- u_ar_xs:{n:'行尸走肉',d:s=>`被${s}打死的敌人留下一道怨魂 3 秒，缠住身边的敌人掉血、变慢`,
+ u_ar_xs:{n:'江东子弟',d:s=>`被${s}打死的敌人留下一道怨魂 3 秒，缠住身边的敌人掉血、变慢`,
   kill(e,id,b){if(!u64Rate('xs',5))return;u64Zone(id,e.x,e.y,70,3,8,{fn:o=>chill(o,1,.5),c:'255,154,122'});}}};
 // 每门十种（替换 v62 的表）：[效果, 名字]；独有的名字就是 V64U 里的 n
 const V64PICK={
- xianglong:['sig','u_xl_ql','u_xl_bw','u_xl_lz','u_xl_hj',['big','亢龙有悔'],['echo','双龙取水'],['dragon','时乘六龙'],['nova','震惊百里'],['kill','羝羊触藩']],
- dugu:['sig','u_dg_ld','u_dg_jz','u_dg_qb','u_dg_gy',['first','破剑式'],['exec','破气式'],['crit','破箭式'],['chain','破鞭式'],['stun','破掌式']],
- tanzhi:['sig','u_tz_bh','u_tz_qm','u_tz_lj','u_tz_jl',['home','弹无虚发'],['split','落英缤纷'],['crit','石破天惊'],['stun','兰花拂穴手'],['rain','桃花影落']],
- hama:['sig','u_hm_nl','u_hm_gq','u_hm_sz','u_hm_bt',['poison','白驼蛇毒'],['kill','毒发攻心'],['big','蛤蟆吞天'],['fear','西毒疯魔'],['echo','蛙鸣回荡']],
- yunv:['sig','u_yn_yf','u_yn_hb','u_yn_sx','u_yn_tl',['frost','寒玉床'],['chain','浪迹天涯'],['home','冰魄银针'],['mark','心有灵犀'],['echo','柳荫联句']],
- qiankun:['sig','u_qk_ny','u_qk_lh','u_qk_lp','u_qk_hw',['big','第七层'],['totem','光明顶'],['pull','挪移万物'],['echo','借力打力'],['fear','狮子吼']],
- jiuyang:['sig','u_jy_tq','u_jy_ht','u_jy_hz','u_jy_my',['burn','至阳'],['buff','生生不息'],['kill','烈日焚身'],['vamp','九阳回春'],['orbit','金刚不坏']],
- lingbo:['sig','u_lb_bm','u_lb_gz','u_lb_sb','u_lb_yx',['trail','步步生莲'],['orbit','逍遥游'],['dash','神行百变'],['haste','罗袜生尘'],['echo','镜花水月']],
- yiyang:['sig','u_yy_lx','u_yy_sy','u_yy_zc','u_yy_ly',['chain','点苍'],['burn','纯阳指力'],['mark','南帝一怒'],['crit','金刚指'],['home','隔空点穴']],
- liumai:['sig','u_lm_sl','u_lm_wx','u_lm_tl','u_lm_wy',['split','少商剑'],['chain','商阳剑'],['big','中冲剑'],['crit','关冲剑'],['home','少冲剑']],
+ xianglong:['sig','u_xl_ql','u_xl_bw','u_xl_lz','u_xl_hj',['big','七进七出'],['echo','回马一枪'],['dragon','游龙出海'],['nova','一身是胆'],['kill','杀透重围']],
+ dugu:['sig','u_dg_ld','u_dg_jz','u_dg_qb','u_dg_gy',['first','举杯邀月'],['exec','一日千里'],['crit','飞流直下'],['chain','轻舟过山'],['stun','床前明月']],
+ tanzhi:['sig','u_tz_bh','u_tz_qm','u_tz_lj','u_tz_jl',['home','签无虚发'],['split','一案三签'],['crit','明镜高悬'],['stun','惊堂木响'],['rain','签如雨下']],
+ hama:['sig','u_hm_nl','u_hm_gq','u_hm_sz','u_hm_bt',['poison','酒气熏天'],['kill','吓破苦胆'],['big','喝断桥梁'],['fear','燕人在此'],['echo','余音震耳']],
+ yunv:['sig','u_yn_yf','u_yn_hb','u_yn_sx','u_yn_tl',['frost','江海凝光'],['chain','满堂飞剑'],['home','剑穗寻人'],['mark','心有灵犀'],['echo','徒弟跟跳']],
+ qiankun:['sig','u_qk_ny','u_qk_lh','u_qk_lp','u_qk_hw',['big','鞘深如井'],['totem','剑鞘立地'],['pull','万物入鞘'],['echo','借力打力'],['fear','一剑惊场']],
+ jiuyang:['sig','u_jy_tq','u_jy_ht','u_jy_hz','u_jy_my',['burn','热血沸腾'],['buff','生生不息'],['kill','一战破敌'],['vamp','酒泉庆功'],['orbit','铁骑护身']],
+ lingbo:['sig','u_lb_bm','u_lb_gz','u_lb_sb','u_lb_yx',['trail','万里赴戎机'],['orbit','关山若飞'],['dash','关山飞度'],['haste','东市买马'],['echo','对镜贴花']],
+ yiyang:['sig','u_yy_lx','u_yy_sy','u_yy_zc','u_yy_ly',['chain','一苇渡江'],['burn','佛前香火'],['mark','怒目金刚'],['crit','断臂立雪'],['home','隔空点穴']],
+ liumai:['sig','u_lm_sl','u_lm_wx','u_lm_tl','u_lm_wy',['split','一撇如刀'],['chain','笔走龙蛇'],['big','力透纸背'],['crit','入木三分'],['home','点睛一笔']],
  taiji:['sig','u_tj_hf','u_tj_sl','u_tj_jq','u_tj_yy',['orbit','揽雀尾'],['pull','云手'],['chain','连绵不绝'],['stun','单鞭'],['frost','如封似闭']],
- zhemei:['sig','u_zm_wz','u_zm_fz','u_zm_hb','u_zm_jt',['kill','符毒攻心'],['charm','群奴俯首'],['poison','痒入骨髓'],['echo','天山折梅'],['mark','生死簿']],
- bangfa:['sig','u_bf_jy','u_bf_gz','u_bf_ls','u_bf_jh',['stun','绊字诀'],['big','劈字诀'],['crit','戳字诀'],['pull','引字诀'],['mark','封字诀']],
- jiuyin:['sig','u_jn_wz','u_jn_zg','u_jn_ts','u_jn_yz',['bleed','九阴白骨爪'],['kill','摧心掌'],['dragon','白蟒鞭'],['fear','九阴鬼影'],['exec','大伏魔拳']],
- xixing:['sig','u_xx_fs','u_xx_xg','u_xx_ql','u_xx_hn',['vamp','吸星'],['pull','隔空吸物'],['poison','化功大法'],['charm','一统江湖'],['gold','黑木崖']],
- anran:['sig','u_ar_sd','u_ar_sl','u_ar_hb','u_ar_xs',['fear','心惊肉跳'],['stun','呆若木鸡'],['echo','徘徊空谷'],['exec','穷途末路'],['vamp','饮恨吞声']]};
+ zhemei:['sig','u_zm_wz','u_zm_fz','u_zm_hb','u_zm_jt',['kill','反水内讧'],['charm','聚义水泊'],['poison','心痒难耐'],['echo','倒拔垂杨柳'],['mark','好汉座次']],
+ bangfa:['sig','u_bf_jy','u_bf_gz','u_bf_ls','u_bf_jh',['stun','扫堂棍'],['big','一棍劈山'],['crit','专戳痛处'],['pull','诱敌入城'],['mark','坚壁不出']],
+ jiuyin:['sig','u_jn_wz','u_jn_zg','u_jn_ts','u_jn_yz',['bleed','图穷匕见'],['kill','一击毙命'],['dragon','易水寒风'],['fear','秦王绕柱'],['exec','一去不还']],
+ xixing:['sig','u_xx_fs','u_xx_xg','u_xx_ql','u_xx_hn',['vamp','借命'],['pull','青梅煮酒'],['poison','头风发作'],['charm','天下归心'],['gold','铜雀金台']],
+ anran:['sig','u_ar_sd','u_ar_sl','u_ar_hb','u_ar_xs',['fear','四面楚歌'],['stun','喝退千军'],['echo','垓下悲歌'],['exec','宁死不渡'],['vamp','鸿门饮酒']]};
 for(const id of Object.keys(V64PICK)){const sigN=(V62V[id]||[]).find(x=>x[0]==='sig');V62V[id]=V64PICK[id].map(x=>x==='sig'?['sig',sigN?sigN[1]:'专属']:typeof x==='string'?[x,V64U[x].n]:x);V59V[id]=V62V[id].map(x=>x[0]);}
 // 名字和说明：独有的显示“名字 · 独有”
 {const _n=v59Name,_d=v59Desc;
@@ -8773,7 +8773,7 @@ if(typeof BX!=='undefined'){
   P('星焰族 · 炎煌','站在我面前还敢抬头的三阶，你是第一个，也是最后一个。'),
   P(LF,'正赛四强亲自送上门，省得我以后一家一家去找。'),
   S('目标：炎煌。五阶，体表六千度，能引爆小型超新星。胜率……系统沉默了两秒：不建议计算。'),
-  P(LF,'六千度。当年练九阳神功，比这烫。')]);
+  P(LF,'六千度。当年跟霍去病在大漠里跑，比这烫。')]);
  put(BX.flame.win,[
   P('星焰族 · 炎煌','我的火……灭了？被一个三阶……'),
   P(LF,'你说我是最后一个敢抬头的三阶。说错了，往后站你面前的三阶，都不用低头。'),
@@ -8822,7 +8822,7 @@ put(BOSS2_KNEEL,[
  N('整座擂台的重力翻了十几倍，地板一寸一寸往下陷。赤鳞族看台的“跪”喊得更响了。'),
  S('警告：四阶重力场。宿主双腿负重十二倍。目标展开基因铠甲，常规伤害降至 20%。'),
  P(LF,'腿是沉了点。手还轻。'),
- S('检索记忆库……亢龙有悔，力从地起。站稳别动，真气蓄得最快。蓄满一掌，打三掌，把他拍出擂台。')]);
+ S('检索记忆库……七进七出，力从地起。站稳别动，真气蓄得最快。蓄满一爪，打三爪，把他拍出擂台。')]);
 // ---- 第三幕 ----
 put(ACT3_PRO,[
  N('海选结束后的第七天，地球代表团的破船被拖上了天穹环。下面是看台，上面是五道光幕。'),
@@ -8833,7 +8833,7 @@ put(ACT3_PRO,[
  P(TZ,'飞雨，正赛跟海选不一样。六阶一出手，就是折维度、玩黑洞、捏生命……'),
  P(LF,'刚才笑出声的那几排，座位号我记下了。'),
  S('天穹正赛开始。当前地位：正赛末席。正赛积分达到 40 升入中席，达到 90 成为天骄候补。'),
- S('春秋蝉振翅：此刻已被记住。倒下时，可以回到第三幕开头。')]);
+ S('光阴蝉振翅：此刻已被记住。倒下时，可以回到第三幕开头。')]);
 if(typeof B3!=='undefined'){
  const SIX=N('六阶看台上，开幕那天笑出声的那几排，今天没有一个人出声。');
  if(B3.lingkong){put(B3.lingkong.pre,[
@@ -9192,7 +9192,7 @@ function v68BossVig(){const b=battle;if(!b||!b.boss||b.boss.dead||state!=='battl
 
 // ================= v60：25 首配乐（v62 重做成国风史诗/国风器乐）（离线渲染的 mp3，放在 music/ 文件夹，按场景切换、淡入淡出、无缝循环） =================
 const MU_LOOP={"title": 62.4, "map1": 67.826077, "map2": 65.0, "map3": 70.909093, "shop": 40.0, "event": 56.842109, "story": 61.714286, "death": 67.5, "rest": 78.0, "codex": 60.0, "b1a": 68.571429, "b1b": 66.666667, "b2a": 64.864875, "b2b": 64.0, "b3a": 63.157891, "b3b": 61.538458, "elite": 65.753424, "rival": 64.0, "boss1": 64.0, "boss2": 61.538458, "boss3": 60.0, "boss7": 69.565215, "surge": 23.414626, "win": 38.571429, "ending": 74.285714};
-const MU_NAME={title:'少年江湖',map1:'天穹之路',map2:'海选之途',map3:'正赛前夜',shop:'禾二的铺子',event:'奇遇',story:'旧事',b1a:'擂台热血',b1b:'刀光',b2a:'海选厮杀',b2b:'星焰',b3a:'天穹正赛',b3b:'剑雨',elite:'强敌',rival:'宿敌',boss1:'擂主',boss2:'星王',boss3:'天穹之主',boss7:'七阶',surge:'偷天换日',win:'凯旋',death:'春秋蝉',rest:'篝火',codex:'天魔录',ending:'三万年'};
+const MU_NAME={title:'少年江湖',map1:'天穹之路',map2:'海选之途',map3:'正赛前夜',shop:'禾二的铺子',event:'奇遇',story:'旧事',b1a:'擂台热血',b1b:'刀光',b2a:'海选厮杀',b2b:'星焰',b3a:'天穹正赛',b3b:'剑雨',elite:'强敌',rival:'宿敌',boss1:'擂主',boss2:'星王',boss3:'天穹之主',boss7:'七阶',surge:'偷天换日',win:'凯旋',death:'光阴蝉',rest:'篝火',codex:'天魔录',ending:'三万年'};
 const MUZ={cur:null,src:null,g:null,buf:{},lru:[],loading:{},fail:0,scr:null,won:false,ok:true};
 const WEB_TRACKS={"title":"./music/title-e6eb481032f4.mp3","map1":"./music/map1-1de63e2d42f3.mp3","map2":"./music/map2-5b28f9182948.mp3","map3":"./music/map3-6d72c50fbd81.mp3","shop":"./music/shop-055cab149610.mp3","event":"./music/event-5c29f561c2b3.mp3","story":"./music/story-461676634c16.mp3","death":"./music/death-c5dd2a250484.mp3","rest":"./music/rest-b9cf70edbcf9.mp3","codex":"./music/codex-d88aba670994.mp3","b1a":"./music/b1a-dc93a9ed3a4a.mp3","b1b":"./music/b1b-eeafab1bd9b6.mp3","b2a":"./music/b2a-dabfef491764.mp3","b2b":"./music/b2b-e186a77a91c4.mp3","b3a":"./music/b3a-693b98bb5b8c.mp3","b3b":"./music/b3b-c5906fe8132f.mp3","elite":"./music/elite-0d922860911c.mp3","rival":"./music/rival-9d4fcabd2fb4.mp3","boss1":"./music/boss1-5277bf6f6012.mp3","boss2":"./music/boss2-6f6656f6859f.mp3","boss3":"./music/boss3-de39e3fa1b81.mp3","boss7":"./music/boss7-e968ed9c2929.mp3","surge":"./music/surge-8cc9fc9e0f3e.mp3","win":"./music/win-985da3b2f370.mp3","ending":"./music/ending-91da26f71a5d.mp3"};
 const webTrackRequests=new Map();
@@ -9377,7 +9377,7 @@ function computeStats(){
    if(R('q_egg1'))add(0,0,0,20,0);if(R('q_egg2'))add(0,0,0,35,1);if(R('q_egg3'))add(0,0,0,50,2);
    if(R('q_box1'))add(0,.04,0,0,0);if(R('q_box2'))add(0,.07,.10,0,0);if(R('q_box3'))add(0,.10,.20,0,0);
    if(run.hp>S.maxHp)run.hp=S.maxHp;}
-  // 春秋蝉遗物和第一批新遗物（v44）
+  // 光阴蝉遗物和第一批新遗物（v44）
   if(R('cq_lie'))S.maxHp=Math.round(S.maxHp*.85);if(R('cq_tou'))S.maxHp+=10;if(R('v4_bei'))S.maxHp-=30;
   if(R('v4_zhen'))S.crit+=.08;if(R('v4_tie')){S.armor+=2;S.speed*=.95;}if(R('v4_bei'))S.dmg*=1.18;if(R('v4_pen'))S.crystalMul*=1.25;
   if(R('v4_hu'))S.cd=Math.max(.4,S.cd*.92);if(R('v4_yue'))S.area*=1.12;
@@ -9387,12 +9387,12 @@ function computeStats(){
    if(R('rv_jiapian'))S.armor+=2;if(R('rv_liehen'))S.armor+=1;if(R('rv_xinghuo'))S.critMul+=.25;if(R('rv_guangyu')){S.speed*=1.08;}
    if(R('rv_xuling'))S.dashInv=(S.dashInv||0)+.3;if(R('rv_jixie'))S.cd=Math.max(.4,S.cd*(1-Math.min(.16,.02*w)));
    if(R('rv_baizhang'))S.maxHp+=Math.min(60,4*w);if(R('rv_jinpai'))S.crystalMul*=1.1;
-  // 第二批春秋蝉、宿敌遗物（v54）
+  // 第二批光阴蝉、宿敌遗物（v54）
    const a=run.act||1;
    if(R('cq_yong')&&a>=2)S.maxHp+=40;if(R('cq_hua'))S.maxHp=Math.round(S.maxHp*.75);if(R('cq_zhong'))S.maxHp-=20;
    if(R('rv_yangming'))S.crit+=Math.min(.15,.01*w);
    S.maxHp=Math.max(20,S.maxHp);if(run.hp>S.maxHp)run.hp=S.maxHp;}
-  // 吸星大法吸来的永久成长（v57）
+  // 借命大法吸来的永久成长（v57）
   {const x=run.xx;if(x){S.dmg*=1+x.d;S.maxHp+=x.h;S.speed*=1+x.s;}}
   // 古痕遗物（v58）
   if(R('gu_fu'))S.dmg*=1.12;if(R('gu_gu')){S.armor+=3;S.speed*=.95;}if(R('gu_qi'))S.dashCd*=.75;if(R('gu_ying'))S.dodge=(S.dodge||0)+.08;
@@ -9440,8 +9440,8 @@ function gainSkill(id,silent){
   try{const c=st61Cur();if(c&&id&&run.skills[id]&&!c.sk[id]&&SK[id])c.sk[id]=SK[id].n;st61Touch();}catch(e){wlErr(e,'gain.st61');}
   return lv;
 }
-// 普通遗物池：不含已有的、没解锁的、北冥、春秋蝉（只在开局给）、宿敌遗物（只从宿敌掉）、路线信物，第三幕遗物只在第三幕出现
-function relicPool(){return Object.keys(RELICS).filter(r=>!Quest88.drops[r]&&!R(r)&&relicUnlocked(r)&&r!=='beiming'&&!(typeof CQ!=='undefined'&&CQ.includes(r))&&!RVR.includes(r)&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&(A3()||!RELICS3.includes(r)));}
+// 普通遗物池：不含已有的、没解锁的、百川、光阴蝉（只在开局给）、宿敌遗物（只从宿敌掉）、路线信物，第三幕遗物只在第三幕出现
+function relicPool(){return Object.keys(RELICS).filter(r=>!Quest88.drops[r]&&!R(r)&&relicUnlocked(r)&&rare105(r)&&r!=='beiming'&&!(typeof CQ!=='undefined'&&CQ.includes(r))&&!RVR.includes(r)&&!(typeof QALL!=='undefined'&&QALL.includes(r))&&(A3()||!RELICS3.includes(r)));}
 function gainRelic(id){
   const n0=guN();let g;
   if(!id&&run){const pool=relicPool();if(pool.length)id=pick(pool);else{run.crystals+=60;g=null;}}
@@ -9460,7 +9460,7 @@ function gainRelic(id){
 }
 
 // ================= 标题画面 =================
-// 原来是底稿 + 7 层补丁（生平、春秋蝉续关、手机说明、设置、名册、第三幕、美术改版），这里按原来的顺序一次做完。
+// 原来是底稿 + 7 层补丁（生平、光阴蝉续关、手机说明、设置、名册、第三幕、美术改版），这里按原来的顺序一次做完。
 function showTitle(){
   state='title';battle=null;
   if(labMode98)return Chapter98.lab();
@@ -9478,7 +9478,7 @@ function showTitle(){
   const row=el.querySelector('.row'),act=el.querySelector('.act');
   const addBtn=(id,text,fn,before)=>{const x=document.createElement('button');x.className='btn ghost';x.id=id;x.textContent=text;x.addEventListener('click',fn);row.insertBefore(x,before||null);return x;};
   addBtn('life','历飞雨生平',()=>showLife(showTitle));
-  try{if(loadAct2())addBtn('re2','春秋蝉 · 从第二幕再来',resumeAct2);
+  try{if(loadAct2())addBtn('re2','光阴蝉 · 从第二幕再来',resumeAct2);
     const bs=bestGet();if(bs.wins)act.textContent=bs.act2?'第 二 幕 · 海 选 · 已通关':'第 二 幕 · 海 选';}catch(e){wlErr(e,'title.act2');}
   if(TOUCH.dev){const h=el.querySelector('.help');const extra=h.innerHTML.split('<br>').slice(2).join('<br>');
     h.innerHTML=`${SET.left97?'右手拖动走位 · 左手':'左手拖动走位 · 右手'}<span class="kbd">闪</span> 冲刺闪避 <span class="kbd">偷</span> 偷天换日<br>武功自动出招 · 右上 <span class="kbd">Ⅱ</span> 暂停与行囊${extra?'<br>'+extra:''}`;
@@ -9488,7 +9488,7 @@ function showTitle(){
   addBtn('cdx','江湖名册',showCodex,set);
   addBtn('gallery74','百怪图鉴',openGallery74,set);
   addBtn('book77','航行簿 · '+cleared77().length+'/3',journal77,set);
-  try{if(loadAct3())addBtn('re3','春秋蝉 · 从第三幕再来',resumeAct3);
+  try{if(loadAct3())addBtn('re3','光阴蝉 · 从第三幕再来',resumeAct3);
     const bs=bestGet();if(bs.act3)act.textContent='第 三 幕 · 天 穹 正 赛 · 已通关';else if(bs.act2)act.textContent='第 三 幕 · 天 穹 正 赛';}catch(e){wlErr(e,'title.act3');}
   // 美术改版（v50）：标语替换幕名，进度写在下面
   try{const t=el.querySelector('.title');t.classList.add('t2');
@@ -9509,7 +9509,7 @@ Journal97.title(el,row,go,addBtn,set);
 }
 
 // ================= 回到地图 =================
-// 原来是底稿 + 11 层补丁。回地图之前要先处理的事（开局春秋蝉三选一、路线奇遇、夺天、宿敌战利品……）
+// 原来是底稿 + 11 层补丁。回地图之前要先处理的事（开局光阴蝉三选一、路线奇遇、夺天、宿敌战利品……）
 // 按原来的先后顺序排在这里，处理完一件就先去那件事，回来再走一遍 showMap。
 function showMap(...a){
   if(run?.act===5)return Chapter98.map();
@@ -9517,7 +9517,7 @@ function showMap(...a){
   MUZ.scr=null;MUZ.won=false;                                          // 配乐：离开商店/篝火（v60）
   for(const id of ['dm','ni','cn'])document.getElementById(id)?.remove(); // 收起战斗里的浮动提示（v49）
   let r;
-  if(run&&run.boonDone&&!run.cqDone&&state!=='over'){run.cqDone=true;r=cqPick(()=>showMap(...a));}   // 春秋蝉遗物三选一（v44）
+  if(run&&run.boonDone&&!run.cqDone&&state!=='over'){run.cqDone=true;r=cqPick(()=>showMap(...a));}   // 光阴蝉遗物三选一（v44）
   else{
     let ev=false;
     try{if(run&&state!=='over'&&run.boonDone){const n=actN();if(QEV[n]&&!(run.qev&&run.qev[n])&&run.pos&&gF()>=QFL[n]){state='map';ev=true;r=showQEv();}}}catch(e){wlErr(e,'map.qev');}  // 路线必遇奇遇（v43）
@@ -9555,7 +9555,7 @@ function victory(){
   xmUnlock();                                                       // 心魔难度解锁（v29）
   if(A2())return boss2Win();                                        // 第二幕另有结局（v26）
   memAdd('qf');if((cicGet().wins||0)>=3)memAdd('ice');              // 前世记忆（v19）
-  {const c=cicGet();c.wins=(c.wins||0)+1;c.last=null;cicSet(c);}    // 春秋蝉：通关次数（v19）
+  {const c=cicGet();c.wins=(c.wins||0)+1;c.last=null;cicSet(c);}    // 光阴蝉：通关次数（v19）
   victoryAct1();
 }
 function gameOver(){
@@ -9565,7 +9565,7 @@ function gameOver(){
   try{const c=st61Cur();if(c){c.f=Math.max(c.f||0,st61Floor());st61Finish(c,'die');}}catch(e){wlErr(e,'end.st61d');}  // 每局统计（v61）
   MUZ.won=false;                                                    // 配乐（v60）
   try{xnCheck();}catch(e){wlErr(e,'end.xn');}                       // 江湖悬念（v47）
-  // 死亡回放：春秋蝉倒流画面 + “差一点”提示（v47）
+  // 死亡回放：光阴蝉倒流画面 + “差一点”提示（v47）
   const b0=battle;let hint='';try{
     const big=b0&&(b0.open78&&b0.champ===b0.open78&&!b0.open78.dead?b0.open78:b0.boss&&!b0.boss.dead?b0.boss:b0.elite&&!b0.elite.dead?b0.elite:null);if(big)hint+=`${esc(String(big.title||big.name||(big.cfg&&big.cfg.n)||'对手').split(' · 精英')[0])}只剩 <b>${Math.max(1,Math.round(big.hp/big.maxHp*100))}%</b> 的血。`;
     else if(b0){const n=b0.enemies.filter(e=>!e.dead).length;if(n)hint+=`场上还剩 ${n} 个外星人。`;}
@@ -9582,20 +9582,20 @@ function gameOver(){
   setTimeout(()=>{if(battle!==b)return;
     const first=c.n===1;
     const el=showRunResult(`<div class="sub" style="letter-spacing:.03em">春 秋 蝉 · 第 ${c.n} 次</div><h2>你倒在了第 ${gF()} 层</h2>
-      <p>${first?'春秋蝉倒转了光阴。虫群退回星海，碎裂的船窗合拢。历飞雨还记得那个名字。陆行舟。':'春秋蝉又振了一次翅膀。光阴倒流，回到迫降之前。打过的仗、认过的路，全都还记得。'}</p>${metaAward()}`,
+      <p>${first?'光阴蝉倒转了光阴。虫群退回星海，碎裂的船窗合拢。历飞雨还记得那个名字。陆行舟。':'光阴蝉又振了一次翅膀。光阴倒流，回到迫降之前。打过的仗、认过的路，全都还记得。'}</p>${metaAward()}`,
       `<button class="btn" id="again">再次挑战</button><button class="btn ghost" id="adjust97">调整遗物</button><button class="btn ghost" id="home">回到标题</button>`);
     el.querySelector('#again').addEventListener('click',startRun);el.querySelector('#home').addEventListener('click',showTitle);
     el.querySelector('#adjust97').onclick=()=>Vault86.open(()=>begin86());
     uiKey=e=>{if(e.code==='Enter')startRun();};setTimeout(()=>el.querySelector('#again').focus(),30);
   },2200);
-  // 春秋蝉续关按钮：第二幕、第三幕（v26、v42）
+  // 光阴蝉续关按钮：第二幕、第三幕（v26、v42）
   const resume=(id,text,fn,remove)=>{const row=document.querySelector('#ui .resultActions');if(!row||row.querySelector('#'+id))return;
     if(remove){const o=row.querySelector('#'+remove);if(o)o.remove();}
     const bt=document.createElement('button');bt.className='btn';bt.id=id;bt.textContent=text;row.prepend(bt);bt.addEventListener('click',fn);
     const ag=row.querySelector('#again');if(ag){ag.classList.add('ghost');ag.textContent='从第一层重来';}uiKey=e=>{if(e.code==='Enter')fn();};setTimeout(()=>bt.focus(),30);};
-  if(a2&&loadAct2()){const b=battle;setTimeout(()=>{if(battle!==b)return;resume('re2','春秋蝉 · 回到第二幕开头',resumeAct2);},2350);}
+  if(a2&&loadAct2()){const b=battle;setTimeout(()=>{if(battle!==b)return;resume('re2','光阴蝉 · 回到第二幕开头',resumeAct2);},2350);}
   setTimeout(qCheck,300);                                           // 名册悬赏（v31）
-  if(a3&&loadAct3()){const b=battle;setTimeout(()=>{if(battle!==b)return;resume('re3','春秋蝉 · 回到第三幕开头',resumeAct3,'re2');},2450);}
+  if(a3&&loadAct3()){const b=battle;setTimeout(()=>{if(battle!==b)return;resume('re3','光阴蝉 · 回到第三幕开头',resumeAct3,'re2');},2450);}
   if(hint)setTimeout(()=>{try{if(battle!==b0)return;const pn=document.querySelector('#ui .resultBody');if(pn&&!pn.querySelector('.hint7')){const p=document.createElement('p');p.className='hint7';p.innerHTML='差一点：'+hint;const h=pn.querySelector('h2');h?h.after(p):pn.prepend(p);}}catch(e){wlErr(e,'end.hint');}},2350);
 }
 
@@ -9649,7 +9649,7 @@ function winBattle(){
   // 江湖悬念的进度（v47）
   try{if(b.kind==='elite'){if(!b.hurtAny)run.eliteNoHit=1;if(!b.dashUsed)run.eliteNoDash=1;}
     if(b.kind==='boss'&&b.time<180)run.bossFast=1;if(b.kind==='boss'&&b.boss&&b.boss.b7)run.b7win=b.boss.b3;if(b.kind==='boss'&&run.act===2)run.a2win=1;xnCheck();}catch(e){wlErr(e,'win.xn');}
-  // 春秋蝉遗物（v54）
+  // 光阴蝉遗物（v54）
   try{if(run){
     if(run.cqHunN>0&&R('cq_hun')){run.cqHunN--;note(run.cqHunN?`混沌经：还要熬 ${run.cqHunN} 场`:'混沌经练成 · 本局伤害 +25%','#c0a0ff');}
     if(R('cq_li')){const g=Math.min(60,Math.round((run.crystals||0)*.1));if(g>0){run.crystals+=g;note(`利钱袋：利息 +${g} 晶石`,'#ffd23c');}}
@@ -9695,7 +9695,7 @@ function sbCore(kind,team83,trial88){
     dialog(BOSS_PRE,()=>{battle.paused=false;player.needRelease=true;spawnBoss();msg('首领 · '+paths77[routeK()].foes[0],3);});
   }
   // —— 开场效果 ——
-  if(run.flags.jyScroll&&battle)run.hp=Math.max(1,run.hp-S.maxHp*.05);   // 九阴残卷代价（v23）
+  if(run.flags.jyScroll&&battle)run.hp=Math.max(1,run.hp-S.maxHp*.05);   // 掏心残卷代价（v23）
   {const b=battle;if(b&&run){                                                              // 奇遇留下的效果（v24）
     if(run.flags.bloodSwap)healPct(.1);if(run.flags.iceGuard)player.inv=Math.max(player.inv,3);
     if(run.flags.puppetBuddy&&kind!=='boss')setTimeout(()=>{if(battle!==b)return;const p=player,e=spawnEnemy('shell',p.x+40,p.y);charm(e,8,1.5);e.puppet=1;note('戏班的傀儡跳出来替你打','#7fe8c4');},1500);}}
@@ -9716,7 +9716,7 @@ function sbCore(kind,team83,trial88){
 function sbAfter(kind){
   try{const b=battle;if(b&&!b.a84&&!b.team83&&kind==='elite'&&b.kind==='elite'){b.dur=Math.round(60+DF(b.floor)*2.5);
     setTimeout(()=>{if(battle===b)note(`限时 ${b.dur} 秒：打倒精英提前过关，超时它会跑`,'#ffd23c');},1500);}}catch(err){wlErr(err,'sb.elite');}
-  try{const b=battle;if(b&&run){                                            // 春秋蝉和宿敌遗物（v54）
+  try{const b=battle;if(b&&run){                                            // 光阴蝉和宿敌遗物（v54）
     if(run.cqHuang>0){const n=run.cqHuang;run.cqHuang=0;run.level+=n;b.pendingLv=(b.pendingLv||0)+n;note(`黄粱一梦：梦里练了 ${n} 级`,'#ffd890');}
     if(R('cq_tian')){const x=Math.random(),k=x<.3?'大吉':x<.55?'中吉':x<.8?'小吉':'凶';b.cqTian=k;
       if(k==='中吉')run.hp=S.maxHp;if(k==='小吉')run.crystals+=60;
@@ -9787,7 +9787,7 @@ function dmgA(e,base,kx,ky,knock){
   try{dmgB(e,base*m,kx,ky,knock);}finally{S.crit=c0;S.critMul=cm0;}
 }
 
-// 武功特性（v57）：打狗挑飞、九阳热度、独孤破招、一阳点穴、寒劲连锁、绝式……
+// 武功特性（v57）：负荆棍挑飞、血气热度、醉仙剑破招、一指禅点穴、寒劲连锁、绝式……
 function dmgB(e,base,kx,ky,knock){
   if(e&&!e.dead&&CUR_SK==='bangfa'&&(CUR_LV||0)>=3&&!isBig(e)&&!e.bfUp&&battle&&!(e.charmT>0)&&V57A&&V57A.kind==='slash')e.bfUp=battle.time+.55;
   const b=battle;if(!b||!e||e.dead||e.charmT>0)return dmgC(e,base,kx,ky,knock);
@@ -9816,13 +9816,13 @@ function dmgB(e,base,kx,ky,knock){
   dmgC(e,base,kx,ky,knock);
 }
 
-// 各种伤害加成：武功平衡倍率（v56）、约战、金身（v55）、春秋蝉遗物（v54）、数值导演记账（v53）、宿敌遗物（v48）、站定（v47）
+// 各种伤害加成：武功平衡倍率（v56）、约战、金身（v55）、光阴蝉遗物（v54）、数值导演记账（v53）、宿敌遗物（v48）、站定（v47）
 function dmgC(e,base,kx,ky,knock){
   {const k=typeof CUR_SK==='string'?CUR_SK:null;if(k&&SKMUL[k])base*=SKMUL[k];}
   {const b=battle;if(b&&b.rvTzK)base*=1.15;}
   if(e&&e.v55Gold>0&&!e.dead){e.v55GoldN=(e.v55GoldN||0)+1;base*=.1;
     if(e.v55GoldN>=(e.v55GoldNeed||15)){e.v55Gold=0;e.v54Hold=2;e.stunT=Math.max(e.stunT||0,2);msg('金身破了！',1.8,true);shake(10);puff(e.x,e.y,30,'#ffd860',260,4,.6);}}
-  // 春秋蝉和宿敌遗物（v54）
+  // 光阴蝉和宿敌遗物（v54）
   const b=battle,p=player;let m=1;const h0=e?e.hp:0;
   try{if(b&&e&&!e.dead&&run){const t=b.time||0,a=run.act||1,isRv=e===b.rival||!!e.rvId;
     if(R('cq_hun')&&!(run.cqHunN>0))m*=1.25;
@@ -9916,7 +9916,7 @@ function dmgGuard(e,base,kx,ky,knock){
   if(e.afx.includes('ren'))loss=Math.min(loss,e.maxHp*.025);
   e.hp=h0-loss;if(e.hp<=0)killEnemy(e);
 }
-// 刀鞘（v31）、宿敌抗性（v30）、战报记账（v29）、铁甲和寒玉（v23）
+// 刀鞘（v31）、宿敌抗性（v30）、战报记账（v29）、铁甲和老冰（v23）
 function dmgRes(e,base,kx,ky,knock){
   if(e&&run&&R('r_daoqiao')&&isBig(e))base*=1.25;
   if(e&&e.resist&&CUR_SK===e.resist)base*=.5;
@@ -9932,12 +9932,12 @@ function dmgRes(e,base,kx,ky,knock){
     if(!R0.max||d>R0.max.v)R0.max={v:Math.round(d),sk:k,f:gF(),on:e.big?(e.cfg&&e.cfg.n||'强敌'):'小怪'};}
 }
 
-// 武功状态（v22）：易伤、冰冻、破剑式、弹指必暴，打完挂上流血/中毒等
+// 武功状态（v22）：易伤、冰冻、一剑破局、飞签必暴，打完挂上流血/中毒等
 function dmgSt(e,base,kx,ky,knock){
   if(!e||e.dead||e.charmT>0)return;
   const sk=CUR_SK,lv=CUR_LV;let m=1;
   if(e.vulnT>0)m*=1+e.vulnS;if(e.frozenT>0&&e.frzV)m*=1.5;if(e.stunT>0&&e.pxV)m*=1+e.pxV;
-  if(sk==='dugu'&&lv>=5&&e.bl>=5&&e.blT>0){const d=e.bl*e.blP*S.dmg*3;e.bl=0;e.blT=0;addNum(e.x,e.y-e.r-16,'破剑式',true);rawDmg(e,d,'#ff6a5a');if(e.dead){onStKill(e,sk,lv);return;}}
+  if(sk==='dugu'&&lv>=5&&e.bl>=5&&e.blT>0){const d=e.bl*e.blP*S.dmg*3;e.bl=0;e.blT=0;addNum(e.x,e.y-e.r-16,'飞流直下',true);rawDmg(e,d,'#ff6a5a');if(e.dead){onStKill(e,sk,lv);return;}}
   const c0=S.crit;if(sk==='tanzhi'&&lv>=5&&e.stunT>0)S.crit=1;
   try{dmgRaw(e,base*m,kx,ky,knock);}finally{S.crit=c0;}
   if(!sk)return;
@@ -9972,12 +9972,12 @@ function killEnemy(e,noDrop){
   if(e?.duel84&&!e.dead&&!noDrop&&Act84.hold(battle,e))return;
   // —— 死前记录（外层先记）——
   const k59=CUR_SK,was59=e&&e.dead,brn=e&&e.v59burn&&e.buT>0;            // 五重变招（v59）
-  const fu=e&&!e.dead?(e.fu||0):0;                                         // 生死符传符（v59）
+  const fu=e&&!e.dead?(e.fu||0):0;                                         // 招安符传符（v59）
   const was58=e&&e.dead;                                                   // 古痕遗物（v58）
   const b57=battle,on57=!(!b57||!e||e.dead);                               // 武功特性（v57）
   let k57,lv57,x57,y57,wasPup,big57,xx57,pf57,jyK;
   if(on57){k57=CUR_SK;lv57=CUR_LV||1;x57=e.x;y57=e.y;wasPup=!!e.jyPup;big57=isBig(e);xx57=e.xxT>b57.time;pf57=e.poT>0&&e.buT>0;jyK=e.jyT>b57.time;}
-  const b54=battle,was54=e&&e.dead;                                        // 春秋蝉/宿敌遗物（v54）
+  const b54=battle,was54=e&&e.dead;                                        // 光阴蝉/宿敌遗物（v54）
   try{const b=battle;if(e&&!e.dead&&b&&b._pace&&paceNormal(e)){const P=b._pace,t=e._fh==null?0:b.time-e._fh;P.ttk.push([b.time,t]);P.kl.push(b.time);P.n++;if(t<.05)P.one++;}}catch(_){wlErr(_,76)}  // 数值导演（v53）
   const b48=battle,was48=e&&e.dead;const tg=b48&&e&&!was48&&!noDrop&&!b48.won&&((e===b48.elite&&b48.kind==='elite')||(e===b48.champ&&b48.kind==='battle'));  // 提前过关（v48）
   const was47b=e&&e.dead,was47a=e&&e.dead,was44=e&&e.dead,was42=e&&e.dead;
@@ -9996,7 +9996,7 @@ function killEnemy(e,noDrop){
       for(const o of b39.enemies)if(!o.dead&&tHas(o,'n49')&&b39.kq.length>=Math.ceil(10*tMul(o,'n49')))tBreak(o,'n49','……群体意识断了？');}}catch(err){wlErr(err,'kill.v39b');}
   }
   // —— 死后效果 ——
-  // 第三幕：酸池、黑洞、针管、北冥（v42）
+  // 第三幕：酸池、黑洞、针管、百川（v42）
   try{const b=battle;if(A3()&&b&&e&&!was42&&!noDrop){
     if(e.tr==='acid')b.hz.push({k:'pool',x:e.x,y:e.y,r:44,t:0,grow:.6,life:3.5,dmg:H3D()*.35,col:'#ff80b0'});
     if(e.tr==='bhole'){const p=player,d=Math.hypot(p.x-e.x,p.y-e.y);if(d<260)v3Pull(e.x,e.y,.45,320);for(const o of b.enemies)if(!o.dead&&!o.big&&Math.hypot(o.x-e.x,o.y-e.y)<220){o.x=lerp(o.x,e.x,.6);o.y=lerp(o.y,e.y,.6);}
@@ -10030,7 +10030,7 @@ function killEnemy(e,noDrop){
     if(R('cq_suo')&&e!==b.boss&&(e.champ||e===b.elite||e.rvId||e.big)){(b.cqSouls=b.cqSouls||[]).push({t:20,a:rand(0,6.28),k:0});note('锁魂铃：收了一个魂','#c0b0ff');}
     if(R('cq_zhong')&&e===b.elite&&!b.cqZhong){b.cqZhong=1;setTimeout(()=>{try{const g=gainRelic();if(g)note(`旧冢：挖出「${RELICS[g].n}」`,'#e0c080');}catch(_){wlErr(_,79)}},600);}
     if(R('rv_jigu')&&b.rival&&!b.rival.dead&&!v54Big(e)){b.rvJg=(b.rvJg||0)+1;if(b.rvJg%10===0){const rv=b.rival;rawDmg(rv,rv.maxHp*.04,'#ffd080');addNum(rv.x,rv.y-60,'擂鼓',true);sfx('boom');}}}}catch(_){wlErr(_,80)}
-  // 武功特性：弹指跳弹、九阴傀儡、毒火爆、吸星（v57）
+  // 武功特性：飞签跳弹、掏心死士、毒火爆、借命（v57）
   if(on57){const b=b57,k=k57,lv=lv57,x=x57,y=y57;
   try{const st=V57S();
     if(k==='tanzhi'&&V57A&&V57A.kind==='bolt'&&(V57A.bn||0)<3){const t=V57FOES().filter(o=>o!==e&&Math.hypot(o.x-x,o.y-y)<320).sort((p1,p2)=>p1.hp-p2.hp)[0];
@@ -10040,16 +10040,16 @@ function killEnemy(e,noDrop){
     else if(k==='jiuyin'&&lv>=5&&e.puppet&&!e.dead)e.jyPup=1;
     if(pf57){puff(x,y-8,16,'#ff9a30',200,4,.5);st.fx.push({k:'ring',x,y,t:0,life:.4,R:100,c:'255,150,50'});const d=(20+DF(b.floor)*3);v57Chain(()=>{for(const o of V57FOES())if(Math.hypot(o.x-x,o.y-y)<100+o.r)dmgEnemy(o,d,o.x-x,o.y-y,120);});}
     if(L('xixing')&&xx57){run.xx=run.xx||{d:0,h:0,s:0,n:0};const xl=L('xixing'),m=xl>=5?1.5:1;
-      if(big57){const r3=Math.floor(rand(0,3));if(r3===0&&run.xx.d<.6){run.xx.d+=.03*m;note(`吸星大法 · 吸走它的力道：伤害 +${Math.round(3*m)}%（本局已 +${Math.round(run.xx.d*100)}%）`,'#b08aff');}
-        else if(r3===1||run.xx.d>=.6){run.xx.h+=Math.round(12*m);note(`吸星大法 · 吸走它的气血：生命上限 +${Math.round(12*m)}`,'#b08aff');}else{run.xx.s+=.025*m;note(`吸星大法 · 吸走它的身法：移速 +${(2.5*m).toFixed(1)}%`,'#b08aff');}computeStats();}
-      else{run.xx.n++;if(run.xx.n%25===0){run.xx.h+=3;run.xx.d=Math.min(.6,run.xx.d+.005);computeStats();addNum(player.x,player.y-60,'吸星 · 涨了',false);}}}
+      if(big57){const r3=Math.floor(rand(0,3));if(r3===0&&run.xx.d<.6){run.xx.d+=.03*m;note(`借命大法 · 借走它的力道：伤害 +${Math.round(3*m)}%（本局已 +${Math.round(run.xx.d*100)}%）`,'#b08aff');}
+        else if(r3===1||run.xx.d>=.6){run.xx.h+=Math.round(12*m);note(`借命大法 · 借走它的气血：生命上限 +${Math.round(12*m)}`,'#b08aff');}else{run.xx.s+=.025*m;note(`借命大法 · 借走它的身法：移速 +${(2.5*m).toFixed(1)}%`,'#b08aff');}computeStats();}
+      else{run.xx.n++;if(run.xx.n%25===0){run.xx.h+=3;run.xx.d=Math.min(.6,run.xx.d+.005);computeStats();addNum(player.x,player.y-60,'借命 · 涨了',false);}}}
   }catch(err){wlErr(err,'kill.v57');}}
   // 古痕遗物：血、墓、醉（v58）
   try{if(run&&e&&!was58){const b=battle;
     if(R('gu_xue')&&!noDrop){run.guK=(run.guK||0)+1;if(run.guK%40===0&&(run.guXue||0)<60){run.guXue=(run.guXue||0)+3;computeStats();run.hp=Math.min(S.maxHp,run.hp+3);}}
     if(R('gu_mu')&&b){const s=Math.floor(b.time);if(b._guMuS!==s){b._guMuS=s;b._guMuN=0;}if(b._guMuN<5){b._guMuN++;run.hp=Math.min(S.maxHp,run.hp+1);}}
     if(e.rvId){run.guRv=(run.guRv||0)+1;if(R('gu_zui'))computeStats();}}}catch(err){wlErr(err,'kill.gu');}
-  // 生死符五重：死时把符传给旁边两个（v59）
+  // 招安符五重：死时把符传给旁边两个（v59）
   try{if(fu>0&&L5('zhemei')&&battle){const b=battle,used=new Set([e]);for(let i=0;i<2;i++){const o=nearest(e.x,e.y,320,used);if(!o)break;used.add(o);
       o.fu=Math.min(3,(o.fu||0)+fu);(b.v59fx=b.v59fx||[]).push({k:'line',x:e.x,y:e.y,x2:o.x,y2:o.y,t:0,life:.35,c:'154,255,216'});}}}catch(err){wlErr(err,'kill.fu');}
   // 五重变招：击杀爆环、余烬传火（v59）
@@ -10122,24 +10122,24 @@ function hurt(d,kind='unknown',e=null,name='',hint=''){
  const hp104=run?.hp;b.source97={kind,e,name,hint};try{return applyHurt97(d)}finally{b.source97=old;if(run?.hp<hp104)Force104.hit(b,player,hp104-run.hp,true)}
 }
 function applyHurt97(d){if(battle?.twin){const o=battle.twin;if(o.down===1)return;if(o.w.master===2&&!o.down&&Weave90.dist(o,player)<185)d*=.8}
-  // 蛤蟆功五重：攒满气时倒立反震，这一下不受伤（v59）
+  // 当阳大吼五重：攒满气时倒立反震，这一下不受伤（v59）
   {const b=battle,p=player;try{if(b&&p&&L5('hama')&&!(p.inv>0)&&!b.won&&b.v57&&b.v57.gas>=4&&b.time>=(b._v59hm||0)){b._v59hm=b.time+6;b.v57.gas=0;p.inv=.6;
-    v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'蛤蟆倒立 · 反震',true);shake(6);sfx('palm');return;}}catch(err){wlErr(err,'hurt.hama');}}
-  try{if(v64Block(d))return;}catch(err){wlErr(err,'hurt.v64');}   // 九阳护体、凌波闪避（v64）
+    v57Do('hama',5,()=>b.atks.push(A_ring({x:p.x,y:p.y,R:230*S.area,dmg:90,knock:480,delay:0})));puff(p.x,p.y,26,'#a0ff60',300,3,.6);addNum(p.x,p.y-60,'怒发冲冠 · 反震',true);shake(6);sfx('palm');return;}}catch(err){wlErr(err,'hurt.hama');}}
+  try{if(v64Block(d))return;}catch(err){wlErr(err,'hurt.v64');}   // 血气护体、扑朔步闪避（v64）
   // 故事压力层、只准用扳手、古痕·碑（v58）
   try{d*=v68HurtMul();}catch(_){wlErr(_,82)}if(run&&run.v58pB===gF())d*=1.2;if(battle&&battle.v58wr)d*=.75;if(run&&R('gu_bei')&&battle&&battle._guStill>=1)d*=.8;
-  const h57=run?run.hp:0;                                                    // 蛤蟆泄气用（v57）
+  const h57=run?run.hp:0;                                                    // 怒吼泄气用（v57）
   const b54=battle,p54=player;try{if(b54&&run&&!b54.won&&!(p54.inv>0)&&R('cq_hun')&&run.cqHunN>0)d*=1.3;}catch(_){wlErr(_,83)}   // 混沌经（v54）
   const h54=run.hp,h53=run.hp;
   hurtA(d);
   try{if(run.hp<h54)v64Hurt(h54-Math.max(0,run.hp));}catch(err){wlErr(err,'hurt.v64b');}
   // —— 受伤后 ——
   try{const b=battle;if(b&&b._pace){const d=h53-run.hp;if(d>0)(b._pace.hurt=b._pace.hurt||[]).push([b.time,d]);}}catch(_){wlErr(_,84)}   // 数值导演（v53）
-  try{if(b54&&run.hp<h54){const b=b54,p=p54,t=b.time||0,L=h54-Math.max(0,run.hp);b.cqLastHurt=t;   // 春秋蝉：折翼、反震、刺青（v54）
+  try{if(b54&&run.hp<h54){const b=b54,p=p54,t=b.time||0,L=h54-Math.max(0,run.hp);b.cqLastHurt=t;   // 光阴蝉：折翼、反震、刺青（v54）
     if(R('cq_zhe')){b.cqZheT=t+3;p.inv+=.4;}
     if(R('cq_fan')&&L>0){v54Ring(p.x,p.y,220,'rgba(200,230,255,',.35);for(const o of b.enemies)if(!o.dead&&Math.hypot(o.x-p.x,o.y-p.y)<220)dmgEnemy(o,L*5,o.x-p.x,o.y-p.y,180);}
     if(b.rival&&!b.rival.dead&&R('rv_ciqing'))b.rvCiN=Math.min(10,(b.rvCiN||0)+1);}}catch(_){wlErr(_,85)}
-  try{if(battle&&battle.v57&&run.hp<h57-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){wlErr(err,86)}   // 蛤蟆挨打泄气（v57）
+  try{if(battle&&battle.v57&&run.hp<h57-.01){if(battle.v57.gas>=3&&L('hama'))addNum(player.x,player.y-56,'泄气',false);battle.v57.gas=0;}}catch(err){wlErr(err,86)}   // 怒吼挨打泄气（v57）
   try{const b=battle;if(run&&b&&R('gu_lian')&&!b._guLian&&run.hp>0&&run.hp<S.maxHp*.3){b._guLian=1;healPct(.25);const p=player;   // 挣断的封印链（v58）
     for(const e of b.enemies)if(!e.dead&&Math.hypot(e.x-p.x,e.y-p.y)<160){if(!e.big)stun(e,1);const l=Math.hypot(e.x-p.x,e.y-p.y)||1;e.kbx=(e.kbx||0)+(e.x-p.x)/l*500;e.kby=(e.kby||0)+(e.y-p.y)/l*500;}
     b.flashes.push({x:p.x,y:p.y,r:200,col:'#ffe6a0',life:.3,max:.3});shake(10);note('挣断的封印链：锁链断了！','#ffe6a0');}}catch(err){wlErr(err,'hurt.lian');}
@@ -10225,7 +10225,7 @@ function hurtBase(d){
 
 // ================= 战斗每一帧 =================
 // 原来是底稿 + 29 层补丁。大多数是“这一帧算完后再跑某个系统的更新”，按原来由内到外的顺序排在后面。
-// 有几层会包住里面的部分：只准用扳手（换掉武功表）、两个场景击退翻倍、春秋蝉定身（冻住敌人位置）、
+// 有几层会包住里面的部分：只准用扳手（换掉武功表）、两个场景击退翻倍、光阴蝉定身（冻住敌人位置）、
 // 慢动作（v47 七阶击破 ×0.25、v24 强敌倒下 ×0.3，只对里面的部分生效）。按这些边界分成几段：
 //   updateBattle → ubA（数值导演、慢动作、定身）→ ubB（第三幕）→ ubC（各系统更新）→ ubBase（底稿）
 
@@ -10258,17 +10258,17 @@ function updateBattle(dt){
   ubVar5(dt);
 }
 
-// 五重专属变招的持续效果（v59）：独孤冲刺剑、玉女飞剑、九阳烈日、凌波洛神、打狗反弹、九阴移魂、吸星吞天、黯然
+// 五重专属变招的持续效果（v59）：醉仙剑冲刺剑、剑器飞剑、血气烈日、扑朔步洛神、负荆棍反弹、掏心献图、借命吞天、霸王掌
 function ubSig5(dt){
   const b=battle,p=player;try{if(!b||!p||!run||b.won||b.paused)return;const st=V59S(),t=b.time;
   if(L5('dugu')){if(p.dashT>0&&!st.dash){v57Do('dugu',5,()=>b.atks.push(A_slash({ang:rand(0,6.28),R:170*S.area,arc:6.28,dmg:55,knock:260,life:.24,col:'rgba(200,224,255,.55)',edge:'rgba(240,250,255,1)'})));sfx('slash');}st.dash=p.dashT>0;}
   if(L5('yunv')&&b.orbs&&b.orbs.length){st.yv=(st.yv||0)+dt;if(st.yv>=3){st.yv=0;const used=new Set();for(const o of b.orbs){const e=nearest(o.x,o.y,420,used);if(!e)continue;used.add(e);const a=Math.atan2(e.y-o.y,e.x-o.x);
       v57Do('yunv',5,()=>b.atks.push(A_bolt({x:o.x,y:o.y,vx:Math.cos(a)*700,vy:Math.sin(a)*700,r:7,dmg:30,life:.6,pierce:2,col:'#e8f4ff'})));}sfx('slash');}}
-  if(L5('jiuyang')&&b.v57){const h=b.v57.heat;if(st.heat!=null&&st.heat>=5&&h<1){st.sun.push({x:p.x,y:p.y,t:0,life:6,k:0});addNum(p.x,p.y-70,'烈日当空',true);}st.heat=h;}
+  if(L5('jiuyang')&&b.v57){const h=b.v57.heat;if(st.heat!=null&&st.heat>=5&&h<1){st.sun.push({x:p.x,y:p.y,t:0,life:6,k:0});addNum(p.x,p.y-70,'大漠孤日',true);}st.heat=h;}
   for(const s of st.sun){s.t+=dt;s.k+=dt;if(s.k>=.5){s.k=0;v57Do('jiuyang',5,()=>{for(const e of b.enemies)if(!e.dead&&!(e.charmT>0)&&Math.hypot(e.x-s.x,e.y-s.y)<150*S.area)dmgEnemy(e,16,0,0,0);});
       if(Math.hypot(p.x-s.x,p.y-s.y)<150*S.area)run.hp=Math.min(S.maxHp,run.hp+S.maxHp*.012);}}
   st.sun=st.sun.filter(s=>s.t<s.life);
-  if(L5('lingbo')&&b.v57){const lb=b.v57.lb||[];if(st.lbPrev.length>=7&&lb.length===0){for(const m of st.lbPrev)v57Do('lingbo',5,()=>b.atks.push(A_ring({x:m.x,y:m.y,R:85*S.area,dmg:42,knock:200,delay:.05})));p.inv=Math.max(p.inv||0,1.5);st.ghost=t+1.5;addNum(p.x,p.y-70,'洛神',true);}
+  if(L5('lingbo')&&b.v57){const lb=b.v57.lb||[];if(st.lbPrev.length>=7&&lb.length===0){for(const m of st.lbPrev)v57Do('lingbo',5,()=>b.atks.push(A_ring({x:m.x,y:m.y,R:85*S.area,dmg:42,knock:200,delay:.05})));p.inv=Math.max(p.inv||0,1.5);st.ghost=t+1.5;addNum(p.x,p.y-70,'雌雄难辨',true);}
     st.lbPrev=lb.map(m=>({x:m.x,y:m.y}));}
   if(L5('bangfa')&&b.v57&&b.v57.bfSpin>t){const R0=115*S.area;b.ebul=b.ebul.filter(x=>{if(x.own||Math.hypot(x.x-p.x,x.y-p.y)>R0)return true;
       v57Do('bangfa',5,()=>b.atks.push(A_bolt({x:x.x,y:x.y,vx:-(x.vx||0)*1.4,vy:-(x.vy||0)*1.4,r:7,dmg:26,life:1,pierce:1,col:'#ffc070'})));return false;});}
@@ -10279,7 +10279,7 @@ function ubSig5(dt){
   if(L5('xixing')){st.xx=(st.xx||0)+dt;if(st.xx>=6){st.xx=0;let n=0;const R0=320*S.area;for(const e of b.enemies){if(e.dead||isBig(e)||e.charmT>0)continue;const d=Math.hypot(e.x-p.x,e.y-p.y);if(d>R0||d<20)continue;n++;
         e.kbx=(e.kbx||0)-(e.x-p.x)/d*560;e.kby=(e.kby||0)-(e.y-p.y)/d*560;v57Do('xixing',5,()=>dmgEnemy(e,25,0,0,0));}
       if(n){run.hp=Math.min(S.maxHp,run.hp+Math.min(8,n*.5));addNum(p.x,p.y-70,`吞天 ×${n}`,true);(b.v59fx=b.v59fx||[]).push({k:'yin',x:p.x,y:p.y,t:0,life:.5,R:R0});}}}
-  if(L5('anran')&&run.hp<S.maxHp*.3&&t>=(st.anCd||0)){st.anCd=t+20;st.anT=t+5;for(const e of b.enemies)if(!e.dead){e.slowT=Math.max(e.slowT||0,5);}addNum(p.x,p.y-70,'面无人色',true);
+  if(L5('anran')&&run.hp<S.maxHp*.3&&t>=(st.anCd||0)){st.anCd=t+20;st.anT=t+5;for(const e of b.enemies)if(!e.dead){e.slowT=Math.max(e.slowT||0,5);}addNum(p.x,p.y-70,'破釜沉舟',true);
     (b.v59fx=b.v59fx||[]).push({k:'ring',x:p.x,y:p.y,t:0,life:.8,R:600,c:'255,120,100'});}
   if(b.v59fx){for(const f of b.v59fx)f.t+=dt;b.v59fx=b.v59fx.filter(f=>f.t<f.life);}
  }catch(err){wlErr(err,'ub.sig5');}
@@ -10308,11 +10308,11 @@ function ubVar5(dt){
  try{v64Tick(dt);}catch(err){wlErr(err,'ub.v64');}
 }
 
-// 数值导演、七阶击破慢动作、春秋蝉定身，以及之后的各系统更新（v43–v57）
+// 数值导演、七阶击破慢动作、光阴蝉定身，以及之后的各系统更新（v43–v57）
 function ubA(dt0){
   try{paceFixNaN();}catch(_){wlErr(_,95)}                                              // 每帧兜底坐标非数（v53）
   let dt=dt0;const b47=battle;if(b47&&b47.slow7>0&&!b47.paused){b47.slow7-=dt;dt*=.25;}   // 击破慢动作（v47）
-  // 春秋蝉定身：这一帧敌人和子弹位置不动（v44）
+  // 光阴蝉定身：这一帧敌人和子弹位置不动（v44）
   const b44=battle,frz=b44&&b44.cqFreeze>0&&!b44.paused&&!b44.won;let es,bs;
   if(frz){b44.cqFreeze-=dt;es=b44.enemies.map(e=>[e,e.x,e.y]);bs=(b44.ebul||[]).map(x=>[x,x.x,x.y,x.life]);player.inv=Math.max(player.inv,.12);}
   ubB(dt);
@@ -10324,7 +10324,7 @@ function ubA(dt0){
     if(p.dashT>0&&!b.d7){b.d7=1;b.dashUsed=1;run.dashN=(run.dashN||0)+1;}else if(p.dashT<=0)b.d7=0;run.crMax=Math.max(run.crMax||0,run.crystals||0);hypeUpd(dt);}}catch(err){wlErr(err,'ub.hype');}
   try{v48Upd(dt0);}catch(err){wlErr(err,'ub.v48');}                                                   // 宿敌（v48）
   try{paceUpdate(dt0);const b=battle;if(b&&!b.paused)for(const e of b.enemies)if(!e._paced&&!paceNormal(e))paceBig(e);}catch(_){wlErr(_,96)}   // 数值导演（v53）
-  try{v54Upd(dt0);}catch(err){wlErr(err,'ub.v54');}                                                   // 春秋蝉/宿敌遗物（v54）
+  try{v54Upd(dt0);}catch(err){wlErr(err,'ub.v54');}                                                   // 光阴蝉/宿敌遗物（v54）
   try{v55Upd(dt0);}catch(err){wlErr(err,'ub.v55');}                                                   // 强敌大招（v55）
   try{v57Upd(dt0);}catch(err){wlErr(err,'ub.v57');}                                                   // 武功特性（v57）
 }
@@ -10849,7 +10849,7 @@ function v57Seal(e,lv){
 // v59_wugong.js
 function v57Seal_v59wugong(e,lv){try{if(L5('yiyang')){const b=battle;let c=0;for(const o of b.enemies){if(o.dead||o===e||o.charmT>0)continue;const d=Math.hypot(o.x-e.x,o.y-e.y);if(d>460||c>=12)continue;c++;
       stun(o,1.4);const a=Math.atan2(o.y-e.y,o.x-e.x);v57Do('yiyang',5,()=>b.atks.push(A_beam({x0:e.x,y0:e.y-10,ang:a,len:d,w:5,dmg:18,col:'#ffe890',core:'#fffbe0',life:.25})));}
-    if(c)addNum(e.x,e.y-50,'一指乾坤',true);}}catch(err){console.error(err);}return;}
+    if(c)addNum(e.x,e.y-50,'一指定山河',true);}}catch(err){console.error(err);}return;}
 
 // ================= 静态具名的包裹链（core/chainmerge.py 生成）=================
 // 每个函数原来是“底稿 + 若干层运行时重新赋值的包裹”；现在每层是一个有名字的函数，外层直接按名字调里层。
@@ -11751,11 +11751,11 @@ function fireSkill(id,lv,noRe){let cd=fireSkill_v59wugong.apply(this,arguments);
 function fireSkill_v59wugong(id,lv,noRe){const cd=fireSkill_v57skillsb.apply(this,arguments);const b=battle,p=player;if(!b||!p||lv<5||!L5(id))return cd;try{const st=V59S();
   if(id==='xianglong'&&cd>.4){st.n.xl=(st.n.xl||0)+1;if(st.n.xl%3===0){const R0=150*S.area;for(let i=0;i<14;i++)setTimeout(()=>{if(battle!==b||b.won)return;const a=i/14*6.28+b.time*.3;
       v57Do('xianglong',5,()=>b.atks.push(A_palm({x:player.x+Math.cos(a)*R0,y:player.y-8+Math.sin(a)*R0,vx:Math.cos(a+1.57)*120,vy:Math.sin(a+1.57)*120,r:44*S.area,dmg:40,knock:380,life:.28})));},i*60);
-    addNum(p.x,p.y-60,'飞龙在天',true);shake(3);}}
+    addNum(p.x,p.y-60,'金龙绕身',true);shake(3);}}
   if(id==='tanzhi'&&cd>.2){const a0=rand(0,6.28),R0=240;for(let i=0;i<8;i++){const a=a0+i/8*6.28;v57Do('tanzhi',5,()=>b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*R0/.45,vy:Math.sin(a)*R0/.45,r:6,dmg:22,life:.45,pierce:3,col:'#80e0ff'})));
       const ex=p.x+Math.cos(a)*R0,ey=p.y-12+Math.sin(a)*R0;setTimeout(()=>{if(battle!==b||b.won)return;const q=player,ang=Math.atan2(q.y-12-ey,q.x-ex),d=Math.hypot(q.x-ex,q.y-12-ey);
         v57Do('tanzhi',5,()=>b.atks.push(A_bolt({x:ex,y:ey,vx:Math.cos(ang)*d/.45,vy:Math.sin(ang)*d/.45,r:6,dmg:22,life:.45,pierce:3,col:'#c0f4ff'})));},460);}}
-  if(id==='liumai'&&!noRe&&cd>.2){st.n.lm=(st.n.lm||0)+1;if(st.n.lm%6===0){addNum(p.x,p.y-60,'六剑齐出',true);for(let i=1;i<6;i++)setTimeout(()=>{if(battle===b&&!b.won)fireSkill('liumai',5,true);},i*60);}}
+  if(id==='liumai'&&!noRe&&cd>.2){st.n.lm=(st.n.lm||0)+1;if(st.n.lm%6===0){addNum(p.x,p.y-60,'六笔齐下',true);for(let i=1;i<6;i++)setTimeout(()=>{if(battle===b&&!b.won)fireSkill('liumai',5,true);},i*60);}}
   if(id==='anran'&&b.time<(st.anT||-1))return cd*.5;
  }catch(err){console.error(err);}return cd;
 }
@@ -11770,11 +11770,11 @@ function fireSkill_v57skills(id,lv,noRe){const b=battle,p=player;if(!b||!p)retur
       const shoot=dl=>setTimeout(()=>{if(battle!==b||b.won)return;b.atks.push(A_palm({x:p.x+Math.cos(a)*16,y:p.y-8+Math.sin(a)*16,vx:Math.cos(a)*520,vy:Math.sin(a)*520,r:sz,dmg,knock:420,life:1.1}));sfx('palm');shake(5);},dl);
       shoot(0);if(lv>=5){shoot(170);shoot(340);setTimeout(()=>{if(battle!==b||b.won)return;for(const e of V57FOES())if(!isBig(e)&&Math.hypot(e.x-c.x,e.y-c.y)<260){e.x+=(c.x-e.x)*.75;e.y+=(c.y-e.y)*.75;}
         b.atks.push(A_ring({x:c.x,y:c.y,R:150*S.area,dmg:(30+lv*10)*1.6,knock:380,delay:0}));st.fx.push({k:'ring',x:c.x,y:c.y,t:0,life:.5,R:170*S.area,c:'255,200,70'});},800);}});
-    addNum(p.x,p.y-64,lv>=5?'亢龙有悔':'化龙',true);cd=2.5-lv*.2;}
+    addNum(p.x,p.y-64,lv>=5?'七进七出':'化龙',true);cd=2.5-lv*.2;}
   else if(id==='hama'){const g=Math.min(st.gas,8),K=1+g/10,full=g>=8,R0=(105+lv*18)*S.area*(lv>=5?1.2:1)*(full?1.6:1);
     if(!nearest(p.x,p.y,(120+lv*20)*S.area*1.2*(full?1.5:1)))cd=.3;
     else{v57Do(id,lv,()=>{setPose('toad',p.fxT<0?Math.PI:0,lv>=3?.25:.38);b.atks.push(A_ring({x:p.x,y:p.y,R:R0,dmg:(20+lv*9+(lv>=4?15:0))*K*(full?1.3:1),knock:lv>=5?520:330,delay:lv>=3?.2:.32}));});
-      if(full){st.gas=0;addNum(p.x,p.y-64,'蛤蟆吞天',true);shake(7);st.fx.push({k:'ring',x:p.x,y:p.y,t:0,life:.6,R:R0,c:'120,230,90'});}cd=3.7-lv*.25;}}
+      if(full){st.gas=0;addNum(p.x,p.y-64,'喝断桥梁',true);shake(7);st.fx.push({k:'ring',x:p.x,y:p.y,t:0,life:.6,R:R0,c:'120,230,90'});}cd=3.7-lv*.25;}}
   else if(id==='tanzhi'){const n=(lv>=5?3:lv>=3?2:1)+S.proj,cand=V57FOES().filter(e=>Math.hypot(e.x-p.x,e.y-p.y)<420).sort((x,y)=>x.hp-y.hp).slice(0,n);
     if(!cand.length)cd=.15;else{v57Do(id,lv,()=>{for(const e of cand){const a=Math.atan2(e.y-(p.y-12),e.x-p.x)+rand(-.03,.03);b.atks.push(A_bolt({x:p.x,y:p.y-12,vx:Math.cos(a)*680,vy:Math.sin(a)*680,r:5+(lv>=4?1.5:0),dmg:9+lv*4,life:.8,pierce:lv>=5?1:0,col:'#7fffd0'}));}setPose('flick',Math.atan2(cand[0].y-p.y,cand[0].x-p.x),.14);});cd=.72-lv*.07;}}
   else if(id==='liumai'){const e0=nearest(p.x,p.y,480);if(!e0)cd=.3;else{const i=st.lm%6;st.lm=(i+1)%6;const n=[0,3,4,4,5,6][lv],a0=Math.atan2(e0.y-p.y,e0.x-p.x),dm=10+lv*4+(lv>=3?5:0);
@@ -11840,7 +11840,7 @@ function dialog(lines,done){
 
 // v35_foes.js
 function dialog_v35foes(lines,done){const D=run&&run._b2alt;if(D&&Array.isArray(lines)&&lines.some(l=>l&&/戈萨/.test((l.who||'')+(l.t||'')))){
-    const keep=lines.filter(l=>!/戈萨|降龙十八掌。回去/.test((l.who||'')+(l.t||'')));lines=[...D.win,...keep];}return dialogBase.call(this,lines,done);
+    const keep=lines.filter(l=>!/戈萨|游龙十八爪。回去/.test((l.who||'')+(l.t||'')));lines=[...D.win,...keep];}return dialogBase.call(this,lines,done);
 }
 // ================= levelChoices：底稿 + 2 层（core/chainmerge.py）=================
 // 由外到内：levelChoices → levelChoices_v30fuse → levelChoicesBase（底稿，留在原处）
@@ -11896,7 +11896,7 @@ function applySt_v28(e,sk,lv){if(sk!=='zhemei')return applyStBase(e,sk,lv);const
   if(e.dead||e.charmT>0)return;
   if(ssCount()>=SS_CAP[lv]){poison(e,3*P,3,false);return;}
   if(charm(e,SS_T[lv],SS_P[lv])){e.ssC=1;if(lv>=3)e.shBoom=1;if(lv>=4)e.ssFast=1;if(lv>=5)e.ssRaise=1;
-    addNum(e.x,e.y-30,'生死符',true);puff(e.x,e.y-8,10,'#bfefff',160,3,.4);
+    addNum(e.x,e.y-30,'招安符',true);puff(e.x,e.y-8,10,'#bfefff',160,3,.4);
     if(!run.ssSeen){run.ssSeen=1;setTimeout(()=>{if(battle)dm(['【赤鳞】那只虫子怎么倒戈了？','【五阶】他在指挥我们的兵？','【禾星】大哥连怪都能收编！'],3);},300);}}
 }
 // ================= gainXp：底稿 + 1 层（core/chainmerge.py）=================
@@ -12040,13 +12040,13 @@ function A_qi(o){atkBig(o);atkTag(o);atkLvm(o);return A_qiBase(o);}
 function A_bigpalm(o){atkBig(o);atkTag(o);atkLvm(o);return A_bigpalmBase(o);}
 function A_taiji(o){atkTag(o);return A_taijiBase(o);}
 function A_line(o){atkTag(o);return A_lineBase(o);}
-// 旋涡：中间还夹着乾坤大挪移的两层（v57 规则、v59 五重变招）
+// 旋涡：中间还夹着飞剑归鞘的两层（v57 规则、v59 五重变招）
 function A_vortex(o){atkBig(o);return A_vortex_v59(o);}
 // v59_wugong.js
 function A_vortex_v59(o){const r=A_vortex_v57(o);try{if(o.sk==='qiankun'&&L5('qiankun')){const u=o.u;o.u=dt=>{const alive=u(dt);if(!alive){const b=battle;if(!b)return alive;
       let n=0;for(const e of b.enemies)if(!e.dead&&!isBig(e)&&Math.hypot(e.x-o.x,e.y-o.y)<o.R+20)n++;
       let t=null,bd=640;for(const e of b.enemies){if(e.dead||!isBig(e))continue;const d=Math.hypot(e.x-o.x,e.y-o.y);if(d<bd){bd=d;t=e;}}if(!t)t=nearest(o.x,o.y,520);
-      if(t&&n){const a=Math.atan2(t.y-o.y,t.x-o.x);v57Do('qiankun',5,()=>b.atks.push(A_palm({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:(30+n*3)*S.area,dmg:30+n*16,knock:500,life:1})));addNum(o.x,o.y-30,`乾坤一掷 ×${n}`,true);}}
+      if(t&&n){const a=Math.atan2(t.y-o.y,t.x-o.x);v57Do('qiankun',5,()=>b.atks.push(A_palm({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:(30+n*3)*S.area,dmg:30+n*16,knock:500,life:1})));addNum(o.x,o.y-30,`掷剑入云 ×${n}`,true);}}
     return alive;};}}catch(err){console.error(err);}return r;
 }
 // v57_skills.js
@@ -12054,7 +12054,7 @@ function A_vortex_v57(o){const r=A_vortexPre(o);try{if(o.sk==='qiankun'){const u
   o.u=dt=>{const b=battle;for(const bl of b.ebul){if(bl.own||bl.life<=0)continue;if(Math.hypot(bl.x-o.x,bl.y-o.y)<o.R||Math.hypot(bl.x-player.x,bl.y-player.y)<70)o.abs++;}
     const k=u(dt);if(!k&&!o.v57done){o.v57done=1;const n=Math.min(o.abs,24);if(n>0){v57Do('qiankun',lv,()=>{for(let i=0;i<n;i++){const t=pick(V57FOES());const a=t?Math.atan2(t.y-o.y,t.x-o.x)+rand(-.25,.25):i/n*6.28;
         b.atks.push(A_bolt({x:o.x,y:o.y,vx:Math.cos(a)*620,vy:Math.sin(a)*620,r:6,dmg:14+lv*5,life:1,pierce:1,col:'#c9a0ff'}));}});
-      addNum(o.x,o.y-30,`挪移 · 奉还 ×${n}`,true);sfx('palm');}}return k;};}}catch(err){console.error(err);}return r;
+      addNum(o.x,o.y-30,`归鞘 · 奉还 ×${n}`,true);sfx('palm');}}return k;};}}catch(err){console.error(err);}return r;
 }
 function A_vortexPre(o){atkTag(o);atkLvm(o);return A_vortexBase(o);}
 
@@ -15324,7 +15324,7 @@ let HERO105=null;
 const Hero76=(()=>{
  const {sin,cos,PI,hypot,max,min,sqrt,atan2,abs}=Math,deg=PI/180;
  const actor={name:'历飞雨',line:'一柄旧扳手，打遍万星大会',color:'#fa7455',w:164,h:216,stretch:224};
- const clips=['横扫','挑月','进步劈','降龙掌','蛤蟆功','弹指'].map((name,slot)=>({name,slot,sec:[1.14,1.22,1.31,1.25,1.43,.97][slot]}));
+ const clips=['横扫','挑月','进步劈','游龙爪','当阳吼','飞签'].map((name,slot)=>({name,slot,sec:[1.14,1.22,1.31,1.25,1.43,.97][slot]}));
  const ink='#110f20',rim='#555972',trim='#35334a',coal='#211e30',deep='#181426',red='#cd2444',sun='#f94353';
  const ease=x=>x*x*(3-2*x),limit=x=>min(1,max(0,x));
  // t, grip x/y, wrench angle, free palm, hip shift, dip, lean, elbow bias, step
@@ -15498,23 +15498,23 @@ const portrait76=(()=>{
   '禾二丫':[33,[12,19.5,23.7,4.45,3.1,'#f8b783'],[15.2,28.8,6.6,2.55,'#f8b783']],
   '地球代表团长':[30,null,[16.3,24.75,6.35,2.9,'#ee8e49'],'shades'],
   '护航舰长':[25,null,null,'helm'],
-  '乔峰':[34,[12.8,24.8,23.25,5.3,2.3,'#ef8d4a'],[19.25,32,5.3,2.25,'#ee8d48']],
-  '杨过':[32,[12.5,22.65,17.95,4.6,3,'#b84242'],[15.7,25.7,5.25,2.3,'#bd4740']],
-  '令狐冲':[31,null,[18.2,27.3,9,2.4],'teeth'],
-  '小龙女':[29,[16.35,24.2,21.6,3.6,2.3,'#a8724f'],[20.1,26.85,4.5,2,'#a8724f']],
-  '张无忌':[31,null,[19.45,26,7.8,3.1],'laugh'],
-  '郭靖':[29,[15.9,24.3,17.4,2,5.3,'#ec9149'],[21.65,24.55,5.25,2.6,'#ec9149']],
-  '段誉':[30,[12.6,20.95,18.55,4.5,4.65,'#a77752'],[15.25,23.65,5.3,2.55,'#a77752']],
-  '黄药师':[32,[12.6,21.65,18.45,3.35,4.7,'#ee8e69'],[13.4,27.45,3.15,1.9,'#f8dede']],
-  '欧阳锋':[30,null,[17.25,18.45,7.6,2.5,'#ee8e49']],
-  '风清扬':[32,null,[19,29.25,4.6,1.7],'beard'],
-  '黄蓉':[32,[10.55,17.4,22.6,4.3,4.5,'#f5b984'],[13.7,29.95,6.5,2.6,'#f5b984']],
-  '一灯':[31,null,null,'moustache'],
+  '赵子龙':[34,[12.8,24.8,23.25,5.3,2.3,'#ef8d4a'],[19.25,32,5.3,2.25,'#ee8d48']],
+  '项羽':[32,[12.5,22.65,17.95,4.6,3,'#b84242'],[15.7,25.7,5.25,2.3,'#bd4740']],
+  '李白':[31,null,[18.2,27.3,9,2.4],'teeth'],
+  '公孙大娘':[29,[16.35,24.2,21.6,3.6,2.3,'#a8724f'],[20.1,26.85,4.5,2,'#a8724f']],
+  '裴旻':[31,null,[19.45,26,7.8,3.1],'laugh'],
+  '廉颇':[29,[15.9,24.3,17.4,2,5.3,'#ec9149'],[21.65,24.55,5.25,2.6,'#ec9149']],
+  '花木兰':[30,[12.6,20.95,18.55,4.5,4.65,'#a77752'],[15.25,23.65,5.3,2.55,'#a77752']],
+  '包青天':[32,[12.6,21.65,18.45,3.35,4.7,'#ee8e69'],[13.4,27.45,3.15,1.9,'#f8dede']],
+  '张飞':[30,null,[17.25,18.45,7.6,2.5,'#ee8e49']],
+  '王羲之':[32,null,[19,29.25,4.6,1.7],'beard'],
+  '霍去病':[32,[10.55,17.4,22.6,4.3,4.5,'#f5b984'],[13.7,29.95,6.5,2.6,'#f5b984']],
+  '达摩':[31,null,null,'moustache'],
   '张三丰':[31,null,[21.7,27.9,7.25,2.7,'#f4b77d']],
-  '洪七公':[33,[12.6,24.2,23.2,4.6,4.45,'#eb8e47'],[17.95,31.8,6,1.9],'teeth'],
-  '虚竹':[31,[11.5,20.2,21.9,4.9,3.35,'#c58051'],null,'hood'],
-  '任我行':[33,[13.35,24.6,23.5,4.55,3.65,'#d57373'],[19.75,31.9,4.6,1.7,'#e9928a']],
-  '梅超风':[33,[11.25,17.7,22.9,4.2,4.6,'#e99182'],[13.7,29.95,6.4,2.65,'#eda38a']],
+  '廉颇':[33,[12.6,24.2,23.2,4.6,4.45,'#eb8e47'],[17.95,31.8,6,1.9],'teeth'],
+  '鲁智深':[31,[11.5,20.2,21.9,4.9,3.35,'#c58051'],null,'hood'],
+  '曹操':[33,[13.35,24.6,23.5,4.55,3.65,'#d57373'],[19.75,31.9,4.6,1.7,'#e9928a']],
+  '荆轲':[33,[11.25,17.7,22.9,4.2,4.6,'#e99182'],[13.7,29.95,6.4,2.65,'#eda38a']],
   '白昼议长':[31,[13.7,22.1,24.75,2.2,5.45,'#fafcff'],null,'ice'],
   '赤曜议长':[29,null,null,'red'],
   '万相议长':[30,null,null,'pupil'],
@@ -15666,7 +15666,7 @@ function shopFace76(el,src){
 // V74. Render only. The combat clock drives limb phases, tells, hits and trails.
 const Five79=['白昼议长','赤曜议长','沧溟议长','万相议长','玄穹议长'];
 const masks79=['#ffcc64','#ff5010','#38eafe','#acff41','#dc88ff'];
-{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','乔峰':'./art105/face/qiao.webp','杨过':'./art105/face/yang.webp','令狐冲':'./art105/face/linghu.webp','小龙女':'./art105/face/longnv.webp','张无忌':'./art105/face/zhang.webp','郭靖':'./art105/face/guo.webp','段誉':'./art105/face/duan.webp','黄药师':'./art105/face/huangys.webp','欧阳锋':'./art105/face/ouyang.webp','风清扬':'./art105/face/feng.webp','黄蓉':'./art105/face/rong.webp','一灯':'./art105/face/yideng.webp','张三丰':'./art105/face/zsf.webp','洪七公':'./art105/face/hong.webp','虚竹':'./art105/face/xuzhu.webp','任我行':'./art105/face/ren.webp','梅超风':'./art105/face/mei.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
+{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','赵子龙':'./art105/face/zhaoyun.webp','项羽':'./art105/face/xiangyu.webp','李白':'./art105/face/libai.webp','公孙大娘':'./art105/face/gongsun.webp','霍去病':'./art105/face/huoqubing.webp','裴旻':'./art105/face/peimin.webp','廉颇':'./art105/face/lianpo.webp','花木兰':'./art105/face/mulan.webp','包青天':'./art105/face/baogong.webp','张飞':'./art105/face/zhangfei.webp','达摩':'./art105/face/damo.webp','王羲之':'./art105/face/wangxizhi.webp','张三丰':'./art105/face/zsf.webp','鲁智深':'./art105/face/luzhishen.webp','曹操':'./art105/face/caocao.webp','荆轲':'./art105/face/jingke.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
 Five79.forEach((name,i)=>{
  const file='./seat79-'+i+'.webp';
  for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,name,{enumerable:true,configurable:true,get:()=>Art105.now(file)});
@@ -17623,7 +17623,7 @@ const CH77 = [
 ];
 
 ;
-// 地球不卖 · 春秋蝉只保留证物的副本。旧版的三线通关和续关记录仍有效。
+// 地球不卖 · 光阴蝉只保留证物的副本。旧版的三线通关和续关记录仍有效。
 const storyKey77='wlxcz_story77';
 let cache77=null;
 function read77(){
@@ -17867,7 +17867,7 @@ function convergence77(finish){
  state='story';clearUI();
  const ice=[
  {t:'冰洞档案　／　第十七页'},
- {t:'回到港口，历飞雨取下陆行舟的名牌。春秋蝉把三次旅程中找到的证物，一起投在了船舱的墙上。'},
+ {t:'回到港口，历飞雨取下陆行舟的名牌。光阴蝉把三次旅程中找到的证物，一起投在了船舱的墙上。'},
  {t:'禾二丫认出那串船号，翻出禾家老船的运单。她把麦穗印按在空白的第十七页上。纸上浮出了字，录音里传来三声敲门声。'},
  {who:'禾二丫',t:'我们家的老规矩，门外敲三下，船里回两下。听，有人在回应！'},
  {t:'四百一十二年前　／　雪山。虫群从陨火里涌出。赶来的人举起火把，要连坠船一起烧了。'},
@@ -17920,7 +17920,7 @@ function end77(){
  if(cleared77().length===3)Act84.record(run);
  const k=routeK(),p=paths77[k],all=cleared77();
  const left89=paths77.filter((_,i)=>!all.includes(i)).map(x=>'「'+x.name+'」');
- const letter89=left89.length?'春秋蝉翻开名册。还差'+(['','一','两','三'][left89.length])+'件证物。再走完'+left89.join('、')+'，就能打开第四幕的门。':'';
+ const letter89=left89.length?'光阴蝉翻开名册。还差'+(['','一','两','三'][left89.length])+'件证物。再走完'+left89.join('、')+'，就能打开第四幕的门。':'';
  function result(){
   clearUI();state='over';
   const el=showRunResult(`<div class="sub">${p.name}　·　终审胜诉</div><h2>${p.ending}</h2><p>地球恢复自由星籍。禾家的船，一条不少，全部返航。</p><p class="sub">${run.qNew?'取得证物':'证物已收录'}　${p.proof}　·　${all.length} / 3</p><p>${p.note}</p><p class="sub">${all.length===3?'三线合流　·　第四幕「天骄战」已开放。':'再打通 '+left89.join('、')+'，解锁第四幕。下一局过首关，自动进入新路线。'}</p>${metaAward()}`,
@@ -17933,13 +17933,13 @@ function end77(){
  }
  state='story';clearUI();
  dialog([{t:'全场高喊「冠军」！灯光熄灭，第一排的空椅子却亮了。椅背上写着「地球　陆行舟」。'},
- {t:'春秋蝉收下了'+p.proof+'。'+p.note},...Duo90.story(),...(left89.length?[{t:'椅下传来一阵杂音。「让他拿冠军。只要三件证物凑不齐，他就查不到我们。」'},{t:letter89}]:[])],()=>{if(all.length===3&&(run.qNew||!read77().revealed))convergence77(result);else result()});
+ {t:'光阴蝉收下了'+p.proof+'。'+p.note},...Duo90.story(),...(left89.length?[{t:'椅下传来一阵杂音。「让他拿冠军。只要三件证物凑不齐，他就查不到我们。」'},{t:letter89}]:[])],()=>{if(all.length===3&&(run.qNew||!read77().revealed))convergence77(result);else result()});
 }
 function journal77(){
  const clear=cleared77(),store=read77(),seats=Seats77.items,found=bestGet().found82||0;
  const sheet=page77(`<section class="slate77 log77"><div class="tag77">禾星商队　／　地球代表团</div>
  <h2>航行簿</h2><div class="folio77" tabindex="0">
- <h3>春秋蝉的证物　${clear.length} / 3</h3><p>先打赢「赴会试炼」的三阵。上次没打通的主线，这次接着挑战。打通后，下次会从本轮剩下的主线中随机抽一条。</p><p>${clear.length===3?'第四幕已开放。回到标题，选择「第四幕 · 天骄战」。':'三线全部通关后，解锁第四幕资格。'}</p>
+ <h3>光阴蝉的证物　${clear.length} / 3</h3><p>先打赢「赴会试炼」的三阵。上次没打通的主线，这次接着挑战。打通后，下次会从本轮剩下的主线中随机抽一条。</p><p>${clear.length===3?'第四幕已开放。回到标题，选择「第四幕 · 天骄战」。':'三线全部通关后，解锁第四幕资格。'}</p>
  ${paths77.map((p,k)=>!clear.includes(k)&&!(found&(1<<k))?'':`<article style="--ink:${p.ink}">${emblem77(k)}<div><b>${p.name}　·　${clear.includes(k)?p.proof:p.item}</b><p>${clear.includes(k)?'《'+p.ending+'》　'+p.note:p.lead}</p></div></article>`).join('')}
  <div class="five79">${seats.map((it,i)=>`<figure><img src="${Art105.now(`./seat79-${i}.webp`)}" alt="" loading="lazy"><figcaption>${it.who.slice(0,2)}</figcaption></figure>`).join('')}</div><h3>五席奇遇　${seats.filter(it=>store.seats.includes(it.id)).length} / 5</h3><p>选遗物，本局获得对应加成。选 30 晶石，就不拿遗物。两种选择都会记入航行簿。</p>
  ${seats.map(it=>store.seats.includes(it.id)?`<details><summary>${esc(it.who)}　／　${esc(it.n)}</summary><p>${esc(it.lore)}　${esc(it.d)}</p></details>`:`<p>第 ${it.f} 层　·　${esc(it.title)}　未探访</p>`).join('')}</div>
@@ -20088,7 +20088,7 @@ const Act84=(()=>{
    <p>岳无疆拨通家里的号码。「娘？」</p><p>「爷爷，我是小满。我都一百零三啦。你的碗还在。」</p>
    <p>「二丫，再煮一碗。这回加个蛋。」</p>
    <p class="sub">五位议长重新扛起封印。曜衡把奖杯放在第一排的空椅子上。名牌写着「地球 · 陆行舟」。</p>`
-   :`<div class="sub">春秋蝉 · 天骄战</div><h2>止步第 ${b.floor} 层</h2><p>${b.a84.e.name}还剩 ${ceil(b.a84.e.hp/b.a84.e.maxHp*100)}% 生命。</p><p>${b.a84.c.tip}</p>`;
+   :`<div class="sub">光阴蝉 · 天骄战</div><h2>止步第 ${b.floor} 层</h2><p>${b.a84.e.name}还剩 ${ceil(b.a84.e.hp/b.a84.e.maxHp*100)}% 生命。</p><p>${b.a84.c.tip}</p>`;
    const v=showRunResult(txt+(done?Story97.finale()+Duo90.ending():'')+`<p class="sub">本幕斩敌 ${run.kills}　·　合击 ${a.hit} 次　·　声望 +${run.metaGot}</p>`,
     (done?'<button class="btn" id="after84">进入第五幕 · 向天问罪</button>':'')+'<button class="btn '+(done?'ghost':'')+'" id="again84">从第四幕重来</button><button class="btn ghost" id="title84">回到标题</button>');
    const again=v.querySelector('#again84');again.onclick=()=>resume(true);
@@ -20257,7 +20257,7 @@ const Act84=(()=>{
 
 
 
-     s.goal=null;info(b,['扫地僧 · 护甲 +2','独孤求败 · 伤害加成 +6%','张三丰 · 生命上限 +15'][s.books],2);
+     s.goal=null;info(b,['秦琼 · 护甲 +2','裴旻 · 伤害加成 +6%','张三丰 · 生命上限 +15'][s.books],2);
      if(!s.books)run.stat.armor+=2;else if(s.books===1)run.stat.dmg+=.06;else{run.stat.maxhp+=15;run.hp+=15}
      s.books++;computeStats();hit(b,.095,p,true);if(s.books<3)book(b)
    }else if(o.kind==='fire'&&inside){
@@ -21272,7 +21272,7 @@ function treasury86(){
     return '';
   }
   function emblem(r){
-    return `<span class="v86emblem" style="--ink:${r.color}"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${ICP[r.icon]}"/></svg></span>`;
+    return `<span class="v86emblem" data-gr="${['A','S','SS','SSS','X'][r.rank]}" style="--ink:${r.color}"><svg viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="${ICP[r.icon]}"/></svg></span>`;
   }
   function rows(){
     return (run?.gear86||[]).map(item).filter(Boolean).map(r=>`<div class="irow relic v86bag" style="--ink:${r.color}">${emblem(r)}<div class="ib"><div class="in" style="color:${r.color}">${r.name} · 声望</div><div class="id">${r.desc}</div></div></div>`).join('');
@@ -22154,23 +22154,23 @@ const Quest88=(()=>{
  add(2,'cargo88','偷天换日','偷','守卫盯着货箱，没发现你和押运员穿着同一套衣服。','warship',()=>[
    opt('偷货','拿一件六阶遗物',rare),opt('偷天赋','带走 SS 天赋，下场两名猎人追杀',()=>{talent(['force85','foot85','iron85']);hunt(1)},'通缉'),vault()]);
  add(2,'furnace88','恒星熔炉','日','炉门崩开。一颗小太阳正冲向看台。','stone',()=>[
-   has('jiuyang')&&opt('九阳神功 · 吞日','九阳 +1 重，得熔日金轮',()=>{boost('jiuyang',1);gainRelic('sun88')},'专属'),
+   has('jiuyang')&&opt('血气方刚 · 吞日','血气 +1 重，得熔日金轮',()=>{boost('jiuyang',1);gainRelic('sun88')},'专属'),
    duel('打散火灵','12 秒内赢，得熔日金轮','fire',()=>gainRelic('sun88')),
    opt('拉下闸门','护甲 +1',()=>stat('armor',1)),money('卖掉炉渣',55)]);
  add(2,'runner88','倒着跑的冠军','步','冠军背对终点。「我倒着跑，你也追不上。」','gravity',()=>[
-   has('lingbo')&&opt('凌波微步 · 借道','凌波 +1 重，移速 +6%',()=>{boost('lingbo',1);stat('speed',.06)},'专属'),
+   has('lingbo')&&opt('扑朔迷离步 · 借道','步法 +1 重，移速 +6%',()=>{boost('lingbo',1);stat('speed',.06)},'专属'),
    fight('追上他','15 秒内截住三次，移速 +10%、积分 +8','race',15,()=>{stat('speed',.1);addScore(8)}),
    money('收下主办方的路费',55),heal('留在起点休息',.28)]);
  add(2,'flag88','最后一面队旗','旗','一阶选手全倒了。对面笑着问，还有谁敢来接旗。','trapped',()=>[
    fight('我来守旗','撑住 15 秒，积分 +12、护甲 +2','flag',15,()=>{addScore(12);stat('armor',2)},0,3),
    opt('扶他们下台','积分 +6，生命上限 +10',()=>{addScore(6);run.maxHpBase+=10}),money('卖掉对手的录像',65)]);
  add(3,'jail88','六阶监狱','牢','狱卒在牢门外打盹。钥匙和囚犯，隔着一层光墙。','trapped',()=>[
-   has('qiankun')&&opt('乾坤大挪移 · 换位','狱卒入牢，乾坤 +1 重，获 SS 天赋',()=>{boost('qiankun',1);talent(['guard85','range85'])},'专属'),
+   has('qiankun')&&opt('飞剑归鞘 · 换位','狱卒入牢，归鞘 +1 重，获 SS 天赋',()=>{boost('qiankun',1);talent(['guard85','range85'])},'专属'),
    duel('破门救人','12 秒内击败狱卒，获得 SS 天赋','jailer',()=>talent(['guard85','range85'])),
    opt('偷配钥匙','正赛积分 +8',()=>addScore(8)),money('卖出牢房图',80)]);
  add(3,'mind88','精神审讯','念','审讯官钻进你的记忆。门从里面锁上了。','seer',()=>[
-   R('beiming')&&opt('北冥真气 · 反吸','生命上限 +30，回满，伤害 +10%',()=>{run.maxHpBase+=30;stat('dmg',.10);computeStats();run.hp=S.maxHp},'专属'),
-   fight('守住心神','撑过 15 秒，学会北冥真气','mind',15,()=>gainRelic('beiming'),0,2),
+   R('beiming')&&opt('百川诀 · 反吸','生命上限 +30，回满，伤害 +10%',()=>{run.maxHpBase+=30;stat('dmg',.10);computeStats();run.hp=S.maxHp},'专属'),
+   fight('守住心神','撑过 15 秒，学会百川诀','mind',15,()=>gainRelic('beiming'),0,2),
    opt('让他看一段旧梦','失去 10 生命，武功连升两次',()=>{hurtRaw(10);up();up()}),heal('醒来',.3)]);
  add(3,'assist88','蓝金的求援','蓝','蓝金的机甲卡在闸门下。他把扳手递给你，没敢看你。','warship',()=>[
    opt('撬开闸门','失去 12 生命，蓝金驾驶机甲支援第四幕',()=>{hurtRaw(12);F().mech88=true},'结盟'),
@@ -22216,7 +22216,7 @@ const Quest88=(()=>{
   a2press0:['「我站台上，你呢？」','积分 +10，下个海选精英基础生命 +25%'],
   a2press1:['反问赤曜议长','积分 +8，晶石 +40'],a2press2:['请经纪人禾二丫答','本幕商队八五折'],
   a2fung0:['赶走赤鳞选手','生命 -12，积分 +10，第三幕获救一次'],
-  a2fung1:['弹指神通 · 解围','积分 +12，弹指 +1 重，第三幕获救一次'],
+  a2fung1:['惊堂飞签 · 解围','积分 +12，飞签 +1 重，第三幕获救一次'],
   a2fung2:['替小菌人买药','花 40 晶石，生命上限 +15，积分 +4，第三幕获救一次'],
   e3_black3:['顺手牵羊','50% 得六阶遗物，失败扣 25% 生命、5 积分'],
 
@@ -22260,11 +22260,11 @@ const Quest88=(()=>{
     case 'gravity':opts[1]=money('卖掉重力读数',35);break;
     case 'duel':return use(duel('拿扳手接招','12 秒内赢，伤害 +10%','sword',()=>stat('dmg',.1)),upgrade('偷看他的起手式'),money('把出场费要回来',40));
     case 'miner':if(run.crystals<60)opts[0]=opt('收下小矿石','生命上限 +6',()=>run.maxHpBase+=6);break;
-    case 'swordtomb':if(has('dugu'))pin.push(opt('独孤九剑 · 破剑式','独孤 +1 重，得断剑藏锋',()=>{boost('dugu',1);gainRelic('edge88')},'专属'));break;
+    case 'swordtomb':if(has('dugu'))pin.push(opt('醉仙九剑 · 一剑破局','醉仙 +1 重，得断剑藏锋',()=>{boost('dugu',1);gainRelic('edge88')},'专属'));break;
     case 'zhaoqin':opts[0]=null;opts[8]=null;pin.push(duel('挑战公主','12 秒内赢，得遗物和 50 晶石','royal',()=>{gainRelic();coin(50)}));break;
 
     case 'a2train':opts[1]=null;pin.push(duel('挑战教官','12 秒内赢，移速 +8%、护甲 +1','trainer',()=>{stat('speed',.08);stat('armor',1)}));break;
-    case 'a2fung':opts[3]=money('喊裁判来',35);if(L('tanzhi')>=SK.tanzhi.max)opts[1]=opt('弹指神通 · 解围','积分 +12，晶石 +60，第三幕获救一次',()=>{addScore(12);coin(60);f.rescue88=1},'专属');break;
+    case 'a2fung':opts[3]=money('喊裁判来',35);if(L('tanzhi')>=SK.tanzhi.max)opts[1]=opt('惊堂飞签 · 解围','积分 +12，晶石 +60，第三幕获救一次',()=>{addScore(12);coin(60);f.rescue88=1},'专属');break;
     case 'a2cage':pin.push(opts.shift());break;
     case 'e3_black':{
       const sale=run.relics.find(r=>RELICS[r]&&Object.keys(RELICS).includes(r)&&!(/^(q_|seat77_|cq_|rv_|a84_|gu_|v4_)/.test(r)||drops[r]||QALL.includes(r)||RVR.includes(r)||CQ.includes(r)));
@@ -22280,7 +22280,7 @@ const Quest88=(()=>{
     }
     case 'e3_white':opts[3]=heal('绕道走',.22);if(f.cageNote)pin.push(opt('亮出投放单','揭穿教团，积分 +12，得六阶遗物',()=>{addScore(12);rare();f.exposed88=true},'证据'));break;
     case 'puppets':if(has('taiji'))opts[7].t='太极拳 · 反牵丝';break;
-    case 'icecave':if(has('yunv'))opts[5].t='玉女素心剑 · 削镜';break
+    case 'icecave':if(has('yunv'))opts[5].t='剑器舞 · 削镜';break
    }
    const ok=opts.filter(Boolean);
    if(full)return [...pin,...ok];
@@ -23305,7 +23305,7 @@ const events=[
  [20,'空船压港','一条空船把码头压进了水里。织星听见舱底有人唱歌。','织星','他们没离开。是有人抹掉了他们的名字。',[10,11],'飞雨，把你的扳手借我。先拆掉这道锁。'],
  [24,'两张冠军照','墙上的冠军捧着奖杯。镜子里，她却在替人推磨。','历飞雨','拿了冠军，怎么还在干活？',[12,14],'镜子的另一面，是关人的地方。'],
  [26,'烬海来信','转播球跳出一行小字。「姐，千万别让他们替你领奖。」','织星','她在看我们的比赛。',[13,15],'阿遥，再敲一次。我会听见的。'],
- [30,'证物背面','{proof}','历飞雨','拿走冠军，把证物留下。他们最怕这两样凑在一起。',[16,17],'好。我把这份交给春秋蝉。'],
+ [30,'证物背面','{proof}','历飞雨','拿走冠军，把证物留下。他们最怕这两样凑在一起。',[16,17],'好。我把这份交给光阴蝉。'],
  [34,'最后一声','看台上所有人都在喊冠军。两声短响后，第三声迟迟没来。','织星','我怕她撑不到开门那天。',[9,12],'那就由我们敲回去。让她知道，有人在找。'],
  [36,'门后的海','三件证物拼成了一张船图。第四幕的擂台，正压在烬海上。','历飞雨','拿冠军的人站上去，底下的人就得一直托着？',[4,7],'今天我们拆台。'],
  [39,'藏武阁的空白页','织星把纸贴到灯上。阿遥的字浮出来了。「姐，先放走孩子。」','织星','我教她写的第一个字，是家。',[15,13],'飞雨，帮我撑一下。我先送他们回家。'],
@@ -25815,7 +25815,7 @@ const Save97=(()=>{
   act('#stop97',async()=>{vault98.removeItem(field);clearTimeout(waiting);notice('已停用自动同步。')});
   notice(message)
  }
- function html(){return '<div class="review97"><b>本机进度</b><p id="now97"></p><small>单人每关结算后自动保存。中途退出可从上一关结算后继续。战败仍按春秋蝉规则重来。</small></div>'+
+ function html(){return '<div class="review97"><b>本机进度</b><p id="now97"></p><small>单人每关结算后自动保存。中途退出可从上一关结算后继续。战败仍按光阴蝉规则重来。</small></div>'+
  (available()?'<div class="review97"><b>TapTap 云存档</b><p>首次上传或恢复后，自动同步已结算的进度。检测到其他设备更新时会暂停同步。</p><div class="row"><button class="btn" id="up97">上传本机</button><button class="btn ghost" id="down97">查看云档</button><button class="btn ghost" id="stop97">停用同步</button></div></div>':'')+
  '<div class="review97"><b>换设备</b><p>在旧设备复制迁移码，在新设备粘贴。复制的是游戏进度，不包含设备设置。请勿使用他人发来的代码。</p><textarea id="code97" rows="2" placeholder="在这里粘贴迁移码" aria-label="进度迁移码" spellcheck="false" maxlength="2600000"></textarea><div class="row"><button class="btn" id="export97">复制迁移码</button><button class="btn ghost" id="import97">预览导入</button>'+(read(rollback)?'<button id="restore97" class="btn ghost">恢复备份</button>':'')+'</div></div><div role="status" id="saveMsg97"></div><div class="review97" id="compare97" hidden><b></b><p></p><div class="row"><button class="btn" id="yes97">确认替换</button><button class="btn ghost" id="no97">取消</button></div></div>'}
  if(available())login().then(()=>{message='TapTap 登录成功。'}).catch(e=>message=e.message);
@@ -26784,8 +26784,8 @@ const Plot98 = {
   ]],
   palm: ['throne', '最后一掌', [
     '旁白|扳手断了。白昼的拳头直奔面门。',
-    '旁白|雁门关那碗酒，华山上偷看的那一指，武当山那双缓缓推来的手……全想起来了。',
-    '旁白|太极卸力，凌波近身，乾坤挪移。',
+    '旁白|长坂坡那碗酒，嵩山石壁前偷看的那一指，武当山那双缓缓推来的手……全想起来了。',
+    '旁白|太极卸力，快步近身，飞剑归鞘。',
     '旁白|白昼的胸口，露出最后一处空当。'
   ]],
   fallen: ['throne', '神座之下', [
@@ -27908,7 +27908,7 @@ const Motion100=(()=>{
   4:'踞浪 游弋 潜行 蓄潮 护珠 腾跃 俯游 逆鳞 龙吟 沉海 探爪 收潮 吞海吐息 双爪撕浪 龙尾拍岸 衔珠出水 暗流急袭 卷尾反打 摘星 抱珠回旋 潮头断浪 盘身锁江 百川归海 踏浪追身 惊涛三叠 龙珠破雾 风眼 海底捞月 裂帆 横江 长啸震海 海天倒悬 龙门连跃 碎星潮汐 万舰沉渊 四海归墟',
   8:'负天 迈步 奔山 沉腰 立碑 跃膝 压低身位 踉跄 挣锁 跪地 拳压 收石 抡碑横扫 擎山重砸 铁膝顶山 挥拳碎岩 反架冲撞 抛石追魂 崩拳落地 横碑截路 旋身开山 撼岳双拳 迎面推山 肩撞裂地 孤峰突起 一锁拔山 二锁断流 三锁回天 四锁坠星 五锁齐崩 拔地飞岩 震山连掌 背天踏地 万钧破阵 群峰折腰 只手翻天',
   16:'临空 巡天 掠影 回眸 封掌 升天 俯身 受创 现世 坠落 指路 拂袖 天光裁决 七日齐射 碎城掌 逐日飞星 回溯之轮 倒转晨昏 烈阳封路 逆时之扇 贯日一拳 破夜追击 暗星落印 无光散射 燃尽旧日 掌心日蚀 断时指 一线昼夜 烈日坠地 群星开眼 夺光 回天返照 撕开天幕 黑日连掌 五席降临 白昼终焉',
-  17:'伺机 试步 疾行 伏身 魔臂格挡 翻身 飞扑 受创 挑衅 跪倒 探手 藏招 偷影留痕 夺命爪 横扫千军 追身刺 魔爪连环 破甲重击 飞身侧踢 鬼手反擒 镜中旧步 降龙仿式 太极回身 无影追击 擒龙换手 夺剑反刺 天魔碎地 鬼影重叠 连环扫腿 跃空碎骨 逆心爪 错身斩 归墟一脚 偷天换日 旧我三式 最后一念'
+  17:'伺机 试步 疾行 伏身 魔臂格挡 翻身 飞扑 受创 挑衅 跪倒 探手 藏招 偷影留痕 夺命爪 横扫千军 追身刺 魔爪连环 破甲重击 飞身侧踢 鬼手反擒 镜中旧步 游龙仿式 太极回身 无影追击 擒龙换手 夺剑反刺 天魔碎地 鬼影重叠 连环扫腿 跃空碎骨 逆心爪 错身斩 归墟一脚 偷天换日 旧我三式 最后一念'
  };
  // Each row corresponds to the same four action slots as the matching boss's signature motifs.
  const cels={
@@ -30208,7 +30208,7 @@ function Boot105(){
 {let late=false;const nap=ms=>new Promise(r=>setTimeout(r,ms));
  // 一张一张来，不抢正在用的网速
  const rest=async()=>{
-  if(Art105.host){for(const k of ['font','bg'])await Art105.pack(k).catch(()=>{});return}
+  if(Art105.host){for(const k of ['font','por','bg'])await Art105.pack(k).catch(()=>{});return}
   if(!Art105.web)return;
   for(const n of ['hero-title','bg-title','bg-act1','bg-act2','bg-act3','bg-rest','bg-shop','bg-ruin','bg-act4','bg-act5']){await Promise.race([Art105.loaded(img105(n)),nap(9000)])}
  };
@@ -30308,11 +30308,16 @@ const Smart105=(()=>{
 // ================= V105：页面组件 =================
 const CN105=['零','一','二','三','四','五','六','七','八','九'];
 const TONE105=[null,'#d9cdb9','#6fdcbb','#b9a6ff','#f4bd55'];
+const GTONE105={C:'#c9c1b2',B:'#7fd9ac',A:'#86bdff',S:'#c3a8ff',SS:'#ffcb57',SSS:'#ff9b3d',X:'#ff6f6f'};
 // 一张吊牌：打孔、斜角、平面图标、前后对比、推荐理由
 cardHtml=function(o){
  const m=/class="seal ([^"]*)"[^>]*>([^<]*)</.exec(o.seal||''),src=/background-image:url\((?:&quot;|["'])?([^)"'&]+)/.exec(o.seal||''),glyph=m?m[2].trim():(/^[^<]{1,2}$/.test(o.seal||'')?o.seal:'');
+ const gr=/data-gr="([A-Z]+)"/.exec(o.seal||"")?.[1]
  const lv=Smart105.ctx&&Smart105.ctx[o.i],key=lv&&lv.t!=='stat'&&lv.t!=='fuse'?lv.k:null;
- let icon=(key&&ICK[key])||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
+ let gain=null,gg=gr;if(!o.seal){const d=String(o.desc||''),q=/^觉醒 ([^（]+)/.exec(d)||/^(\S+?) \+1 重/.exec(d),r=/获得(?:遗物)? ([^：（，]+)/.exec(d);
+  if(q){const k=Object.keys(SK).find(k=>SK[k].n===q[1].trim());gain=k&&ICK[k]}
+  if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=icName(RELICS[k].ic);gg=grade105(k)}}}
+ let icon=(key&&ICK[key])||gain||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
  if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;
  const parts=String(o.desc||'').split('\n'),cmp=[],notes=[],lines=[];
  for(const s of parts){let q;
@@ -30324,7 +30329,7 @@ cardHtml=function(o){
  if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1]+' · '+q[2];step='新武功'}else kind=tag;
  const why=(lv&&lv.why)||'',rec=!!(lv&&lv.rec);
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
- return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art">${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
+ return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
 // ---------- 场景 ----------
 const Scene105={name:'title',by(el){
   const t=el.querySelector('.panel h2,.ev88 h2')?.textContent||'';
@@ -30701,7 +30706,7 @@ const Got105=(()=>{
   const d=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),i=document.createElement('i'),t=document.createElement('div');
   i.innerHTML=o.img?'<img alt="" src="'+o.img+'">':svg105(ICP[o.icon]?o.icon:icon(name))||'';const v=o.verb??verb(name);b.textContent=(v?v+'　':'')+name;s.textContent=eff;t.append(b,s);d.append(i,t);box.appendChild(d);setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),220)},o.ms||(battle&&state==='battle'?2300:3000))}
  // 战斗里捡到、吃到的东西。原来这些话在战斗里不显示
- const RE=/^(烤星兽肉|吸星珠|禾星金杯|补给舱?：|武林碑：|残缺秘籍|外星晶簇|悬赏完成|击败宿敌|旧冢|偷师谱|改造：|吸星大法 ·|前世记忆：|急救针剂|回光！|清场！|锁魂铃)/;
+ const RE=/^(烤星兽肉|聚宝珠|禾星金杯|补给舱?：|武林碑：|残缺秘籍|外星晶簇|悬赏完成|击败宿敌|旧冢|偷师谱|改造：|借命大法 ·|前世记忆：|急救针剂|回光！|清场！|锁魂铃)/;
  const life=()=>'，现在 '+Math.ceil(run.hp)+' / '+S.maxHp;
  function hear(t){
   let q,name='',eff='',v;
@@ -30737,6 +30742,129 @@ const Got105=(()=>{
 })();
 // ================= V105：完美闪避 =================
 {const f=perfectDodge;perfectDodge=function(){const b=battle,was=b&&b.pdT,r=f.apply(this,arguments);if(b&&b.pdT!==was){b.pd105=b.time;tone(880,1760,.13,.07,'triangle');if(TOUCH.dev&&navigator.vibrate)try{navigator.vibrate(18)}catch(_){}}return r}}
+
+// ================= V105：遗物级别、国宝、神话残留 =================
+// 图标来自 game-icons.net（CC BY 3.0，Lorc、Delapouite 等作者）
+Object.assign(ICP,{"spear-feather":"m286.902 26.102l32.344 66.677l175.3-51.64zm-14.435 11.484l-20.68 47.81l19.86 67.42l43.472 29.08a9459 9459 0 0 0-3.118-27.02c-1.375-11.736-2.797-23.634-3.967-32.884a793 793 0 0 0-1.523-11.508c-.25-1.746-.57-3.376-.713-4.183zm227.162 20.82l-175.03 51.56c.39 2.816.802 5.893 1.293 9.768c1.182 9.354 2.61 21.283 3.988 33.047a9508 9508 0 0 1 3.544 30.734zM225.25 96.36c-6.24.025-13.473.972-20.428 3.02c-11.938 3.518-22.76 10.203-27.66 15.81l13.1 44.476c2.87 11.482 2.604 10.575 2.87 11.482c2.818 9.697 6.008 22.917 8.913 36.233c2.86 13.107 5.446 26.318 7.22 36.552c-13.247 9.09-24.188 23.53-26.744 38.123c.69 5.675 1.35 11.72 2.006 17.922H215.2v3.634c-9.414 2.836-19.547 7.026-29.11 11.52c.913 9.088 1.844 18.49 2.823 28.048l26.287.71v1.38c-9.125 3-17.414 6.747-24.935 10.707c2.117 19.663 4.532 39.527 7.668 57.978c.634 3.734 1.31 7.38 2.005 10.977h15.263v3.644c-4.406 1.325-8.954 2.92-13.55 4.74c3.035 14.105 6.587 26.78 10.76 36.87c5.163 12.488 11.142 20.07 16.792 23.388c5.82-3.26 11.65-10.323 16.813-22.328c2.033-4.728 3.926-10.103 5.69-16.01c-6.104-3.028-12.2-5.475-17.487-6.53v-.577h19.48c2.62-9.95 4.923-21.155 6.923-33.305c1.375-8.353 2.614-17.154 3.75-26.297c-8.626-4.698-17.73-8.72-24.926-9.625c-1.62 20.566-3.478 40.367-5.275 57.89c-.163-45.778-.49-128.767-5.73-171.644l.718-10.312c-.437-3.55-1.145-8.11-2.062-13.436c-1.834-10.648-4.504-24.285-7.463-37.853c-2.683-12.3-5.59-24.478-8.362-34.4c4.334-.454 8.886-1.308 13.33-2.618c11.94-3.517 22.76-10.2 27.66-15.81L236.64 97.672c-2.99-.86-6.915-1.33-11.388-1.313zm-64.04 28.378l-11.007 3.242l23.973 40.776zm-28.802 8.485l-12.9 3.798l24.03 40.878l12.897-3.8zm-30.64 9.142l12.966 44.018l11.006-3.242zm-17.3 4.98L18 166.924v47.954l79.47-23.41zm157.483 86.643c-.412.002-.814.022-1.223.03c1.646 8.285 2.425 18.16 2.887 29.61c.697 17.265.347 37.753-.62 59.405c-.814 18.193-2.077 37.166-3.534 55.674h26.076c1.538-13.55 2.874-27.78 4.103-42.377c-10.106-1.324-20.122-1.633-26.58.727l27.33-9.99c1.933-24.034 3.634-48.887 5.45-73.48c-.03-4.927-1.356-7.864-3.6-10.444c-2.273-2.612-5.852-4.834-10.472-6.413c-4.618-1.578-10.173-2.406-15.696-2.658c-1.38-.063-2.76-.09-4.12-.084zm-26.75 211.17v2.03l-.207-.022c.067-.628.14-1.37.207-2.008","glaive":"M488.7 24.74c-25.6 25.54-51.7 50.93-78 76.26c-57-13.38-129.6 16.5-170.7 43c49.3-8 98.8-16.3 120.4 4.7c-85.4 80.4-173.5 159.8-261.92 239l38.92 44.9c23.9-8.7 56.6-29.2 92-57.6c38-30.6 79.2-70.3 117.4-113.7c67.7-76.8 125.6-166.14 141.9-236.56M94.96 409.3l-13.61 12.5l19.95 22.6l14-12.9zM68.06 434L18 480.1V494h29.39l40.65-37.4z","halberd":"m235.03 28.875l-56.718 24.72l104.75 104.75c20.144 20.136 20.144 53.105 0 73.25c-20.142 20.142-53.11 20.14-73.25 0l-104.437-104.44l-20.688 51.782C113.004 210 131.48 257.957 135 307.375c1.212 17.01.622 34.248-2.094 50.97c149.04-19.577 267.116-137.07 285.531-283.47c-17.79 3.418-36.113 4.446-54.156 3.406c-49.99-2.88-98.137-21.155-129.25-49.405zm258 12.344c-16.42 13.404-35.253 22.85-55.217 28.905c-16.75 160.278-146.32 289.245-309.063 307.563c0 .002-.03-.003-.03 0c-5.427 19.857-14.23 38.525-27 54.625c77.81-1.162 148.893-22.316 208.5-58.688l106.655 6.563L419 273.625c46.883-64.243 73.995-144.145 74.03-232.406m-289.405 64.124l-46.875 46.75l44.406 44.406l46.875-46.75l-44.405-44.406zM90.155 218.53L19.97 288.563v88.782l93.25-93.063c-4.38-23.864-12.445-46.66-23.064-65.75z","stone-pile":"m317.727 108.904l-95.192 96.592l-26.93 86.815l17.54 36.723l20.417 9.287l33.182-55.082l11.297-3.61l61.75 26.85l20.26-12.998l4.47-43.7l11.42 53.634l-10.622 14.162l3.772 1.64l5.238 6.5l6.832 34.343l55.977-66.775l13.98.23l22.397 28.575l-9.453-52.244L434.01 166.81l-116.28-57.906zM123.61 120.896L94.08 173l-4.603 27.62l25.98-8.442l11.704 7.377l.084.634l28.295 59.865l13.773-4.543l10.94 4.668l3.922 8.21l19.517-62.917l-1.074-33.336l-40.15-.522l-29.732-23.78l34.06 10.888l42.49-7.727l26.034 15.88l36.282-36.815a333 333 0 0 0-8.58-3.52l-79.58 10.126l-3.528-.25l-56.307-15.52zm249.33 36.422l47.058 66.02l2.107 62.51l-25.283-59.698l-65.322-60.404zm-262.2 55.32l-64.234 20.876l-16.71 78.552l50.794 5.582l.596-7.14l37.662-36.707l-8.108-61.16zm56.688 62.45l-36.44 12.016l-31.644 30.84l22.588 30.867l57.326 1.74l16.5-16.16zm110.666 24.19l-44.307 73.546l-.033 57.14l97.264 12.216l44.242-19.528l-17.666-88.806zM443.8 313.36l-46.843 55.876l.287 1.774l65.147 13.887l25.78-14.926l-44.37-56.613zm-138.382 15.89l39.23 22.842l13.41 50.658l-26.82 23.838l-45.015-2.553l38.562-28.242l2.483-39.23zm-238.37 53.838l-8.77 28.51l13.152 48.498l91.037-11.91l1.32-26.418l-62.582-31.995l-34.156-6.684z","ribbon":"M249.938 18.53c-2.33-.006-4.65.036-7 .157v-.03c-18.72.97-37.354 4.835-53.782 11.5c-5.895 9.737-7.003 18.63-3.22 31.655c2.543 8.748 7.697 19.177 15.69 31.594c9.697-6.747 25.94-10.26 42.468-10.5c17.92-.258 36.14 3.24 46.53 10.594c7.038-11.94 11.675-22.136 14.063-30.844C308.813 47.62 307.18 37.386 300 26l.47-.28c-13.496-4.296-28.377-6.64-43.533-7.032a189 189 0 0 0-7-.157zM324 36.157c2.096 9.886 1.745 20.437-1.28 31.47c-4.985 18.167-16.32 38.006-34 62.655l-32.283 47.564l-76.843 114.187l-.313-.217l-67.155 98.875l24.53-1.157l-16.936 47.876l45.53-26.28l-29.78 65.437l36.218-22.782l7 37.376l52.28-110.094l-.405-.187L295.5 244.687l4.313-9l47.062-98.437C370.188 88.162 354.93 54.713 324 36.156zM165.72 42.78c-30.64 21.468-44.758 56.84-18.564 104.97L195 235.688l42.72-63.47l-38-47.25c-2.668-3.34-4.54-6.492-5.69-9.437C180.9 97.14 172.23 81.58 168 67.03c-2.433-8.37-3.142-16.496-2.28-24.25m142.75 218.126l-46.595 97.72l71.594 131.937l4.842-36.157l37.907 7.406l-25.47-47.375l58.875 24.782l-32.656-57.408l23.655-5.718l-92.156-115.188z","horse-head":"M236.156 19.906c-27 .295-52.444 5.788-75.75 15.938L210.22 141.5c9.623-5.683 20.014-10.723 31.186-15.03L258.47 20.843a215 215 0 0 0-22.314-.938zm40.813 3.407l-15.564 96.468c16.898-4.827 35.387-8.166 55.53-9.81l2.377-.19l68.03-41.843c-37.876-23.798-75.08-38.45-110.374-44.624zM143.655 44.156C124.946 54.62 107.858 68.31 92.812 84.97c-8.682 9.613-16.686 20.277-23.937 31.905l85.813 74.28a188.6 188.6 0 0 1 39.78-39.28l-50.812-107.72zm170 84.97c-98.41 9.502-148.772 59.09-172.437 127.718c-23.358 67.732-18.883 154.58-1.814 235.97l232.22-.002c-13.15-51.313-36.813-75.542-55.532-96.53c-10.04-11.257-19.156-21.87-22.75-35.97c-2.973-11.657-1.41-24.738 5.156-40c-11.903-3.81-26.067-3.973-43.125.188l-4.406-18.156c29.26-7.137 55.266-3.473 74.874 11.28c18.24 13.725 30.198 36.15 36.437 65.188c26.094 4.41 55.303 7.784 89.595 9.5c4.537-30.6 15.487-60.877 30.875-90.875c-66.84-50.032-120.642-107.877-169.094-168.312zm-254.25 4.28c-12.305 23.56-21.735 50.528-27.75 80.563l93.28 32.968c5.143-14.15 11.484-27.632 19.19-40.22zm220.938 42.344c13.897 0 25.156 11.26 25.156 25.156c0 13.898-11.26 25.156-25.156 25.156c-13.897 0-25.156-11.258-25.156-25.156s11.26-25.156 25.156-25.156M28.406 232.625c-3.147 21.435-4.62 44.283-4.218 68.438l84.75 16.375c2.073-18.17 5.39-35.827 10.218-52.72zm-3.5 87.594c.968 17.276 2.856 35.174 5.75 53.655l75.688 1.47c-.246-13.2.05-26.307.906-39.19L24.906 320.22zm9 72.405c3.113 16.454 7.015 33.356 11.72 50.656l65.25-6.842c-1.765-14.152-3.054-28.315-3.814-42.407l-73.156-1.405zm79.53 62.344l-62.592 6.56a769 769 0 0 0 9.906 30.69h59.344a757 757 0 0 1-6.656-37.25z","tiger-head":"M425.479 25.666c.695.03 1.233.235 1.6.637c28.156 30.856 23.75 58.537 18.36 87.437c-2.37 4.836-4.483 8.801-6.79 12.07c-5.074 7.188-11.345 12.477-26.674 20.141l8.05 16.098c16.671-8.336 26.4-16.047 33.327-25.86a76 76 0 0 0 1.99-2.98c23.481 29.638 37.639 65.615 40.162 105.69c-10.473-11.076-20.322-14.383-32.865-16.864c-3.655-17.373-11.07-34.942-23.44-51.433l-14.398 10.796c22.344 29.793 25.952 62.948 20.375 90.836c-5.578 27.889-21.494 49.864-33.201 55.717c-17.61 8.805-30.338 21.686-40.338 31.686c-5 5-9.353 9.287-12.854 11.965c-.175.133-.333.24-.502.365c-.852-4.857-2.097-9.886-3.67-15.076c-5.313-17.534-14.622-37.068-26.894-57.522l-15.434 9.262c11.728 19.546 20.419 38.012 25.106 53.478s4.988 27.718 2.256 34.55c-2.733 6.83-7.22 10.423-19.944 10.847c-11.082.37-27.763-2.992-49.941-11.604C317.866 378.86 305.89 348.962 304 320c-16 32-32 32-48 32s-32 0-48-32c-1.89 28.962-13.866 58.859 34.24 75.902c-22.178 8.612-38.86 11.973-49.941 11.604c-12.724-.424-17.211-4.017-19.944-10.848c-2.732-6.83-2.43-19.082 2.256-34.549c4.687-15.466 13.378-33.932 25.106-53.478l-15.434-9.262c-12.272 20.454-21.581 39.988-26.894 57.522c-1.573 5.19-2.818 10.22-3.67 15.076c-.169-.124-.327-.232-.502-.365c-3.501-2.678-7.854-6.965-12.854-11.965c-10-10-22.728-22.88-40.338-31.686c-11.707-5.853-27.623-27.828-33.2-55.717s-1.97-61.043 20.374-90.836l-14.398-10.796c-12.37 16.491-19.785 34.06-23.44 51.433c-12.543 2.48-22.392 5.788-32.865 16.863c2.523-40.074 16.68-76.05 40.162-105.689a76 76 0 0 0 1.99 2.98c6.927 9.813 16.656 17.524 33.327 25.86l8.05-16.098c-15.329-7.664-21.6-12.953-26.673-20.14c-2.308-3.27-4.42-7.235-6.791-12.07c-5.39-28.9-9.796-56.582 18.36-87.438c.367-.402.905-.607 1.6-.637c9.097-.394 45.217 28.95 79.051 35.594c19.651-6.115 40.847-10.22 63.332-12.094l4.448 15.568c-13.92 1.875-28.343 5.444-44.198 10.729l5.692 17.074c16.147-5.382 30.123-8.91 43.425-10.584l4.463 15.62c-6.012.517-11.858 1.388-17.295 2.667c-9.38 2.207-17.681 5.276-23.802 11.397l12.726 12.726c1.88-1.879 7.578-4.81 15.198-6.603c5.387-1.268 11.681-2.114 18.226-2.506L256 144l8.213-28.746c6.545.392 12.839 1.238 18.226 2.506c7.62 1.793 13.319 4.724 15.198 6.603l12.726-12.726c-6.12-6.121-14.422-9.19-23.802-11.397c-5.437-1.279-11.283-2.15-17.295-2.668l4.463-15.619c13.302 1.673 27.278 5.202 43.425 10.584l5.692-17.074c-15.855-5.285-30.278-8.854-44.198-10.729l4.448-15.568c22.485 1.873 43.68 5.98 63.332 12.094c33.834-6.643 69.954-35.988 79.05-35.594zm-92.82 109.979c-40 16-59.059 23.357-76.659 23.357s-36.658-7.357-76.658-23.357l-6.684 16.71c40 16 60.942 24.643 83.342 24.643s43.342-8.643 83.342-24.643zm43.292 4.33c-14.39 28.78-43.976 43.976-75.976 59.976l7.588 15.172c-4.818 6.521-8.924 14.296-11.934 23.482c0 0-7.629 33.395-8.506 47.916l17.754 2.958C304 272 304 256 312.527 244.664c5.173 7.024 13.406 11.635 22.694 11.635c15.685 0 28.367-13.15 28.367-28.863c0-9.105-4.264-17.342-10.897-22.666c12.317-3.675 24.332-3.772 31.309-3.772v-17.996c-4.717 0-12.708-.032-22.129 1.363c12.116-9.681 22.675-21.335 30.178-36.34zm-239.902 0l-16.098 8.05c7.503 15.005 18.062 26.659 30.178 36.34c-9.421-1.395-17.412-1.363-22.129-1.363v17.996c6.977 0 18.992.097 31.309 3.772c-6.633 5.324-10.897 13.561-10.897 22.666c0 15.712 12.682 28.863 28.367 28.863c9.288 0 17.521-4.611 22.694-11.635C208 256 208 272 207.123 289.48l17.754-2.958c-.877-14.521-8.506-47.916-8.506-47.916c-3.01-9.186-7.116-16.96-11.934-23.482l7.588-15.172c-32-16-61.586-31.196-75.976-59.976zm272.488 49.18l-17.074 5.69c3.336 10.009 2.55 18.53-.664 27.313c-3.214 8.784-9.13 17.608-15.903 26.317s-14.338 17.246-20.529 26.129c-6.19 8.882-11.365 18.396-11.365 29.396h17.996c0-5 2.826-11.486 8.135-19.104s12.744-16.08 19.97-25.37c7.227-9.292 14.312-19.468 18.598-31.184c4.287-11.716 5.5-25.196.836-39.188zm-305.074 0c-4.664 13.991-3.45 27.47.836 39.187s11.37 21.892 18.597 31.183s14.662 17.754 19.971 25.371c5.31 7.618 8.135 14.104 8.135 19.104h17.996c0-11-5.174-20.514-11.365-29.396s-13.756-17.42-20.53-26.13c-6.773-8.708-12.688-17.532-15.902-26.316s-4-17.304-.664-27.312zm231.758 27.413c5.708 0 10.369 4.638 10.369 10.868c0 6.229-4.66 10.865-10.37 10.865c-5.708 0-10.368-4.636-10.368-10.865c0-6.23 4.66-10.868 10.369-10.868m-158.442 0c5.709 0 10.37 4.638 10.37 10.868c0 6.229-4.661 10.865-10.37 10.865s-10.369-4.636-10.369-10.865c0-6.23 4.66-10.868 10.37-10.868zm287.065 12.034C499.508 289.222 495.39 352.61 480 368c-9.787-15.381-20.124-27.816-32-32c9.426 36.059 0 64-16 80c0-16-3.432-23.686-16-32c3.293 39.931-18.232 56.793-32 64c-6.028-11.65-17.48-24.433-33.275-35.494a31.8 31.8 0 0 0 5.63-9.164c1.46-3.648 2.367-7.5 2.829-11.526c3.896-1.288 7.36-3.491 10.533-5.918c4.999-3.822 9.646-8.535 14.646-13.535c10-10 21.272-21.12 35.662-28.314c20.293-10.147 36.377-36.172 42.8-68.283c2.935-14.677 3.599-30.76 1.019-47.164m-415.688 0c-2.58 16.403-1.916 32.487 1.02 47.164c6.422 32.111 22.506 58.136 42.799 68.283c14.39 7.195 25.662 18.314 35.662 28.314c5 5 9.647 9.713 14.646 13.535c3.173 2.427 6.637 4.63 10.533 5.918c.462 4.027 1.37 7.878 2.829 11.526a31.8 31.8 0 0 0 5.63 9.164C145.48 423.566 134.028 436.35 128 448c-13.768-7.207-35.293-24.069-32-64c-12.568 8.314-16 16-16 32c-16-16-25.426-43.941-16-80c-11.876 4.184-22.213 16.619-32 32c-15.39-15.39-19.508-78.778 16.156-139.398M424.998 256h-17.996c0 11.5-10.11 26.464-21.834 40.143c-5.862 6.839-11.89 13.345-16.754 19.56s-9.412 11.798-9.412 20.297h17.996c0 .5 1.452-3.918 5.588-9.203s10.108-11.779 16.246-18.94c12.276-14.321 26.166-31.358 26.166-51.857m-320 0H87.002c0 20.5 13.89 37.536 26.166 51.857c6.138 7.161 12.11 13.655 16.246 18.94s5.588 9.702 5.588 9.203h17.996c0-8.5-4.548-14.082-9.412-20.297s-10.892-12.721-16.754-19.56c-11.724-13.679-21.834-28.642-21.834-40.143m201.725 168.805c4.823.6 9.34.83 13.576.69a54 54 0 0 0 5.383-.466c-2.526 8.899-6.629 17.366-12.768 24.733C301.151 463.877 282 472.998 256 472.998s-45.151-9.12-56.914-23.236c-6.14-7.367-10.242-15.834-12.768-24.733c1.752.236 3.54.404 5.383.465c4.236.141 8.753-.088 13.576-.69c1.86 4.965 4.373 9.518 7.637 13.434c8.237 9.885 21.086 16.764 43.086 16.764s34.849-6.88 43.086-16.764c3.264-3.916 5.776-8.47 7.637-13.433","meat-cleaver":"M312.813 24.313L88.5 282.938l65.563 95.718c90.372-68.07 182.097-177.937 254.843-295.844l-96.094-58.5zm9.125 30.03c2.658.03 4.815.813 6.562 2c3.494 2.376 6.438 7.41 6.438 16.376c0 17.928-14.45 41.012-29.657 48.124c-7.603 3.555-12.692 2.844-16.186.47c-3.494-2.377-6.47-7.412-6.47-16.376c0-17.93 14.48-41.014 29.688-48.126c3.803-1.777 6.967-2.5 9.625-2.468m102.937 38.188c-73.88 119.784-166.747 231.365-260.25 301.564l42.53 62.125c93.965-68.158 219.3-202.6 281.564-324.845L424.874 92.53zM73.5 294.126c-17.832 17.12-35.684 32.712-53.563 46.844v120.59c27.78-33.634 57.404-75.49 87.75-117.53L73.5 294.124z","thrown-daggers":"M167 18.813c-20.39-.002-36.813 16.92-36.813 37.312c0 20.39 16.423 36.813 36.813 36.813c12.06 0 22.896-5.747 29.75-14.657l73.094 19.595L305.5 145.75l186.844-.094l-161.75-93.5l-53.906 23.25L204.344 56c-.07-20.335-16.996-37.19-37.344-37.188zm0 18.656c10.29 0 18.656 8.365 18.656 18.655c0 10.288-8.366 18.156-18.656 18.156s-18.125-7.867-18.125-18.155c0-10.29 7.835-18.658 18.125-18.656M64.062 69.874c-3.547.035-7.133.54-10.718 1.5C30.4 77.523 16.79 101.088 22.937 124.03c4.89 18.253 20.803 30.59 38.657 31.782l22.78 84.907l-27.56 63.874l109.03 188.625l.125-217.876l-54.876-40.844l-22.97-85.72c15.04-9.912 22.795-28.642 17.876-47c-5.187-19.357-22.783-32.096-41.938-31.905zm.25 19.22c10.707-.108 20.57 6.99 23.47 17.81c3.435 12.825-4.177 26.003-17 29.44c-12.825 3.435-26.002-4.177-29.438-17c-3.436-12.825 4.144-26.003 16.968-29.44a24 24 0 0 1 6-.81m112.438 44.28c-12.127.323-24.084 5.554-32.625 15.47c-16.078 18.662-13.976 46.827 4.688 62.905c14.85 12.794 35.712 14.094 51.718 4.688l69.032 59.5l13.688 70.843l203.594 98.033L359.75 257.969L288.844 255l-69.656-60.063c7.095-17.28 2.774-37.888-12.157-50.75c-8.747-7.536-19.58-11.097-30.28-10.812zm.72 19.813a24.78 24.78 0 0 1 16.905 6.03c10.432 8.988 11.612 24.756 2.625 35.188s-24.724 11.58-35.156 2.594s-11.612-24.724-2.625-35.156c4.773-5.542 11.47-8.476 18.25-8.656z","rabbit":"M242.29 27.29c-4.165 0-4.79.695-5.593 3.058s-.714 8.368 4.065 17.097c8.758 16 32.356 39.726 78.675 64.582c7.15-7.48 15.604-12.92 24.57-16.713c-25.48-14.076-44.05-29.58-58.892-42.158c-18.93-16.04-31.326-25.867-42.826-25.867zm-66.274 54.66c-3.815.007-4.68.864-5.07 1.355c-.39.49-1 1.882-.485 5.125c1.03 6.484 7.16 18.015 18 28.943c21.683 21.855 60.793 42.287 109.542 34.72c2.13-.33 4.725-.616 7.846 1.194c3.12 1.81 4.73 5.96 4.77 8.36c.076 4.807-1.495 6.874-2.722 9.546c-2.452 5.345-4.35 11.657-4.375 11.47v.003c1.98 15 14.374 26.28 32.396 34.63c18.023 8.353 40.75 13.004 58.875 14.737c12.552 1.2 27.23.995 40.9-1.388c-1.555-2.715-2.676-5.576-3.31-8.516c-1.763-8.156.105-16.39 4.093-23.327c6.392-11.12 18.112-19.685 32.36-22.83c-4.64-7.837-10.434-16.323-17.024-24.592c-19.92-24.992-47.433-46.955-67.978-47.384c-20.465-.427-44.107 6.055-57.367 24.242c-2.24 3.07-5.56 4.144-8.018 4.46c-2.457.318-4.623.1-6.92-.284c-4.592-.766-9.7-2.373-15.613-4.527c-11.825-4.308-26.625-10.89-42.127-17.774c-15.502-6.883-31.668-14.06-45.744-19.44s-26.546-8.735-32.027-8.724zm224.422 61.915a16 16 0 0 1 15.533 15.994a16 16 0 0 1-32 0a16 16 0 0 1 16.467-15.995zM39.79 190.777c-.804.006-2.017.25-4.017 1.24h-.002c-4.252 2.103-7.437 7.213-8.883 16.325c-1.447 9.11-.696 21.27 1.888 33.53c2.585 12.263 6.954 24.683 12.116 34.634c3.023 5.827 6.386 10.568 9.53 14.133c4.966-17.297 13.943-33.833 27.697-48.44a42.8 42.8 0 0 1-8.365-7.046c-7.05-7.717-11.604-16.873-15.648-24.877s-7.82-14.854-10.64-17.605c-1.408-1.376-2.22-1.714-2.99-1.84a4 4 0 0 0-.683-.055zm437.63 2.06c-11.655 1.13-21.29 7.89-25.342 14.936c-2.183 3.797-2.794 7.368-2.105 10.555c.51 2.36 1.71 4.797 4.408 7.29c11.853-4.564 21.157-11.42 26.145-20.938c-.286.42.182-1.32-.504-4.184c-.494-2.07-1.397-4.71-2.6-7.66zm-198.496 7.724a568 568 0 0 0-7.3.034c-71.537.806-120.588 13.47-152.624 32.187c-36.613 21.393-51.716 50.092-54.844 81.44c-3.128 31.346 6.6 65.513 22 94.56c14.84 27.988 35.094 51.027 51.97 62.22H312.19c-.134-1.91-.67-3.555-1.502-5.188c-1.637-3.21-4.918-6.56-10.032-9.687c-10.228-6.256-27.12-11.045-44.812-14.438c-17.693-3.392-36.175-5.596-50.625-8c-7.227-1.2-13.393-2.377-18.532-4.125c-2.57-.873-4.92-1.813-7.313-3.593c-2.392-1.782-5.313-5.385-5.313-9.97c0-2.61 1.27-4.982 2.375-6.22c1.107-1.236 2.03-1.74 2.75-2.124c1.442-.765 2.283-.952 3.125-1.156c1.686-.408 3.238-.605 5.125-.813c3.776-.414 8.714-.75 14.72-1.187c12.01-.875 28.107-2.106 44.968-4.688c33.722-5.162 69.382-16.778 81.156-36.437c6.403-10.69 5.69-20.67-.56-31.156c-6.253-10.487-18.818-20.728-35.72-27.376c-33.803-13.297-84.07-12.464-132.72 22.47l-10.5-14.627c33.327-23.93 67.99-33.66 99-33.78c18.608-.072 35.892 3.33 50.782 9.187c19.854 7.81 35.666 19.93 44.594 34.906c8.93 14.976 10.196 33.537.563 49.625c-17.64 29.45-58.476 39.55-93.876 44.97c-5.897.902-11.315 1.47-16.844 2.092c8.423 1.25 17.318 2.606 26.22 4.313c18.544 3.556 36.893 8.25 50.842 16.78c6.975 4.267 12.99 9.656 16.657 16.845c2.058 4.04 3.204 8.593 3.37 13.375h130.66c2.072-1.76 3.435-3.254 3.844-4.063c.538-1.064.46-1.178.25-2.062c-.423-1.77-3.667-6.165-7.78-11.125c-2.527-3.044-11.017-7.917-21.658-10.594c-10.64-2.677-23.344-3.65-34.25-2.22l-2.344.283l-2.218-.876c-6.667-2.715-11.864-9.652-12.25-16.313s1.89-12.352 4.72-18.467c5.655-12.23 14.802-26.366 22.186-42.72c7.384-16.352 12.907-34.52 11.72-53.843c-1.153-18.73-8.467-38.93-27.84-60.88c-.622-.052-1.248-.1-1.86-.16h-.002c-19.505-1.864-43.524-6.62-64.08-16.146c-15.233-7.06-29.065-17.167-36.415-31.074c-4.692-.1-9.332-.172-13.85-.18z","emerald":"M310.375 16.75L89.405 75.72l58.126 50.905L282.563 90.28l2.032-.53zm17.063 7.844l-27.157 76.812l91.69 91.875l95.624-8.78zm-41.813 12.062l-8.594 33.657c-.28-15.516-38.03-17.018-107.56-4.376zm51.063 14.625l123.5 123.407l-58.844 7.563c16.2-21.37-32.277-91.112-64.656-130.97M74.75 87.72L15.594 308.405l79-31.47l37.28-139.155zm207.438 22l-133.032 35.81l-35.72 133.376l97.25 97.53l133.064-35.81l35.72-133.376zm-201.72 5.686l32.844 30.5l-30.156 118.97l-39.03 15.812c50.817-30.543 65.667-130.132 36.343-165.282zm195.876 14.78L359 213.377l-30.156 113.81l-44.688 11.97c119.527-107.872-34.816-238.375-131.5-140.875l9.875-37.405l113.814-30.688zM490.564 203l-92.877 8.53l-35.968 134.19l71.342 71.842L490.563 203zm-17.283 13.875L444.03 333.03c6.73-68.874-.03-90.85-30.655-111.5zm-371.155 77.188L20.22 326.688l161.75 161.468l17.31-96.72l-97.155-97.373zm.094 20l78.124 82.437l-7.438 61.375c-5.23-44.565-28.34-85.92-70.687-143.813zm246.124 44.687l-130.53 35.125l-17.564 98.188l221.688-59.157zm18.625 42.5l24.28 24.844l-115.22 32.72c61.28-26.446 83.34-37.418 90.94-57.564","stamper":"M256.1 34.05c-17.9 0-35.6 4.64-48 12.91c-12.4 8.28-19.7 19.1-19.7 35.1c0 6.15 4.6 32.04 12 61.34c7.3 29.2 17.1 63.6 26.8 92.7l4.9 14.7h-94.2c-16 0-33.3 8.2-46.35 21.3c-10.06 10-17.27 22.7-20.06 35.2H440.6c-2.8-12.5-10-25.2-20.1-35.2c-13-13.1-30.3-21.3-46.3-21.3H280l4.9-14.7c9.7-29.1 19.5-63.5 26.8-92.7c7.4-29.3 12-55.19 12-61.34c0-16-7.3-26.83-19.7-35.1s-30.1-12.91-47.9-12.91M89.87 329.6v36.7H422.2v-36.7zM41 432v46h430v-46z","winged-sword":"M246.78 18.656v101.22c7.988.266 16.003.267 24 0V18.655zm-72.155 110.406v30.813h168.313v-30.813c-55.755 12.73-113.104 12.604-168.313 0m-150.28 35.063l9.343 37.594l132.187 8.093l9.406.562l-.655 9.406c-2.594 38.077 5.257 78.673 25.563 112.44l7.625-146.47l-183.47-21.625zm463.186 0l-177.842 20.97l7.187 137.843c16.457-31.775 22.736-68.503 20.375-103.157l-.625-9.405l9.375-.563l132.188-8.093zm-260.624 14.438L216.25 383.188v44.187l44.375 66.53l43.03-65.342l-13-250h-22.53V429.5h-18.688V178.562zM38.186 220.72c3.52 11.234 8.043 23.026 13.345 34.936l104.5-8.562a232 232 0 0 1-.28-19.188zm435.502 0l-117.563 7.186c.172 6.353.077 12.768-.28 19.188l104.5 8.562c5.3-11.91 9.825-23.702 13.342-34.937zm-315.844 45l-97.72 8a439 439 0 0 0 17.782 31.81l84.063-18.28a219 219 0 0 1-4.126-21.53zm196.187 0a219 219 0 0 1-4.092 21.53l84.03 18.28a438 438 0 0 0 17.782-31.81zM167.19 305.25l-78.44 17.063c6.694 9.8 13.67 19.05 20.75 27.468l64.938-26.342a196 196 0 0 1-7.25-18.188zm177.5 0a197 197 0 0 1-7.25 18.188l64.937 26.343c7.08-8.415 14.056-17.666 20.75-27.467l-78.438-17.063z","oyster-pearl":"M256 31.627c-14.76 0-34.807 3.467-51.89 10.71c-17.08 7.245-30.695 18.046-35.674 31.43a75 75 0 0 0-1.995 6.18c-8.754 22.627 7.52 79.885 25.996 117.248c-7.3-10.69-14.537-21.067-21.094-31.367c-16.38-25.727-28.646-52.362-24.174-81.545c-5.41-3.06-11.58-4.656-19.168-4.656c-13 0-27.05 6.777-37.637 17.363S73 121.627 73 134.627c0 6.942 2.437 14.127 6.793 21.46c9.537 21.677 37.573 54.524 68.11 83.972c-14.153-10.152-28.97-20.59-42.516-31.394c-26.862-21.423-50.256-44.75-50.38-73.807c-3.858 3.766-7.26 8.668-10.146 14.667c-5.568 11.584-8.936 26.593-9.878 41.66c-.94 15.068.532 30.22 3.914 41.946c3.383 11.724 8.886 19.32 13.13 21.443a9 9 0 0 1 .966.563c36.323 24.214 84.286 29.334 135.572 35.38a72.5 72.5 0 0 1-5.564-27.893c0-40.21 32.79-73 73-73s73 32.79 73 73c0 9.872-1.987 19.29-5.564 27.893c51.286-6.046 99.25-11.166 135.572-35.38a9 9 0 0 1 .967-.564c4.243-2.122 9.746-9.72 13.13-21.443c3.38-11.725 4.854-26.878 3.913-41.946s-4.31-30.076-9.88-41.66c-2.884-6-6.287-10.9-10.144-14.668c-.125 29.057-23.52 52.383-50.38 73.806c-13.547 10.803-28.364 21.242-42.518 31.393c30.538-29.45 58.574-62.296 68.11-83.974c4.357-7.332 6.794-14.517 6.794-21.46c0-13-6.777-27.05-17.363-37.636C411.05 86.404 397 79.627 384 79.627c-7.588 0-13.757 1.595-19.168 4.656c4.472 29.183-7.794 55.818-24.174 81.545c-6.557 10.3-13.793 20.678-21.094 31.367c18.477-37.363 34.75-94.62 25.995-117.248a75 75 0 0 0-1.996-6.18c-4.973-13.37-18.638-24.18-35.752-31.427C290.7 35.093 270.644 31.627 256 31.627m1.07 177.3a55.75 55.75 0 0 0-55.752 55.75a55.75 55.75 0 0 0 26.368 47.3A62.673 62.986 0 0 1 224 290.893a62.673 62.986 0 0 1 62.674-62.985a62.673 62.986 0 0 1 13.562 1.54a55.75 55.75 0 0 0-43.166-20.522zm-62.174 93.536c-53.804 4.54-104.937 7.798-143.066 25.732a9 9 0 0 1-.836.342c-4.893 1.726-9.325 6.413-12.414 13.97l-.047.12H39c0 4.625 3.054 11.025 8.984 18.324c5.458 6.718 12.94 13.94 20.438 21.386a85 85 0 0 1 3.08-3.006c9.385-8.71 21.622-16.514 35.082-24.088c18.298-10.296 38.886-20.127 57.06-29.62c-35.542 22.593-71.37 50.668-83.212 68.618c6.93 5.644 16.974 12.653 27.804 18.453c12.78 6.844 27.035 12.523 38.885 15.227a50.4 50.4 0 0 1 2.24-8.106c4.566-12.322 13.075-23.213 22.892-34.09c8.025-8.894 16.996-17.84 25.826-27.097h.06c-15.392 19.018-30.88 50.23-33.695 72.135c29.607 13.775 75.866 14.865 91.557 14.865c15.924 0 62.742-.66 91.56-14.854c-2.81-21.905-18.303-53.125-33.697-72.146h.06c8.83 9.256 17.8 18.203 25.825 27.096c9.817 10.878 18.326 21.77 22.89 34.09a50 50 0 0 1 2.23 8.052c11.302-2.71 24.53-8.31 36.76-15.105c11.067-6.148 21.47-13.233 29.37-19.367c-12.39-17.978-47.654-45.53-82.643-67.772c18.175 9.495 38.763 19.326 57.06 29.622c13.46 7.574 25.698 15.378 35.083 24.088a84 84 0 0 1 3.08 3.006c7.497-7.446 14.98-14.668 20.438-21.385c5.93-7.298 8.984-13.698 8.984-18.323h.467q-.023-.062-.047-.12c-3.09-7.557-7.52-12.244-12.414-13.97a9 9 0 0 1-.836-.342c-38.13-17.934-89.262-21.193-143.067-25.732a73.6 73.6 0 0 1-11.494 13.603c14.566 4.272 27.39 10.834 36.753 20.198l-12.726 12.726C316.82 336.172 286.5 327.627 256 327.627s-60.82 8.545-73.637 21.363l-12.726-12.726c9.36-9.362 22.182-15.924 36.744-20.196a73.7 73.7 0 0 1-11.484-13.605zm281.663 71.535c-6.796 8.062-14.844 15.64-22.197 22.992c-.078.08-.166.162-.246.24c1.524 3.438 2.52 7.052 2.8 10.868c11.18-7.078 17.57-19.915 19.642-34.1zM35.44 374c2.072 14.185 8.464 27.02 19.642 34.098c.277-3.77 1.252-7.343 2.744-10.743c-.174-.234-.364-.468-.53-.703C50.032 389.405 42.13 381.94 35.44 374m403.542 36.033c-8.17 6.124-17.99 12.56-28.61 18.46c-12.728 7.072-26.367 13.33-39.774 16.616c3.988.905 8.403 1.4 13.402 1.4c13.883 0 28.352-5.085 38.812-12.465S439 417.39 439 410.354c0-.105-.015-.216-.018-.322zm-365.87 1.973c.8 6.792 6.413 15.222 16.075 22.04c10.46 7.38 24.93 12.464 38.813 12.464c4.914 0 9.264-.48 13.2-1.356c-13.832-3.255-28.2-9.49-41.462-16.593c-9.994-5.352-19.092-10.883-26.627-16.554zm95.005 39.564c4.277 7.724 17.898 15.987 35.06 21.12c17.356 5.194 37.666 7.683 52.823 7.683c15.043 0 35.36-2.49 52.746-7.684c17.012-5.083 30.57-13.24 34.99-20.876c-33.462 12.25-73.52 11.813-87.736 11.813c-14.454 0-54.23-.08-87.883-12.057z","fire-ring":"M312.344 16.813c5.096 53.015-76.687 71.94 3.812 131c-21.002-67.855 39.96-80.94-3.812-131m-173.47 43.124c2.864 58.907-7.995 100.984-34.093 136.97l-.5.28c1.42-28.968-14.337-52.78-32.093-75.906c2.882 39.21-3.964 78.4-20.156 117.564c-20.79 23.86-32.718 51.704-32.718 81.437c0 88.458 105.59 160.158 235.875 160.158s235.907-71.7 235.907-160.157c0-10.08-1.377-19.935-4-29.5c-6.37-30.335-7.76-49.572-.313-59.155c12.078-15.54 11.654-39.39-2.405-62.406c-7.558 48.062-39.085 30.124-63.063-53.72c-27.96 94.983-72.27-4.392-58.406-53.156c-26.26 21.598-29.623 69.962-28.22 107.125a317 317 0 0 0-17.436-3.75c-44.64-15.223-78.633-56.624-62.375-86.814c-22.038 10.264-24.77 32.17-16.375 57.22c19.214 57.337-56.703-10.13-53.72-56.064l-17.093 72.688c-.154-34.474-5.844-73.924-28.812-92.813zM255.19 197c109.056 0 197.468 60.017 197.468 134.063c0 22.193-7.938 43.127-22 61.562c-15.436 6.877-24-22.344-25.53-41.47c-16.12 20.592-.576 58.922-17.407 75.064c-2.128-10.244-11.962-22.962-25.345-30.75c2.11 22.203-4.025 43.33-29.72 58.936c-31.15 5.69-44.428-28.71-49.56-54.22c-4.033 33.512-16.028 58.988-49.97 64.095a285 285 0 0 1-12.094-1.155c-30.51-18.392-20.632-49.433-24.25-78.594c-2.93 29.505-24.438 65.4-39 56.158c-25.677-16.295 10.893-33.548-9.53-63.657c-2.415 30.193-21.75 31.483-42.03 29.876c.94-14.196 1.723-28.353-2.75-41.25c-9.138 7.68-18.04 15.838-34.564 9.938c-7.223-13.934-11.156-28.92-11.156-44.53C57.75 257.017 146.13 197 255.188 197z","hair-strands":"M87.367 202.125c-3.915 37.715-7.82 75.606-11.521 111.53l55.562-49.268l66.319-241.5c-76.892 6.031-102.04 130.038-110.36 179.238m-11.521 111.53l-.002.001l.002.002v-.004zM52.859 27.584l-17.224 5.23c9.194 30.297 25.192 58.884 52.695 79.046a263 263 0 0 1 6.412-17.584c-21.44-17.13-33.906-40.405-41.882-66.69zm-7.127 75.772l-13.796 11.561c14.94 18.495 24.928 35.097 44.25 46.103a530 530 0 0 1 3.845-18.673c-14.49-10.271-24.582-27.282-34.299-38.99zm290.213 4.188l-68.357 60.771c-26.015-13.266-54.933-31.442-78.611-39.818c-2.098 5.647-3.75 11.415-5.34 17.217c22.013 9.264 45.08 21.523 65.187 32.701c27.544 14.787 54.625 29.625 77.19 47.18c7.266 4.904 14.51 9.934 21.648 15.1c35.633 25.784 68.641 54.61 88.94 82.593s27.563 53.353 16.193 76.297l16.127 7.992c15.139-30.55 4.507-64.173-17.75-94.857c-22.258-30.684-56.466-60.201-92.957-86.608c-12.866-9.31-26.015-18.206-39.026-26.592c24.738-36.767 29.987-70.986 16.756-91.976m-160.379 67.592l-4.783 17.44c37.4 16.243 77.063 36.291 110.488 58.843a427 427 0 0 1 12.41 8.828c22.704 16.796 42.978 35.574 56.028 54.668s18.797 37.844 14.566 56.443c-5.483 24.106-2.258 42.453 7.215 54.926c9.473 12.474 23.891 18.022 37.705 20.309c11.487 1.901 40.355 4.95 55.268 38.617l16.459-7.29c-18.432-41.61-58.681-47.412-68.785-49.085c-11.165-1.848-20.666-6.003-26.313-13.438c-5.646-7.434-8.74-19.2-3.998-40.046c5.61-24.664-2.441-48.916-17.256-70.592c-14.814-21.677-36.47-41.44-60.183-58.983a462 462 0 0 0-14.92-10.568a273 273 0 0 0 7.691-8.043c-17.57-11.549-37.503-22.425-58.076-33.508l-7.803 6.938c-22.342-11.667-42.245-20.393-55.713-25.46zm27.055 50.937c-43.146 38.429-86.357 76.775-129.59 115.104c-.009.079-.017.086-.025.166l-5.613 4.97l-19.817-21.785l-.047.076c-7.457-8.261-18.015-13.087-29.529-14.79v18.93c8.223 1.713 14.326 5.657 17.912 11.376c4.663 7.434 4.814 17.46-.139 28.817c-1.649 3.78-3.892 7.624-6.644 11.406L18 390.24v25.809c2.232-1.465 4.387-3 6.46-4.58l204.876-128.873c11.75-7.407 22.54-15.07 32.432-22.88c-18.765-13.269-39.824-21.604-59.147-33.642zm72.631 75.604l-14.662 10.44c7.338 10.305 17.222 19.578 22.33 28.917s6.88 16.934-1.982 30.041c-7.176 10.613-17.888 28.665-16.06 48.694c.916 10.014 5.656 20.429 15.17 28.363c9.516 7.934 23.27 13.576 42.55 16.762l2.935-17.76c-17.226-2.846-27.852-7.735-33.957-12.826s-8.225-10.193-8.771-16.176c-1.093-11.966 6.864-27.834 13.045-36.975c12.011-17.765 9.987-35.73 2.86-48.76c-7.125-13.029-17.913-22.932-23.458-30.72m-41.633 30.261l-17.986.715c-.624 27.725 2.833 76.063-18.865 97.305l9.363 15.373c27.446-21.357 28.366-85.096 27.488-113.393m-114.068 44.145c-16.48 3.924-37.906 21.363-53.322 31.055l-3.047 29.691c-.6 3.072-1.09 6.216-1.428 9.414c-1.839 17.462.575 34.01 6.504 47.756h21.021a51 51 0 0 1-1.775-3.031c-5.458-10.155-8.51-24.25-7.45-39.594l8.95-32.578c2.167-4.138 4.622-7.854 7.283-11.006c18.213-18.833 36.386-16.595 48.28 4.865c5.83 10.856 8.934 26.161 7.187 42.735c-1.638 15.541-7.198 29.165-14.47 38.609h22.12c5.682-10.64 9.51-23.121 10.936-36.658c2.104-19.989-1.36-38.78-9.293-53.54c-11.54-15.582-24.714-27.804-41.496-27.718","flaming-arrow":"m57.875 21.28l10.78 10.782l.25-.25l235.282 235.313l5.157-25.188l1.062-5.187l5-1.78l22.625-7.907l8.564-3l3.25 8.468l67.062 174l7.563 19.626l-19.626-7.53l-174.25-66.813l-8.53-3.282l3.092-8.592l8.188-22.907l1.75-4.936l5.156-1.063l29.406-6.03L32.686 68.03l.064-.03l-15.625-15.625v26.438l92.156 92.156c-30.99 4.08-64.743-6.566-88-41.25c-5.772 45.12 27.467 71.417 67.595 90.093c142.86 66.488 62.58 154.315-21 68.312C91.465 422.337 345.872 515.98 446.22 443.03c81.28-59.088 28.39-317.88-124.564-357.342c35.845 25.814 3.98 39.604-35.844 34.906c33.436 18.52 53.9 43.222 28.188 65.687c-25.476 22.26-62.792-19.648-67.75-56.78c-7.816-58.527-13.53-89.41-90.53-86.125c31.365 24.65 36.576 52.646 26.843 76.188L84.313 21.28zm277.78 226.407l-9.06 3.188l-11.94 58.188l-1.217 6.062l-6.032 1.22l-58.25 11.936l-3.344 9.376l146.094 55.97l-56.25-145.938z","pestle-mortar":"M454.26 312.874C454.26 402.782 365.33 476 256 476S57.74 402.83 57.74 312.874a136.8 136.8 0 0 1 11.16-53.956c7.295 20.99 25.277 40.055 52.422 55.05c34.442 19.043 80.042 29.533 128.384 29.533c48.343 0 93.943-10.49 128.385-29.53c34.442-19.043 54.29-44.805 55.963-72.71a139.07 139.07 0 0 1 20.206 71.614zM416.842 64.578c-12.99-11.33-27.49-20.506-39.813-25.174c-11.215-4.265-19.826-4.53-23.606-.75l-.554.508l-5.21 4.426a8.253 8.253 0 0 0-1.026 11.527a26.57 26.57 0 0 1-.495 34.487L177.18 283.135a58.1 58.1 0 0 0-13.693 28.92c26.027 8.53 55.674 13.015 86.254 13.015c9.637 0 19.33-.46 28.887-1.36l110.575-189.557a26.66 26.66 0 0 1 37.312-9.083l.68.427a8.24 8.24 0 0 0 11.043-2.087l7.988-10.916c4.876-6.478-4.957-26.638-29.382-47.916zm-148.164 85.76a310 310 0 0 0-18.893-.59c-45.277 0-87.706 9.672-119.462 27.227c-30.027 16.598-46.568 38.038-46.568 60.434c0 22.395 16.54 43.8 46.568 60.434c4.968 2.743 10.224 5.28 15.687 7.63a76.4 76.4 0 0 1 17.29-34.476zm100.57 147.54c30.027-16.598 46.568-38.038 46.568-60.434c0-19.17-12.16-37.67-34.58-53.023l-79.454 136.13c25.21-4.425 48.262-12.125 67.408-22.706z","thor-hammer":"m266.033 32.42l-85.238 85.238v19.799L285.832 32.42zm41.528 3.728L184.523 159.186l168.291 168.29L475.852 204.44L307.56 36.15zm172.02 190.02L374.542 331.205h19.799l85.238-85.238v-19.799zm-239.903 13.627l-9.9 9.9l32.527 32.528l9.9-9.9zm-22.627 22.627l-23.528 23.527h47.055zm-41.528 41.527l-27.255 27.256h65.054l27.256-27.256zm-45.255 45.256l-27.254 27.254h65.054l27.254-27.254zm-27.254 45.254l23.527 23.527l23.527-23.527zm-21.729 3.728l-9.898 9.899l32.527 32.527l9.898-9.898l-32.527-32.527zm-38.767 18.899l-7.504 22.512l37.388 37.388l22.512-7.504v-12.414L54.93 417.086z","rock":"M228.813 23L68.75 72.28L39.5 182.095l47.53-21.22l10.44-4.655l2.5 11.155l8.75 39.125l6.405 28.53l-21.75-19.53l-15.72-14.125l-28.218 32.344l140.657 136l9.656-40.69l7.53-31.874l10.407 31.063l54.72 163.592l159.936-26.31l45.75-202.938l-84.563-148.718L228.814 23zm-57.688 49.875l-27.813 39.906l-3.25 73.44l-27.187-88.94l58.25-24.405zm17.844 93.406l113.124 155.25L407 355.407l-107.375-.844l-110.656-128v-60.28zM79.312 330.25l140.125 153.125l-5.563-65.875z","furnace":"m183.8 25l-13.4 94h171.2l-13.4-94zm-79.5 112L73.82 487H438.2l-30.5-350zm30.7 62h242v48h32v114h-32v48H135zm18 18v174h206v-30h-16V247h16v-30zm30 16h146v112H183zm74.2 10.7c-6.5 22-24.5 43.6-13.6 66.1c-17.8-9.5-20.2-25.1-23.4-40.6c-2.2 15.5-9.3 30.8-6.8 45.4c-6.3-4.6-11.6-10.9-18.2-18c7 28.2 7.9 35.8 31.8 37.4h51.5c32.1-3.6 26.8-21.3 41-38.2c-12.7.4-18.9 4.5-25.8 12.3c10.3-18.7-1.5-18.9-2.7-34.3c-5.1 9.8-16.9 20.7-23.3 18.6c-8.5-2.6-9.3-30.7-10.5-48.7M361 265v78h30v-78zM183 432h18v32h-18zm64 0h18v32h-18zm64 0h18v32h-18z","third-eye":"M252.076 20.326c-44.403 0-85.074 25.412-115.224 68.104c-22.122 31.322-38.243 71.822-45.268 117.295c11.268-3.406 22.4-5.216 33.176-5.47c13.302-.316 26.063 1.73 37.87 6.024h.64c.506.263.99.537 1.49.804c14.208 5.552 26.97 14.42 37.545 26.42c27.592 31.31 40.233 82.2 31.002 147.836c11.677 2.103 25.794 2 37.056-.014c-9.227-65.628 3.416-116.514 31.006-147.822c26.953-30.586 68.11-40.84 111.224-27.63c-7.012-45.533-23.145-86.087-45.29-117.444c-30.152-42.692-70.825-68.104-115.228-68.104zm-2.478 78.69a138 138 0 0 1 3.804 0c40.59.548 80.635 18.362 114.31 50.902l6.983 6.748l-7.01 6.72c-37.295 35.744-78.045 53.636-118.17 53.253c-40.128-.384-78.892-19.074-112.103-53.515l-6.353-6.588l6.454-6.488c33.47-33.64 72.76-50.512 112.084-51.034zm1.732 19.545c-20.775 0-37.55 16.932-37.55 38.225s16.775 38.225 37.55 38.225s37.55-16.932 37.55-38.225s-16.775-38.224-37.55-38.224zm47.816 8.37a57 57 0 0 1 8.42 29.855a57 57 0 0 1-9.337 31.307c16.365-6.818 32.772-17.236 48.954-31.46c-15.21-13.253-31.398-23.184-48.038-29.702zm-95.92.457c-15.647 6.447-30.93 16.173-45.464 29.384c14.99 14.17 30.685 24.68 46.806 31.537a57 57 0 0 1-9.476-31.522c0-10.73 2.973-20.8 8.133-29.398zm48.186 12.808c9.22 0 16.695 7.583 16.695 16.936s-7.475 16.934-16.695 16.934s-16.693-7.58-16.693-16.933s7.472-16.935 16.692-16.935zm138.736 79.553c-1.77 23.523-18.57 43.682-42.44 57.676c-16.024 9.395-35.52 16.348-57.147 20.178c-5.55 24.405-6.327 54.318-.484 89.334l1.344 8.052l-7.8 2.412c-18.743 5.8-43.65 6.162-63.57 0l-7.8-2.412l1.344-8.052c5.83-34.932 5.07-64.782-.444-89.155c-22.05-3.786-41.922-10.808-58.207-20.356c-23.814-13.962-40.593-34.06-42.43-57.514c-7.567 1.242-15.398 3.354-23.458 6.397a340 340 0 0 0-1.383 30.693c0 66.152 19.03 125.88 49.18 168.57a208 208 0 0 0 12.855 16.405c6.487-5.172 14.775-9.26 24.592-12.69c20.326-7.1 47.276-11.228 77.026-11.228s56.7 4.127 77.028 11.228c10.163 3.55 18.706 7.796 25.29 13.23q.093.082.188.163a207 207 0 0 0 13.47-17.108c30.15-42.69 49.18-102.418 49.18-168.57c0-10.56-.49-20.955-1.427-31.145l-.203.538c-8.503-3.228-16.75-5.42-24.704-6.645zM251.326 436.744c-27.984 0-53.328 4.058-70.863 10.184c-7.556 2.64-13.624 5.7-17.725 8.61c25.946 24.332 56.627 38.136 89.338 38.136c32.43 0 62.867-13.568 88.672-37.512c-4.087-3.096-10.458-6.405-18.557-9.234c-17.533-6.126-42.88-10.184-70.864-10.184z"});
+Object.assign(ICG,{枪:'spear-feather',屠:'glaive',戟:'halberd',石:'stone-pile',绸:'ribbon',马:'horse-head',虎:'tiger-head',庖:'meat-cleaver',镖:'thrown-daggers',川:'waves',陶:'receive-money',堂:'gavel',舞:'sword-spin',刚:'biceps',禅:'pointing',永:'quill-ink',棍:'bo',借:'vortex',霸:'open-palm',
+ 璧:'emerald',玺:'stamper',尚:'winged-sword',隋:'oyster-pearl',兰:'scroll-quill',鼎:'cauldron',哪:'fire-ring',毫:'hair-strands',羿:'flaming-arrow',兔:'pestle-mortar',锤:'thor-hammer',娲:'rock',灰:'furnace',二:'third-eye'});
+Object.assign(ICK,{hama:'shouting',qiankun:'scabbard',jiuyang:'biceps',lingbo:'rabbit',yiyang:'pointing',liumai:'quill-ink',tanzhi:'gavel'});
+{const ic={xueyin:'庖',r_jinzhui:'镖',beiming:'川',heimu:'陶'};for(const k in ic)RELICS[k].ic=ic[k]}
+for(const k in SK)if(ICK[k]&&SK[k].ic&&!SK[k].fuse)ICG[SK[k].ic]=ICK[k];
+// 新宝物：名字、来历、它顶哪几件用
+const NEW105={
+ t_heshi:['和氏璧','璧',['nitai','xingsui'],'一块石头换十五座城。蔺相如抱着它喊：再逼我，我就往柱子上撞！','每场首次受到致命伤时，保住 1 点生命，并无敌 2 秒；生命上限 +30'],
+ t_yuxi:['传国玉玺','玺',['dagou','tongxing'],'八个字：受命于天，既寿永昌。缺了一个角，是拿金子补的。','所有伤害 +15%；每场战斗开始时无敌 3 秒'],
+ t_shangfang:['尚方宝剑','尚',['tulong','v4_duan'],'先斩后奏，皇帝特许。大官见了它，腿先软一半。','对精英和首领伤害 +30%；对生命低于 25% 的敌人伤害 +35%'],
+ t_suihou:['随侯珠','隋',['yiyan','heimu'],'救了一条大蛇，蛇叼来谢他的。夜里亮得能看书。','暴击率 +8 个百分点，强敌登场时易伤 4 秒；晶石获取 +30%'],
+ t_lanting:['《兰亭序》真迹','兰',['yuxiao','dianchi'],'喝多了写的，酒醒以后再也写不出来。唐太宗到死都抱着它。','武功冷却 -21%'],
+ t_jiuding:['九鼎','鼎',['yinli','xinbiao'],'大禹收了天下的铜铸的。有人打听它多重，天下就开始乱了。','武功范围 +12%；对精英、首领和场景霸主伤害 +20%'],
+ x_lun:['哪吒的风火轮','哪',['xiangwei','cq_ni','z3_canpian'],'只剩一只了，还在自己转。烫脚，但是真快。','移动速度 +10%，冲刺冷却 -15%；每次冲刺回复 1.5% 生命，并留下一道会炸开的残影'],
+ x_mao:['大圣的一根毫毛','毫',['lianshi','cq_ying','cq_jin'],'吹一口气试试。它好像还记得该变成什么。','每打死 20 个敌人，变出一个帮手打 8 秒；每 6 秒一道残影震伤敌人；冲刺留下替身，引怪后炸开'],
+ x_jian:['后羿剩下的那支箭','羿',['cq_bai','yinxin','chuanxin'],'十个太阳，射了九个，多出来一支。箭头到现在还是热的。','暴击伤害 +50%；离敌人越远伤害越高，最多 +40%；破甲效果 +50%'],
+ x_yao:['玉兔的捣药杵','兔',['v4_lu','hulu','xingsui'],'月亮上捣了几千年的药。闻一闻，伤口都不疼了。','开战回复 20% 生命，打赢再回 8%；生命上限 +30'],
+ x_chui:['雷公掉的锤子','锤',['gu_lei','rv_leizhen','youti'],'他打雷打到一半，手滑了。那天的雷只响了半声。','每 7 秒和每 9 秒各落一道雷，先劈大怪；每 7 秒向四周放一圈震波'],
+ x_shi:['女娲补天剩的石头','娲',['gu_lian','r_tiancan','z3_zhezhi'],'补天用了三万六千五百块，剩了这一块。不是贾宝玉那块。','护甲 +2；每 20 秒自动躲开一次伤害；生命低于 30% 时回复 25% 并震退敌人，每场一次'],
+ x_lu:['太上老君的炉灰','灰',['liehuo','duxin','yinyang'],'八卦炉底下扫出来的。猴子就是在这里头炼出了火眼。','灼烧伤害 +40%，中毒伤害 +30%；敌人死时把火和毒传给身边的敌人；又毒又烧的敌人每秒多受一次伤害'],
+ x_yan:['二郎神的第三只眼','二',['yiyan','z3_lanjin','v4_kai'],'闭着的。你一打架，它就睁开了。','暴击率 +8 个百分点，强敌登场时易伤 4 秒；激光和天赋攻击预警延长 30%；对生命高于 80% 的敌人伤害 +30%']};
+for(const [id,[n,ic,of,lore,d]] of Object.entries(NEW105)){
+ const st=of.find(k=>RELICS[k].st);RELICS[id]={n,ic,d,lore,...(st?{st:RELICS[st].st}:{})};
+ for(const k of of)(XA105[k]||(XA105[k]=[])).push(id)}
+Object.assign(HE_RELIC,{t_heshi:'这……这是和氏璧？！你先别动，千万别动，我去给你垫个软垫子！',t_yuxi:'这个章刻得挺好。能不能帮我在进货单上盖一个？',t_lanting:'字我看不太懂。……不过能卖多少钱，我看得懂。',x_lun:'这个轮子卖不卖？装我飞船底下，正好缺一个。',x_mao:'一根猴毛你也留着？……等等，它刚刚是不是动了？',x_yan:'你把那个眼睛收起来！它老盯着我看！'});
+// 级别：按它在擂台上有多大用来排
+const GRADE105={};
+{const T={
+ X:Object.keys(NEW105).filter(k=>k[0]==='x').join(' '),
+ SSS:'t_heshi t_yuxi t_shangfang t_suihou t_lanting t_jiuding cq_lun cq_tui cq_zhi',
+ SS:'yitian tulong shenghuo yinxin nitai z3_yijiao beiming cq_ji cq_lou cq_zi gu_lian cq_hua cq_xiang edge88 seat77_iron',
+ S:'dagou xuantie yiyan xueyin hanyu liehuo tongren r_daoqiao z3_zhezhi z3_luopan z3_canpian z3_fachui q_ball3 q_egg3 q_box3 cq_ying cq_ming cq_ni cq_lie cq_tou cq_yong cq_ri cq_wu cq_gu cq_ding cq_bai cq_huang cq_zhong cq_hun rv_leizhen rv_yingdou rv_lingshi rv_xuling rv_yuanheng rv_toushi rv_laoyin gu_fu gu_xue gu_deng gu_zui gu_xi gu_mo gu_mu gu_huo gu_bei gu_qi gu_ri',
+ A:'hulu yuxiao jinshe suanpan xinbiao xiangwei tongxing yinli liaoya dianchi xingsui duxin shehun lianshi chuanxin lianhuan yinyang r_bixue r_chunqiu r_lvzhu r_tongmu z3_zhenguan q_ball2 q_egg2 q_box2 cq_zui cq_jin cq_tian cq_suo cq_fan cq_yu cq_zhe v4_jiu v4_bei v4_lu v4_lian v4_kai v4_duan v4_gong v4_mi v4_yue v4_tiao rv_xinghuo rv_yeshi rv_fu rv_tieyu rv_rongxin rv_guangyu rv_jixie rv_xuezhai rv_huanming rv_jiaoyin rv_kuang rv_duanjian rv_jigu rv_jingxiang rv_qianji rv_zhangu rv_gepao rv_yangming rv_ciqing gu_yue gu_gu gu_suo gu_hao gu_ying gu_lei gu_xiao gu_yao',
+ B:'ruanwei bingpo heimu xingtu chonghou yanjiaxin baonang youti r_jinzhui r_xuanbing r_tiancan r_xiangnang r_qishang z3_cell z3_lanjin q_ball1 q_egg1 q_box1 cq_li v4_dou v4_ling v4_zhen v4_tie v4_pen v4_xi v4_hu v4_xx v4_yao v4_qin rv_dupan rv_bianzi rv_liehen rv_huizhang rv_suijing rv_jiaozhan rv_jinpai rv_baizhang rv_chaoge rv_xueguan rv_jiapian rv_yuxing rv_yingdao rv_touzi rv_jijiang rv_fenzang rv_kouya rv_nilin rv_banma'};
+ for(const g in T)for(const k of T[g].split(' '))GRADE105[k]=g}
+const grade105=k=>GRADE105[k]||(Quest88.drops[k]||/^(seat77_|a84_)/.test(k)?'S':'C');
+// 神话残留三成机会露面，国宝六成。身上已经有它对应的大半，就不再出
+function rare105(k){const g=NEW105[k];if(!g)return true;if(g[2].filter(x=>run.relics.includes(x)).length*2>g[2].length)return false;if(k==='x_lu'&&!g[2].some(styleFit))return false;return Math.random()<(k[0]==='x'?.3:.6)}
+const price105=k=>NEW105[k]?k[0]==='x'?2.2:1.6:1;
+
+// ================= V105：会动的立绘 =================
+// 头发、披风、胡子跟着风动，胸口跟着呼吸。用开源引擎 Iki（MIT，github.com/zeikar/iki）按网格变形，图还是同一张图。
+const Live105=(()=>{
+ // 每条线：[起点…终点, 影响多宽, 动多少]，起点不动，越往末梢动得越大
+ const S={
+  zhaoyun:[[[.6,.27],[.35,.25],[.02,.22],.13,1],[[.5,.8],[.2,.8],[0,.72],.1,1]],
+  libai:[[[.4,.33],[.2,.45],[0,.55],.13,1],[[.76,.36],[.9,.6],[.86,.97],.14,.9],[[.26,.6],[.18,.95],.11,.7],[[.56,.8],[.62,1],.09,.6]],
+  gongsun:[[[.48,.26],[.25,.2],[0,.12],.17,1],[[.52,.52],[.8,.55],[1,.58],.12,.9],[[.4,.75],[.12,.68],[0,.6],.1,1],[[.42,.85],[.05,.97],.09,.9],[[.7,.82],[1,.95],.1,.8]],
+  zhangfei:[[[.56,.13],[.35,.1],[.15,.12],.12,1],[[.68,.3],[.65,.66],.12,.7],[[.18,.3],[.02,.32],.06,.8],[[.5,.7],[.18,.95],.1,.7],[[.92,.45],[.9,.65],.05,.8]],
+  baogong:[[[.54,.25],[.27,.27],.05,.9],[[.67,.25],[.86,.25],.05,.9],[[.62,.42],[.64,.64],.07,.7],[[.3,.5],[.08,.92],.13,.7],[[.9,.34],[.88,.55],.09,.6],[[.55,.72],[.52,.95],.05,.6]],
+  wangxizhi:[[[.52,.25],[.3,.33],[.12,.33],.09,1],[[.3,.17],[.05,.32],.1,.6],[[.68,.24],[.95,.18],.09,.6],[[.35,.45],[.12,.66],.1,.7],[[.9,.45],[.97,.68],.09,.8]],
+  huoqubing:[[[.52,.15],[.3,.15],[.02,.13],.1,1],[[.32,.66],[.02,.64],.09,1],[[.4,.85],[.04,.95],.09,.7],[[.7,.8],[.97,.82],.06,.4]],
+  xiangyu:[[[.5,.2],[.25,.1],[.02,.32],.13,1],[[.35,.75],[.02,.88],.1,.8],[[.6,.75],[.97,.95],.1,.8]],
+  mulan:[[[.6,.15],[.3,.13],[.03,.06],.14,1],[[.36,.42],[.12,.52],[0,.7],.16,1],[[.96,.6],[.95,.8],.06,.8]],
+  lianpo:[[[.62,.34],[.4,.18],[.14,.14],.18,1],[[.66,.3],[.62,.03],.1,.8],[[.72,.3],[.88,.22],.09,.7],[[.66,.62],[.63,.92],.09,.8],[[.16,.55],[.02,.6],.07,.8]],
+  damo:[[[.55,.32],[.4,.2],[.22,.22],.13,1],[[.85,.74],[.94,.5],.09,.9],[[.1,.52],[.03,.36],.08,.9],[[.2,.78],[.02,.95],.08,.9],[[.8,.8],[.97,.92],.08,.8]],
+  luzhishen:[[[.24,.68],[.08,.73],.06,.5],[[.45,.85],[.35,1],.1,.4]],
+  peimin:[[[.49,.19],[.25,.17],[0,.27],.09,1],[[.6,.78],[.8,.9],.08,.5],[[.3,.7],[.05,.8],.09,.6]],
+  caocao:[[[.25,.35],[.12,.55],.09,.5],[[.32,.72],[.04,.85],.1,.6],[[.68,.2],[.62,.17],.05,.4]],
+  jingke:[[[.52,.36],[.2,.15],[.02,.04],.12,1],[[.6,.16],[.38,.08],.08,1],[[.4,.85],[.05,.97],.1,.8],[[.68,.62],[.78,.8],.05,.8],[[.75,.88],[.98,.93],.07,.7]],
+  zsf:[[[.42,.2],[.25,.32],[.06,.42],.1,1],[[.38,.12],[.14,.18],.05,1],[[.46,.3],[.42,.5],.07,.7],[[.32,.6],[.03,.66],.12,1],[[.4,.88],[.08,.97],.1,.9]]};
+ const {sin,cos,exp,hypot,min,max,PI}=Math,N=30,M=N+1,W=640,ID=['WindS','WindC','Wind2S','Wind2C','Body'].map(k=>'Param'+k);
+ function model(key,source){
+  const n=M*M,V=[],uv=[],idx=[],acc=[0,1,2,3,4].map(()=>new Float64Array(n*2)),tot=new Float64Array(n).fill(1e-3);
+  for(let j=0;j<M;j++)for(let i=0;i<M;i++){V.push(i/N-.5,.5-j/N);uv.push(i/N,j/N)}
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=j*M+i;idx.push(a,a+M,a+1,a+1,a+M,a+M+1)}
+  S[key].forEach((s,j)=>{const P=s.slice(0,-2),[r,amp]=s.slice(-2),L=[0];for(let i=1;i<P.length;i++)L.push(L[i-1]+hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+   const all=L[L.length-1],A=.045*amp*min(1.25,all/.4+.35);
+   for(let v=0;v<n;v++){const x=uv[v*2],y=uv[v*2+1];let best=9,T=0,dx=0,dy=0;
+    for(let i=1;i<P.length;i++){const [ax,ay]=P[i-1],bx=P[i][0]-ax,by=P[i][1]-ay,d=hypot(bx,by),u=max(0,min(1,((x-ax)*bx+(y-ay)*by)/d/d)),q=hypot(x-ax-u*bx,y-ay-u*by);if(q<best){best=q;T=(L[i-1]+u*(L[i]-L[i-1]))/all;dx=-by/d;dy=bx/d}}
+    const w=exp(-((best/r)**2)),e=w*w*T**1.6*A,p=2.4*T+.9*j,q=4.2*T+1.7*j;tot[v]+=w;
+    [cos(p),-sin(p),.42*cos(q),-.42*sin(q)].forEach((c,k)=>{acc[k][v*2]+=e*c*dx;acc[k][v*2+1]+=e*c*(dy+.35)})}});
+  for(let v=0;v<n;v++){for(let k=0;k<4;k++){acc[k][v*2]/=tot[v];acc[k][v*2+1]/=-tot[v]}
+   const x=uv[v*2],y=uv[v*2+1];acc[4][v*2]=(x-.55)*.012*exp(-(((y-.62)/.22)**2));acc[4][v*2+1]=.0085*max(0,min(1,(1-y)/.55))**.8}
+  const f=[a=>sin(a),a=>cos(a),a=>sin(2*a),a=>cos(2*a),a=>sin(a-.6)];
+  return {version:1,name:key,canvas:{width:W,height:W},parameters:ID.map(id=>({id,min:-1,max:1,default:0})),textures:[{source}],
+   parts:[{id:'body',color:[1,1,1,1],width:W,height:W,transform:{x:0,y:0},order:0,texture:{index:0,uv:{x:0,y:0,width:1,height:1}},mesh:{vertices:V,uvs:uv,indices:idx},
+    warps:ID.map((parameter,k)=>({parameter,keyforms:[-1,1].map(value=>({value,offsets:Array.from(acc[k],o=>o*value)}))}))}],
+   loops:{Idle:[{description:'idle',duration:4,fadeIn:0,fadeOut:0,curves:ID.map((parameter,k)=>({parameter,interpolation:'linear',keys:Array.from({length:33},(_,i)=>[i/8,f[k](i/16*PI)])}))}]}}}
+ let lib=null,off=false;const live=new Map();
+ const engine=()=>lib||(lib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='./art105/iki.js';s.onload=()=>self.IKI105?ok(self.IKI105):no(Error('iki'));s.onerror=()=>{lib=null;no(Error('iki'))};document.head.appendChild(s)}));
+ const still=()=>off||!/^https?:$/.test(location.protocol)||typeof WebGL2RenderingContext==='undefined'||matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const keyOf=src=>/art105\/face\/(\w+)\.webp/.exec(Art105.orig(src))?.[1];
+ const srcOf=el=>/url\(["']?([^"')]+)/.exec(el.style.backgroundImage)?.[1]||'';
+ const file=k=>'./art105/face/'+k+'.webp';
+ // 图还没下载好就先下载，拿到再换上
+ async function image(k){if(Art105.host)await Art105.pack('por');return Art105.now(file(k))}
+ // 引擎只收写在里面的图
+ const uri=async src=>{const r=await fetch(src);if(!r.ok)throw Error('image');const b=await r.blob();return new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(String(f.result).replace(/^data:[^;,]*/,'data:image/webp'));f.onerror=no;f.readAsDataURL(b)})};
+ async function start(k){
+  const c=document.createElement('canvas');c.className='live105';c.setAttribute('aria-hidden','true');const o={k,c,ready:false,used:performance.now()};live.set(k,o);
+  // 最多同时两位，多的先收起来
+  if(live.size>2){const [old]=[...live.values()].filter(x=>x!==o).sort((a,b)=>a.used-b.used);drop(old)}
+  try{const [E,src]=await Promise.all([engine(),image(k)]);if(live.get(k)!==o)return;
+   const m=E.loadIkiModel(JSON.stringify(model(k,await uri(src))));o.p=new E.IkiPlayer(c);const r=await o.p.load(m);if(r.failedTextures.length)throw Error('texture');
+   if(live.get(k)!==o){o.p.destroy();return}
+   o.m=new E.IkiMotion(m,i=>o.p.getParameter(i),(i,v)=>o.p.setParameter(i,v));o.m.update(0);c.addEventListener('webglcontextlost',()=>drop(o));o.ready=true;scan()}
+  catch(e){drop(o);if(++fails>2)off=true}}
+ let fails=0;
+ function drop(o){if(!o)return;if(live.get(o.k)===o)live.delete(o.k);o.ready=false;const h=o.c.parentElement;o.c.remove();h?.classList.remove('lv105');try{o.p?.destroy()}catch(_){}}
+ function fit(el,c){const s=getComputedStyle(el);c.style.objectPosition=s.backgroundPosition.split(',')[0];c.style.objectFit=/cover/.test(s.backgroundSize)?'cover':'contain'}
+ function scan(){
+  const list=[...document.querySelectorAll('#ui .portrait,#ui .vst.on .vst-img')];let n=0;
+  for(const el of list){const src=srcOf(el),k=keyOf(src);if(!k||!S[k])continue;
+   if(Art105.host&&src===file(k)&&!el.wait105){el.wait105=true;image(k).then(u=>{if(u!==src)el.style.backgroundImage='url('+u+')'},()=>{})}
+   if(still()||n>=2)continue;n++;const o=live.get(k);if(!o){start(k);continue}o.used=performance.now();
+   if(o.ready&&o.c.parentElement!==el){o.c.parentElement?.classList.remove('lv105');fit(el,o.c);el.appendChild(o.c);el.classList.add('lv105');draw(o)}}
+  if(list.length&&!raf)raf=requestAnimationFrame(loop)}
+ let raf=0,last=0;
+ function draw(o){try{o.m.update(performance.now());o.p.renderFrame()}catch(_){drop(o)}}
+ function loop(t){raf=0;let any=false;
+  for(const o of [...live.values()]){if(o.ready&&o.c.isConnected){any=true;if(t-last>=30&&!document.hidden)draw(o)}else if(o.ready&&t-o.used>15000)drop(o)}
+  if(t-last>=30)last=t;if(any||live.size)raf=requestAnimationFrame(loop)}
+ // 一段旧梦里有两位时，两位都站出来
+ function pair(el){const p=el.querySelector('.panel.book .portrait,.hd105 .portrait'),names=/江 湖 旧 梦[^]*?<h2>([^<]+)</.exec(el.innerHTML)?.[1]?.split(' · ');if(!p||!names||names.length<2)return;const u=faceFor(names[1].trim());if(!u||srcOf(p)===u)return;const q=p.cloneNode();q.classList.add('two105');q.style.backgroundImage='url('+u+')';p.classList.add('one105');p.after(q)}
+ {const f=setUI;setUI=function(){const el=f.apply(this,arguments);try{if(el?.querySelector?.('.portrait'))pair(el);scan()}catch(e){wlErr(e,'live105')}return el}}
+ new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&!n.classList.contains('live105')&&(n.matches('.portrait,.vst,.vst-img,.vnlayer')||n.querySelector?.('.portrait,.vst'))){try{scan()}catch(e){wlErr(e,'live105')}return}}).observe(document.getElementById('ui'),{childList:true,subtree:true});
+ return {scan,model,keys:Object.keys(S),state:()=>({off,fails,live:[...live.values()].map(o=>[o.k,o.ready,o.c.isConnected])})}
+})();
 
 // ================= V105：地面、道具、掉落物 =================
 const PROPS105={"s":7,"pad":2,"m":{"snowgrove":[0,0,476,364,64,48],"deadgrove":[478,0,476,357,64,47],"tallrock":[956,0,245,357,31,47],"boulder_b":[1203,0,469,350,63,46],"boulder_g":[0,366,469,350,63,46],"mast":[471,366,140,350,16,46],"ruin":[613,366,252,350,32,46],"rocks_b":[867,366,455,336,61,44],"rocks_g":[1324,366,455,336,61,44],"flagR":[1781,366,140,322,16,42],"pillar":[0,718,140,322,16,42],"wreck":[142,718,714,322,98,42],"wreck2":[858,718,714,322,98,42],"hpillar":[1574,718,168,308,20,40],"icepil":[1744,718,140,294,16,38],"pylon":[1886,718,112,294,12,38],"tent":[0,1042,322,294,42,38],"cage":[324,1042,252,280,32,36],"holo":[578,1042,364,280,48,36],"arch":[944,1042,357,259,47,33],"hut":[1303,1042,350,252,46,32],"snowpine":[1655,1042,252,252,32,32],"stand":[0,1338,490,252,66,32],"deadtree":[492,1338,245,245,31,31],"sacks":[739,1338,238,238,30,30],"tendril":[979,1338,126,238,14,30],"snowrock":[1107,1338,245,231,31,29],"statue":[1354,1338,238,231,30,29],"mushT":[1594,1338,168,210,20,26],"stalag":[1764,1338,126,210,14,26],"ore1":[0,1592,224,203,28,25],"ore2":[226,1592,224,203,28,25],"ore3":[452,1592,224,203,28,25],"cart":[678,1592,294,196,38,24],"cont":[974,1592,308,196,40,24],"contB":[1284,1592,308,196,40,24],"ice":[1594,1592,154,196,18,24],"lantern":[1750,1592,98,196,10,24],"rib":[0,1797,252,196,32,24],"mstump":[254,1797,238,189,30,23],"stump":[494,1797,238,189,30,23],"brazier":[734,1797,140,182,16,22],"hull":[876,1797,294,182,38,22],"barrel":[1172,1797,133,175,15,21],"coffin":[1307,1797,280,168,36,20],"console2":[1589,1797,210,168,26,20],"dish":[1801,1797,196,168,24,20],"egg":[0,1995,126,168,14,20],"eggP":[128,1995,126,168,14,20],"mushP":[256,1995,140,168,16,20],"stele":[398,1995,119,168,13,20],"crystal":[519,1995,140,154,16,18],"pod":[661,1995,154,154,18,18],"crate":[817,1995,140,140,16,16],"pebbles":[959,1995,357,140,47,16],"plant":[1318,1995,133,140,15,16],"bone":[1453,1995,126,126,14,14],"crate2":[1581,1995,140,126,16,14],"frozen":[1723,1995,196,126,24,14],"skull":[1921,1995,119,119,13,13],"debris":[0,2165,182,112,22,12],"vent":[184,2165,196,112,24,12],"wpool":[382,2165,238,112,30,12],"ggoo":[622,2165,196,105,24,11],"goo":[820,2165,196,105,24,11],"fire":[1018,2165,154,98,18,10],"mushS":[1174,2165,112,98,12,10],"rock":[1288,2165,140,98,16,10],"lamp":[1430,2165,84,77,8,7]}};
@@ -30935,7 +31063,7 @@ addEventListener('pageshow',()=>Fx105.clear());
   else if(sk==='yunv'||sk==='zhemei'||sk==='f_yunvtaiji'){g.save();g.globalAlpha*=sat((1-u)*2);put(g,'ice',key,o.x,o.y,R*1.7*ease(u*2),R*1.5*ease(u*2),R);g.restore()}
   else if(sk==='bangfa'){g.save();g.globalAlpha*=1-u;put(g,'whirl',key,o.x,o.y,R*2.1,R*2.1,u*6);g.restore()}}
  const LOW={taiji:1,vortex:1};F.heroes=(g,b,t,low,floorOnly)=>{if(!F.ready())return;const p=player,al=A0(),many=low||b.atks.length>20;g.save();
-  // 玉女剑：真剑绕身
+  // 剑器舞：真剑绕身
   if(b.orbs?.length&&!floorOnly){for(const o of b.orbs){const X=p.x+cos(o.a)*72*S.area,Y=p.y-6+sin(o.a)*72*S.area*.85;g.globalAlpha=al*.55;g.save();g.translate(p.x,p.y-6);g.scale(1,.85);g.rotate(o.a);g.scale(1,.5);put(g,'slash','frost',0,0,74*S.area*1.05,74*S.area*2.1,0,0,0,.5);g.restore();g.globalAlpha=al;put(g,'sword','frost',X,Y,62,17,o.a+PI/2+.18)}}
   let budget=many?14:34;
   for(const o of b.atks){if(!(o.t>=0||o.t<0)||!!LOW[o.kind]!==!!floorOnly)continue;const x=o.x,y=o.y,v=o.t,k=sat(v/(o.life||.46)),R=o.R||28,key=rk(o);if(o.kind!=='beam'&&o.kind!=='line'&&o.kind!=='slash'&&x!=null&&y!=null&&!vis(x,y,R+150))continue;if(--budget<0)break;
@@ -30963,7 +31091,7 @@ addEventListener('pageshow',()=>Fx105.clear());
     case 'beam':{const a={x:o.x0,y:o.y0},z={x:o.x2,y:o.y2},w=(o.w||9),q=min(1,(1-k)*2.6);if(!many){g.globalAlpha=A*q*.45;F.ribbon(g,[a,z],w*4.2*(1-.6*k),key,v*-1300)}g.globalAlpha=min(1,A*1.15)*q;F.ribbon(g,[a,z],w*2.7*(1-.75*k*k),key,v*-1300);if(!many){g.globalCompositeOperation='lighter';g.globalAlpha=A*q*.4;F.ribbon(g,[a,z],w*1.5*(1-.75*k*k),key,v*-1300);g.globalCompositeOperation='source-over';g.globalAlpha=A*q}F.flare(g,a.x,a.y,w*4,F.ramp(key)[1],.8);if(!many)put(g,'star',key,a.x,a.y,w*4,w*4,v*9);put(g,'burst',key,z.x,z.y,w*6,w*6,0,floor(1+k*6));break}
    }g.restore()}
   g.restore()};
- // 脚下那层：九阳的热浪、升级金光、蓄势
+ // 脚下那层：血气的热浪、升级金光、蓄势
  F.under=(g,b,t)=>{if(!F.ready()||b.dead)return;F.heroes(g,b,t,Perf85.busy,true);const p=player,al=A0();const jl=L('jiuyang');if(jl){const R=(55+jl*9)*S.area,h=b.v57?sat((b.v57.heat||0)/7):0;g.save();g.translate(p.x,p.y+16);g.scale(1,.62);g.globalAlpha=al*(.16+.2*h);F.area(g,'crust','sun',z=>{g.arc(0,0,R*z,0,TAU)});g.globalAlpha=al*(.5+.35*h);put(g,'rim','sun',0,0,R*2.1,R*2.1,t*.5);g.restore();g.save();g.globalAlpha=al*(.7+.3*h);flames(g,p.x,p.y+16,R*.97,Perf85.busy?6:11,26+12*h,'sun',t*.7,.62);g.restore()}
   if(b.lvT!=null&&t-b.lvT<.9){const u=(t-b.lvT)/.9;g.save();g.globalAlpha=1-u;g.translate(p.x,p.y+18);g.scale(1,.5);put(g,'nova','gold',0,0,250,250,0,floor(u*8));g.restore()}};
 }
@@ -31081,7 +31209,7 @@ drawWorldFx=(f=>function(){return Skin105.run(true,f)})(drawWorldFx);
 // 残留的光斑、浮尘
 drawGoo=function(){const b=battle;if(!b.goo)return;const F=Fx105,go=F.ready();b.goo=b.goo.filter(q=>{const a=b.time-q.t0;if(a>9)return false;if(!go)return true;const p=w2l(q.x,q.y),r=q.r*Math.min(1,a*6)/WU*2.1;if(p.x+r<0||p.x-r>LW||p.y+r<0||p.y-r>LH)return true;EC.save();EC.translate(p.x,p.y);EC.scale(1,.46);EC.globalAlpha=Math.min(1,(9-a)/2)*.34;F.put(EC,'pool',q.col,0,0,r*2,r*2,q.seed);EC.restore();EC.globalAlpha=1;return true})};
 drawDust=function(t){if(!dust)dust=Array.from({length:46},(_,i)=>({x:Math.random(),y:Math.random(),d:[.35,.6,1.25][i%3],s:Math.random()*6.28}));for(const d of dust){const x=((d.x*LW*1.3-CX*d.d+t*4*d.d)%(LW*1.3)+LW*1.3)%(LW*1.3)-LW*.15,y=((d.y*LH*1.3-CY*d.d-t*2)%(LH*1.3)+LH*1.3)%(LH*1.3)-LH*.15,r=d.d>1?1.9:1.1;EC.globalAlpha=(.3+.25*Math.sin(t*2+d.s))*(d.d>1?.8:.6);EC.drawImage(lightTex(d.d>1?'#ffd9a0':'#9fb0ff'),x-r,y-r,r*2,r*2)}EC.globalAlpha=1};
-// 武功留在场上的小物件：玉女飞剑、生死符、剑冢、游龙
+// 武功留在场上的小物件：剑器、招安符、剑冢、游龙
 const Bits105={yunv(p,x,y,t,five){if(!Fx105.ready())return false;const F=Fx105,a=ctx.globalAlpha;ctx.globalAlpha=.4;F.ribbon(ctx,[{x:p.x,y:p.y-6},{x,y}],five?12:8,'frost',t*-300);ctx.globalAlpha=1;F.put(ctx,'sword','frost',x,y,58,16,t*6);ctx.globalAlpha=a;return true},
  fu(e,t){if(!Fx105.ready())return false;const n=e.fu;for(let i=0;i<n;i++)Fx105.put(ctx,'ice','mint',e.x+(i-(n-1)/2)*13,e.y-(e.r||14)-22+Math.sin(t*4+i)*2,15,15,t*2+i);return true},
  tomb(q,a,t){if(!Fx105.ready())return false;const c=V59COL[q.id]||'#ffd23c';ctx.globalAlpha=a*.5;Fx105.put(ctx,'rim',c,q.x,q.y,70,40);ctx.globalAlpha=a;Fx105.put(ctx,'sword',c,q.x,q.y-34,76,20,Math.PI/2);return true},
