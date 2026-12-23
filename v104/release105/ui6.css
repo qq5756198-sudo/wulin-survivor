@@ -1,0 +1,51 @@
+/* ================= 右下角：闪、偷、夺 ================= */
+#tc.on button#tcq,#tc.on button#tcq.no{display:flex!important}
+#tc.on button:is(#tcd,#tcu,#tcq) svg{display:none!important}
+#tc.on button:is(#tcd,#tcu,#tcq){gap:3px}
+#tc.on button:is(#tcd,#tcu,#tcq) b{display:block!important;font:400 25px/1 var(--font-head)!important;text-shadow:0 1px 2px #0b0a0f!important;pointer-events:none;letter-spacing:0!important}
+#tc.on button:is(#tcd,#tcu,#tcq) small{display:block!important;font:700 12px/1 var(--font-body)!important;margin:0!important;color:#f4ecdc!important;opacity:1!important;pointer-events:none;text-shadow:0 1px 2px #0b0a0f!important;font-variant-numeric:tabular-nums}
+#tc.on button#tcd b{font-size:29px!important;color:#fff6e4!important}
+#tc.on button#tcd.cd b{opacity:.55}
+#tc.on button#tcu b{color:#ffdf9a!important}
+#tc.on button#tcu.rdy :is(b,small){color:#3a1605!important;text-shadow:none!important}
+#tc.on button#tcu.sg{background:radial-gradient(circle at 40% 34%,#fff0b8,#f0a734 45%,#b0521a 100%)!important}
+#tc.on button#tcu.sg :is(b,small){color:#3a1605!important;text-shadow:none!important}
+#tc.on button#tcq b{color:var(--qc,#cdb8ff)!important}
+#tc.on button#tcq.no b{color:#b7adbd!important}#tc.on button#tcq.no small{color:#b7adbd!important}
+#tc.on button#tcq.rdy{animation:tcq105 1.2s ease-in-out infinite}
+@keyframes tcq105{50%{box-shadow:0 0 0 2px #0b0a0f,0 0 0 5px var(--qc,#a991ee),0 0 22px var(--qc,#a991ee)}}
+#tc.on button#tcq.on105{background:var(--qc,#a991ee)!important}#tc.on button#tcq.on105 :is(b,small){color:#17131c!important;text-shadow:none!important}
+/* 按钮旁边的说明 */
+#say105{position:fixed;z-index:58;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(var(--rise97,30px) + var(--base97,73px)*2 + 12px + env(safe-area-inset-bottom,0px));width:max-content;max-width:min(256px,46vw);padding:9px 14px 10px;border-radius:10px;background:#1b1922f2;box-shadow:0 8px 24px #000a,inset 3px 0 #e8b04b;color:#e6dccb;font:400 14px/1.45 var(--font-body);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .16s,transform .16s,visibility .16s;pointer-events:none}
+#say105.on{opacity:1;visibility:visible;transform:none}
+#say105 b{display:block;color:#ffdf9a;font-weight:700}
+html.left97 #say105{right:auto;left:calc(14px + env(safe-area-inset-left,0px))}
+@media(max-aspect-ratio:1/1){#say105{max-width:74vw}}
+@media(max-height:350px){#say105{font-size:13px;padding:7px 12px}}
+body:has(#ui>*) #say105{opacity:0;visibility:hidden}
+/* ================= 点怪物：天赋清单 ================= */
+#ui .layer.foeL105{display:flex!important;align-items:center!important;justify-content:center!important;padding:max(10px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))!important;overflow:hidden!important;background:#0c0b1094!important}
+#ui .foe105{box-sizing:border-box;width:min(740px,100%)!important;height:auto!important;min-height:0!important;max-width:none!important;max-height:100%!important;margin:0!important;padding:14px 16px!important;display:flex!important;flex-direction:column;gap:10px;text-align:left!important;overflow:hidden!important;zoom:1!important;transform:none!important}
+.foe105 header{display:flex;align-items:center;gap:12px;flex:none}
+.foe105 header img{width:52px;height:52px;object-fit:contain;flex:none}
+.foe105 .ttl{min-width:0;flex:1 1 auto}
+#ui .foe105 h2{margin:0!important;font-size:26px!important;line-height:1.1!important}
+.foe105 .ttl span{font-size:13px;color:#c9bfb2}
+.foe105 nav{display:flex;gap:6px;flex-wrap:wrap}
+.foe105 nav button{border:0;border-radius:8px;padding:9px 12px;min-height:40px;background:#ffffff0d;color:#c9bfb2;font:700 14px/1.2 var(--font-body)}
+.foe105 nav button.on{background:#e8b04b26;color:#ffdf9a;box-shadow:inset 0 -2px #e8b04b}
+#ui .foe105 #foeGo{flex:none;margin:0!important}
+.foe105 .lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;min-height:0;align-content:start}
+.foe105 article{display:flex;gap:10px;padding:9px 12px 10px 10px;border-radius:9px;background:#ffffff0a}
+.foe105 article>i{flex:none;min-width:34px;height:24px;border-radius:6px;display:grid;place-items:center;font:700 13px/1 var(--font-body);font-style:normal;color:var(--c);background:#0b0a0f99;box-shadow:inset 0 0 0 1.5px var(--c)}
+.foe105 article>div{min-width:0}
+.foe105 h4{margin:1px 0 3px;font:700 16px/1.3 var(--font-body);color:#fff3da;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px}
+.foe105 h4 em{font:700 12px/1 var(--font-body);font-style:normal;padding:3px 6px;border-radius:5px;background:#ffffff14;color:#c9bfb2}
+.foe105 h4 em.can{background:#49c7a42e;color:#8ff0d4}
+#ui .foe105 article p{margin:0!important;font-size:14px!important;line-height:1.45!important;color:#d9cfc0!important;text-align:left!important}
+#ui .foe105 article p.br{color:#ffd58c!important;margin-top:2px!important}
+.foe105 article.off{opacity:.55}
+.foe105 footer{flex:none;font-size:13px;line-height:1.4;color:#c9bfb2}
+@media(max-aspect-ratio:1/1){.foe105 .lst{grid-template-columns:minmax(0,1fr)}.foe105 header{flex-wrap:wrap;gap:10px 12px}.foe105 .ttl{flex:1 1 0}.foe105 nav{order:3;width:100%}}
+/* 观众的话不压在血条和武功图标上 */
+body.duel87 #dm{top:max(calc(88px + env(safe-area-inset-top,0px)),var(--dmy105,0px))!important}

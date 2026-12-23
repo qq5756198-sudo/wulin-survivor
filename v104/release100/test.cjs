@@ -194,7 +194,7 @@ const draw102=b=>{
    assert.equal(FoeTalents102.hit(b,l+4,row.y0+5),e);
    assert(!FoeTalents102.hit(b,bar.x0-60,row.y0+5));
    const p=FoeTalents102.palette(e);
-   assert(bar.rows.length>1?words.includes(p.items.length+' 门天赋'):words.some(t=>String(t).startsWith(p.items[0].entry.n)));
+   {const line=words.map(String).find(t=>t.split('　')[0]===p.items[0].entry.n);assert(line);const left=/还有 ([0-9]+) 门/.exec(line);assert.equal(line.split('　').filter(x=>x&&!x.startsWith('还有 ')).length+(left?+left[1]:0),p.items.length,line)}
    assert(p.items.every(q=>pane.includes(esc(q.entry.n))));
   }
   rT.layouts++;

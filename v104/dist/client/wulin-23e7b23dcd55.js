@@ -10,6 +10,51 @@ const vault98=labMode98?(()=>{
 //  基础：低分辨率像素缓冲 + 光照 + 发光层
 // ============================================================
 const webImg=()=>{const i=new Image();if(/^https?:$/.test(location.protocol))i.crossOrigin='anonymous';return i};
+// ================= V105：取图 =================
+// 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
+const Art105=(()=>{
+ const P={"core":["core-8da7104c8f.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"face":["face-83075ea5fd.js","art105/face/chi.webp","art105/face/duan.webp","art105/face/erya.webp","art105/face/feng.webp","art105/face/guo.webp","art105/face/he.webp","art105/face/hong.webp","art105/face/huangys.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/linghu.webp","art105/face/longnv.webp","art105/face/mei.webp","art105/face/ouyang.webp","art105/face/qiao.webp","art105/face/ren.webp","art105/face/rong.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xing.webp","art105/face/xuzhu.webp","art105/face/yan.webp","art105/face/yang.webp","art105/face/yao.webp","art105/face/yideng.webp","art105/face/zhang.webp","art105/face/zsf.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-e73fd30047.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
+ const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
+ const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
+ const log=[],say=t=>{if(log.length<40)log.push(t)};
+ // 等一会儿再试；网络恢复或切回游戏时立刻再试
+ const pause=ms=>new Promise(r=>{const go=()=>{clearTimeout(t);removeEventListener('online',go);document.removeEventListener('visibilitychange',vis);r()},vis=()=>{if(!document.hidden)go()},t=setTimeout(go,ms);addEventListener('online',go);document.addEventListener('visibilitychange',vis)});
+ const wait=n=>Math.min(12000,350*2**n);
+ function script(k,n){return new Promise((ok,no)=>{
+  const s=document.createElement('script');s.async=true;s.src='./art105/pack/'+P[k][0]+(n?'?r='+n:'');
+  s.onload=()=>{s.remove();self.WLP105&&self.WLP105[k]?ok():no(new Error('包是空的'))};s.onerror=()=>{s.remove();no(new Error('没有下载到'))};document.head.appendChild(s)})}
+ function unpack(k){
+  const o=self.WLP105[k];delete self.WLP105[k];
+  for(const f in o){const t=atob(o[f]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);
+   const type=f.endsWith('.woff2')?'font/woff2':'image/webp',u=URL.createObjectURL(new Blob([a],{type}));urls.set(f,u);back.set(u,'./'+f);
+   if(type==='font/woff2')font(f,a.buffer)}
+  done.add(k);const s=document.documentElement.style;
+  for(const n of ['hero-title','bg-title']){const u=urls.get('art105/'+n+'.webp');if(u)s.setProperty('--a-'+n,'url('+u+')')}
+ }
+ function font(f,buf){try{const n=/(\w+)\.woff2$/.exec(f)[1],a=new FontFace(n==='head'?'WLHead':'WLPix',buf,n==='body'?{weight:'100 500'}:n==='bold'?{weight:'501 900'}:{});document.fonts.add(a);a.load().catch(()=>{})}catch(_){}}
+ // 一包最多连试 7 次；还不行就先放下，下次谁要用再从头试
+ function pack(k){
+  if(jobs.has(k))return jobs.get(k);
+  const job=(async()=>{for(let n=0;;n++){try{await script(k,n);unpack(k);return}catch(e){say('包 '+k+' '+e.message);if(n>=6){jobs.delete(k);throw new Error('图片没有下载完')}await pause(wait(n))}}})();
+  job.catch(()=>{});jobs.set(k,job);return job}
+ // 给一张图装上地址；src 是平时的相对地址
+ function load(im,src,giveUp){
+  if(!im.addEventListener){im.src=src;return im}
+  const f=norm(src),k=where.get(f);let n=0;
+  const next=()=>{
+   const u=urls.get(f);if(u){im.src=u;return}
+   if(!k||!web||!host&&n<2){im.src=n?src+(web?'?r='+n:''):src;return}
+   pack(k).then(()=>{im.src=urls.get(f)},()=>{if(giveUp&&n>=3)return giveUp(new Error('图片没有下载完'));n++;pause(wait(n)).then(next)})};
+  im.addEventListener('error',()=>{n++;say('图 '+f+' 第 '+n+' 次没取到');if(giveUp&&n>=6)return giveUp(new Error('图片没有下载完'));if(n>40||!web&&n>2)return;pause(wait(n)).then(next)});
+  next();return im}
+ // 有包里的地址就用包里的；orig 反查回平时的地址
+ const now=s=>urls.get(norm(s))||s,orig=s=>back.get(s)||s;
+ // 页面里直接写的 <img> 取不到时也补一次
+ if(web)addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.art105||!t.isConnected)return;const s=t.getAttribute('src');if(where.has(norm(s))){t.art105=true;load(t,s)}},true);
+ const loaded=im=>new Promise(ok=>{if(im.src&&im.complete&&im.naturalWidth)return ok();im.addEventListener('load',()=>ok(),{once:true})});
+ return {load,now,orig,pack,loaded,host,web,log,names:Object.keys(P),has:s=>where.has(norm(s)),state:()=>({host,done:[...done],urls:urls.size,log})}
+})();
 const cv=document.getElementById('c'), SC=cv.getContext('2d'), UI=document.getElementById('ui');
 let ctx=SC; // 招式绘制函数用的当前画笔，会在发光层/世界层之间切换
 let W=0,H=0,DPR=1,PX=3,LW=0,LH=0,VW=0,VH=0;
@@ -1179,10 +1224,10 @@ function drawBattle(){
     opening78.scene(b);return;
   }
   const ground100=LC;LC=Actors100.begin(b);try{
-  if(b.clash87)Clash87.actors(b);if(b.team83)Team83.actor(b);if(b.a84)Act84.allies(b);
-  Force104.under(LC,b);
+  if(b.clash87)Safe105.one('clash',()=>Clash87.actors(b));if(b.team83)Safe105.one('team',()=>Team83.actor(b));if(b.a84)Safe105.one('ally',()=>Act84.allies(b));
+  Safe105.one('under',()=>Force104.under(LC,b));
   {const list=b.enemies.slice();list.push(null);list.sort((a,c)=>(a?a.y:p.y)-(c?c.y:p.y));
-   for(const e of list){if(e===null){drawHeroLo();}else drawEnemyLo(e);}}if(b.twin)Weave90.draw(b);
+   for(const e of list){try{if(e===null){drawHeroLo();}else drawEnemyLo(e);}catch(err){Safe105.broke(err,e===null?'hero':'foe')}}}if(b.twin)Weave90.draw(b);
   }finally{LC=ground100}
   // ---- 发光层 ----
   EC.setTransform(1,0,0,1,0,0);EC.globalCompositeOperation='source-over';EC.globalAlpha=1;EC.clearRect(0,0,LW,LH);EC.globalCompositeOperation='lighter';
@@ -5308,8 +5353,8 @@ function tActiveBase(q){const b=battle,p=player,D=tPD(),c=TCOL[TAL[q].t][0];
 
 // 手机「夺」按钮
 {const q=document.createElement('button');q.id='tcq';q.className='no';q.setAttribute('aria-label','夺天');q.innerHTML='<b>夺</b><small>夺天</small>';TC.appendChild(q);
- holdBtn(q,null,tUse);
- setInterval(()=>{const T=run&&run.teq&&TAL[run.teq];if(!T||!battle){q.classList.add('no');return;}q.classList.remove('no');q.style.setProperty('--qc',TCOL[T.t][0]);
+ holdBtn(q,null,()=>tUse());
+ setInterval(()=>{const T=run&&run.teq&&TAL[run.teq];if(!T||!battle){q.classList.add('no');q.classList.remove('rdy','on105');q.style.setProperty('--k','0%');q.style.setProperty('--qc','#8d8496');return;}q.classList.remove('no');q.classList.toggle('on105',T.k==='p'&&!!battle.tOn);q.style.setProperty('--qc',TCOL[T.t][0]);
   const k=T.k==='p'?1:Math.min(1,(run.tch||0)/TNEED[T.t]);q.style.setProperty('--k',Math.round(k*100)+'%');q.classList.toggle('rdy',T.k==='p'?!battle.tOn:k>=1);},200);}
 
 // ================= v39：天赋第二版：数量随机、更难破、更狠，新增 50 个 =================
@@ -7332,7 +7377,7 @@ ${Object.keys(MAPCOL).map(k=>`.node.${k}{--c:${MAPCOL[k]};}`).join('')}
 // ---------- 对话：记录左右两侧最近的说话人 ----------
 // 立绘去底：从四边把和角落同色的底色抠掉（有的头像带深色方底）
 const FACECUT={};
-function faceCut(src){if(src.includes('seat79-')||src.includes('art105/'))return src;if(FACECUT[src]!==undefined)return FACECUT[src]||src;FACECUT[src]=null;const im=new Image();im.onload=()=>{try{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);
+function faceCut(src){{const s=Art105.orig(src);if(s.includes('seat79-')||s.includes('art105/'))return src}if(FACECUT[src]!==undefined)return FACECUT[src]||src;FACECUT[src]=null;const im=new Image();im.onload=()=>{try{const w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.drawImage(im,0,0);
   const d=g.getImageData(0,0,w,h),a=d.data,bg=[a[0],a[1],a[2]],seen=new Uint8Array(w*h),st=[];
   const ok=i=>a[i*4+3]<24||Math.abs(a[i*4]-bg[0])+Math.abs(a[i*4+1]-bg[1])+Math.abs(a[i*4+2]-bg[2])<34;
   for(let x=0;x<w;x++){st.push(x,(h-1)*w+x);}for(let y=0;y<h;y++){st.push(y*w,y*w+w-1);}
@@ -12566,9 +12611,9 @@ function tcLabels73(b,k){
  const put=(el,t)=>{if(el&&el.textContent!==t)el.textContent=t};
  put(mob73dash,player&&player.dashCd>0?player.dashCd.toFixed(1)+'秒':'冲刺');
  const need=run.ultNeed||100,n=Math.floor(Math.min(need,b.ult||0)),wait=Math.ceil(ULT_CD-(run.ultClock||0));
- put(mob73unit,b.surge?Math.max(0,ultDur()-b.surge.t).toFixed(1)+'秒':k>=1?'换日！':n>=need&&wait>0?wait+'秒':n?n+'/'+need:'偷天换日');
+ put(mob73unit,b.surge?Math.max(0,ultDur()-b.surge.t).toFixed(1)+'秒':k>=1?'就绪':n>=need&&wait>0?wait+'秒':n+'/'+need);
  const t=run.teq&&TAL[run.teq];
- if(t)put(mob73tal,t.k==='p'?(b.tOn?'已开启':'开启'):(run.tch||0)>=TNEED[t.t]?'就绪':(run.tch||0)+'/'+TNEED[t.t]);
+ put(mob73tal,!t?'没有':t.k==='p'?(b.tOn?'已开启':'开启'):(run.tch||0)>=TNEED[t.t]?'就绪':(run.tch||0)+'/'+TNEED[t.t]);
 }
 function type73(t,x,y,fs,col,max,align='center'){
  if(!(max>0))return;
@@ -15560,10 +15605,10 @@ const portrait76=(()=>{
  const mounted=new WeakMap(),images=new Map();
  function prepare(src){
    if(images.has(src))return images.get(src);
-   const im=webImg();images.set(src,im);im.src=src;return im
+   const im=webImg();images.set(src,im);return Art105.load(im,src)
  }
  function mount(el,src,who,speaker,check,shop){
-   if(!el||!who||!profiles[who]||!src||typeof requestAnimationFrame!=='function')return;if(src.includes('art105/')){el.classList.add('f105');const on=()=>{if(!el.isConnected)return clearInterval(id);el.classList.toggle('talk',!!(speaker&&check()))},id=setInterval(on,90);on();return ()=>clearInterval(id)}
+   if(!el||!who||!profiles[who]||!src||typeof requestAnimationFrame!=='function')return;if(Art105.orig(src).includes('art105/')){el.classList.add('f105');const on=()=>{if(!el.isConnected)return clearInterval(id);el.classList.toggle('talk',!!(speaker&&check()))},id=setInterval(on,90);on();return ()=>clearInterval(id)}
    mounted.get(el)?.();
    if(typeof REDUCED!=='undefined'&&REDUCED){if(shop)el.style.animation='none';else if(el.parentElement)el.parentElement.style.animation='none';return}
    const profile=profiles[who],seed=Object.keys(profiles).indexOf(who)*.217+.23;
@@ -15607,7 +15652,7 @@ const portrait76=(()=>{
 function faces76(wrap,isTalking){
  const F=SPRITE_DATA._faces2||{},entries=Object.keys(F),dispose=[];
  for(const el of wrap.querySelectorAll('.vst-img')){
-  const src=el.dataset.src,who=entries.find(k=>F[k]===src),active=el.parentElement.classList.contains('on');
+  const src=el.dataset.src,who=entries.find(k=>F[k]===src||Art105.orig(F[k])===Art105.orig(src)),active=el.parentElement.classList.contains('on');
   const stop=portrait76.mount(el,src,who,active,isTalking,false);if(stop)dispose.push(stop)
  }
  return ()=>dispose.forEach(fn=>fn())
@@ -15621,10 +15666,10 @@ function shopFace76(el,src){
 // V74. Render only. The combat clock drives limb phases, tells, hits and trails.
 const Five79=['白昼议长','赤曜议长','沧溟议长','万相议长','玄穹议长'];
 const masks79=['#ffcc64','#ff5010','#38eafe','#acff41','#dc88ff'];
-{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','乔峰':'./art105/face/qiao.webp','杨过':'./art105/face/yang.webp','令狐冲':'./art105/face/linghu.webp','小龙女':'./art105/face/longnv.webp','张无忌':'./art105/face/zhang.webp','郭靖':'./art105/face/guo.webp','段誉':'./art105/face/duan.webp','黄药师':'./art105/face/huangys.webp','欧阳锋':'./art105/face/ouyang.webp','风清扬':'./art105/face/feng.webp','黄蓉':'./art105/face/rong.webp','一灯':'./art105/face/yideng.webp','张三丰':'./art105/face/zsf.webp','洪七公':'./art105/face/hong.webp','虚竹':'./art105/face/xuzhu.webp','任我行':'./art105/face/ren.webp','梅超风':'./art105/face/mei.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)group[k]=F105[k]}
+{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','乔峰':'./art105/face/qiao.webp','杨过':'./art105/face/yang.webp','令狐冲':'./art105/face/linghu.webp','小龙女':'./art105/face/longnv.webp','张无忌':'./art105/face/zhang.webp','郭靖':'./art105/face/guo.webp','段誉':'./art105/face/duan.webp','黄药师':'./art105/face/huangys.webp','欧阳锋':'./art105/face/ouyang.webp','风清扬':'./art105/face/feng.webp','黄蓉':'./art105/face/rong.webp','一灯':'./art105/face/yideng.webp','张三丰':'./art105/face/zsf.webp','洪七公':'./art105/face/hong.webp','虚竹':'./art105/face/xuzhu.webp','任我行':'./art105/face/ren.webp','梅超风':'./art105/face/mei.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
 Five79.forEach((name,i)=>{
  const file='./seat79-'+i+'.webp';
- for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)group[name]=file;
+ for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,name,{enumerable:true,configurable:true,get:()=>Art105.now(file)});
 });
 // Council portraits. All anchors are measured in the original 294 × 354 image.
 // The frame is still. Each jewel, lid, eye, flame and orbit has its own pivot.
@@ -16904,7 +16949,7 @@ function mantle79(g,a,id,t,phase,move,wind,cast,power,tier,hit){return;
  }
  const boot=loadSprites;
  loadSprites=()=>Promise.all([boot(),Promise.all(files.map((url,i)=>new Promise((ok,no)=>{
-  const load=retry=>{const img=webImg();img.decoding='async';img.onload=()=>{textures[i]=img;ok()};img.onerror=()=>retry?no(new Error('图集读取失败 '+(i+1))):setTimeout(()=>load(true),420);img.src=url};load(false)
+  const img=webImg();img.decoding='async';img.onload=()=>{textures[i]=img;ok()};Art105.load(img,url,()=>no(new Error('图集读取失败 '+(i+1))))
  }))) ]).then(([result])=>{setupIcons();return result});
  return {dot80,actors,idOf,draw,release,body,down,paint,trail,eventArt,ally,badge,icon,activity:e=>poseState.get(e)?.p75}
 })();
@@ -16921,7 +16966,7 @@ function openGallery74(initial){
  const framing80=[[584,698,32,-65],[708,698,6,18],[658,698,-9,-32],[706,698,-29,-130],[708,637,-18,-130],[658,698,72,-48],[708,698,32,-97],[695,698,13,-100],[708,698,-22,-104],[636,698,48,-42],[672,698,-24,-93],[687,698,5,-47],[688,698,-24,-97],[643,698,-25,-56],[697,698,1,-65],[708,698,-2,-56],[666,597,-48,-130],[583,624,94,-130],[686,698,-26,-40],[708,603,33,-89],[656,597,86,-130],[705,698,-7,-129],[686,698,-10,-71],[689,698,-7,-63],[636,698,-17,-46],[708,597,1,-130],[693,698,-35,-66],[641,698,53,-15],[658,698,-41,-81],[666,698,-49,-48],[678,667,15,-130],[665,698,50,-65],[622,698,-49,-47],[545,597,72,-113],[567,667,-24,-130],[655,698,-10,-24],[696,698,-15,-81],[680,698,-32,-24],[645,698,-75,-129],[596,698,0,-102],[628,698,-40,-40],[650,698,-47,-130],[565,576,70,-108],[629,698,24,-129],[676,698,-43,-97],[607,547,-19,-130],[620,698,45,-4],[708,698,6,-40],[603,698,56,-16],[651,698,32,40],[643,674,-57,-105],[596,698,48,-59],[550,698,0,-4],[678,683,-2,-130],[622,698,-33,-97],[579,698,8,-105],[662,698,-29,-89],[535,652,121,-130],[609,698,32,-38],[579,624,105,-130],[648,698,-14,-105],[620,698,-51,-59],[603,637,-8,-130],[636,551,80,-130],[635,698,33,-40],[571,541,29,-130],[671,541,-59,-130],[530,698,49,-35],[650,637,-63,-130],[643,698,-41,-107],[516,698,123,-60],[616,682,-57,-65],[689,637,-7,-130],[643,667,41,-130],[505,551,54,-130],[629,698,40,-16],[651,698,-16,-129],[617,698,41,-51],[658,698,8,-130],[658,698,-46,-60],[544,521,54,-130],[545,636,105,-65],[524,698,93,-129],[518,652,102,-130],[682,698,-16,-113],[642,698,-40,-104],[514,512,70,-130],[643,698,-41,-78],[531,698,49,-105],[644,698,8,-8],[596,698,32,-81],[560,503,46,-130],[649,698,-32,-81],[556,674,72,-40],[613,698,-90,-85],[654,698,-108,-4],[643,597,-25,-130],[648,503,29,-130],[642,683,-71,-130],[641,551,5,-130],[707,692,-57,-107],[609,644,48,-121],[649,610,-64,-130],[567,667,137,-130],[674,698,24,-40],[616,698,8,-12],[551,683,97,-130],[567,567,73,-73],[478,698,114,-108],[574,597,15,-130],[602,698,-7,-12],[530,521,32,-129],[556,541,153,-130],[545,698,104,-56],[544,562,38,-130],[590,698,24,-130],[556,636,120,-65],[561,698,-81,-52],[551,590,48,-56],[571,622,-3,-113],[504,698,112,-56],[640,652,-107,-130],[545,698,89,-89],[584,541,97,-130],[584,698,16,16],[515,698,42,-49],[549,651,29,-129],[551,551,-16,-130],[567,541,24,-130],[653,624,-67,-130],[578,551,-25,-130],[545,521,8,-130],[556,579,40,-105],[667,651,-47,-129],[564,541,22,-130],[661,636,11,-49],[596,521,-5,-130],[708,521,-27,-130]];
  const heroID=138,preferred=[135,82,112,50,0,139,heroID];
  const faces=Five79.map((name,i)=>{
-   const im=webImg();im.src='./seat79-'+i+'.webp';
+   const im=Art105.load(webImg(),'./seat79-'+i+'.webp');
    return {im,name,color:masks79[i],line:['八日归冠','熔炉吐息','沧海逆雨','六面轮醒','双星折叠'][i]}
  });
  const faceStage=mk(588,708),fg=faceStage.getContext('2d');
@@ -17008,7 +17053,7 @@ function openGallery74(initial){
    $('#prev74').disabled=$('#next74').disabled=lo===heroID;
    Array.from(cats.children).forEach((b,k)=>b.setAttribute('aria-pressed',String(k===j)));
    for(let i=lo;i<hi;i++){
-    const b=document.createElement('button'),img=new Image();img.alt='';img.src=i>heroID?'./seat79-'+(i-139)+'.webp':i===heroID?Hero76.icon():Art74.icon(i);b.append(img,document.createTextNode(actorFor(i).name));
+    const b=document.createElement('button'),img=new Image();img.alt='';img.src=i>heroID?Art105.now('./seat79-'+(i-139)+'.webp'):i===heroID?Hero76.icon():Art74.icon(i);b.append(img,document.createTextNode(actorFor(i).name));
     b.onclick=()=>show(i);list.append(b)
    }
    show(first??preferred[j]??lo)
@@ -17100,7 +17145,8 @@ function openGallery74(initial){
 
 async function bootWulin(){
   const fontReady=document.fonts?.load ? Promise.all([document.fonts.load('24px WLPix'),document.fonts.load('24px WLSky','岳咎')]).catch(()=>{}) : Promise.resolve();
-  await loadSprites();
+  const wait105=Boot105();
+  await loadSprites();await wait105;
   try{
     const r=document.documentElement.style;
     r.setProperty('--hero-face','url('+heroPortrait().toDataURL()+')');
@@ -17895,7 +17941,7 @@ function journal77(){
  <h2>航行簿</h2><div class="folio77" tabindex="0">
  <h3>春秋蝉的证物　${clear.length} / 3</h3><p>先打赢「赴会试炼」的三阵。上次没打通的主线，这次接着挑战。打通后，下次会从本轮剩下的主线中随机抽一条。</p><p>${clear.length===3?'第四幕已开放。回到标题，选择「第四幕 · 天骄战」。':'三线全部通关后，解锁第四幕资格。'}</p>
  ${paths77.map((p,k)=>!clear.includes(k)&&!(found&(1<<k))?'':`<article style="--ink:${p.ink}">${emblem77(k)}<div><b>${p.name}　·　${clear.includes(k)?p.proof:p.item}</b><p>${clear.includes(k)?'《'+p.ending+'》　'+p.note:p.lead}</p></div></article>`).join('')}
- <div class="five79">${seats.map((it,i)=>`<figure><img src="./seat79-${i}.webp" alt="" loading="lazy"><figcaption>${it.who.slice(0,2)}</figcaption></figure>`).join('')}</div><h3>五席奇遇　${seats.filter(it=>store.seats.includes(it.id)).length} / 5</h3><p>选遗物，本局获得对应加成。选 30 晶石，就不拿遗物。两种选择都会记入航行簿。</p>
+ <div class="five79">${seats.map((it,i)=>`<figure><img src="${Art105.now(`./seat79-${i}.webp`)}" alt="" loading="lazy"><figcaption>${it.who.slice(0,2)}</figcaption></figure>`).join('')}</div><h3>五席奇遇　${seats.filter(it=>store.seats.includes(it.id)).length} / 5</h3><p>选遗物，本局获得对应加成。选 30 晶石，就不拿遗物。两种选择都会记入航行簿。</p>
  ${seats.map(it=>store.seats.includes(it.id)?`<details><summary>${esc(it.who)}　／　${esc(it.n)}</summary><p>${esc(it.lore)}　${esc(it.d)}</p></details>`:`<p>第 ${it.f} 层　·　${esc(it.title)}　未探访</p>`).join('')}</div>
  <footer>${clear.length===3?'<button class="goldBtn77" id="secret77">翻开第十七页</button>':''}<button id="back77">回标题</button></footer></section>`);
  animateCouncil80(sheet);
@@ -27882,7 +27928,7 @@ const Motion100=(()=>{
   if(!i)return;
   const key=id+'-'+i;
   if(!cache.has(key)){
-   const im=webImg();im.decoding='async';im.src='./art105/foes/'+key+'.webp';cache.set(key,im)
+   const im=webImg();im.decoding='async';Art105.load(im,'./art105/foes/'+key+'.webp');cache.set(key,im)
   }
   const im=cache.get(key);if(im.complete&&im.naturalWidth)return im
  }
@@ -28406,7 +28452,7 @@ const Rig103=(()=>{
   }finally{g.restore()}
   return true
  }
- return {prepare,draw}
+ return {prepare,draw,flush(){pages.clear()}}
 })();
 
 // Character atlas shared by the battle renderer and the in-game bestiary.
@@ -28432,7 +28478,7 @@ const Foes100=(()=>{
  function image(id){
   if(!(id>=0&&id<45))return null;
   if(cache[id])return cache[id];
-  const im=webImg();im.decoding='async';im.src=file(id);cache[id]=im;return im
+  const im=webImg();im.decoding='async';Art105.load(im,file(id));cache[id]=im;return im
  }
  function warm(ids){
   for(const id of ids){
@@ -28631,16 +28677,18 @@ const Actors100=(()=>{
   frame=null;
   // Keep small animated joints legible on the high resolution plane in all five acts.
   if(!b)return LC;
-  if(!plane){plane=layerCanvas(4,4);hd=plane.getContext('2d')}
+  if(Safe105.flat(plane))return LC;
+  if(!plane||Safe105.stale){plane=layerCanvas(4,4);hd=plane.getContext('2d');Safe105.stale=false}
   if(!hd)return LC;
   const ratio=max(1,min(PX*DPR,Perf85.busy||QUAL==='low'?1.6:3.5,Math.sqrt(2850000/(LW*LH))));
   const w=Math.ceil(LW*ratio),h=Math.ceil(LH*ratio);
   if(plane.width!==w||plane.height!==h){plane.width=w;plane.height=h}
-  hd.setTransform(1,0,0,1,0,0);hd.clearRect(0,0,w,h);hd.setTransform(w/LW,0,0,h/LH,0,0);hd.globalCompositeOperation='source-over';hd.globalAlpha=1;hd.imageSmoothingEnabled=true;
+  hd.setTransform(1,0,0,1,0,0);hd.clearRect(0,0,w,h);hd.setTransform(w/LW,0,0,h/LH,0,0);hd.globalCompositeOperation='source-over';hd.globalAlpha=1;hd.imageSmoothingEnabled=true;hd.filter='none';
   frame=b;return hd
  }
  function compose(){
   if(frame!==battle||!frame||!plane)return;
+  Safe105.probe(plane,hd);
   SC.save();SC.imageSmoothingEnabled=true;SC.drawImage(plane,0,0,LW*PX,LH*PX);SC.restore()
  }
  function idOf(b,e){
@@ -29113,7 +29161,7 @@ const FoeTalents102=(()=>{
  function hit(b,x,y){
   const bar=b?.bars89;
   if(!bar?.rows||x<bar.x0-40||x>bar.x0+bar.width+40)return;
-  return bar.rows.find(r=>(r.x0==null||x>=r.x0-6&&x<=r.x1+6)&&r.step&&y>=r.y0-1&&y<r.y0+r.step+3&&!r.e.dead&&r.e.hp>0)?.e
+  return bar.rows.find(r=>(r.x0==null||x>=r.x0-6&&x<=r.x1+6)&&r.step&&(r.h0==null?y>=r.y0-1&&y<r.y0+r.step+3:y>=r.h0&&y<r.h1)&&!r.e.dead&&r.e.hp>0)?.e
  }
  addEventListener('pointerdown',ev=>{
   if(ev.button>0||!tcBattleActive()||tcControlHit(ev)||!battle.bars89?.rows)return;
@@ -29121,7 +29169,7 @@ const FoeTalents102=(()=>{
   const e=hit(battle,(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height);
   if(!e)return;
   ev.stopPropagation();ev.preventDefault();
-  focus=e;try{showPause()}finally{focus=null}
+  Foe105.open(e)
  },true);
  return {bind,layout,paint,details,hit,palette,stateOf}
 })();
@@ -30143,11 +30191,31 @@ const K105={ink:'#0b0a0f',panel:'#1b1922',bone:'#f4ecdc',dim:'#a59d9c',gold:'#e8
 // 每幕一套点缀色：主色、深色、亮色
 const ACT105=[null,['#ff9d5c','#d9632a','#ffd2ac'],['#c79bff','#7d4fd0','#e6d2ff'],['#7fd4ff','#3489c7','#cdf0ff'],['#ff8a78','#c33a34','#ffcdc2'],['#ffe2a0','#d9a441','#fff3d2']];
 const act105=()=>ACT105[(run&&run.act)||1]||ACT105[1];
-const img105=(()=>{const m=new Map();return n=>{let i=m.get(n);if(!i){i=webImg();i.decoding='async';i.src='./art105/'+n+'.webp';m.set(n,i)}return i}})();
+const img105=(()=>{const m=new Map();return n=>{let i=m.get(n);if(!i){i=webImg();i.decoding='async';m.set(n,i);Art105.load(i,'./art105/'+n+'.webp')}return i}})();
 const ok105=i=>i&&i.complete&&i.naturalWidth>0;
 const svg105=(n,c)=>ICP[n]?'<svg class="i105'+(c?' '+c:'')+'" viewBox="0 0 512 512" aria-hidden="true"><path d="'+ICP[n]+'"/></svg>':'';
 // 脚本里后插入的旧样式会压在后面，把新样式挪到最后
 {const s=document.getElementById('ui105');if(s)document.head.appendChild(s)}
+
+// ================= V105：开场等图、之后在后台补图 =================
+// 主角、特效、地面、物件的图没到齐就不进标题，免得打起来看不到人
+function Boot105(){
+ const names=['hero-rig','fx','objs','props'],jobs=names.map(n=>Art105.loaded(img105(n)));
+ if(Art105.host)jobs.push(...['ink0','ink1','ink2','ink3','core','face'].map(k=>Art105.pack(k)));
+ let n=0;for(const j of jobs)j.then(()=>{n++;if(n<jobs.length)window.WLStart.progress(n,jobs.length,'正在下载图片')},()=>{});
+ return Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,60000))]).catch(()=>{})
+}
+{let late=false;const nap=ms=>new Promise(r=>setTimeout(r,ms));
+ // 一张一张来，不抢正在用的网速
+ const rest=async()=>{
+  if(Art105.host){for(const k of ['font','bg'])await Art105.pack(k).catch(()=>{});return}
+  if(!Art105.web)return;
+  for(const n of ['hero-title','bg-title','bg-act1','bg-act2','bg-act3','bg-rest','bg-shop','bg-ruin','bg-act4','bg-act5']){await Promise.race([Art105.loaded(img105(n)),nap(9000)])}
+ };
+ if(Art105.host)Art105.pack('font').catch(()=>{});
+ setTimeout(rest,2500);
+ // 第三幕起先把后两幕的人物取好
+ const t=setInterval(()=>{if(late||!run||run.act<3)return;late=true;clearInterval(t);if(Art105.host)(async()=>{for(const k of Art105.names)if(k.startsWith('foe'))await Art105.pack(k).catch(()=>{})})()},3000)}
 
 // ================= V105：主角骨骼贴图。动作曲线仍用原来的六套，画面换成和标题同一张原画 =================
 {const RIG={"thigh":[0,0,81,157,38.0,38.0,34.0,140.0],"wrench":[83,0,415,150,70.0,65.5,355.0,65.5],"head":[0,159,164,142,96.0,129.0,96.0,25.0],"fore":[166,159,63,137,28.0,14.0,36.0,106.0],"shin":[231,159,113,131,32.0,10.0,44.0,120.0],"torso":[346,159,120,129,60.0,116.0,56.0,12.0],"upper":[468,159,79,105,48.0,26.0,22.0,100.0],"skirt":[0,303,153,103,78.0,16.0,78.0,68.0]};
@@ -30366,11 +30434,11 @@ function sheet105(root,p){
  p.append(hd,bd);if(ft){let f=ft;if(ft.tagName==='BUTTON'){f=document.createElement('div');f.appendChild(ft)}f.classList.add('sf105');p.appendChild(f)}
  root.classList.add('pg105','sheet');root.classList.remove('scrolly','dim','deep')}
 {const f=dress105;dress105=function(el,html){f.apply(this,arguments);if(!el||!el.querySelector||!el.matches)return;const root=el.classList.contains('layer')?el:el.closest('.layer')||el;if(root.classList.contains('pg105')||root.classList.contains('mp105')||root.classList.contains('tl105')||root.classList.contains('vnlayer'))return;
-  const p=root.querySelector(':scope>.panel');if(p&&p.matches('.prep100,.sheet98,.gear99')){root.classList.add('pg105','full105');root.classList.remove('dim','scrolly');return}if(!p||p.classList.contains('cdxp')||p.querySelector('.title')||p.closest('.nosheet'))return;try{sheet105(root,p)}catch(e){wlErr(e,'sheet105')}}}
+  const p=root.querySelector(':scope>.panel');if(p&&p.matches('.prep100,.sheet98,.gear99')){root.classList.add('pg105','full105');root.classList.remove('dim','scrolly');return}if(!p||p.classList.contains('cdxp')||p.classList.contains('foe105')||p.querySelector('.title')||p.closest('.nosheet'))return;try{sheet105(root,p)}catch(e){wlErr(e,'sheet105')}}}
 // 名册的后几页是打开以后才换内容的，等它换完再排版
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,p=root&&root.querySelector(':scope>.panel.cdxp');if(p&&!root.classList.contains('pg105'))sheet105(root,p)}catch(e){wlErr(e,'codex105')}return r}}
 // 迫降之前：把三个人的头像放到按钮里；天魔录的计数用残页数
-{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',yj:'yan'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=new Image();i.src='./art105/face/'+s+'.webp';i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
+{const f=showCamp;showCamp=function(){const r=f.apply(this,arguments);try{const root=UI.firstElementChild,W={he:'erya',tz:'tuan',yj:'yan'};root.classList.add('camp105');root.querySelectorAll('.camp-b').forEach(b=>{const s=W[b.dataset.k];if(s){const i=Art105.load(new Image(),'./art105/face/'+s+'.webp');i.alt='';b.prepend(i)}})}catch(e){wlErr(e,'camp105')}return r}}
 {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);if(CDX_TAB==='tm'){const h=UI.querySelector('.cdxp h2');if(h)h.textContent='天魔录 '+Object.keys(pgHave()).length+' / '+PAGES.length}return r}}
 
 // ================= V105：字不被切、提示不挡选项 =================
@@ -30428,6 +30496,17 @@ const Hud105=(()=>{
  // 躲法提示：借用每个强敌出招时登记的“招名 + 躲法”
  function tip(b,x,y,w,foes){const c=foes.map(e=>e.cast89).filter(c=>c&&c.end>b.time).sort((a,d)=>(d.ult?1:0)-(a.ult?1:0))[0];if(!c)return false;const k=cl((b.time-c.start)*7)*cl((c.end-b.time)*5);g.save();g.globalAlpha=k;
   const n=c.name,h=c.hint||'',s=14,wn=wid(n,s),wh=h?wid(h,s):0,tw=wn+(h?wh+14:0)+26,X=x-tw/2;rr(X,y-15,tw,22,5);g.fillStyle=c.ult?'#5c1512e8':'#14121adb';g.fill();T(n,X+13,y+1,s,c.ult?'#ffb39f':'#ffd9a6','left',{st:0});if(h)T(h,X+13+wn+14,y+1,s,'#fff6e4','left',{st:0});g.restore();return true}
+ let dmY=-1;
+ // 天赋小牌子：放得下几个名字就写几个，放不下的写“还有几门”
+ function chip(items,cx,y,w){const fs=12;let t='',n=0;for(const p of items){const q=t+(t?'　':'')+p.entry.n,rest=items.length-n-1;if(t&&wid(q+(rest?'　还有 '+rest+' 门':''),fs)>w-34)break;t=q;n++}
+  if(n<items.length)t+='　还有 '+(items.length-n)+' 门';const tw=wid(t,fs),X=cx-tw/2-15;rr(X,y,tw+30,18,9);g.fillStyle='#17141dd9';g.fill();g.lineWidth=1;g.strokeStyle='#e8b04b80';g.stroke();T(t,X+10,y+13,fs,'#eadfcc','left',{st:0});
+  g.strokeStyle='#ffcf6b';g.lineWidth=1.8;g.lineJoin='round';g.beginPath();g.moveTo(X+tw+16.5,y+5.5);g.lineTo(X+tw+20.5,y+9);g.lineTo(X+tw+16.5,y+12.5);g.stroke()}
+ // 电脑上右下角也摆着“偷”“夺”两个钮，写明按哪个键
+ function dial(x,y,r,ch,key,sub,k,c,hot,off){g.globalAlpha=off?.62:1;g.beginPath();g.arc(x,y,r,0,PI*2);g.fillStyle=hot?c:'#1b1721e6';g.fill();g.lineWidth=4;g.strokeStyle='#2b2730';g.beginPath();g.arc(x,y,r-2,0,PI*2);g.stroke();if(k>0){g.strokeStyle=c;g.beginPath();g.arc(x,y,r-2,-PI/2,-PI/2+PI*2*k);g.stroke()}
+  T(ch,x,y+5,24,hot?'#2a1608':c,'center',{h:1,st:hot?0:2.4});T(sub,x,y+19,12,hot?'#2a1608':'#f4ecdc','center',{st:hot?0:2.2});g.globalAlpha=1;rr(x-11,y-r-13,22,18,5);g.fillStyle='#f4ecdc';g.fill();T(key,x,y-r+.5,13,'#1b1721','center',{st:0})}
+ function dials(b){const y=H-54,need=run.ultNeed||100,n=floor(min(need,b.ult||0)),k=ultK(),wait=ceil(ULT_CD-(run.ultClock||0)),t=run.teq&&TAL[run.teq],tn=t&&TNEED[t.t],on=t&&t.k==='p'&&b.tOn;
+  dial(W-122,y,34,'偷','E',b.surge?max(0,ultDur()-b.surge.t).toFixed(1)+'秒':k>=1?'就绪':n>=need&&wait>0?wait+'秒':n+'/'+need,b.surge?1:k,'#ffcf6b',b.surge||k>=1);
+  dial(W-44,y,34,'夺','Q',!t?'没有':t.k==='p'?(on?'已开启':'开启'):(run.tch||0)>=tn?'就绪':(run.tch||0)+'/'+tn,!t?0:t.k==='p'?1:min(1,(run.tch||0)/tn),t?TCOL[t.t][0]:'#b7adbd',on,!t)}
  function draw(){
   const b=battle;g=SC;HUDHIT.length=0;T_BOX=[];if(b)b._bb=null;if(!b||b.dead||UI.firstElementChild?.classList?.contains('pg105'))return;
   const tall=H>W,small=TOUCH.dev||H<520||W<680,sl=TOUCH.dev?safe73.l:0,sr=TOUCH.dev?safe73.r:0,st=TOUCH.dev?safe73.t:0,sb=TOUCH.dev?safe73.b:0,big=small?1:1.28;
@@ -30454,10 +30533,10 @@ const Hud105=(()=>{
     T(name,cx,y+s-2,s,'#fff3da','center',{h:1,st:3.2});const nw=wid(name,s,1);T(role,cx-nw/2-8,y+s-3,12,c[0],'right',{st:2.4});T(ceil(e.hp/e.maxHp*100)+'%',cx+nw/2+8,y+s-3,12,'#e6dccb','left',{st:2.4});
     y+=s+3;r.y=y;const marks=boss?(e.p3!=null||b.boss?[1/3,2/3]:[.5]):null;bar(x0+4,y,cw-8,fh,e.hp/e.maxHp,c[0],c[1],e.gh105=max(e.hp/e.maxHp,(e.gh105??1)-.004),marks);if(!i)b._bb={y,big:e};y+=fh+(b.clash87?.e===e?17:0)+3;
     if(b.clash87&&e===b.clash87.e){const s2=b.clash87;bar(x0+6,y-13,cw-60,3,s2.cast?1:1-max(0,s2.due-b.time)/s2.d.gap,s2.cast?'#ff7a52':'#efa05c','#ef954c',0,null,1);for(let j=0;j<2;j++){g.save();g.translate(x0+cw-18-j*17,y-11);g.rotate(PI/4);g.fillStyle=s2.used>j?'#35313e':j?'#8fd6ff':'#ffdf9a';g.fillRect(-4.5,-4.5,9,9);g.restore()}}
-    // 天赋：一行小字，点一下看破法
-    r.y0=y;if(foes.length>1){const it=FoeTalents102.palette(e).items;r.y0=y-fh-s-4;r.step=it.length?fh+s+4:0;r.x0=x0;r.x1=x0+cw;if(it.length){T(it.length+' 门天赋',cx,y+11,12,'#cbbfb0','center',{st:2.4,w:400});y+=15}}else{const items=FoeTalents102.palette(e).items;if(items.length&&(i===0||foes.length<3)){r.step=16;let t='',n=0;const fs=12;for(const p of items){const q=p.entry.n;if(wid(t+'　'+q,fs)>cw-60&&t)break;t+=(t?'　':'')+q;n++}if(n<items.length)t+='　+'+(items.length-n);if(!b.ult89||b.ult89.end<b.time||i)T(t,cx,y+12,fs,'#d6cbbb','center',{st:2.4,w:400});y+=17}else r.step=0}yMax=max(yMax,y);
+    // 天赋：一条小牌子，点一下看它有哪些天赋、怎么破
+    r.y0=y;r.h0=y-fh-s-5;r.x0=x0;r.x1=x0+cw;{const items=FoeTalents102.palette(e).items;r.step=items.length?17:0;if(items.length){chip(items,cx,y+1,cw-24);y+=20}r.h1=y+7}yMax=max(yMax,y);
     pointer(e,c[0],boss?'crowned-skull':e===b.rival?'crossed-swords':'horned-skull')});
-   if(foes.length)y=yMax;if(b.bars89)b.bars89.bottom105=y;const told=foes.length?tip(b,cx,y+13,cw,foes):false;
+   if(foes.length)y=yMax;if(b.bars89)b.bars89.bottom105=y;{const v=round((tall?max(y,ly)+66:foes.length?y+30:0));if(v!==dmY){dmY=v;document.documentElement.style.setProperty('--dmy105',v+'px')}}const told=foes.length?tip(b,cx,y+13,cw,foes):false;
    if(!foes.length&&!b.trial88){const sc=b.a84?b.a84.c.scene:b.team83?b.team83.c.title:sceneOf(b.floor).n,s=round(22*(small?1:1.25));if(clock){T(clock,cx,y+s,s,b.won?'#a5f0da':rem<=8&&!b.open78?'#ff9a86':'#fff3da','center',{h:1,st:3.4});y+=s+5;if(!b.won&&timed)bar(cx-min(110,cw*.3),y,min(220,cw*.6),4,b.open78?Cargo81.meter(b):b.time/b.dur,'#ffdf9a','#e8b04b',0,null,1);y+=8}
     if(b.time<4.5){g.globalAlpha=cl(b.time*3)*cl((4.5-b.time)*1.4);T('第 '+b.floor+' 层　'+sc,cx,y+15,14,'#e6dccb','center',{st:2.6});g.globalAlpha=1}}
    // 右上
@@ -30466,6 +30545,7 @@ const Hud105=(()=>{
    const bt=b.bounty;if(bt){const t=bt.done?'悬赏完成':bt.fail?'':bt.k==='kill'?'悬赏 '+(bt.got||0)+' / '+bt.need+'　'+max(0,ceil(bt.lim-b.time+bt.t0))+' 秒':'不受伤 '+floor(bt.got||0)+' / '+bt.need+' 秒';if(t)T(t,rx,ry+16,12,bt.done?'#a5f0da':'#ffdf9a','right',{st:2.4})}
    // 底部武功
    if(!SET.hideSk){const ks=Object.keys(run.skills).filter(k=>SK[k]),room=tall?W-28:W-(small?430:360),gap=7;let s=tall?26:small?36:44;s=max(20,min(s,floor((room-gap*(ks.length-1))/ks.length)));const tw=ks.length*s+(ks.length-1)*(s>30?7:5);tall?slots(b,s,L-2,max(y,ly)+(told?24:10),ks):slots(b,s,W/2-tw/2,H-sb-s-13-(b.twin?40:0),ks)}
+   if(!TOUCH.dev&&!b.twin)dials(b);
    if(!Dev105.ok()){if(b.chest&&!b.chest.opened)pointer(b.chest,'#ffda62','open-treasure-chest');if(b.sup&&!b.sup.got)pointer(b.sup,'#85ffd0','medical-pack')}
    if(b.open78)Cargo81.guide(b);if(b.team83)Team83.labels(b);if(b.a84)Act84.labels(b);
    const obj=Dev105.ok()&&!b.team83?null:b.team83?.aim?.goals[b.team83.aim.index]||b.a84?.goal||b.a84?.aim?.safe;if(obj)pointer(obj,'#78ffe3','bullseye');
@@ -30490,10 +30570,98 @@ const Hud105=(()=>{
   T(ceil(w.hp)+' / '+w.max,x+bw-7,y+h-2,small?12:14,'#fff6ea','right',{st:2.4});bar(x-2,y+h+5,bw*.86,4,cl(w.meter/100),w.meter>=100?'#fff0b8':'#cdb8ff',w.meter>=100?'#ffc64d':'#a991ee',0,null,1);
   const q=scr(o.x,o.y);T('织星',q.x,q.y-36*PX,13,j.col,'center',{st:2.6});
   const s=o.down?(o.down===1?'历飞雨':'织星')+'倒地，靠近救援 '+ceil(o.until-b.time)+' 秒　'+floor(o.lift*100)+'%':o.msgEnd>b.time?o.sig:w.meter>=100?'合击就绪':'';if(s)T(s,W/2,y-24,15,o.down?'#ffb39f':w.meter>=100&&o.msgEnd<=b.time?'#ffdf9a':j.col,'center',{st:3})}
- return {draw,nums,T,bar,icon,pointer,quest,goal,twin}
+ return {draw,nums,T,bar,icon,pointer,quest,goal,twin,flush(){icons.clear()}}
 })();
 Field87.hud=Hud105.draw;
 {const f=fireSkill;fireSkill=function(id){const r=f.apply(this,arguments);if(battle&&r)(battle.fired105||(battle.fired105={}))[id]=battle.time;return r}}
+
+// ================= V105：右下角的闪、偷、夺 =================
+// 三个按钮从头到尾都在。还不能用时，按下去会说清楚差什么
+const Pads105=(()=>{
+ const box=document.createElement('div');box.id='say105';box.setAttribute('role','status');document.body.appendChild(box);let tm=0;
+ function say(h,s){box.textContent='';const b=document.createElement('b'),p=document.createElement('span');b.textContent=h;p.textContent=s;box.append(b,p);box.classList.remove('on');void box.offsetWidth;box.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>box.classList.remove('on'),3200)}
+ const hide=()=>{clearTimeout(tm);box.classList.remove('on')};
+ // 夺：把偷来的天赋打开
+ const use=tUse;tUse=function(){
+  const b=battle;if(!b||b.paused||b.won||b.twin?.down===1)return use.apply(this,arguments);
+  const T=run.teq&&TAL[run.teq];
+  if(!T){say('夺天天赋：还没有','打赢精英或首领后，可以偷走它的一门天赋。有了以后，按这里开启。');return}
+  if(T.k==='p'&&b.tOn){say('夺天：'+T.n+'（已开启）',T.pd+'。这一场一直有效。');return}
+  const need=TNEED[T.t],have=run.tch||0;
+  if(T.k!=='p'&&have<need){say('夺天：'+T.n+'　'+have+'/'+need,T.pd+'。打小怪攒夺天值，攒满再按。');return}
+  const r=use.apply(this,arguments);say('夺天：'+T.n,T.pd+(T.k==='p'?'。这一场一直有效。':'。'));return r};
+ // 偷：没攒满时说明还差多少
+ const u=TC.querySelector('#tcu');if(u)u.addEventListener('pointerdown',()=>{const b=battle;if(!tcBattleActive()||!b||b.surge||ultReady())return;
+  const need=run.ultNeed||100,n=Math.floor(Math.min(need,b.ult||0)),w=Math.max(0,Math.ceil(ULT_CD-(run.ultClock||0)));
+  say('偷天换日　'+n+'/'+need,(n<need?'还差 '+(need-n)+' 点，打怪就涨。':'')+(w>0?'还要等 '+w+' 秒。':'')+'攒满后按一下，全部武功暴涨 '+ultDur()+' 秒。')});
+ return {say,hide}
+})();
+
+// ================= V105：点怪物，看它有哪些天赋 =================
+const Foe105=(()=>{
+ const has=e=>e&&!e.dead&&e.hp>0&&FoeTalents102.palette(e).items.length>0;
+ const all=b=>{const first=[b.boss,b.elite,b.champ,b.rival,b.open78,b.a84?.e];return [...new Set([...first,...b.enemies])].filter(e=>e&&b.enemies.includes(e)&&has(e))};
+ // 这门天赋打赢后能不能偷，和战后结算用同一套条件
+ const canSteal=(b,e,k)=>typeof k==='string'&&!b.a98&&!(b.a84&&e===b.boss)&&(e===b.elite||e===b.boss)&&TAL[k].t!=='X'&&!TAL[k].ns;
+ function face(e){try{const late=Actors100.idOf(battle,e);if(late>=0)return Art105.now('./art105/foes/'+late+'.webp');const id=Art74.idOf(e);return id>=0?Art74.icon(id):''}catch(_){return ''}}
+ function html(b,e){
+  const [role,name]=Field89.identity(b,e),items=FoeTalents102.palette(e).items,foes=all(b).slice(0,5),pic=face(e);let steal=0;
+  const rows=items.map(({key,entry:p})=>{const off=FoeTalents102.stateOf(b,e,key),col=p.t?TCOL[p.t][0]:'#ffdf9a',own=(run.tbag||[]).includes(key),can=canSteal(b,e,key);if(can&&!own)steal++;
+   return '<article class="'+(off?'off':'')+'"><i style="--c:'+col+'">'+(p.t||'专')+'</i><div><h4>'+esc(p.n)+(off?'<em>'+off+'</em>':'')+(own?'<em class="own">你已经有了</em>':can?'<em class="can">能偷</em>':'')+'</h4><p>'+esc(p.d)+'</p>'+(p.br?'<p class="br">破法：'+esc(p.br)+'</p>':'')+'</div></article>'}).join('');
+  const foot=steal?'打赢它以后，会从“能偷”的里面亮出最多 3 门，挑 1 门拿走。':e===b.rival?'宿敌的天赋偷不走。':'';
+  return '<div class="panel foe105"><header>'+(pic?'<img src="'+pic+'" alt="">':'')+'<div class="ttl"><h2>'+esc(name)+'</h2><span>'+role+'　·　'+items.length+' 门天赋　·　生命 '+Math.ceil(e.hp/e.maxHp*100)+'%</span></div>'
+   +(foes.length>1?'<nav>'+foes.map((x,i)=>'<button type="button" data-foe="'+i+'"'+(x===e?' class="on"':'')+'>'+esc(Field89.identity(b,x)[1])+'</button>').join('')+'</nav>':'')+'<button type="button" class="btn" id="foeGo">继续打</button></header><div class="lst">'+rows+'</div>'+(foot?'<footer>'+foot+'</footer>':'')+'</div>'}
+ function open(e){
+  const b=battle;if(!b||!has(e))return false;if(TOUCH.dev)TOUCH.reset();Pads105.hide();b.paused=true;
+  const foes=all(b).slice(0,5),el=setUI(html(b,e),'dim');el.classList.add('foeL105');const born=performance.now();
+  const back=()=>{if(performance.now()-born>250&&battle===b)resume()};
+  el.querySelector('#foeGo').addEventListener('click',back);
+  el.querySelectorAll('[data-foe]').forEach(x=>x.addEventListener('click',()=>{const f=foes[+x.dataset.foe];if(f&&f!==e)open(f)}));
+  el.addEventListener('click',v=>{if(v.target===el)back()});
+  uiKey=v=>{if(['Escape','Enter','Tab','KeyP'].includes(v.code))back()};return true}
+ // 点怪物身体：快速点一下才算，按住拖动仍然是走路
+ let tap=null;
+ function at(x,y){const b=battle;let best=null,bd=1e9;for(const e of b.enemies){if(!has(e))continue;const q=scr(e.x,e.y),R=Math.max(32,(e.r||30)/WU*PX*1.35),dx=Math.abs(x-q.x),dy=q.y-y;if(dx>R||dy>R*2.5||dy<-R*.7)continue;const d=dx+Math.abs(dy-R*.8)*.6;if(d<bd){bd=d;best=e}}return best}
+ const pt=v=>{const r=cv.getBoundingClientRect();return [(v.clientX-r.left)*W/r.width,(v.clientY-r.top)*H/r.height]};
+ addEventListener('pointerdown',v=>{tap=null;if(v.button>0||!battle||!tcBattleActive()||v.target?.closest?.('#tc button,#ui *'))return;const [x,y]=pt(v);tap={id:v.pointerId,x:v.clientX,y:v.clientY,t:performance.now(),e:at(x,y)}},true);
+ addEventListener('pointermove',v=>{if(tap&&v.pointerId===tap.id&&Math.hypot(v.clientX-tap.x,v.clientY-tap.y)>12)tap=null},true);
+ addEventListener('pointercancel',()=>{tap=null},true);
+ addEventListener('pointerup',v=>{const k=tap;tap=null;if(!k||v.pointerId!==k.id||performance.now()-k.t>280||!battle||!tcBattleActive())return;const [x,y]=pt(v),e=k.e&&has(k.e)?k.e:at(x,y);if(e)setTimeout(()=>{if(battle&&!battle.paused&&!battle.won)open(e)},0)},true);
+ return {open,at}
+})();
+
+// ================= V105：画面保险 =================
+// 手机切到后台或显存紧张时，会悄悄把画布内容清空。隔一会儿抽查一个点，丢了就重画。
+const Safe105=(()=>{
+ let eye=null,seed=null,next=0,bad=0,flatTill=0,wipes=0,lostPlanes=0;
+ const S={stale:false};
+ const g1=()=>{if(!eye){const c=layerCanvas(2,2);eye=c.getContext('2d',{willReadFrequently:true})}return eye};
+ // 某块画布的 (x,y) 上还有没有颜色
+ const seen=(c,x,y)=>{const g=g1();if(!g)return true;g.clearRect(0,0,2,2);g.drawImage(c,x,y,1,1,0,0,1,1);return g.getImageData(0,0,1,1).data[3]>60};
+ // 太小的画布不进显存，测不出来，所以用 300 见方
+ const plant=()=>{seed=layerCanvas(300,300);const g=seed.getContext('2d');if(g){g.fillStyle='#fff';g.fillRect(0,0,300,300)}};
+ // 缓存全丢了：图标、特效、地面都清掉，下一帧从原图重画
+ function flush(){wipes++;try{Hud105.flush();Fx105.clear();Ground105.flush();Rig103.flush();Perf85.reset();S.stale=true}catch(e){wlErr(e,'safe105')}}
+ // 每 1.2 秒一次；切回游戏时马上查
+ S.probe=(plane,hd)=>{const now=performance.now();if(now<next)return;next=now+1200;
+  try{
+   if(!seed)plant();else if(!seen(seed,1,1)){plant();flush()}
+   // 在人物层角上点一个点，读回来看在不在
+   hd.save();hd.setTransform(1,0,0,1,0,0);hd.globalCompositeOperation='source-over';hd.globalAlpha=1;hd.clearRect(0,0,3,3);hd.fillStyle='#fff';hd.fillRect(0,0,3,3);
+   const ok=plane.width>0&&seen(plane,1,1);hd.clearRect(0,0,3,3);hd.restore();
+   if(ok){bad=0;return}
+   lostPlanes++;S.stale=true;next=now+250;if(++bad>=2){flatTill=now+20000;bad=0}
+  }catch(e){wlErr(e,'safe105');S.stale=true;if(++bad>=2){flatTill=performance.now()+20000;bad=0}}};
+ // 人物层连着两次不能用：先直接画在底层，20 秒后再试
+ S.flat=plane=>flatTill>0&&(performance.now()<flatTill||(flatTill=0,S.stale=true,false));
+ const calm=()=>{const g=LC;if(!g)return;try{for(let i=0;i<6;i++)g.restore();const c=g.canvas,w=c.width/LW,h=c.height/LH;g.sharp105?g.setTransform(1,0,0,1,0,0):g.setTransform(w,0,0,h,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.filter='none'}catch(_){}};
+ S.broke=(e,who)=>{calm();wlErr(e,'draw105-'+who)};
+ S.one=(who,fn)=>{try{fn()}catch(e){S.broke(e,who)}};
+ S.state=()=>({wipes,lostPlanes,flat:flatTill>0});
+ const soon=()=>{next=0};
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)soon()});addEventListener('pageshow',soon);addEventListener('focus',soon);
+ return S
+})();
 
 // ================= V105：地面、道具、掉落物 =================
 const PROPS105={"s":7,"pad":2,"m":{"snowgrove":[0,0,476,364,64,48],"deadgrove":[478,0,476,357,64,47],"tallrock":[956,0,245,357,31,47],"boulder_b":[1203,0,469,350,63,46],"boulder_g":[0,366,469,350,63,46],"mast":[471,366,140,350,16,46],"ruin":[613,366,252,350,32,46],"rocks_b":[867,366,455,336,61,44],"rocks_g":[1324,366,455,336,61,44],"flagR":[1781,366,140,322,16,42],"pillar":[0,718,140,322,16,42],"wreck":[142,718,714,322,98,42],"wreck2":[858,718,714,322,98,42],"hpillar":[1574,718,168,308,20,40],"icepil":[1744,718,140,294,16,38],"pylon":[1886,718,112,294,12,38],"tent":[0,1042,322,294,42,38],"cage":[324,1042,252,280,32,36],"holo":[578,1042,364,280,48,36],"arch":[944,1042,357,259,47,33],"hut":[1303,1042,350,252,46,32],"snowpine":[1655,1042,252,252,32,32],"stand":[0,1338,490,252,66,32],"deadtree":[492,1338,245,245,31,31],"sacks":[739,1338,238,238,30,30],"tendril":[979,1338,126,238,14,30],"snowrock":[1107,1338,245,231,31,29],"statue":[1354,1338,238,231,30,29],"mushT":[1594,1338,168,210,20,26],"stalag":[1764,1338,126,210,14,26],"ore1":[0,1592,224,203,28,25],"ore2":[226,1592,224,203,28,25],"ore3":[452,1592,224,203,28,25],"cart":[678,1592,294,196,38,24],"cont":[974,1592,308,196,40,24],"contB":[1284,1592,308,196,40,24],"ice":[1594,1592,154,196,18,24],"lantern":[1750,1592,98,196,10,24],"rib":[0,1797,252,196,32,24],"mstump":[254,1797,238,189,30,23],"stump":[494,1797,238,189,30,23],"brazier":[734,1797,140,182,16,22],"hull":[876,1797,294,182,38,22],"barrel":[1172,1797,133,175,15,21],"coffin":[1307,1797,280,168,36,20],"console2":[1589,1797,210,168,26,20],"dish":[1801,1797,196,168,24,20],"egg":[0,1995,126,168,14,20],"eggP":[128,1995,126,168,14,20],"mushP":[256,1995,140,168,16,20],"stele":[398,1995,119,168,13,20],"crystal":[519,1995,140,154,16,18],"pod":[661,1995,154,154,18,18],"crate":[817,1995,140,140,16,16],"pebbles":[959,1995,357,140,47,16],"plant":[1318,1995,133,140,15,16],"bone":[1453,1995,126,126,14,14],"crate2":[1581,1995,140,126,16,14],"frozen":[1723,1995,196,126,24,14],"skull":[1921,1995,119,119,13,13],"debris":[0,2165,182,112,22,12],"vent":[184,2165,196,112,24,12],"wpool":[382,2165,238,112,30,12],"ggoo":[622,2165,196,105,24,11],"goo":[820,2165,196,105,24,11],"fire":[1018,2165,154,98,18,10],"mushS":[1174,2165,112,98,12,10],"rock":[1288,2165,140,98,16,10],"lamp":[1430,2165,84,77,8,7]}};
@@ -30563,7 +30731,7 @@ const Ground105=(()=>{
  // 虫血：一摊有高光的墨渍
  for(let n=0;n<ICHOR.length;n++){const c=layerCanvas(108,72),g=c.getContext('2d');const bl=(x,y,r,s,col)=>{g.fillStyle=col;g.beginPath();for(let i=0;i<=22;i++){const a=i/22*Math.PI*2,q=r*(1+.28*Math.sin(a*3+n*2+s)+.16*Math.sin(a*7+n+s*3));g[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q*.55)}g.fill()};
   bl(54,36,34,n,'#170d22');bl(52,34,29,n,'#2c1a3e');for(let i=0;i<7;i++){const a=i*2.4+n,r=30+10*hash(i,n);bl(54+Math.cos(a)*r*1.1,36+Math.sin(a)*r*.7,2.5+4*hash(n,i+3),i,'#2c1a3e')}bl(46,29,11,n+4,'#4b2f68');bl(43,27,4,n+7,'#8461a8');ICHOR[n]=c}
- return {prop,fill,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k]}
+ return {prop,fill,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k],flush(){ter=soft=null}}
 })();
 // 先把用得到的地面贴图备好
 for(const s of new Set(SCENES.map(s=>s.tile)))Ground105.tile(s);Ground105.tile('tower');Ground105.tile('temple');
@@ -30603,7 +30771,7 @@ const Fx105=(()=>{
   if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1];for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<2&&v>st[j+1])j++;const q=mix(R[j],R[j+1],sat((v-st[j])/(st[j+1]-st[j])));L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
     const d=g.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4)if(a[i+3]){const v=a[i]*3;a[i]=L[v];a[i+1]=L[v+1];a[i+2]=L[v+2]}
     // 上完色搬到显存画布，反复贴图更快
-    const o=layerCanvas(W,H);const og=o.getContext('2d');g.putImageData(d,0,0);og.drawImage(c,0,0);t={c:o,w,h,n:abs(f),cols}}catch(_){g.globalCompositeOperation='source-atop';g.fillStyle=ramp(k)[1];g.globalAlpha=.7;g.fillRect(0,0,W,H);t={c,w,h,n:abs(f),cols}}}else t={c,w,h,n:abs(f),cols};
+    const o=layerCanvas(W,H);const og=o.getContext('2d');g.putImageData(d,0,0);og.drawImage(c,0,0);c.width=c.height=0;t={c:o,w,h,n:abs(f),cols}}catch(_){g.globalCompositeOperation='source-atop';g.fillStyle=ramp(k)[1];g.globalAlpha=.7;g.fillRect(0,0,W,H);t={c,w,h,n:abs(f),cols}}}else t={c,w,h,n:abs(f),cols};
   t.b=W*H*4;bytes+=t.b;cache.set(id,t);if(bytes>CAP)for(const [q,v] of cache){if(bytes<=CAP*.8||q===id)break;bytes-=v.b;cache.delete(q)}return t}
  // 贴一张：中心点、宽高、角度、第几帧
  function put(g,n,k,x,y,w,h,r=0,f=0,ax=.5,ay=.5){if(!(w>.5&&h>.3))return;const t=tex(n,k);f=max(0,min(t.n-1,f|0));const sx=f%t.cols*t.w,sy=floor(f/t.cols)*t.h;if(r){g.save();g.translate(x,y);g.rotate(r);g.drawImage(t.c,sx,sy,t.w,t.h,-w*ax,-h*ay,w,h);g.restore()}else g.drawImage(t.c,sx,sy,t.w,t.h,x-w*ax,y-h*ay,w,h)}

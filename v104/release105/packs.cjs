@@ -1,0 +1,26 @@
+'use strict';
+// 把图片、字体打成脚本包。有的网站（raw.githack.com）不肯直接送图片，会转去 GitHub 取，
+// 取多了就被限次数，图就空了。脚本它自己送，所以图放进脚本里最稳。
+const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+module.exports=client=>{
+ const out=path.join(client,'art105/pack'),size=f=>fs.statSync(path.join(client,f)).size;
+ const ls=(d,r)=>fs.readdirSync(path.join(client,d)).filter(f=>r.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>d+'/'+f);
+ const groups={
+  core:['hero-rig','fx','objs','props','hero-title','hero-bust','bg-title','bg-act1'].map(n=>'art105/'+n+'.webp').concat(ls('art105/tile',/\.webp$/)),
+  ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
+  face:ls('art105/face',/\.webp$/).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
+  bg:ls('art105',/^bg-(?!title|act1\.).*\.webp$/),
+  font:ls('fonts',/\.woff2$/)
+ };
+ // 四五幕的人物图多，按编号分成几包，用到哪包取哪包
+ {let n=0,sum=0;for(const f of ls('art105/foes',/\.webp$/)){const s=size(f),id=/(\d+)/.exec(path.basename(f))[1],same=groups['foe'+n]?.at(-1)?.match(/foes\/(\d+)/)[1]===id;if(sum+s>9e5&&!same){n++;sum=0}(groups['foe'+n]||(groups['foe'+n]=[])).push(f);sum+=s}}
+ fs.mkdirSync(out,{recursive:true});const keep=new Set(),map={};let total=0;
+ for(const [k,list] of Object.entries(groups)){
+  const body='(self.WLP105||(self.WLP105={}))['+JSON.stringify(k)+']='+JSON.stringify(Object.fromEntries(list.map(f=>[f,fs.readFileSync(path.join(client,f)).toString('base64')])))+';\n';
+  const file=k+'-'+crypto.createHash('sha256').update(body).digest('hex').slice(0,10)+'.js';keep.add(file);total+=body.length;
+  if(!fs.existsSync(path.join(out,file)))fs.writeFileSync(path.join(out,file),body);map[k]=[file,...list]
+ }
+ for(const f of fs.readdirSync(out))if(!keep.has(f))fs.unlinkSync(path.join(out,f));
+ console.log('图片包',keep.size,'个',(total/1e6).toFixed(1)+'MB');
+ return map
+};

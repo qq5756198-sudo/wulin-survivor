@@ -11,7 +11,8 @@ const count=(s,a)=>s.split(a).length-1;
 const rep=(a,b,n=1)=>{if(a.includes('\n')){const r=new RegExp(a.split(/\n[ \t]*/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\n[ \\t]*'),'g'),c=(js.match(r)||[]).length;assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.replace(r,()=>b);return}const c=count(js,a);assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.split(a).join(b)};
 const re=(r,b,min=1)=>{let c=0;js=js.replace(r,(...m)=>{c++;return typeof b==='function'?b(...m):b});assert(c>=min,'正则没有命中 '+r)};
 const mod=(start,end,text)=>{const i=js.indexOf(start);assert(i>=0&&js.indexOf(start,i+1)<0,start);const j=js.indexOf(end,i);assert(j>0,end);js=js.slice(0,i)+text+js.slice(j+end.length)};
-const ctx={rep,re,mod,theme,read,here,get js(){return js},set js(v){js=v}};
+const packs=require('./packs.cjs')(client);
+const ctx={rep,re,mod,theme,read,here,packs,get js(){return js},set js(v){js=v}};
 for(const f of fs.readdirSync(here('patch')).filter(f=>f.endsWith('.cjs')).sort())require(here('patch/'+f))(ctx);
 // 新样式统一挂在 #ui 下，保证压得住旧规则
 function scope(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',i=0;const walk=(end)=>{while(i<css.length){const a=css.slice(i).search(/[{};]/);if(a<0){o+=css.slice(i);i=css.length;return}const ch=css[i+a],sel=css.slice(i,i+a);if(ch==='}'){o+=sel+'}';i+=a+1;return}if(ch===';'){o+=sel+';';i+=a+1;continue}
@@ -20,12 +21,17 @@ function scope(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',i=0;const w
 // 页面：旧样式全部过一遍色表，再接新样式
 let html=read(here('base/index.html'));
 // 预加载和游戏里取图的方式要一致，不然会下载两遍；启动失败时把原因写出来，方便截图
-html=html.replace(/<link rel="preload" as="image" /g,m=>m+'crossorigin="anonymous" ');
+{const r=/<link rel="preload" as="image" href="[^"]+">\n?/g;assert.equal(html.match(r).length,4);let first=true;
+ const pre=`<script>(function(){var h=/(^|\\.)githack\\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search),l=h?${JSON.stringify(['ink0','ink1','ink2','ink3','core','face'].map(k=>'art105/pack/'+packs[k][0]))}:['ink80-0.webp','ink80-1.webp','ink80-2.webp','ink80-3.webp','art105/hero-rig.webp','art105/fx.webp','art105/props.webp','art105/objs.webp'];l.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as=h?'script':'image';if(!h&&/^http/.test(location.protocol))k.crossOrigin='anonymous';k.href='./'+u;document.head.appendChild(k)})})()</script>\n`;
+ html=html.replace(r,()=>{if(!first)return'';first=false;return pre})}
+// 启动页的小头像直接写进网页；进度条说清楚在等什么
+html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/png;base64,'+fs.readFileSync(path.join(client,'feiyu.png')).toString('base64')+'" alt="">');
+{const a="return {progress(n,total){",b="'正在准备角色 · '+Math.floor(100*n/total)+'%'";for(const x of [a,b])assert.equal(html.split(x).length,2,x);html=html.replace(a,'return {progress(n,total,what){').replace(b,"(what||'正在准备角色')+' · '+Math.floor(100*n/total)+'%'")}
 {const x="'游戏启动未完成，请重新加载。');";assert.equal(html.split(x).length,2);html=html.replace(x,"'游戏启动未完成，请重新加载。'+(err?'（'+String(err.message||(err.target&&err.target.src?'主程序没有下载完':'')||err.type||'').slice(0,80)+'）':''));")}
 html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
 const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
 html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
-html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css')))+'</style></head>');
+html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css')))+'</style></head>');
 const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
 const boot='bootWulin().catch(window.WLStart.fail);';rep(boot,mods.join('\n')+'\n'+boot);
 rep('window.__wl={version:104,patch:0','window.__wl={version:105,patch:0');rep('<span>V104</span>','<span>V105</span>');rep('武林幸存者　／　V104','武林幸存者　／　V105');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:105,at:p.t})');

@@ -1,5 +1,5 @@
 /* ---------- 出发前的声望遗物、搭配簿 ---------- */
-.v86layer{padding:0!important;background:linear-gradient(180deg,#0c0b10cc,#0c0b10ee),url(./art105/bg-title.webp) center/cover!important}
+.v86layer{padding:0!important;background:linear-gradient(180deg,#0c0b10cc,#0c0b10ee),var(--a-bg-title,url(./art105/bg-title.webp)) center/cover!important}
 .v86shell{width:min(1180px,100%)!important;max-height:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;padding:max(12px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))!important}
 .v86shell::before,.v86shell::after,.v86layer::before,.v86layer::after{display:none!important}
 .v86kicker{letter-spacing:0!important;color:var(--g,#e8b04b)!important;font:700 14px/1.3 var(--font-body)!important}

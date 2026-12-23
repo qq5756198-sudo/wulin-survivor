@@ -66,7 +66,7 @@ const Ground105=(()=>{
  // 虫血：一摊有高光的墨渍
  for(let n=0;n<ICHOR.length;n++){const c=layerCanvas(108,72),g=c.getContext('2d');const bl=(x,y,r,s,col)=>{g.fillStyle=col;g.beginPath();for(let i=0;i<=22;i++){const a=i/22*Math.PI*2,q=r*(1+.28*Math.sin(a*3+n*2+s)+.16*Math.sin(a*7+n+s*3));g[i?'lineTo':'moveTo'](x+Math.cos(a)*q,y+Math.sin(a)*q*.55)}g.fill()};
   bl(54,36,34,n,'#170d22');bl(52,34,29,n,'#2c1a3e');for(let i=0;i<7;i++){const a=i*2.4+n,r=30+10*hash(i,n);bl(54+Math.cos(a)*r*1.1,36+Math.sin(a)*r*.7,2.5+4*hash(n,i+3),i,'#2c1a3e')}bl(46,29,11,n+4,'#4b2f68');bl(43,27,4,n+7,'#8461a8');ICHOR[n]=c}
- return {prop,fill,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k]}
+ return {prop,fill,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k],flush(){ter=soft=null}}
 })();
 // 先把用得到的地面贴图备好
 for(const s of new Set(SCENES.map(s=>s.tile)))Ground105.tile(s);Ground105.tile('tower');Ground105.tile('temple');

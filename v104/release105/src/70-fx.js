@@ -17,7 +17,7 @@ const Fx105=(()=>{
   if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1];for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<2&&v>st[j+1])j++;const q=mix(R[j],R[j+1],sat((v-st[j])/(st[j+1]-st[j])));L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
     const d=g.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4)if(a[i+3]){const v=a[i]*3;a[i]=L[v];a[i+1]=L[v+1];a[i+2]=L[v+2]}
     // 上完色搬到显存画布，反复贴图更快
-    const o=layerCanvas(W,H);const og=o.getContext('2d');g.putImageData(d,0,0);og.drawImage(c,0,0);t={c:o,w,h,n:abs(f),cols}}catch(_){g.globalCompositeOperation='source-atop';g.fillStyle=ramp(k)[1];g.globalAlpha=.7;g.fillRect(0,0,W,H);t={c,w,h,n:abs(f),cols}}}else t={c,w,h,n:abs(f),cols};
+    const o=layerCanvas(W,H);const og=o.getContext('2d');g.putImageData(d,0,0);og.drawImage(c,0,0);c.width=c.height=0;t={c:o,w,h,n:abs(f),cols}}catch(_){g.globalCompositeOperation='source-atop';g.fillStyle=ramp(k)[1];g.globalAlpha=.7;g.fillRect(0,0,W,H);t={c,w,h,n:abs(f),cols}}}else t={c,w,h,n:abs(f),cols};
   t.b=W*H*4;bytes+=t.b;cache.set(id,t);if(bytes>CAP)for(const [q,v] of cache){if(bytes<=CAP*.8||q===id)break;bytes-=v.b;cache.delete(q)}return t}
  // 贴一张：中心点、宽高、角度、第几帧
  function put(g,n,k,x,y,w,h,r=0,f=0,ax=.5,ay=.5){if(!(w>.5&&h>.3))return;const t=tex(n,k);f=max(0,min(t.n-1,f|0));const sx=f%t.cols*t.w,sy=floor(f/t.cols)*t.h;if(r){g.save();g.translate(x,y);g.rotate(r);g.drawImage(t.c,sx,sy,t.w,t.h,-w*ax,-h*ay,w,h);g.restore()}else g.drawImage(t.c,sx,sy,t.w,t.h,x-w*ax,y-h*ay,w,h)}
