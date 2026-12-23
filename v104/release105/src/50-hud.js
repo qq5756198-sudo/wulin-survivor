@@ -85,6 +85,9 @@ const Hud105=(()=>{
    if(!SET.hideSk){const ks=Object.keys(run.skills).filter(k=>SK[k]),room=tall?W-28:W-(small?430:360),gap=7;let s=tall?26:small?36:44;s=max(20,min(s,floor((room-gap*(ks.length-1))/ks.length)));const tw=ks.length*s+(ks.length-1)*(s>30?7:5);tall?slots(b,s,L-2,max(y,ly)+(told?24:10),ks):slots(b,s,W/2-tw/2,H-sb-s-13-(b.twin?40:0),ks)}
    if(!TOUCH.dev&&!b.twin)dials(b);
    if(!Dev105.ok()){if(b.chest&&!b.chest.opened)pointer(b.chest,'#ffda62','open-treasure-chest');if(b.sup&&!b.sup.got)pointer(b.sup,'#85ffd0','medical-pack')}
+   // 完美闪避：在人头上弹出来，说明好处
+   if(b.pd105!=null&&b.time-b.pd105<1.25){const u=(b.time-b.pd105)/1.25,q=scr(player.x,player.y),z=u<.12?1.5-u/.12*.5:1,y0=q.y-(small?58:76)-16*u,fs=small?25:34;g.save();g.globalAlpha=u>.72?(1-u)/.28:1;g.translate(min(W-90,max(90,q.x)),max(110,y0));g.scale(z,z);T('完美闪避！',0,0,fs,'#fff0b8','center',{h:1,st:5,sc:'#7a3a08'});T('2.5 秒内必定暴击',0,small?18:23,small?13:15,'#ffdf9a','center',{st:3});g.restore();
+    if(u<.35){g.save();g.globalAlpha=(1-u/.35)*.9;g.strokeStyle='#ffe9a8';g.lineWidth=3;g.beginPath();g.ellipse(q.x,q.y,30+90*u/.35,17+50*u/.35,0,0,PI*2);g.stroke();g.restore()}}
    if(b.open78)Cargo81.guide(b);if(b.team83)Team83.labels(b);if(b.a84)Act84.labels(b);
    const obj=Dev105.ok()&&!b.team83?null:b.team83?.aim?.goals[b.team83.aim.index]||b.a84?.goal||b.a84?.aim?.safe;if(obj)pointer(obj,'#78ffe3','bullseye');
    if(b.a84?.ready){const q=scr(player.x,player.y);g.strokeStyle='#ffe489';g.lineWidth=2.8;g.beginPath();g.arc(q.x,q.y-42,9+sin(b.time*5)*2,0,PI*2);g.stroke()}

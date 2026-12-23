@@ -49,3 +49,41 @@ body:has(#ui>*) #say105{opacity:0;visibility:hidden}
 @media(max-aspect-ratio:1/1){.foe105 .lst{grid-template-columns:minmax(0,1fr)}.foe105 header{flex-wrap:wrap;gap:10px 12px}.foe105 .ttl{flex:1 1 0}.foe105 nav{order:3;width:100%}}
 /* 观众的话不压在血条和武功图标上 */
 body.duel87 #dm{top:max(calc(88px + env(safe-area-inset-top,0px)),var(--dmy105,0px))!important}
+/* ================= 先选中，再确认 ================= */
+.sel105 .ok105{min-width:112px;font-size:17px!important}
+.sel105 .ok105:disabled{opacity:1!important;filter:none!important;background:#2b2834!important;color:#a59d9c!important;box-shadow:inset 0 0 0 1px #ffffff14!important}
+.sel105.has105 .ok105{animation:ok105 1.1s ease-in-out infinite}
+@keyframes ok105{50%{filter:brightness(1.16)}}
+.sel105.has105 :is(.tk,.pick88):not(.on105){animation:none!important;opacity:1!important;filter:saturate(.6) brightness(.5)!important}
+.sel105 :is(.tk,.pick88){transition:opacity .14s,filter .14s,transform .14s}
+.sel105 .tk.on105{transform:translateY(-4px)}
+.sel105 .tk.on105::after{content:"已选中"!important;position:absolute!important;left:auto!important;right:0!important;top:0!important;bottom:auto!important;width:auto!important;height:auto!important;padding:4px 14px!important;background:#e8b04b!important;color:#22160a!important;font:700 13px/1.3 var(--font-body)!important;border-radius:0 0 0 9px!important;z-index:4!important;display:block!important;opacity:1!important;clip-path:none!important;transform:none!important}
+.sel105 .tk.on105 .rc105{display:none!important}
+.sel105 .tk.on105{box-shadow:inset 0 0 0 3px #e8b04b!important}
+.sel105 .pick88.on105{box-shadow:inset 0 0 0 3px #e8b04b!important}
+/* ================= 吃了什么、拿到什么 ================= */
+#got105{position:fixed;z-index:59;left:50%;bottom:calc(74px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none;width:max-content;max-width:min(440px,62vw)}
+#got105>div{display:flex;align-items:center;gap:10px;padding:7px 16px 8px 10px;border-radius:11px;background:#1b1922f0;box-shadow:0 8px 24px #000a,inset 0 0 0 1px #e8b04b66;color:#e6dccb;animation:got105 .2s both;transition:opacity .2s}
+#got105>div.out{opacity:0}
+@keyframes got105{from{opacity:0;transform:translateY(8px)}}
+#got105 i{flex:none;width:32px;height:32px;color:#ffcf6b;display:block}#got105 i :is(svg,img){width:100%;height:100%;display:block}
+#got105 svg{fill:currentColor}
+#got105 b{display:block;font:700 15px/1.3 var(--font-body);color:#ffdf9a}
+#got105 span{display:block;font:400 13px/1.4 var(--font-body);color:#f4ecdc}
+body:has(#ui .layer) #got105{bottom:auto;top:max(12px,env(safe-area-inset-top,0px));max-width:min(480px,86vw)}
+body:has(.vnlayer) #got105{visibility:hidden}
+@media(max-aspect-ratio:1/1){#got105{bottom:calc(var(--rise97,30px) + var(--base97,73px)*2 + 26px + env(safe-area-inset-bottom,0px));max-width:88vw}}
+.gain105{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;max-width:720px}
+.gain105 b{width:100%;font:700 15px/1.4 var(--font-body)!important;color:#ffdf9a!important}
+.gain105 span{padding:6px 12px;border-radius:8px;background:#49c7a42b;color:#a5f3da;font:700 15px/1.4 var(--font-body)}
+.gain105 span.bad{background:#e2483d2b;color:#ffab9c}.gain105 span.now{background:#ffffff12;color:#d9cfc0;font-weight:400}
+/* 战斗里的提示压成一行，少挡人 */
+body.duel87:not(:has(#ui .layer)) #got105>div{padding:4px 13px 5px 8px;gap:8px;border-radius:9px;background:#1b1922d9}
+body.duel87:not(:has(#ui .layer)) #got105>div>div{display:flex;align-items:baseline;gap:9px;white-space:nowrap}
+body.duel87:not(:has(#ui .layer)) #got105 i{width:24px;height:24px}
+/* 奇遇页：确认放在选项正下方，不压右上角的生命 */
+.ev105>.ev88>.ft105{grid-column:2!important;grid-row:4/6!important;align-self:end!important;justify-self:end!important;margin:6px 0 0!important}
+.ev105.sel105 .rows88{grid-row:2/4!important;align-self:center!important}
+@media(max-aspect-ratio:1/1){.ev105>.ev88{grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto!important}.ev105.sel105 .rows88{grid-row:6!important;align-self:auto!important}.ev105>.ev88>.ft105{grid-column:1!important;grid-row:7!important;justify-self:stretch!important;margin:10px 0 0!important}.sel105 .ft105{width:100%}.sel105 .ft105 .ok105{flex:1 1 auto}}
+@media(max-aspect-ratio:1/1){.sel105 .tk.on105::after{top:auto!important;bottom:0!important;border-radius:9px 0 0 0!important}}
+@media(max-aspect-ratio:1/1){.deck.sel105 .tk.on105::after{display:none!important}}
