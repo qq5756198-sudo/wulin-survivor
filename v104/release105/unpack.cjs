@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const hash=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
 module.exports=function unpack(client,manifest){
  if(!manifest){
-  const file=path.join(__dirname,'../../docs/releases/v106-files.sha256');
+  const file=path.join(__dirname,'../../docs/releases/v107-files.sha256');
   if(!fs.existsSync(file))return;
   manifest=new Map(fs.readFileSync(file,'utf8').trimEnd().split(/\r?\n/).map(l=>[l.slice(66),l.slice(0,64)]));
  }

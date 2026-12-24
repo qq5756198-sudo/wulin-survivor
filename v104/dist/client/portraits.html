@@ -1,40 +1,106 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V106</title>
+<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V107</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse 80% 26rem at 30% 0%,#342a31,transparent),#131118;color:#f7eee0;font:15px/1.5 "Microsoft Yahei",sans-serif}main{max-width:1050px;padding:24px clamp(12px,3vw,30px) 44px;margin:auto}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #534243;padding-bottom:16px}h1,h2,strong{font-family:"STKaiti","KaiTi","Songti SC",serif}h1{font-size:clamp(27px,4.5vw,40px);letter-spacing:.1em;margin:0}small{color:#d0af7a;letter-spacing:.14em}nav{font-size:14px;gap:18px}a{color:#ebc381;text-decoration:none}a:first-child{color:#ffefd9}a:hover{text-decoration:underline}
-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.35vw,14px);margin-top:20px}
-button{cursor:pointer;font:inherit;color:inherit;border:0;padding:0}section button{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/5;background:linear-gradient(#393541,#22202c 70%,#1c1922);box-shadow:inset 0 0 0 1px #fff1}button:focus-visible,section button:hover{outline:2px solid #e8c786;outline-offset:1px}
-section img{width:112%;height:92%;object-fit:contain;position:absolute;left:-6%;top:0;transition:transform .3s}section button:hover img{transform:scale(1.06)}strong{display:block;font-size:clamp(16px,2.85vw,29px);line-height:1.24;letter-spacing:.05em;color:#fff7e9;text-shadow:0 1px 5px #000}span{position:absolute;bottom:0;left:0;width:100%;padding:23% 0 8%;background:linear-gradient(transparent,#1b1922ed 54%,#1b1922);color:#f2cf8a;font-size:clamp(11px,1.65vw,16px)}dialog{background:#27242e;color:inherit;border:1px solid #9d8057;border-radius:12px;padding:0;text-align:center;width:min(92vw,75vh,640px)}dialog::backdrop{background:#09080cdb}dialog img{width:100%;display:block;background:radial-gradient(#665557,#1d1b24 70%)}dialog h2{padding:9px 45px;font-size:21px;margin:0;color:#fce2b2}dialog button{position:absolute;top:10px;right:10px;border-radius:50%;width:38px;height:38px;background:#131118cc;font-size:27px;line-height:1}p{color:#beaead;font-size:13px} @media(max-width:720px){section{grid-template-columns:repeat(3,minmax(0,1fr))}nav{font-size:13px;gap:14px}strong{font-size:clamp(16px,4.6vw,25px)}section button:last-child{grid-column:2}main{padding-top:16px}}
+.hall107{--script107:"STKaiti","KaiTi","Kaiti SC",var(--font-head,"Songti SC"),serif;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.2vw,15px);width:100%;text-align:center}
+.hall107 *{box-sizing:border-box}
+.hall107 button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:#fff6e6;font:inherit;padding:0;margin:0;min-height:0;border:none}
+.hall107 button:focus-visible{outline:2px solid #ffe7b2;outline-offset:2px}
+.hall107 .master107{isolation:isolate;display:block;aspect-ratio:4/5;position:relative;width:100%;overflow:hidden;border-radius:9px;background:radial-gradient(ellipse 82% 57% at 76% 18%,color-mix(in srgb,var(--tone107) 16%,transparent),transparent),linear-gradient(#373442,#1a1820);box-shadow:inset 0 0 0 1px #ffe9cb1f}
+.hall107 .master107:hover{box-shadow:inset 0 0 0 1.5px var(--tone107)}
+.master107 img{height:84%;width:105%;position:absolute;left:-2.5%;top:1.7%;object-fit:contain;object-position:50% 0;transition:transform .24s}
+.master107:hover img,.master107:focus-visible img{transform:scale(1.035)}
+.mark107{font:800 clamp(58px,10vw,136px)/1 var(--script107);position:absolute;top:4%;left:-4%;transform:rotate(-10deg);color:var(--tone107);opacity:.095}
+.hall107 .caption107{position:absolute;bottom:0;left:0;width:100%;padding:18% 0 6%;background:linear-gradient(transparent,#1a181fee 52%,#19171e);text-align:center;line-height:1}
+.hall107 .caption107 strong{font:700 clamp(18px,2.5vw,29px)/1.2 var(--script107);letter-spacing:.045em;color:#fff5e4;text-shadow:0 1px 5px #110c10}
+.hall107 .caption107 small{display:block;margin-top:.32em;color:#f3d393;font:500 clamp(12px,1.38vw,16px)/1.25 "Microsoft Yahei",sans-serif}
+.hall107 .seal107{font:700 clamp(12px,1.2vw,15px)/1 var(--script107);display:inline-grid;place-items:center;width:1.5em;height:1.6em;border:1px solid currentColor;outline:1px solid currentColor;outline-offset:-3.5px;border-radius:4px;vertical-align:.16em;margin-right:.54em;color:var(--tone107);transform:rotate(-5deg)}
+.hall107 .folio107{position:fixed;inset:0;margin:auto;padding:0;width:min(90vw,850px);height:fit-content;max-height:94dvh;overflow:auto;border:1px solid #988064;border-radius:12px;color:#fff1db;background:#1c1921;box-shadow:0 25px 80px #0009;text-align:left;touch-action:pan-y;overscroll-behavior:contain}
+.folio107::backdrop{background:#09070ce6}
+.frame107{display:grid;grid-template-columns:54% 46%;align-items:center;position:relative;background:radial-gradient(ellipse at 15% 23%,color-mix(in srgb,var(--tone107) 23%,transparent),transparent 65%)}
+.picture107{align-self:stretch;position:relative;min-width:0;min-height:0;mask-image:linear-gradient(to right,#000 83%,transparent)}
+.picture107 img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.hall107 .story107{padding:42px 28px 24px 12px;text-align:left}
+.hall107 .story107 h2{font:700 clamp(32px,4.8vw,57px)/1.14 var(--script107)!important;margin:10px 0!important;color:#fff2db!important;text-align:left!important;letter-spacing:.07em}
+.hall107 .story107 p{font:400 15px/1.7 "Microsoft Yahei",sans-serif!important;text-align:left!important;color:#d6cfc9!important;margin:8px 0 14px!important}
+.hall107 .story107 .voice107{font:500 clamp(18px,2vw,22px)/1.5 var(--script107)!important;color:#f6e8d7!important}
+.rule107{height:1px;margin:18px 0;background:linear-gradient(90deg,var(--tone107),transparent)}
+.rank107,.tech107{font:500 15px/1.55 "Microsoft Yahei",sans-serif;letter-spacing:.1em;color:var(--tone107)}
+.tech107{font:700 23px/1.2 var(--script107);letter-spacing:.06em}
+.turn107{display:flex;align-items:center;gap:16px;font:12px/1.2 system-ui;color:#c8bfba;margin-top:22px}
+.hall107 .folio107 button{display:grid;place-items:center;width:42px;height:42px;border:1px solid #dfcda438;border-radius:50%;background:#16131cb0;font:26px/1 sans-serif}
+.hall107 .folio107 button:hover{border-color:var(--tone107);color:var(--tone107)}
+.exit107{position:absolute;top:12px;right:12px}
+@media(max-width:720px){.hall107{grid-template-columns:repeat(3,minmax(0,1fr))}.hall107 .master107:last-of-type{grid-column:2}.hall107 .caption107 strong{font-size:clamp(15px,4vw,24px)}.hall107 .caption107 small{font-size:clamp(11px,2.8vw,15px)}.hall107 .caption107 .seal107{font-size:10px;margin-right:4px;vertical-align:1px;outline:0}}
+@media(max-aspect-ratio:4/5){.hall107 .folio107{width:min(92vw,490px)}.frame107{grid-template-columns:1fr}.picture107{height:min(42dvh,82vw);mask-image:linear-gradient(#000 82%,transparent)}.hall107 .story107{padding:0 22px 18px}.hall107 .story107 h2{display:inline-block;margin:0!important;font-size:30px!important}.rank107{float:right;margin-top:7px;font-size:13px}.rule107,.turn107{margin:10px 0}.hall107 .story107 .voice107{font-size:17px!important}.hall107 .story107 p{margin:6px 0!important;font-size:14px!important}.turn107{justify-content:center;margin-bottom:0}}
+@media(max-height:480px) and (orientation:landscape){.hall107 .story107{padding:18px 24px 14px 6px}.hall107 .story107 h2{font-size:30px!important;margin:4px 0!important}.hall107 .story107 p{font-size:14px!important;margin:5px 0!important}.hall107 .story107 .voice107{font-size:16px!important}.turn107,.rule107{margin:9px 0 0}.tech107{font-size:19px;margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.master107 img{transition:none}.master107:hover img{transform:none}}
+#ui .tk .art .hero107{display:block;position:relative;width:100%;height:100%;min-height:48px;background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--tone107) 28%,transparent),transparent)}
+#ui .tk .art .hero107 img{position:absolute;inset:0;margin:auto;object-fit:contain;max-height:100%;width:100%;height:100%;mask-image:linear-gradient(#000 84%,transparent)}
+#ui .sheet .cg .cgi.hface107{background-position:center 15%!important;background-size:115% auto!important;aspect-ratio:1}
+#ui .sheet .sb105:has(.hall107){display:block!important;overflow-y:auto!important}
+
+
+.hall107{margin-top:18px}p{color:#b8abb1;font-size:13px} @media(max-width:720px){nav{font-size:13px;gap:14px}main{padding-top:16px}}
 </style></head><body><main>
-<header><div><small>武林幸存者　·　V106</small><h1>群侠谱</h1></div>
+<header><div><small>武林幸存者　·　V107</small><h1>群侠谱</h1></div>
 <nav><a href="./index.html">进入游戏</a><a href="./index.html?motion=127">前三幕敌人</a><a href="./foes.html?id=16">第四、五幕敌人</a></nav></header>
-<section aria-label="十六位侠客"></section><p>点选画像可放大查看。画面取自本版游戏。</p>
-<dialog><img alt=""><h2></h2><button type="button" aria-label="关闭">×</button></dialog>
-</main><script src="./art105/pack/por-6ec3f751a8.js"></script><script>
-const grid=document.querySelector('section'),light=document.querySelector('dialog');
-const heroes=`zhaoyun 赵子龙 游龙十八爪
-libai 李白 醉仙九剑
-gongsun 公孙大娘 剑器舞
-zhangfei 张飞 当阳大吼
-baogong 包青天 惊堂飞签
-wangxizhi 王羲之 永字剑气
-huoqubing 霍去病 血气方刚
-xiangyu 项羽 霸王掌
-mulan 花木兰 扑朔迷离步
-lianpo 廉颇 负荆棍法
-peimin 裴旻 飞剑归鞘
-damo 达摩 一指禅
-luzhishen 鲁智深 招安符
-caocao 曹操 借命大法
-jingke 荆轲 黑虎掏心
-zsf 张三丰 太极拳`;
-for(const line of heroes.split('\n')){
- const [key,name,skill]=line.split(' '),file='art105/face/'+key+'.webp',raw=self.WLP105?.por?.[file];
- const b=document.createElement('button'),im=new Image(),s=document.createElement('span'),n=document.createElement('strong');
- im.src=raw?'data:image/webp;base64,'+raw:'./'+file;im.alt='';n.textContent=name;s.append(n,skill);b.append(im,s);grid.append(b);
- b.onclick=()=>{light.querySelector('img').src=im.src;light.querySelector('img').alt=name;light.querySelector('h2').textContent=name+' · '+skill;light.showModal()};
-}
-light.onclick=()=>light.close();
+<section aria-label="十六位侠客"></section><p>点选画像可查看人物与招式，左右切换。</p>
+</main><script src="./art105/pack/por-3c18dfc792.js"></script><script>
+// 同一份人物资料用于江湖名册、升级选择和独立预览。只读武功配置，不碰解锁和存档。
+const Hall107=(()=>{
+ const list=[
+ ['xiangyu','项羽','anran','霸王掌','西楚霸王','楚','e88657','掌落敌群，伤得越重，掌力越强。','让他们围。省得我一个个找。'],
+ ['mulan','花木兰','lingbo','扑朔迷离步','北魏骑将','兰','73d9cb','加快移动和冲刺，闪身后留下会爆炸的残影。','你追着红巾跑，当然追不上我。'],
+ ['zhaoyun','赵子龙','xianglong','游龙十八爪','常山白袍','龙','9ecaf4','龙形爪劲穿透人群，撞开一条生路。','进去的时候我一个人，出来得带上他。'],
+ ['huoqubing','霍去病','jiuyang','血气方刚','冠军侯','汉','ffb06b','增强气血，持续回血，灼伤近身的敌人。','粮草够跑几天？我问的是来回。'],
+ ['libai','李白','dugu','醉仙九剑','青莲剑客','酒','89d0ef','剑弧追斩最近的敌人，练到高处能连出数剑。','你数我喝了几杯，我数你露了几处破绽。'],
+ ['gongsun','公孙大娘','yunv','剑器舞','大唐剑舞','舞','f59db4','双剑随身回旋，扫过靠近的敌人。','听鼓。下一声响，你就得退了。'],
+ ['wangxizhi','王羲之','liumai','永字剑气','东晋书圣','永','9ed9c9','落笔挥出数道剑气，穿过前排的敌人。','这最后一捺，给你留条退路。'],
+ ['baogong','包青天','tanzhi','惊堂飞签','开封府尹','判','e7bd73','掷出令签，接连击中离自己最近的敌人。','堂下那个跪着的，站起来把话说完。'],
+ ['zhangfei','张飞','hama','当阳大吼','燕人翼德','吼','ff8861','一声怒吼，气浪向四周炸开。','桥这头就我一个。来！'],
+ ['lianpo','廉颇','bangfa','负荆棍法','赵国老将','赵','daba83','棍影横扫一圈，击退贴身的对手。','先把这顿饭吃完。打你用不了多久。'],
+ ['caocao','曹操','xixing','借命大法','魏王孟德','魏','c4a3ea','从身边多个敌人身上抽取气血，补回自己的生命。','孤只借一口气。还不还，得看你。'],
+ ['jingke','荆轲','jiuyin','黑虎掏心','易水刺客','燕','c7d0cb','越过杂兵，直取生命最多的敌人。','图还长。让他再靠近些。'],
+ ['peimin','裴旻','qiankun','飞剑归鞘','大唐剑圣','鞘','9db7f3','剑鞘卷起漩涡，聚拢敌人，反甩附近的弹丸。','剑出鞘，你躲。剑回鞘，你往哪儿躲？'],
+ ['damo','达摩','yiyang','一指禅','少林祖师','禅','ffca60','指劲沿直线贯穿，一指打穿整列敌人。','站我身后。这一指，收不回。'],
+ ['luzhishen','鲁智深','zhemei','招安符','花和尚','义','e3a076','符纸贴住小兵，短时间内让他们转身助战。','跟洒家走，往后别欺负人。'],
+ ['zsf','张三丰','taiji','太极拳','武当祖师','道','a6ccde','提升护甲，太极圈推开敌人、化去弹丸。','你既赶时间，老道送你一程。']
+ ].map(([id,name,key,skill,title,seal,color,effect,line])=>({id,name,key,skill,title,seal,c:'#'+color,effect,line}));
+ const byKey=Object.fromEntries(list.map(h=>[h.key,h]));
+ const file=h=>'./art105/face/'+h.id+'.webp';
+ function stamp(h){return '<span class="seal107" aria-hidden="true">'+h.seal+'</span>'}
+ function mount(root,load,first){
+  if(!root||root.dataset.bound107)return;root.dataset.bound107='1';
+  root.classList.add('hall107');
+  const d=document.createElement('dialog');d.className='folio107';d.setAttribute('aria-labelledby','masterName107');
+  d.innerHTML='<div class="frame107"><div class="picture107"><img alt=""></div><div class="story107"><div class="rank107"></div><h2 id="masterName107"></h2><p class="voice107"></p><div class="rule107"></div><div class="tech107"></div><p class="eff107"></p><div class="turn107"><button type="button" aria-label="上一位">‹</button><span></span><button type="button" aria-label="下一位">›</button></div></div><button type="button" class="exit107" aria-label="关闭">×</button></div>';
+  const el=s=>d.querySelector(s),btn=[],art=[];let at=0;
+  const paint=i=>{
+    at=(i+list.length)%list.length;const h=list[at];d.style.setProperty('--tone107',h.c);
+    el('.rank107').innerHTML=stamp(h)+h.title;el('h2').textContent=h.name;el('.tech107').textContent=h.skill;
+    el('.voice107').textContent='“'+h.line+'”';el('.eff107').textContent=h.effect;
+    el('.turn107 span').textContent=String(at+1).padStart(2,'0')+'　/　'+list.length;
+    const large=art[at].cloneNode(false);large.alt=h.name;if(!large.src)load(large,file(h));el('.picture107').replaceChildren(large);
+    if(!d.open)d.showModal()
+  };
+  for(const [i,h] of list.entries()){
+   const b=document.createElement('button');b.type='button';b.className='master107';b.setAttribute('aria-label',h.name+' '+h.skill);b.setAttribute('aria-haspopup','dialog');b.style.setProperty('--tone107',h.c);
+   b.innerHTML='<span class="mark107" aria-hidden="true">'+h.seal+'</span><img alt=""><span class="caption107">'+stamp(h)+'<strong>'+h.name+'</strong><small>'+h.skill+'</small></span>';
+   const im=b.querySelector('img');load(im,file(h));art.push(im);btn.push(b);
+   b.onclick=()=>paint(i);root.appendChild(b);
+  }
+  root.appendChild(d);
+  const go=step=>paint(at+step);
+  el('.exit107').onclick=()=>d.close();el('.turn107 button:first-child').onclick=()=>go(-1);el('.turn107 button:last-child').onclick=()=>go(1);
+  d.onclick=e=>{if(e.target===d)d.close()};
+  d.onkeydown=e=>{e.stopPropagation();if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(e.key==='ArrowLeft'?-1:1)}};
+  const pos=list.findIndex(h=>h.id===first);if(pos>=0)paint(pos)
+ }
+ return {list,byKey,mount,file,stamp}
+})();
+
+Hall107.mount(document.querySelector("section"),(im,file)=>{const b=self.WLP105?.por?.[file.slice(2)];im.src=b?"data:image/webp;base64,"+b:file},new URLSearchParams(location.search).get("hero"));
 </script></body></html>

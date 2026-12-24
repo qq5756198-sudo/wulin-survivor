@@ -234,3 +234,9 @@
 /dist/client/ink80-1.webp
 /dist/client/ink80-2.webp
 /dist/client/ink80-3.webp
+
+# V107: npm run restore
+/dist/client/art105/face/xiangyu.webp
+/dist/client/art105/face/mulan.webp
+/dist/client/art105/face/caocao.webp
+/dist/client/art105/face/jingke.webp

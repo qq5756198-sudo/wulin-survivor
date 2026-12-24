@@ -1,40 +1,16 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V106</title>
+<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V107</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse 80% 26rem at 30% 0%,#342a31,transparent),#131118;color:#f7eee0;font:15px/1.5 "Microsoft Yahei",sans-serif}main{max-width:1050px;padding:24px clamp(12px,3vw,30px) 44px;margin:auto}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #534243;padding-bottom:16px}h1,h2,strong{font-family:"STKaiti","KaiTi","Songti SC",serif}h1{font-size:clamp(27px,4.5vw,40px);letter-spacing:.1em;margin:0}small{color:#d0af7a;letter-spacing:.14em}nav{font-size:14px;gap:18px}a{color:#ebc381;text-decoration:none}a:first-child{color:#ffefd9}a:hover{text-decoration:underline}
-section{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.35vw,14px);margin-top:20px}
-button{cursor:pointer;font:inherit;color:inherit;border:0;padding:0}section button{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/5;background:linear-gradient(#393541,#22202c 70%,#1c1922);box-shadow:inset 0 0 0 1px #fff1}button:focus-visible,section button:hover{outline:2px solid #e8c786;outline-offset:1px}
-section img{width:112%;height:92%;object-fit:contain;position:absolute;left:-6%;top:0;transition:transform .3s}section button:hover img{transform:scale(1.06)}strong{display:block;font-size:clamp(16px,2.85vw,29px);line-height:1.24;letter-spacing:.05em;color:#fff7e9;text-shadow:0 1px 5px #000}span{position:absolute;bottom:0;left:0;width:100%;padding:23% 0 8%;background:linear-gradient(transparent,#1b1922ed 54%,#1b1922);color:#f2cf8a;font-size:clamp(11px,1.65vw,16px)}dialog{background:#27242e;color:inherit;border:1px solid #9d8057;border-radius:12px;padding:0;text-align:center;width:min(92vw,75vh,640px)}dialog::backdrop{background:#09080cdb}dialog img{width:100%;display:block;background:radial-gradient(#665557,#1d1b24 70%)}dialog h2{padding:9px 45px;font-size:21px;margin:0;color:#fce2b2}dialog button{position:absolute;top:10px;right:10px;border-radius:50%;width:38px;height:38px;background:#131118cc;font-size:27px;line-height:1}p{color:#beaead;font-size:13px} @media(max-width:720px){section{grid-template-columns:repeat(3,minmax(0,1fr))}nav{font-size:13px;gap:14px}strong{font-size:clamp(16px,4.6vw,25px)}section button:last-child{grid-column:2}main{padding-top:16px}}
+/*HALL_CSS*/
+.hall107{margin-top:18px}p{color:#b8abb1;font-size:13px} @media(max-width:720px){nav{font-size:13px;gap:14px}main{padding-top:16px}}
 </style></head><body><main>
-<header><div><small>武林幸存者　·　V106</small><h1>群侠谱</h1></div>
+<header><div><small>武林幸存者　·　V107</small><h1>群侠谱</h1></div>
 <nav><a href="./index.html">进入游戏</a><a href="./index.html?motion=127">前三幕敌人</a><a href="./foes.html?id=16">第四、五幕敌人</a></nav></header>
-<section aria-label="十六位侠客"></section><p>点选画像可放大查看。画面取自本版游戏。</p>
-<dialog><img alt=""><h2></h2><button type="button" aria-label="关闭">×</button></dialog>
-</main><script src="./art105/pack/PORTRAITS106"></script><script>
-const grid=document.querySelector('section'),light=document.querySelector('dialog');
-const heroes=`zhaoyun 赵子龙 游龙十八爪
-libai 李白 醉仙九剑
-gongsun 公孙大娘 剑器舞
-zhangfei 张飞 当阳大吼
-baogong 包青天 惊堂飞签
-wangxizhi 王羲之 永字剑气
-huoqubing 霍去病 血气方刚
-xiangyu 项羽 霸王掌
-mulan 花木兰 扑朔迷离步
-lianpo 廉颇 负荆棍法
-peimin 裴旻 飞剑归鞘
-damo 达摩 一指禅
-luzhishen 鲁智深 招安符
-caocao 曹操 借命大法
-jingke 荆轲 黑虎掏心
-zsf 张三丰 太极拳`;
-for(const line of heroes.split('\n')){
- const [key,name,skill]=line.split(' '),file='art105/face/'+key+'.webp',raw=self.WLP105?.por?.[file];
- const b=document.createElement('button'),im=new Image(),s=document.createElement('span'),n=document.createElement('strong');
- im.src=raw?'data:image/webp;base64,'+raw:'./'+file;im.alt='';n.textContent=name;s.append(n,skill);b.append(im,s);grid.append(b);
- b.onclick=()=>{light.querySelector('img').src=im.src;light.querySelector('img').alt=name;light.querySelector('h2').textContent=name+' · '+skill;light.showModal()};
-}
-light.onclick=()=>light.close();
+<section aria-label="十六位侠客"></section><p>点选画像可查看人物与招式，左右切换。</p>
+</main><script src="./art105/pack/PORTRAITS107"></script><script>
+/*HALL_JS*/
+Hall107.mount(document.querySelector("section"),(im,file)=>{const b=self.WLP105?.por?.[file.slice(2)];im.src=b?"data:image/webp;base64,"+b:file},new URLSearchParams(location.search).get("hero"));
 </script></body></html>
