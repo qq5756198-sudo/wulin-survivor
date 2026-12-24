@@ -15,9 +15,8 @@ OPS={'erya':(123,[((140,178,50,255,0,255),(166,.76,10,.80,4)),(W,(16,1,58,1,0))]
  'mantuo':(75,[((150,179,60,255,0,255),(134,.62,0,1.02,6)),((12,34,90,255,90,255),(48,.8,0,1,0))]),
  'xuling':(40,[((0,180,0,255,40,255),(24,.35,26,.86,0))]),
  'he':(11,[]),
- # 第五幕：许照（橙色工装）、老许（蓝色工装、和气的眼睛）
+ # 第五幕：许照（橙色工装）
  'xuzhao':(944,[((55,105,18,255,0,255),(9,1.25,95,1.18,14))]),
- 'laoxu':(69,[((6,40,135,255,20,255),(104,.5,0,.9,4))]),
  'xing':(137,[((165,10,60,255,0,255),(125,.6,0,.9,0))])}
 PLAIN=dict(gesa=127,ake=128,jian=129,yanhuang=130,lingshi=131,lingkong=132,qihao=133,moheng=134,zhuyin=135,qiancang=136,yao=137,liefeng=108,tingchong=109,lanyin=110,yingsun=111,chixiao=112,mujia=113,yisela=114,kalong=115,dayin=116,yexiao=117,duanluo=118,yin=119,lanpo=120,jingsheng=121,tui=122,jun2=124,jiangying=125,
  shi=81,jun=65,chi=82,qingjie=40,zhezhi=41,shuji=46,jixie=60,paimai=64,huowei=66,jizhe=14,guanli=77,maizhu=78,yishi=79,guangyi=80,fenxi=91,luzhan=94,shengyan=97,tianjiao=99,

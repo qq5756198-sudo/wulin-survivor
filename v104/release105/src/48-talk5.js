@@ -5,7 +5,7 @@ const Talk105=(()=>{
  // 名字：[头像, 身份, 颜色]
  const WHO={
   历飞雨:[null,'天下第一 · 后勤杂工','#ff6a5a','R'],
-  老许:[f('laoxu'),'长明星 · 修船工','#8ab8ff'],许照:[f('xuzhao'),'长明星 · 老许的女儿','#ffa05a'],
+  老许:[null,'长明星 · 修船工','#8ab8ff'],许照:[f('xuzhao'),'长明星 · 老许的女儿','#ffa05a'],
   赫隆:[f('helong'),'四阶 · 贵族','#ff7a5a'],同伴:[f('maizhu'),'四阶 · 贵族','#c79bff'],贵族:[f('guizu'),'四阶 · 贵族','#e0be78'],
   裁决官:[f('caijue'),'万星裁决庭','#6fd8b0'],白昼:[f('baizhou'),'五席议长 · 七阶','#fff2b0'],
   盘古:[null,'三万年前的逆天者','#d8cdb8'],心魔:[f('xinmo'),'另一个历飞雨','#c79bff'],
@@ -13,8 +13,8 @@ const Talk105=(()=>{
   阿七:[f('qihao'),'从前叫第七号','#ff7090'],
   赤曜:[S(1),'五席议长','#ff6a4a'],沧溟:[S(2),'五席议长','#6ac8ff'],万相:[S(3),'五席议长','#9aff7a'],玄穹:[S(4),'首席议长','#d8d0ff']
  };
- // 这几场人就画在场景正中，不再放头像
- const HIDE={fallen:'白昼',palm:'白昼',old:'盘古',seal:'盘古'};
+ // 这几场人就画在场景里，不再放头像
+ const HIDE={fallen:'白昼',palm:'白昼',old:'盘古',seal:'盘古',job:'老许',wage:'老许',answer:'老许'};
  function who(name,key){
   const k=castOf(name),c=k&&CAST[k],w=WHO[name]||(c?[null,c[0],c[1],c[2]]:null);if(!w)return {title:'',col:'#ffd23c'};
   let face=w[0]||(SPRITE_DATA._faces2||{})[k||name];if(face?.includes('/seat79-'))face=Art105.now(face);
