@@ -1,0 +1,49 @@
+/* 单独滚动的地图栏已经扣除了右侧面板宽度，不再预留旧行囊的 270 px。 */
+#ui#ui .mp105 .map .mapscroll>.mapinner{max-width:min(100%,760px)!important;width:100%!important;margin-inline:auto!important}
+#ui#ui .mp105 .map .mapinner .node.avail+.route100{width:27.5%!important;line-height:1.18!important;text-wrap:balance;transform:translate(-50%,38px)!important;font-size:clamp(13px,3.6vw,16px)!important}
+#ui#ui .mp105 .node.avail.sel+.route100{color:var(--b2)!important}
+#ui#ui .mp105 .maptitle span{color:#f1e7d6!important;text-shadow:0 1px 3px #09070c}
+#ui#ui .pk105 .gd105 i.wide{background-size:contain;background-position:center}
+#ui#ui .pk105 .mo105{overflow-wrap:anywhere;text-wrap:pretty;line-height:1.45}
+#ui#ui .pk105 .mo105 b{white-space:nowrap}
+#ui#ui .pk105 .go105 button{min-height:42px}
+#ui#ui .pk105 .gd105 i.wait108,#ui#ui .pk105 .bs105 i.wait108{display:grid;place-items:center;color:#d1b781;background-color:#282431}
+#ui#ui .pk105 .wait108>svg{width:56%;height:auto;max-height:65%}
+#ui#ui .v86item .v86name .v86emblem[data-gr]{position:relative!important;top:auto!important;left:auto!important;margin-right:3px}
+#ui#ui .v86item .v86name .v86emblem[data-gr]::after{right:-2px;bottom:-2px;font-size:11px;padding:2px 4px}
+#ui#ui .v86item .v86desc{line-height:1.42;text-wrap:pretty}
+#ui#ui .v86item .v86name strong{text-wrap:balance}
+#ui#ui .v86item .v86name small{white-space:nowrap}
+#ui#ui .hall107 .voice107,#ui#ui .hall107 .eff107,.hall107 .voice107,.hall107 .eff107{text-wrap:balance}
+@media(max-width:640px) and (orientation:portrait),(max-width:640px) and (min-height:536px){
+ #ui#ui .v86list .v86item{position:relative!important;display:flex!important;flex-direction:column;align-items:stretch!important;justify-content:center;min-height:91px!important;padding:12px 12px 12px 72px!important;gap:5px!important}
+ #ui#ui .v86item .v86name{position:static!important;display:flex!important;align-items:center!important;gap:5px;min-height:23px}
+ #ui#ui .v86item .v86name .v86emblem[data-gr]{position:absolute!important;left:11px!important;top:calc(50% - 26px)!important;width:48px;height:48px}
+ #ui#ui .v86item .v86desc{margin:0!important;padding:0!important;font-size:14px!important;text-align:left}
+ #ui#ui .v86item .v86name strong{font-size:20px!important}
+ #ui#ui .sheet .cdxp .sh105 .cdxt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:100%}
+ #ui#ui .sheet .cdxp .sh105 .cdxt .btn{padding:6px 1px!important;min-height:35px;font-size:14px!important}
+ #ui#ui .sheet .panel.bag .sf105{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:6px!important}
+ #ui#ui .sheet .panel.bag .sf105 .bagkeys{display:none}
+ #ui#ui .sheet .panel.bag .sf105 .btn{min-width:0!important;width:100%!important;font-size:14px!important;padding:8px 3px!important;min-height:42px;height:auto;white-space:normal}
+ #ui#ui .sheet .panel.bag .sf105 .btn:first-child{grid-column:span 2}
+ #ui#ui .sheet .panel.bag .sf105 #quit{color:#f9b39b!important}
+}
+@media(max-width:365px){
+ #ui#ui .v86head h2{font-size:26px!important}
+ #ui#ui .v86item .v86name strong{font-size:18px!important}
+ #ui#ui .v86head{gap:4px!important}
+ #ui#ui .v86tabs button small{font-size:11px!important}
+ #ui#ui .mp105 .map .mapinner .node.avail+.route100{font-size:12px!important}
+}
+@media(max-height:535px) and (orientation:landscape){
+ #ui#ui .v86item .v86name .v86emblem[data-gr]{width:34px!important;height:34px!important;flex:none}
+ #ui#ui .v86item .v86name{margin-bottom:3px}
+ #ui#ui .v86item .v86name .v86emblem[data-gr]::after{font-size:10px;right:-3px;bottom:0;padding:1px 3px 2px}
+ #ui#ui .v86item .v86desc{margin-top:0!important}
+ #ui#ui .sheet .panel.bag .sf105 .bagkeys{display:none}
+ #ui#ui .sheet .panel.bag .sf105{gap:6px!important}
+ #ui#ui .sheet .panel.bag .sf105 .btn{padding:7px 10px!important;font-size:14px!important;min-height:38px!important}
+}
+@media(prefers-reduced-motion:reduce){#ui#ui .node.avail .ni105,#ui#ui .mp105 .mapinner svg line{animation:none!important}}
+

@@ -1,5 +1,5 @@
 'use strict';
-// V107 只改样子：同样的随机数、同样的走位，V104 和 V107 每一秒的战斗数字必须完全一样。
+// V108 只改样子：同样的随机数、同样的走位，V104 和 V108 每一秒的战斗数字必须完全一样。
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../release98');
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
@@ -31,7 +31,7 @@ const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','
 for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
  if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
  assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 = V107 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V104 = V108 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};

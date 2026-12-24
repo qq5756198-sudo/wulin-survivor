@@ -16,5 +16,5 @@ module.exports=x=>{
  rep("function faceCut(src){if(src.includes('seat79-')||src.includes('art105/'))return src;","function faceCut(src){{const s=Art105.orig(src);if(s.includes('seat79-')||s.includes('art105/'))return src}");
  rep("who=entries.find(k=>F[k]===src)","who=entries.find(k=>F[k]===src||Art105.orig(F[k])===Art105.orig(src))");
  // 开场：等齐必须的图再进标题
- rep("  await loadSprites();\n  try{","  const wait105=Boot105();\n  await loadSprites();await wait105;\n  try{");
+ rep("  await loadSprites();\n  try{","  const wait105=Boot105();\n  const [artError]=await Promise.all([wait105,loadSprites()]);if(artError)throw artError;\n  try{");
 };

@@ -11,10 +11,12 @@ const Art105=(()=>{
  const wait=n=>Math.min(12000,350*2**n);
  function script(k,n){return new Promise((ok,no)=>{
   const s=document.createElement('script');s.async=true;s.src='./art105/pack/'+P[k][0]+(n?'?r='+n:'');
-  s.onload=()=>{s.remove();self.WLP105&&self.WLP105[k]?ok():no(new Error('包是空的'))};s.onerror=()=>{s.remove();no(new Error('没有下载到'))};document.head.appendChild(s)})}
+  let closed=false;const finish=()=>{if(closed)return false;closed=true;clearTimeout(expire);s.remove();return true};
+  const expire=setTimeout(()=>{if(finish())no(new Error('下载超时'))},25000);
+  s.onload=()=>{if(!finish())return;self.WLP105&&self.WLP105[k]?ok():no(new Error('包是空的'))};s.onerror=()=>{if(finish())no(new Error('没有下载到'))};document.head.appendChild(s)})}
  function unpack(k){
   const o=self.WLP105[k];delete self.WLP105[k];
-  for(const f in o){const t=atob(o[f]),a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i);
+  for(const f in o){let a;if(typeof Uint8Array.fromBase64==='function')a=Uint8Array.fromBase64(o[f]);else{const t=atob(o[f]);a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i)}
    const type=f.endsWith('.woff2')?'font/woff2':'image/webp',u=URL.createObjectURL(new Blob([a],{type}));urls.set(f,u);back.set(u,'./'+f);
    if(type==='font/woff2')font(f,a.buffer)}
   done.add(k);const s=document.documentElement.style;
@@ -41,5 +43,15 @@ const Art105=(()=>{
  // 页面里直接写的 <img> 取不到时也补一次
  if(web)addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.art105||!t.isConnected)return;const s=t.getAttribute('src');if(where.has(norm(s))){t.art105=true;load(t,s)}},true);
  const loaded=im=>new Promise(ok=>{if(im.src&&im.complete&&im.naturalWidth)return ok();im.addEventListener('load',()=>ok(),{once:true})});
+ // 对话和奇遇可能早于配角包出现，包到达时只更新仍显示同一张图的元素。
+ function refresh(el){
+  if(!host||!el?.style||el.dataset?.wait108)return;
+  const bg=el.style.backgroundImage||'',src=/url\(["']?(\.\/(?:art105\/[\w/-]+|seat79-\d)\.webp)["']?\)/.exec(bg)?.[1];
+  if(!src||!where.has(norm(src)))return;
+  const put=()=>{if(el.isConnected&&el.style.backgroundImage===bg)el.style.backgroundImage=bg.replace(src,now(src))};
+  if(now(src)!==src){put();return}
+  el.dataset.wait108='1';pack(where.get(norm(src))).then(put,()=>{}).finally(()=>{delete el.dataset.wait108;if(el.isConnected&&bg!==el.style.backgroundImage)refresh(el)})
+ }
+ if(host&&typeof MutationObserver!=='undefined'){const root=document.getElementById('ui');if(root)new MutationObserver(records=>{for(const m of records)for(const node of m.addedNodes){if(node.nodeType!==1)continue;refresh(node);for(const x of node.querySelectorAll('[style*="art105/"],[style*="seat79-"]'))refresh(x)}}).observe(root,{childList:true,subtree:true})}
  return {load,now,orig,pack,loaded,host,web,log,names:Object.keys(P),has:s=>where.has(norm(s)),state:()=>({host,done:[...done],urls:urls.size,log})}
 })();

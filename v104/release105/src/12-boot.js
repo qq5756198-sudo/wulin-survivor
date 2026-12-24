@@ -4,12 +4,12 @@ function Boot105(){
  const names=['hero-rig','fx','objs','props'],jobs=names.map(n=>Art105.loaded(img105(n)));
  if(Art105.host)jobs.push(...['ink0','ink1','ink2','ink3','core','face'].map(k=>Art105.pack(k)));
  let n=0;for(const j of jobs)j.then(()=>{n++;if(n<jobs.length)window.WLStart.progress(n,jobs.length,'正在下载图片')},()=>{});
- return Promise.race([Promise.all(jobs),new Promise(r=>setTimeout(r,60000))]).catch(()=>{})
+ let timer;return Promise.race([Promise.all(jobs),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('角色资源未加载完成，请检查连接')),110000)})]).then(()=>null,e=>e).finally(()=>clearTimeout(timer))
 }
 {let late=false;const nap=ms=>new Promise(r=>setTimeout(r,ms));
  // 一张一张来，不抢正在用的网速
  const rest=async()=>{
-  if(Art105.host){for(const k of ['font','bg','cast','por'])await Art105.pack(k).catch(()=>{});return}
+  if(Art105.host){for(const k of ['font','por','bg','cast'])await Art105.pack(k).catch(()=>{});return}
   if(!Art105.web)return;
   for(const n of ['hero-title','bg-title','bg-act1','bg-act2','bg-act3','bg-rest','bg-shop','bg-ruin','bg-act4','bg-act5']){await Promise.race([Art105.loaded(img105(n)),nap(9000)])}
  };
