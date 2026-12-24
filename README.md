@@ -2,7 +2,7 @@
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://wulin-survivor.qq5756198.chatgpt.site/)**　[第四幕测试](https://wulin-survivor.qq5756198.chatgpt.site/?stage=4)　[第五幕测试](https://wulin-survivor.qq5756198.chatgpt.site/?stage=5)　[挑战白昼议长](https://wulin-survivor.qq5756198.chatgpt.site/?stage=52)　[百怪图鉴](https://wulin-survivor.qq5756198.chatgpt.site/foes?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/f04b82a1451b294e823b4046195b0900641f7fcb/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/f04b82a1451b294e823b4046195b0900641f7fcb/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/f04b82a1451b294e823b4046195b0900641f7fcb/v104/dist/client/index.html?stage=5)　[挑战白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/f04b82a1451b294e823b4046195b0900641f7fcb/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/f04b82a1451b294e823b4046195b0900641f7fcb/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
 ## 开发入口
 
