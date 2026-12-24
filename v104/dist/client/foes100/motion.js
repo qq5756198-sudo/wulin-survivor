@@ -27,7 +27,7 @@ const Motion100=(()=>{
   if(!i)return;
   const key=id+'-'+i;
   if(!cache.has(key)){
-   const im=new Image();im.decoding='async';im.src='./art105/foes/'+key+'.webp';cache.set(key,im)
+   const im=new Image();im.decoding='async';if(typeof Art105==='undefined')im.src='./art105/foes/'+key+'.webp';else Art105.load(im,'./art105/foes/'+key+'.webp');cache.set(key,im)
   }
   const im=cache.get(key);if(im.complete&&im.naturalWidth)return im
  }

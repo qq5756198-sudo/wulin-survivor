@@ -51,7 +51,7 @@
   group=n;press('#filters',n);box.replaceChildren();
   for(const i of ids){
    const b=button(box,'',()=>select(i),F.names[i]);
-   const pic=document.createElement('img');pic.src=F.file(i);pic.alt='';pic.loading='lazy';pic.decoding='async';
+   const pic=document.createElement('img');if(typeof Art105==='undefined')pic.src=F.file(i);else Art105.load(pic,F.file(i));pic.alt='';pic.loading='lazy';pic.decoding='async';
    const word=document.createElement('b');word.textContent=F.names[i];
    const meta=document.createElement('small');meta.textContent=F.rank(i)+' · '+M.list(i).length+' 式';word.append(meta);b.append(pic,word)
   }

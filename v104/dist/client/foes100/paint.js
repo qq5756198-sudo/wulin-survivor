@@ -21,7 +21,7 @@ const Foes100=(()=>{
  function image(id){
   if(!(id>=0&&id<45))return null;
   if(cache[id])return cache[id];
-  const im=new Image();im.decoding='async';im.src=file(id);cache[id]=im;return im
+  const im=new Image();im.decoding='async';if(typeof Art105==='undefined')im.src=file(id);else Art105.load(im,file(id));cache[id]=im;return im
  }
  function warm(ids){
   for(const id of ids){

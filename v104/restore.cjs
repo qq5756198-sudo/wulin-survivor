@@ -12,7 +12,7 @@ const docs = path.resolve(root, '../docs');
 const target = name => path.resolve(root, name);
 const digest = b => createHash('sha256').update(b).digest('hex');
 const sha = name => digest(fs.readFileSync(name));
-const manifest = new Map(fs.readFileSync(path.join(docs, 'releases/v105-files.sha256'), 'utf8')
+const manifest = new Map(fs.readFileSync(path.join(docs, 'releases/v106-files.sha256'), 'utf8')
  .trimEnd().split(/\r?\n/).map(line => [line.slice(66), line.slice(0,64)]));
 const verify = process.argv.includes('--verify');
 const paper = process.argv.includes('--pdf');
@@ -56,13 +56,14 @@ if (paper) {
  assert.equal(sha(base),expected,'已存在同名文件且内容不同，未覆盖');
  console.log('28 页原始 PDF 已校验',base);
 } else {
+ require('./release105/unpack.cjs')(target('dist/client'),manifest);
  for (const info of archives) restoreArchive(info);
  if (verify) {
   for (const [file,expected] of manifest) {
    const name=target(file);
    assert(name.startsWith(root+path.sep));
-   assert.equal(sha(name),expected,'与 V105 清单不同 '+file);
+   assert.equal(sha(name),expected,'与 V106 清单不同 '+file);
   }
-  console.log('V105 文件校验通过',manifest.size,'个工程文件，含',n,'个客户端文件');
+  console.log('V106 文件校验通过',manifest.size,'个工程文件，含',n,'个客户端文件');
  }
 }

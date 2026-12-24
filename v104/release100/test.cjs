@@ -21,13 +21,13 @@ go(`
 const cwd=path.join(__dirname,'../dist/client');
 const dir=path.join(cwd,'foes100');
 const index=fs.readFileSync(path.join(cwd,'index.html'),'utf8');
-assert(index.includes('V105 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
-assert.equal(go('window.__wl.version'),105);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
+assert(index.includes('V106 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
+assert.equal(go('window.__wl.version'),106);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
 assert(go("UI.innerHTML.includes('map late100')&&UI.innerHTML.includes('node ')&&UI.innerHTML.includes('mapinner')"));
 const sizes={};
 for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.png'))){
  const b=fs.readFileSync(path.join(dir,f));const W=b.readUInt32BE(16),H=b.readUInt32BE(20);
- assert.equal(b[25],6);assert(W>85&&H>85&&W<630&&H<630);// V105：同一张图的卡通版（webp）必须和原 PNG 尺寸一致
+ assert.equal(b[25],6);assert(W>85&&H>85&&W<630&&H<630);// V106：同一角色的动作图（webp）必须和原 PNG 尺寸一致
  const w=fs.readFileSync(path.join(cwd,'art105/foes',f.replace('.png','.webp'))),x=w.toString('latin1',12,16);assert.equal(x,'VP8X');
  assert.deepEqual([1+w.readUIntLE(24,3),1+w.readUIntLE(27,3)],[W,H],f);sizes['./art105/foes/'+f.replace('.png','.webp')]=[W,H]
 }

@@ -1,4 +1,4 @@
-// V105：在 V104 成品上接入界面、特效、人物和提示的统一改造。玩法、数值、存档不动。
+// V106：在 V104 成品上接入界面、特效、人物和提示的统一改造。玩法、数值、存档不动。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -11,6 +11,7 @@ const count=(s,a)=>s.split(a).length-1;
 const rep=(a,b,n=1)=>{if(a.includes('\n')){const r=new RegExp(a.split(/\n[ \t]*/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\n[ \\t]*'),'g'),c=(js.match(r)||[]).length;assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.replace(r,()=>b);return}const c=count(js,a);assert.equal(c,n,'锚点出现 '+c+' 次：'+a.slice(0,110));js=js.split(a).join(b)};
 const re=(r,b,min=1)=>{let c=0;js=js.replace(r,(...m)=>{c++;return typeof b==='function'?b(...m):b});assert(c>=min,'正则没有命中 '+r)};
 const mod=(start,end,text)=>{const i=js.indexOf(start);assert(i>=0&&js.indexOf(start,i+1)<0,start);const j=js.indexOf(end,i);assert(j>0,end);js=js.slice(0,i)+text+js.slice(j+end.length)};
+require('./unpack.cjs')(client);
 const packs=require('./packs.cjs')(client);
 const ctx={rep,re,mod,theme,read,here,packs,get js(){return js},set js(v){js=v}};
 for(const f of fs.readdirSync(here('patch')).filter(f=>f.endsWith('.cjs')).sort())require(here('patch/'+f))(ctx);
@@ -36,15 +37,19 @@ html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<
 html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css'))+'\n'+read(here('ui7.css'))+'\n'+read(here('ui8.css')))+'</style></head>');
 const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
 const boot='bootWulin().catch(window.WLStart.fail);';rep(boot,mods.join('\n')+'\n'+boot);
-rep('window.__wl={version:104,patch:0','window.__wl={version:105,patch:0');rep('<span>V104</span>','<span>V105</span>');rep('武林幸存者　／　V104','武林幸存者　／　V105');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:105,at:p.t})');
+rep('window.__wl={version:104,patch:0','window.__wl={version:106,patch:0');rep('<span>V104</span>','<span>V106</span>');rep('武林幸存者　／　V104','武林幸存者　／　V106');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:106,at:p.t})');
 // 最后一步：人名、武功、宝物、剧情全部换成不侵权的，漏一个就不让出包
 js=require('./words/apply.cjs')(js);
-new vm.Script(js,{filename:'v105.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V105 ·');
-for(const f of fs.readdirSync(client))if(/^wulin-[\da-f]{12}\.js$/.test(f)&&fs.readFileSync(path.join(client,f),'utf8').includes('window.__wl={version:105'))fs.unlinkSync(path.join(client,f));
+new vm.Script(js,{filename:'v106.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V106 ·');
+for(const f of fs.readdirSync(client))if(/^wulin-[\da-f]{12}\.js$/.test(f)&&fs.readFileSync(path.join(client,f),'utf8').includes('window.__wl={version:106'))fs.unlinkSync(path.join(client,f));
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');
-// 网页版四五幕图鉴 foes.html：同一套颜色、字体和卡通图
-{let page=read(here('base/foes.html')).replace('</head>','<style>'+read(here('foes.css'))+'</style></head>').replaceAll('?v=103','?v=105').replaceAll('?v=104','?v=105').replace('motion.js"','motion.js?v=105"').replace('第四幕 · 第五幕</small>','第四、五幕</small>');
+// 网页版四五幕图鉴 foes.html：共用新版人物资源与动作
+{let page=read(here('base/foes.html')).replace('</head>','<style>'+read(here('foes.css'))+'</style></head>').replaceAll('?v=103','?v=106').replaceAll('?v=104','?v=106').replace('motion.js"','motion.js?v=106"').replace('第四幕 · 第五幕</small>','第四、五幕</small>');
+ const foePacks=Object.fromEntries(Object.entries(packs).filter(([k])=>k.startsWith('foe')));
+ const loader=read(here('early/art.js')).replace('/*PACKS*/{}',()=>JSON.stringify(foePacks));
+ page=page.replace('<script src="./foes100/motion.js',()=>'<script>'+loader+'</script><script src="./foes100/motion.js');
  fs.writeFileSync(path.join(client,'foes.html'),page);
+ fs.writeFileSync(path.join(client,'portraits.html'),read(here('portraits.html')).replace('PORTRAITS106',packs.por[0]));
  for(const f of ['motion.js','paint.js']){const p=path.join(client,'foes100',f);let t=read(p);t=t.replace(/'\.\/foes100\/'\+(key|id)\+'\.png'/g,"'./art105/foes/'+$1+'.webp'");t=t.replaceAll('降龙仿式','游龙仿式');assert(t.includes('./art105/foes/'),f);fs.writeFileSync(p,t)}}
