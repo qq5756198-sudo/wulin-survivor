@@ -15,6 +15,10 @@ Iki 2D 立绘动画引擎，zeikar（@ikijs/engine 0.16.0、@ikijs/format 0.15.0
 https://github.com/zeikar/iki
 MIT License，全文写在 art105/iki.js 开头。江湖旧梦和对白里会动的立绘由它播放。
 
+GeoPattern（MIT）
+https://github.com/btmills/geopattern
+制作时用它生成首领危险范围的花纹。Copyright (c) 2014 Jason Long, Brandon Mills。
+
 Real-ESRGAN 动漫模型（BSD 3-Clause），取自 waifu2x（MIT）
 https://github.com/xinntao/Real-ESRGAN
 https://www.npmjs.com/package/waifu2x

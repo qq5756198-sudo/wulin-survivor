@@ -14,7 +14,7 @@
 .pg105 .hd105 .portrait.two105{translate:74% 0;pointer-events:none}
 .pg105 .hd105 .portrait.one105{z-index:0}
 @media(max-aspect-ratio:1/1){.pg105 .hd105 .portrait.one105,.pg105 .hd105 .portrait.two105{height:25vh!important}.pg105 .hd105 .portrait.two105{translate:82% 0}}
-.vst-img.f105{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent)}
+.vst-img.f105{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 90%,transparent),linear-gradient(180deg,transparent,#000 7%);-webkit-mask-composite:source-in;mask-composite:intersect}
 /* 级别标记：各处的小修正 */
 #rtoasts [data-gr]{--gc:#c9c1b2}#rtoasts [data-gr=B]{--gc:#7fd9ac}#rtoasts [data-gr=A]{--gc:#86bdff}#rtoasts [data-gr=S]{--gc:#c3a8ff}#rtoasts [data-gr=SS]{--gc:#ffcb57}#rtoasts [data-gr=SSS]{--gc:#ff9b3d}#rtoasts [data-gr=X]{--gc:#ff6f6f}
 #rtoasts em[data-gr]{display:inline-block;margin-left:8px;padding:2px 7px 3px;border-radius:6px;font:800 12px/1 var(--font-body)!important;font-style:normal;letter-spacing:.02em;color:var(--gc);box-shadow:inset 0 0 0 1.5px var(--gc)}

@@ -19,4 +19,6 @@ module.exports=x=>{
  rep("const w=Math.min(W*.53,g.measureText(title).width+26),y=b.bars89","if(z){Hud105.quest(title,1-b.time/b.dur);return}\n const w=Math.min(W*.53,g.measureText(title).width+26),y=b.bars89");
  rep("const q=scr(o.x,o.y),x=clamp(q.x,18,W-18),y=clamp(q.y,46,H-28),r=16+Math.sin(t*6)*2;","const q=scr(o.x,o.y),x=clamp(q.x,18,W-18),y=clamp(q.y,46,H-28),r=16+Math.sin(t*6)*2;if(Hud105.goal(z,o,q,k,t)){if(k==='race'&&!z.freeOrder99)break;continue}");
  rep('<div class="jackpot">大 奖 ！五 连 开</div>','<div class="jackpot">大奖！五连开</div>');
+ // 第五幕的目标：平时放在左上血条下面（src/50-hud.js 画），要去夺太阳时才用正中的横条
+ x.mod("const {x0,width,T,h}=s;\n  g.save();g.globalAlpha=1;","width*clamp(1-(z.rewind-b.time)/8.5,0,1),3)}\n  g.restore()","if(z.sky)Hud105.quest(status(b),clamp(1-(z.rewind-b.time)/8.5,0,1))");
 };

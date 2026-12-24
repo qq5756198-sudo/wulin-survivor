@@ -13,7 +13,7 @@ const webImg=()=>{const i=new Image();if(/^https?:$/.test(location.protocol))i.c
 // ================= V105：取图 =================
 // 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
 const Art105=(()=>{
- const P={"core":["core-c899c4a83b.js","art105/hero-rig.webp","art105/fx.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/lu-full.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"por":["por-a113214f38.js","art105/face/baogong.webp","art105/face/caocao.webp","art105/face/damo.webp","art105/face/gongsun.webp","art105/face/huoqubing.webp","art105/face/jingke.webp","art105/face/lianpo.webp","art105/face/libai.webp","art105/face/luzhishen.webp","art105/face/mulan.webp","art105/face/peimin.webp","art105/face/wangxizhi.webp","art105/face/xiangyu.webp","art105/face/zhangfei.webp","art105/face/zhaoyun.webp","art105/face/zsf.webp"],"face":["face-191c78b160.js","art105/face/chi.webp","art105/face/erya.webp","art105/face/he.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/lu.webp","art105/face/shi.webp","art105/face/tuan.webp","art105/face/xiaoshi.webp","art105/face/xing.webp","art105/face/yan.webp","art105/face/yao.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-d5df804281.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ const P={"core":["core-555c3709b1.js","art105/hero-rig.webp","art105/fx.webp","art105/fx2.webp","art105/objs.webp","art105/props.webp","art105/hero-title.webp","art105/hero-bust.webp","art105/lu-full.webp","art105/bg-title.webp","art105/bg-act1.webp","art105/tile/arena.webp","art105/tile/camp.webp","art105/tile/canyon.webp","art105/tile/cave.webp","art105/tile/core.webp","art105/tile/earth.webp","art105/tile/flesh.webp","art105/tile/grate.webp","art105/tile/icecave.webp","art105/tile/labf.webp","art105/tile/lava.webp","art105/tile/moss.webp","art105/tile/obsid.webp","art105/tile/pad.webp","art105/tile/plaza.webp","art105/tile/rock.webp","art105/tile/roots.webp","art105/tile/scorch.webp","art105/tile/snow.webp","art105/tile/temple.webp","art105/tile/tower.webp","art105/tile/voidg.webp"],"ink0":["ink0-4a937323f3.js","ink80-0.webp"],"ink1":["ink1-af50649927.js","ink80-1.webp"],"ink2":["ink2-fba86c3def.js","ink80-2.webp"],"ink3":["ink3-6e62e76c5c.js","ink80-3.webp"],"por":["por-a113214f38.js","art105/face/baogong.webp","art105/face/caocao.webp","art105/face/damo.webp","art105/face/gongsun.webp","art105/face/huoqubing.webp","art105/face/jingke.webp","art105/face/lianpo.webp","art105/face/libai.webp","art105/face/luzhishen.webp","art105/face/mulan.webp","art105/face/peimin.webp","art105/face/wangxizhi.webp","art105/face/xiangyu.webp","art105/face/zhangfei.webp","art105/face/zhaoyun.webp","art105/face/zsf.webp"],"face":["face-63c403ed27.js","art105/face/erya.webp","art105/face/he.webp","art105/face/jian.webp","art105/face/jun.webp","art105/face/liefeng.webp","art105/face/lu.webp","art105/face/maizhu.webp","art105/face/paimai.webp","art105/face/tuan.webp","art105/face/xiaoshi.webp","art105/face/yan.webp","art105/face/yao.webp","art105/npc/erya.webp","art105/npc/xuling.webp","art105/npc/yan.webp"],"cast":["cast-eb35686f33.js","art105/face/afu.webp","art105/face/ake.webp","art105/face/baizhou.webp","art105/face/caijue.webp","art105/face/chi.webp","art105/face/chixiao.webp","art105/face/dayin.webp","art105/face/duanluo.webp","art105/face/fenxi.webp","art105/face/gesa.webp","art105/face/guangyi.webp","art105/face/guanli.webp","art105/face/guizu.webp","art105/face/helong.webp","art105/face/huowei.webp","art105/face/jiangying.webp","art105/face/jianhunb.webp","art105/face/jingsheng.webp","art105/face/jixie.webp","art105/face/jizhe.webp","art105/face/jun2.webp","art105/face/kalong.webp","art105/face/lanpo.webp","art105/face/lanyin.webp","art105/face/laoxu.webp","art105/face/lingkong.webp","art105/face/lingshi.webp","art105/face/luzhan.webp","art105/face/mantuo.webp","art105/face/moheng.webp","art105/face/mujia.webp","art105/face/qiancang.webp","art105/face/qihao.webp","art105/face/qingjie.webp","art105/face/shengyan.webp","art105/face/shi.webp","art105/face/shuji.webp","art105/face/tianjiao.webp","art105/face/tingchong.webp","art105/face/tui.webp","art105/face/wujiang.webp","art105/face/wujiu.webp","art105/face/wuzetian.webp","art105/face/xing.webp","art105/face/xinmo.webp","art105/face/xuling.webp","art105/face/xuzhao.webp","art105/face/yanhuang.webp","art105/face/yexiao.webp","art105/face/yin.webp","art105/face/yingsun.webp","art105/face/yisela.webp","art105/face/yishi.webp","art105/face/zhezhi.webp","art105/face/zhuyin.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"bg":["bg-8fb8d5151e.js","art105/bg-act2.webp","art105/bg-act3.webp","art105/bg-act4.webp","art105/bg-act5.webp","art105/bg-rest.webp","art105/bg-ruin.webp","art105/bg-shop.webp"],"font":["font-344807c4f3.js","fonts/body.woff2","fonts/bold.woff2","fonts/head.woff2"],"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
  for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
  const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
  const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
@@ -876,7 +876,7 @@ function bossAIBase(e,dt,d,ux,uy){
     return;}
   e.patT-=dt;if(e.patT>0)return;
   if(e.phase===2&&!e.p3&&e.hp<e.maxHp*.3){e.p3=true;stampFx('舰魂狂化');shake(20);msg('第三阶段：舰魂狂化，攻击加快',2.5,true);}
-  const p2=e.phase===2;e.pat=Tactics104.pattern(e,(e.round104=(e.round104??-1)+1),[1,0,2],0,2,1);e.patT=e.p3?1.5:p2?2.1:2.9;Cast105.say(e,['旋涡弹幕','放出虫群','主炮扫射'][e.pat]);
+  const p2=e.phase===2;e.pat=Tactics104.pattern(e,(e.round104=(e.round104??-1)+1),[1,0,2],0,2,1);e.patT=e.p3?1.5:p2?2.1:2.9;
   if(e.pat===0){const n=p2?26:18,off=rand(0,1);for(let w=0;w<(p2?2:1);w++)setTimeout(()=>{if(battle!==b||e.dead)return;for(let i=0;i<n;i++){const a=(i+off+w*.5)/n*Math.PI*2;b.ebul.push({id104:Tactics104.id(e),flight104:'spiral',x:e.x,y:e.y,vx:Math.cos(a)*170,vy:Math.sin(a)*170,r:6,dmg:13,life:4.5,boss:true});}},w*380);}
   else if(e.pat===1){for(let i=0;i<(p2?10:7);i++){const a=rand(0,6.28);const m=spawnEnemy(i<2&&b.floor>=3?'burster':'swarm',e.x+Math.cos(a)*e.r,e.y+Math.sin(a)*e.r);m.kbx=Math.cos(a)*260;m.kby=Math.sin(a)*260;}puff(e.x,e.y,20,'#5f9f4a',200,4,.5);}
   else{const a0=Math.atan2(uy,ux),n=p2?3:1;for(let i=0;i<n;i++)b.lasers.push({id104:Tactics104.id(e),arc104:79,x:e.x,y:e.y,ang:a0+(i-(n-1)/2)*.45,t:0,warn:p2?.8:1.0,fire:.35,len:1100,w:28,dmg:26,hit:false});}
@@ -1493,7 +1493,7 @@ const ICONS={
 };
 function iconURL(k,col){const m=ICONS[k],c=mk(12,12),g=c.getContext('2d');for(let y=0;y<12;y++)for(let x=0;x<12;x++){const ch=m[y][x];if(ch==='X'){g.fillStyle=col;g.fillRect(x,y,1,1);}else if(ch==='O'){g.fillStyle='#8a7a9a';g.fillRect(x,y,1,1);}}return c.toDataURL();}
 // 立绘
-function faceFor(who){if(!who||!SPRITE_DATA._faces)return null;for(const k in SPRITE_DATA._faces)if(who.includes(k))return SPRITE_DATA._faces[k];return null;}
+function faceFor(who){if(!who||!SPRITE_DATA._faces)return null;{const k=castOf(who),f=k&&SPRITE_DATA._faces2?.[k];if(f)return f}for(const k in SPRITE_DATA._faces)if(who.includes(k))return SPRITE_DATA._faces[k];return null;}
 function faceSeal(L0){if(L0.sys)return sealHtml(L0.ic||'系','alien');if(L0.who&&L0.who.includes('历飞雨'))return sealHtml('历','ink');const f=faceFor(L0.who);
   if(f)return `<div class="seal face${L0.mem||(L0.who||'').includes('回忆')?' mem':''}" style="background-image:url(${f})"></div>`;return sealHtml(L0.ic||(L0.who?L0.who[0]:'旁'),'');}
 // 卡牌
@@ -2735,12 +2735,12 @@ function updMorph(dt){const b=battle,p=player,M=b.morph;if(!M)return;M.t+=dt;
 function updV16(dt){big16();}
 
 // ---- 对话界面：立绘、名字、身份、对话框 ----
-const CAST={织星:['烬海 · 引渡人','#8ae3df','L'],历飞雨:['地球代表团 · 后勤杂工','#ff6a5a','R'],禾二丫:['三阶 · 禾星商队老板','#7fe8c4'],地球代表团长:['三阶 · 地球代表团','#8ab0ff'],护航舰长:['四阶 · 护航舰队','#9aa8c0'],陆行舟:['地球首席 · 十二年不败','#a0ecff'],小石:['地球 · 九岁','#ffb27a'],
+const CAST={'戈萨':['四阶 · 赤鳞族冠军','#ff6a4a'],'阿刻':['噬星族 · 女皇','#d58aff'],'塞洛斯':['四阶 · 护航舰长','#9aa8e0'],'护航舰长':['四阶 · 护航舰队','#9aa8e0'],'炎煌':['五阶 · 星焰族','#ffa03a'],'零式':['五阶 · 机械族','#9ae8ff'],'绫空':['六阶 · 虚灵族','#c0b4ff'],'第七号':['育形族造的替身','#ff7090'],'墨衡':['六阶 · 渊衡族法官','#e0be78'],'烛阴':['六阶 · 时序看守','#ff7a5a'],'千藏':['六阶 · 收藏家','#6fd8b0'],'蔓陀':['六阶 · 育形族研究员','#b79aff'],'裂锋':['四阶 · 赤鳞族','#ff6a4a'],'霆冲':['四阶 · 雷鸣族','#7fb0ff'],'澜音':['四阶 · 潮汐族','#6fe0d0'],'鹰隼':['四阶 · 铁羽族','#e0b078'],'妲茵':['四阶 · 血蛭族','#ff6a88'],'夜枭':['四阶 · 影族','#b49aff'],'赤霄':['五阶 · 星焰族','#ff9a5a'],'穆迦':['五阶 · 岩甲族','#d8b080'],'伊瑟拉':['五阶 · 光翼族','#e0a8ff'],'卡隆':['五阶 · 机械族','#9ac8ff'],'锻罗':['五阶 · 熔核族','#ff9a5a'],'茵':['五阶 · 灵能族','#d08aff'],'澜珀':['六阶 · 虚灵族','#9ab0ff'],'镜生':['六阶 · 虚灵族','#a8e8f0'],'蜕':['六阶 · 育形族','#c0e060'],'阿芙':['六阶 · 育形族','#7fe8d8'],'钧':['六阶 · 渊衡族','#e0be78'],'绛缨':['六阶 · 星焰族','#ff7a9a'],'年老的虚灵':['六阶 · 虚灵族长老','#d8d0b8'],'虚灵族裁判':['六阶 · 虚灵族','#c0b4ff'],'虚灵族清洁工':['六阶 · 虚灵族','#c0b4ff'],'虚灵族侍者':['六阶 · 虚灵族','#c0b4ff'],'机械族裁判':['五阶 · 机械族','#9ac8ff'],'星焰族裁判':['五阶 · 星焰族','#ff9a5a'],'星焰族':['五阶 · 星焰族','#ff9a5a'],'光翼族':['五阶 · 光翼族','#fff0a8'],'渊衡族书记员':['六阶 · 渊衡族','#e0be78'],'育形族医师':['六阶 · 育形族','#c0e060'],'四阶拍卖师':['四阶 · 星市','#ff9a6a'],'四阶接收官':['四阶 · 星市','#ff9a6a'],'四阶战地记者':['四阶 · 战地记者','#e0b078'],'长庚号':['四阶 · 护航舰队','#8ab0ff'],'四阶护航军官':['四阶 · 护航舰队','#8ab0ff'],'护航陆战队':['四阶 · 护航舰队','#8ab0ff'],'海选管理员':['五阶 · 海选','#e0be78'],'五阶战术分析师':['五阶 · 光翼族','#fff0a8'],'六阶天骄':['六阶 · 虚灵族','#c79bff'],'买主':['四阶 · 星市','#c79bff'],织星:['烬海 · 引渡人','#8ae3df','L'],历飞雨:['地球代表团 · 后勤杂工','#ff6a5a','R'],禾二丫:['三阶 · 禾星商队老板','#7fe8c4'],地球代表团长:['三阶 · 地球代表团','#8ab0ff'],护航舰长:['四阶 · 护航舰队','#9aa8c0'],陆行舟:['地球首席 · 十二年不败','#a0ecff'],小石:['地球 · 九岁','#ffb27a'],
   曜衡:['大会主持 · 七阶星神族','#f0e6ff'],星神族:['七阶 · 星神族','#f0e6ff'],白昼议长:['议长 · 光之文明','#fff2b0'],赤曜议长:['议长 · 战争机械帝国','#ff6a4a'],万相议长:['议长 · 生命改造文明','#9aff7a'],沧溟议长:['议长 · 海洋意识','#6ac8ff'],玄穹议长:['首席议长 · 星图文明','#d8d0ff'],
   岩甲族:['一阶 · 岩甲族','#c8c0e0'],菌语族:['二阶 · 菌语族','#c080ff'],赤鳞族:['四阶 · 赤鳞族','#ff5040'],噬星族:['噬星族','#a0ff50'],荷官:['五阶 · 星际解说席','#ffd23c'],
   赵子龙:['三国 · 常山'],项羽:['楚汉 · 西楚霸王'],李白:['大唐 · 青莲居士'],公孙大娘:['大唐 · 剑舞第一'],霍去病:['大汉 · 冠军侯'],裴旻:['大唐 · 剑圣'],廉颇:['战国 · 赵国老将'],王羲之:['东晋 · 书圣'],包青天:['大宋 · 开封府'],张飞:['三国 · 燕人'],
   花木兰:['北魏 · 替父从军'],达摩:['北魏 · 少林祖师'],张三丰:['武当 · 祖师'],鲁智深:['水浒 · 花和尚'],曹操:['三国 · 魏王'],荆轲:['战国 · 刺客'],武则天:['大周 · 女皇帝']};
-function castOf(who){if(!who)return null;for(const k in CAST)if(who.includes(k))return k;return null;}
+function castOf(who){if(!who)return null;const n=who.replace(/（.*?）/g,'').trim();for(const k in CAST)if(k.length>1?who.includes(k):n===k)return k;return null;}
 function dialogBase(lines,done){let i=0,typing=null,shown=0;const prevKey=uiKey;const stg={L:null,R:null};
   const wrap=document.createElement('div');wrap.className='layer vnlayer';UI.appendChild(wrap);
   function render(){const L0=lines[i];if(L0.knock77)knock77(L0.knock77);const k=castOf(L0.who),c=k?CAST[k]:null,mem=L0.mem||(L0.who||'').includes('回忆'),sys=L0.sys;
@@ -3159,7 +3159,7 @@ function updTide(dt){const b=battle,T=b.tide;if(!T||T.done)return;const el=b.tim
 
 // ---------- 5. 首领新招式：蓄力冲锋、潮汐安全区、虫巢陨星 ----------
 
-function bossMove(e,m){const b=battle,p=player;Cast105.say(e,{charge:'舰魂冲锋',tide:'虫巢潮汐',meteor:'虫巢陨星'}[m]);
+function bossMove(e,m){const b=battle,p=player;
   if(m==='charge'){const n=e.p3?2:1;e.chg={t:0,warn:e.p3?.7:.95,dur:.55,v:e.p3?980:860,ang:Math.atan2(p.y-e.y,p.x-e.x),left:n-1};msg('舰魂蓄力冲锋！闪开红线',1.6);sfx('boom');}
   else if(m==='tide'){const safe=[];const n=e.p3?2:3;for(let i=0;i<n;i++){const a=rand(0,6.28),r=rand(150,280);safe.push({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r});}
     b.bz=b.bz||[];b.bz.push({k:'tide',x:p.x,y:p.y,safe,r:78,t:0,warn:e.p3?1.6:2,dmg:28});msg('虫巢潮汐！躲进白圈',2,true);shake(6);}
@@ -3787,7 +3787,7 @@ function boss2AI(e,dt,d,ux,uy){const b=battle,p=player;
   if(e.phase===1&&e.hp<e.maxHp*.55&&!e.kneel&&!e.out){startKneel(e);return;}
   e.patT-=dt;if(e.patT>0)return;
   const moves=e.kneel?['sun','claw','sun','summon']:e.p3?['warp','sun','warp','summon','claw']:['warp','sun','claw','summon'];
-  const m=Tactics104.choose(e,moves,e.pat++);e.patT=(e.p3?1.6:e.kneel?2.8:2.3);Cast105.say(e,{warp:'曲速突进',sun:'烈日连珠',claw:'三连爪',summon:'冠军亲卫'}[m]);
+  const m=Tactics104.choose(e,moves,e.pat++);e.patT=(e.p3?1.6:e.kneel?2.8:2.3);
   if(m==='warp'){const a=Math.atan2(p.y-e.y,p.x-e.x),L0=Math.hypot(p.x-e.x,p.y-e.y)+160;e.ab='charge';e.warp={t:0,wind:.6,n:e.p3?3:2,x0:e.x,y0:e.y,x1:e.x+Math.cos(a)*L0,y1:e.y+Math.sin(a)*L0};const path104=e.warp;path104.track=Ink104.path({x:path104.x0,y:path104.y0},{x:path104.x1,y:path104.y1},(path104.n%2?1:-1)*Math.min(68,L0*.15));sfx('dash');note('曲速突进！','#ff8a6a');}
   else if(m==='sun'){const n=e.p3?5:3,a0=Math.atan2(p.y-e.y,p.x-e.x);for(let i=0;i<n;i++){const a=a0+(i-(n-1)/2)*.42;b.ebul.push({id104:Tactics104.id(e),x:e.x,y:e.y-30,vx:Math.cos(a)*125,vy:Math.sin(a)*125,r:15,dmg:e.adm,life:1.7,sun:true,cb:'#ffb040'});}sfx('boom');}
   else if(m==='claw'){e.ab='triple';e.act='wind';e.actT=.45;e.ax=ux;e.ay=uy;e.cnt=3;e.claw=true;}
@@ -5378,7 +5378,7 @@ function tActiveBase(q){const b=battle,p=player,D=tPD(),c=TCOL[TAL[q].t][0];
 // 手机「夺」按钮
 {const q=document.createElement('button');q.id='tcq';q.className='no';q.setAttribute('aria-label','夺天');q.innerHTML='<b>夺</b><small>夺天</small>';TC.appendChild(q);
  holdBtn(q,null,()=>tUse());
- setInterval(()=>{const T=run&&run.teq&&TAL[run.teq];if(!T||!battle){q.classList.add('no');q.classList.remove('rdy','on105');q.style.setProperty('--k','0%');q.style.setProperty('--qc','#8d8496');return;}q.classList.remove('no');q.classList.toggle('on105',T.k==='p'&&!!battle.tOn);q.style.setProperty('--qc',TCOL[T.t][0]);
+ setInterval(()=>{const T=run&&run.teq&&TAL[run.teq];if(!T||!battle){q.classList.add('no');q.classList.remove('rdy','on105','go105');q.style.setProperty('--k','0%');q.style.setProperty('--qc','#8d8496');return;}q.classList.remove('no');q.classList.toggle('on105',T.k==='p'&&!!battle.tOn);q.classList.toggle('go105',T.k==='p'?!battle.tOn:(run.tch||0)>=TNEED[T.t]);q.style.setProperty('--qc',T.t==='C'?'#e9d9b4':TCOL[T.t][0]);
   const k=T.k==='p'?1:Math.min(1,(run.tch||0)/TNEED[T.t]);q.style.setProperty('--k',Math.round(k*100)+'%');q.classList.toggle('rdy',T.k==='p'?!battle.tOn:k>=1);},200);}
 
 // ================= v39：天赋第二版：数量随机、更难破、更狠，新增 50 个 =================
@@ -6457,7 +6457,7 @@ const QEV={
 const QFL={1:9,2:20,3:30};
 function showQEv(){const a=actN(),ev=QEV[a][routeK()];run.qev=run.qev||{};run.qev[a]=1;const opts=ev.pool.filter(o=>!o.need||o.need());
   const el=setUI(`<div class="panel book"><canvas class="illus" width="330" height="110"></canvas><div class="sub" style="letter-spacing:.03em">${a===1?'奇 遇':a===2?'海 选 奇 遇':'正 赛 奇 遇'}</div><h2>${esc(ev.t)}</h2><p>${esc(ev.text)}</p>
-    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),'q'+a);}catch(_){wlErr(_,40)}
+    <div class="cards">${opts.map((o,i)=>cardHtml({i,rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d})).join('')}</div></div>`,'dim');try{paintIllus(el.querySelector('.illus'),'q'+a+routeK());}catch(_){wlErr(_,40)}
   bindCards(el,i=>resultPanel(ev.t,opts[i].r()));}
 
 
@@ -12637,7 +12637,7 @@ function tcLabels73(b,k){
  const need=run.ultNeed||100,n=Math.floor(Math.min(need,b.ult||0)),wait=Math.ceil(ULT_CD-(run.ultClock||0));
  put(mob73unit,b.surge?Math.max(0,ultDur()-b.surge.t).toFixed(1)+'秒':k>=1?'就绪':n>=need&&wait>0?wait+'秒':n+'/'+need);
  const t=run.teq&&TAL[run.teq];
- put(mob73tal,!t?'没有':t.k==='p'?(b.tOn?'已开启':'开启'):(run.tch||0)>=TNEED[t.t]?'就绪':(run.tch||0)+'/'+TNEED[t.t]);
+ put(mob73tal,!t?'没有':t.k==='p'?(b.tOn?'已开启':'开启'):(run.tch||0)>=TNEED[t.t]?'就绪':Math.floor(run.tch||0)+'/'+TNEED[t.t]);
 }
 function type73(t,x,y,fs,col,max,align='center'){
  if(!(max>0))return;
@@ -15632,7 +15632,7 @@ const portrait76=(()=>{
    const im=webImg();images.set(src,im);return Art105.load(im,src)
  }
  function mount(el,src,who,speaker,check,shop){
-   if(!el||!who||!profiles[who]||!src||typeof requestAnimationFrame!=='function')return;if(Art105.orig(src).includes('art105/')){el.classList.add('f105');const on=()=>{if(!el.isConnected)return clearInterval(id);el.classList.toggle('talk',!!(speaker&&check()))},id=setInterval(on,90);on();return ()=>clearInterval(id)}
+   if(!el||!src||typeof requestAnimationFrame!=='function')return;if(Art105.orig(src).includes('art105/')){el.classList.add('f105');const on=()=>{if(!el.isConnected)return clearInterval(id);el.classList.toggle('talk',!!(speaker&&check()))},id=setInterval(on,90);on();return ()=>clearInterval(id)}if(!who||!profiles[who])return;
    mounted.get(el)?.();
    if(typeof REDUCED!=='undefined'&&REDUCED){if(shop)el.style.animation='none';else if(el.parentElement)el.parentElement.style.animation='none';return}
    const profile=profiles[who],seed=Object.keys(profiles).indexOf(who)*.217+.23;
@@ -15690,7 +15690,7 @@ function shopFace76(el,src){
 // V74. Render only. The combat clock drives limb phases, tells, hits and trails.
 const Five79=['白昼议长','赤曜议长','沧溟议长','万相议长','玄穹议长'];
 const masks79=['#ffcc64','#ff5010','#38eafe','#acff41','#dc88ff'];
-{const F105={'历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','护航舰长':'./art105/face/jian.webp','陆行舟':'./art105/face/lu.webp','小石':'./art105/face/xiaoshi.webp','赵子龙':'./art105/face/zhaoyun.webp','项羽':'./art105/face/xiangyu.webp','李白':'./art105/face/libai.webp','公孙大娘':'./art105/face/gongsun.webp','霍去病':'./art105/face/huoqubing.webp','裴旻':'./art105/face/peimin.webp','廉颇':'./art105/face/lianpo.webp','花木兰':'./art105/face/mulan.webp','包青天':'./art105/face/baogong.webp','张飞':'./art105/face/zhangfei.webp','达摩':'./art105/face/damo.webp','王羲之':'./art105/face/wangxizhi.webp','张三丰':'./art105/face/zsf.webp','鲁智深':'./art105/face/luzhishen.webp','曹操':'./art105/face/caocao.webp','荆轲':'./art105/face/jingke.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
+{const F105={'戈萨':'./art105/face/gesa.webp','阿刻':'./art105/face/ake.webp','塞洛斯':'./art105/face/jian.webp','护航舰长':'./art105/face/jian.webp','炎煌':'./art105/face/yanhuang.webp','零式':'./art105/face/lingshi.webp','绫空':'./art105/face/lingkong.webp','第七号':'./art105/face/qihao.webp','墨衡':'./art105/face/moheng.webp','烛阴':'./art105/face/zhuyin.webp','千藏':'./art105/face/qiancang.webp','蔓陀':'./art105/face/mantuo.webp','裂锋':'./art105/face/liefeng.webp','霆冲':'./art105/face/tingchong.webp','澜音':'./art105/face/lanyin.webp','鹰隼':'./art105/face/yingsun.webp','妲茵':'./art105/face/dayin.webp','夜枭':'./art105/face/yexiao.webp','赤霄':'./art105/face/chixiao.webp','穆迦':'./art105/face/mujia.webp','伊瑟拉':'./art105/face/yisela.webp','卡隆':'./art105/face/kalong.webp','锻罗':'./art105/face/duanluo.webp','茵':'./art105/face/yin.webp','澜珀':'./art105/face/lanpo.webp','镜生':'./art105/face/jingsheng.webp','蜕':'./art105/face/tui.webp','阿芙':'./art105/face/afu.webp','钧':'./art105/face/jun2.webp','绛缨':'./art105/face/jiangying.webp','年老的虚灵':'./art105/face/xuling.webp','虚灵族裁判':'./art105/face/zhezhi.webp','虚灵族清洁工':'./art105/face/qingjie.webp','虚灵族侍者':'./art105/face/qingjie.webp','机械族裁判':'./art105/face/jixie.webp','星焰族裁判':'./art105/face/huowei.webp','星焰族':'./art105/face/shengyan.webp','光翼族':'./art105/face/guangyi.webp','渊衡族书记员':'./art105/face/shuji.webp','育形族医师':'./art105/face/yishi.webp','四阶拍卖师':'./art105/face/paimai.webp','四阶接收官':'./art105/face/paimai.webp','四阶战地记者':'./art105/face/jizhe.webp','长庚号':'./art105/face/luzhan.webp','四阶护航军官':'./art105/face/luzhan.webp','护航陆战队':'./art105/face/luzhan.webp','海选管理员':'./art105/face/guanli.webp','五阶战术分析师':'./art105/face/fenxi.webp','六阶天骄':'./art105/face/tianjiao.webp','买主':'./art105/face/maizhu.webp','历飞雨':'./art105/hero-bust.webp','禾二丫':'./art105/face/erya.webp','地球代表团长':'./art105/face/tuan.webp','陆行舟':'./art105/face/lu.webp','小石':'./art105/face/xiaoshi.webp','赵子龙':'./art105/face/zhaoyun.webp','项羽':'./art105/face/xiangyu.webp','李白':'./art105/face/libai.webp','公孙大娘':'./art105/face/gongsun.webp','霍去病':'./art105/face/huoqubing.webp','裴旻':'./art105/face/peimin.webp','廉颇':'./art105/face/lianpo.webp','花木兰':'./art105/face/mulan.webp','包青天':'./art105/face/baogong.webp','张飞':'./art105/face/zhangfei.webp','达摩':'./art105/face/damo.webp','王羲之':'./art105/face/wangxizhi.webp','张三丰':'./art105/face/zsf.webp','鲁智深':'./art105/face/luzhishen.webp','曹操':'./art105/face/caocao.webp','荆轲':'./art105/face/jingke.webp','武则天':'./art105/face/wuzetian.webp','岩甲族':'./art105/face/yan.webp','菌语族':'./art105/face/jun.webp','赤鳞族':'./art105/face/chi.webp','噬星族':'./art105/face/shi.webp','荷官':'./art105/face/he.webp','曜衡':'./art105/face/yao.webp','星神族':'./art105/face/xing.webp'};for(const k in F105)for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}
 Five79.forEach((name,i)=>{
  const file='./seat79-'+i+'.webp';
  for(const group of [SPRITE_DATA._faces2,SPRITE_DATA._faces])if(group)Object.defineProperty(group,name,{enumerable:true,configurable:true,get:()=>Art105.now(file)});
@@ -16344,6 +16344,7 @@ function mantle79(g,a,id,t,phase,move,wind,cast,power,tier,hit){return;
 
  const poseState=new WeakMap();
  function idOf(e){
+   if(e.k88){const v=EVFOE105[battle?.trial88?.key==='race'?'':e.k88];if(v!=null)return v}
    const k=e.sk||e.type;
    const own=e.rival||e.rvId||battle?.rival===e?(rivals.get(k)??roles.get(k)):(roles.get(k)??rivals.get(k));
    return own??bySprite.get(EVIS[k]?.w)??roles.get(e.type)??rivals.get(e.type)??(e.type==='boss'?126:e.big?81:0)
@@ -16974,7 +16975,11 @@ function mantle79(g,a,id,t,phase,move,wind,cast,power,tier,hit){return;
  const boot=loadSprites;
  loadSprites=()=>Promise.all([boot(),Promise.all(files.map((url,i)=>new Promise((ok,no)=>{
   const img=webImg();img.decoding='async';img.onload=()=>{textures[i]=img;ok()};Art105.load(img,url,()=>no(new Error('图集读取失败 '+(i+1))))
- }))) ]).then(([result])=>{setupIcons();return result});
+ }))) ]).then(([result])=>{try{tint105(123)}catch(e){wlErr(e,'tint105')}setupIcons();return result});
+function tint105(id){const a=actors[id],R=spriteRegion[id],L=[...a.bones.map(b=>[b,8,b[6],b[7]]),...(R?[[R,0,R[3],R[4]]]:[])];let H=0,W0=0;for(const l of L){l.y=H;H+=l[3]+2;W0=Math.max(W0,l[2])}
+  const c=document.createElement('canvas');c.width=W0;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});for(const l of L){const [o,i,w,h]=l;g.drawImage(textures[o[i]],o[i+1],o[i+2],w,h,0,l.y,w,h)}
+  const d=g.getImageData(0,0,W0,H),p=d.data;for(let i=0;i<p.length;i+=4){const r=p[i],q=p[i+1],b=p[i+2];if(p[i+3]&&r>q+18&&b>q+8&&r>=b*.8){const v=Math.max(r,b);p[i]=q;p[i+1]=Math.round(v*.92);p[i+2]=Math.round(v*.88)}}
+  g.putImageData(d,0,0);const n=textures.push(c)-1;for(const l of L){const o=l[0],i=l[1];o[i]=n;o[i+1]=0;o[i+2]=l.y}}
  return {dot80,actors,idOf,draw,release,body,down,paint,trail,eventArt,ally,badge,icon,activity:e=>poseState.get(e)?.p75}
 })();
 
@@ -20065,7 +20070,7 @@ const Act84=(()=>{
    }
    computeStats();if(!p)run.hp=S.maxHp;
    if(TOUCH.dev)goFull();
-   map()
+   map();if(!p&&!resume.told105&&UI.firstElementChild?.closest?.('.layer')){resume.told105=true;dialog(OPEN4_105,()=>{})}
  }
  function clearTransient(){
    clearUI();for(const id of ['dm','ni','cn'])document.getElementById(id)?.remove();
@@ -22387,8 +22392,7 @@ const Quest88=(()=>{
     <h2>${esc(ev.t)}</h2><p>${esc(text)}</p>
     <div class="rows88">${opts.map((o,i)=>`<button type="button" data-i="${i}" class="pick88 ${o.tag?'spec88':''}"><b>${TOUCH.dev?'':(i+1)+'　'}${esc(o.t)}</b><span>${esc(o.d)}</span>${o.tag?'<em>'+o.tag+'</em>':''}</button>`).join('')}</div>
     ${challenge?`<small>挑战失败扣 ${hurt} 生命，至少留 1 点，仍可继续。</small>`:''}</section>`,'dim wrap88');
-   if(ev.scene99){const cv=el.querySelector('.illus');cv.width=990;cv.height=330;SceneArt98.draw(cv.getContext('2d'),990,330,ev.scene99,0)}else
-   paintIllus(el.querySelector('.illus'),['dice','a2bet','e3_bet'].includes(id)?'duel':ev.art||id);
+   paintIllus(el.querySelector('.illus'),id);
    let done=false;
    bindCards(el,i=>{
      const o=opts[i];if(done||run!==current||state!=='event'||!o)return;done=true;clearUI();
@@ -22591,7 +22595,7 @@ const Field89=(()=>{
    const prev=e.cast89;
    if(prev?.ult&&prev.end>b.time&&!ult)return;
    const [,who]=identity(b,e);
-   e.cast89={name,hint,ult,who,start:b.time,end:b.time+dur};Cast105.on(b,e,name,ult,hint,dur);
+   e.cast89={name,hint,ult,who,start:b.time,end:b.time+dur};Cast105.on(b,e,name,ult);
    Force104.cue(b,e,ult);
    if(ult){b.ult89=e.cast89;chatter(b,'ult',who)}
  }
@@ -22863,7 +22867,7 @@ const Field89=(()=>{
      g.beginPath();g.arc(q.x,q.y,x.r*unit*Math.sqrt(u),0,tau);g.stroke()
    }
  }
- return {known,cue,prep,fourth,identity,tick,spawn,stage,chatter,mechanics}
+ return {cue,prep,fourth,identity,tick,spawn,stage,chatter,mechanics}
 })();
 
 
@@ -25890,7 +25894,7 @@ const Journal97=(()=>{
    '<p>每次先打同一场货舱战，拿到宝箱后揭晓本局航线。收齐三份证物进入第四幕，沿着塔里的亮线选路，奇遇会改变后面的路。夺冠后，第五幕将在标题页开放。走过的路和遇见的人，都会留下痕迹。</p>'+
    '<h3>适龄与健康提示</h3><p>建议 12 周岁及以上体验。含虚构武侠对战、闪光及快速移动画面。对闪光或晃动敏感可在设置中减少特效并关闭震动。请合理安排时间，注意休息，未成年人请在监护人指导下游戏。TapTap 版本的实名与防沉迷由平台管理。</p>'+
    '<h3>进度</h3><p>本机保存角色进度与设置。删除浏览器数据前请备份迁移码。</p>'+
-   '<h3>制作与鸣谢</h3><p>字体使用缝合像素字体 Fusion Pixel 的子集（SIL OFL 1.1）。部分图标来自 Game-icons.net 创作者社区，经 Iconify 收录并由本作转换、着色（CC BY 3.0）。游戏配乐使用 FluidR3 GM 音色渲染。</p>'+
+   '<h3>制作与鸣谢</h3><p>字体：得意黑 Smiley Sans、思源黑体 Noto Sans SC（SIL OFL 1.1）。图标：Game-icons.net 创作者社区，经 Iconify 收录，由本作转换、着色（CC BY 3.0）。会动的立绘：Iki 引擎（MIT）。地面花纹：GeoPattern（MIT）。原画放大：Real-ESRGAN（BSD 3-Clause）。配乐：FluidR3 GM 音色。</p><p>人物、武功和剧情都是虚构的。书里的历史人物只借名字，和史实无关。</p>'+
    (Save97.standalone?'<p>使用 TapTap 登录时，平台凭证发往游戏服务端核验。开启云同步后，进度写入平台云存档，可在进度迁移页关闭同步。</p>':'')+'</section>';
   const nav=Object.entries(sections).map(([k,v])=>'<button data-page="'+k+'" aria-pressed="'+(k===page)+'">'+v+'</button>').join('');
   const el=setUI('<section class="ledger97"><header><div><small>历飞雨　／　万星大会</small><h2>武学与存档</h2></div><button id="goHome97" class="btn ghost">返回</button></header><nav>'+nav+'</nav><main tabindex="0">'+content+'</main></section>','cover97');
@@ -25900,7 +25904,7 @@ const Journal97=(()=>{
   const area=el.querySelector('textarea');
   if(area)area.onkeydown=e=>{e.stopPropagation();if(e.key==='Escape')area.blur()};
   uiKey=e=>{if(e.code==='Escape')showTitle()};
-  el.querySelector('main').focus({preventScroll:true})
+  el.querySelector('main').focus({preventScroll:true});try{Pages105.ledger(el)}catch(e){wlErr(e,'ledger105')}
  }
  function configure(back){
   const panel=UI.querySelector('.setp');if(!panel)return;
@@ -27041,9 +27045,10 @@ const Chapter98=(()=>{
     const w=round(wide*d),h=round(high*d);
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
     SceneArt98.draw(g,w,h,scene,t/1000);
-    if(key==='white'||key==='rewind'||key==='night'||key==='palm'||key==='duel'||key==='hand'||key==='fallen'){
-     const r=min(.262*h,.115*w);
-     if(!Foes100.draw(g,16,w/2,h*.86,r*2.67,t/1000,{flip:true,phase:key==='rewind'?2:['white','duel'].includes(key)?1:3,action:key==='fallen'||v.dataset.hit?9:0,u:key==='fallen'||v.dataset.hit?1:0}))DayArt98.draw(g,w/2,h*.52,r,t/1000,key==='rewind'?2:['white','duel'].includes(key)?1:3,key==='fallen'||v.dataset.hit?'down':'idle',-1,0)
+    const movie=v.classList?.contains('movie98')||!!v.querySelector('.movie98'),foot=movie?.7:.86,tall=h>w,k98=min(w/743,max(w/1260,h/440));
+    if(movie?key==='palm'||key==='fallen'||['duel','rewind','night'].includes(key)&&(v.dataset.cast||v.querySelector('.movie98')?.dataset.cast)!=='yes':key==='white'||key==='rewind'||key==='night'||key==='palm'||key==='duel'||key==='hand'||key==='fallen'){
+     const r=tall?.15*w:min(.262*h,.115*w);
+     if(!Foes100.draw(g,16,w/2,tall?h*.5+96*k98:h*foot,r*2.67,t/1000,{flip:true,phase:key==='rewind'?2:['white','duel'].includes(key)?1:3,action:key==='fallen'||v.dataset.hit?9:0,u:key==='fallen'||v.dataset.hit?1:0}))DayArt98.draw(g,w/2,h*.52,r,t/1000,key==='rewind'?2:['white','duel'].includes(key)?1:3,key==='fallen'||v.dataset.hit?'down':'idle',-1,0)
     }
    }
    requestAnimationFrame(draw)
@@ -27051,7 +27056,7 @@ const Chapter98=(()=>{
   draw(performance.now())
  }
  function panel(scene,label,title,intro,html,exit,quit,key){
-  const v=setUI('<section class="sheet98 panel"><header><span>'+label+'</span><button id="exit98">'+exit+'</button></header><div class="art98"><canvas aria-hidden="true"></canvas><div><h2>'+title+'</h2></div></div><article>'+(intro?'<p>'+intro+'</p>':'')+html+'</article></section>','screen98 dim');
+  const v=setUI('<section class="sheet98 panel"><header><span>'+label+'</span><button id="exit98">'+exit+'</button></header><div class="art98"><canvas aria-hidden="true"></canvas><div><h2>'+title+'</h2></div></div><article>'+(html.includes('data-jump')?'':'<h2>'+title+'</h2>')+(intro?'<p>'+intro+'</p>':'')+html+'</article></section>','screen98 dim');
   v.querySelector('#exit98').onclick=quit;frameArt(v,scene,key);return v
  }
  function bind(v,cb){
@@ -27064,19 +27069,14 @@ const Chapter98=(()=>{
  function talk(key,done,cut=false){
   state='story';const [scene,name,array]=Plot98[key];let j=0,locked=false;
   const advance=()=>{if(locked||v!==UI.firstElementChild)return;locked=true;done()};
-  const v=panel(scene,key==='seal'?'尾声　／　三万年后':title(),name,'','<div class="say98" aria-live="polite"><b></b><p></p></div><footer><button id="prev98">上一句</button><span></span><button id="skip98">跳过本段</button><button class="next98">继续</button></footer>',cut?'跳过本段':back(),cut?advance:showTitle,key);
-  v.classList.add('movie98');
-  const line=v.querySelector('.say98'),prev=v.querySelector('#prev98'),next=v.querySelector('.next98');
-  const paint=()=>{
-   const [who,what]=array[j].split('|');line.querySelector('b').textContent=who;line.querySelector('p').textContent=what;
-   line.dataset.hero=who==='历飞雨'?'yes':'no';prev.disabled=j===0;next.textContent=j===array.length-1?'下一段':'继续';
-   v.querySelector('footer span').textContent=(j+1)+' / '+array.length
-  };
+  const v=setUI(Talk105.html(key==='seal'?'尾声　·　三万年后':title().replace(/　／　/,'　·　'),name,cut?'跳过本段':back()),'screen98 dim');
+  v.querySelector('#exit98').onclick=cut?advance:showTitle;frameArt(v,scene,key);
+  const prev=v.querySelector('#prev98'),next=v.querySelector('.next98'),skip=v.querySelector('#skip98'),show=Talk105.mount(v,key,array);
+  const paint=()=>{show.paint(j);prev.disabled=j===0;skip.textContent=(j+1)+' / '+array.length+'　跳过本段 ›'};
   paint();prev.onclick=()=>{if(j>0){j--;paint()}};
-  v.querySelector('#skip98').onclick=advance;
-  if(cut)v.querySelector('#skip98').hidden=true;
-  bind(v,()=>{if(j+1===array.length)return advance();j++;paint()});
-  line.onclick=v.querySelector('.art98').onclick=()=>next.click()
+  skip.onclick=advance;if(cut)v.querySelector('#exit98').hidden=true;
+  bind(v,()=>{if(show.busy)return show.finish();if(j+1===array.length)return advance();j++;paint()});
+  v.querySelector('.say98').onclick=e=>{if(!e?.target?.closest?.('.next98'))next.click()};v.querySelector('.art98').onclick=()=>next.click()
  }
  function action(key){
   const [scene,name,text,act]=acts[key];
@@ -27146,11 +27146,13 @@ const Chapter98=(()=>{
   ];
   const v=Shell100.loot(opts,title(),i,back(),showTitle);
   const all=v.querySelectorAll('[data-pick]');
-  for(const el of all)el.onclick=()=>{
+  const take=id=>{
    if(UI.firstElementChild!==v)return;
-   const id=+el.dataset.pick;opts[id][2]();run.a98.choices.push(id);
+   opts[id][2]();run.a98.choices.push(id);
    computeStats();healPct(.18);if(i===6)run.hp=S.maxHp;sfx('lv');next()
   };
+  if(all[0]?.closest?.('.layer'))return bindCards(v,take);
+  for(const el of all)el.onclick=()=>take(+el.dataset.pick);
   uiKey=e=>{if(!e.repeat&&/^[123]$/.test(e.key))all[+e.key-1].click()}
  }
  function fail(b){
@@ -27545,14 +27547,7 @@ Object.assign(Chapter98,(()=>{
   if(b.won||b.dead)return;
   const z=b.a98,s=b.bars89;
   if(!s)return;
-  const {x0,width,T,h}=s;
-  g.save();g.globalAlpha=1;
-  if(z.white||z.shadow)for(const k of [])0;
-  const size=13,y=(s.rows?.[0]?.y??T)+h+(s.rows?.[0]?.step||0)+(H>W?64:34);
-  g.font='bold '+size+'px '+FP;g.textBaseline='middle';g.textAlign='center';
-  g.lineWidth=4;g.strokeStyle='#0c071d';g.fillStyle=z.near?cyan:gold;g.strokeText(status(b),x0+width/2,y,width);g.fillText(status(b),x0+width/2,y,width);
-  if(z.sky){g.fillStyle='#61e9ff';g.fillRect(x0,y+12,width*clamp(1-(z.rewind-b.time)/8.5,0,1),3)}
-  g.restore()
+  if(z.sky)Hud105.quest(status(b),clamp(1-(z.rewind-b.time)/8.5,0,1))
  }
  return {init,protect,move,tick,ground,hud,status,actor,steal}
 })());
@@ -28731,6 +28726,7 @@ const Actors100=(()=>{
  }
  function idOf(b,e){
   if(!b||!e)return -1;
+  if(e.k88==='shadow')return 17;
   if(e.warden87)return 1;
   if(!enabled())return -1;
   const key=b.a98?.key;
@@ -28746,6 +28742,7 @@ const Actors100=(()=>{
   return b.a84?18+b.a84.i:-1
  }
  function sizeFor(id,e){
+  if(e?.k88&&id<18)return 62;
   if(id<18)return min(heights[id],max(64,LH*(id===16||id===8?.465:.41)),max(65,LW*.46));
   if(id===34)return 49;
   if(id===35)return 56;
@@ -29011,7 +29008,7 @@ const Shell100=(()=>{
   Actors100.face(v.querySelector('canvas'),id);return v
  }
  function loot(opts,title,i,exit,home){
-  const v=setUI('<section class="panel loot100"><header><div class="sub">'+esc(title)+'</div><button id="exit98" class="btn ghost">'+exit+'</button></header><h2>选择一项强化</h2><p class="sub">本幕有效。'+(i===6?'下一战，白昼议长。':'')+'</p><div class="cards">'+opts.map(([name,desc],j)=>cardHtml({i:j,rar:j+1,name,desc,seal:['锋','甲','气'][j]}).replace('data-i=','data-pick=')).join('')+'</div></section>','dim');
+  const v=setUI('<section class="panel loot100"><h2>选择一项强化</h2><p class="sub">本幕有效。'+(i===6?'下一战，白昼议长。':'')+'</p><div class="cards">'+opts.map(([name,desc],j)=>cardHtml({i:j,rar:j+1,name,desc,seal:['剑','甲',/^夺天/.test(name)?'夺':'丹'][j]}).replace('data-i="'+j+'"','data-pick="'+j+'" data-i="'+j+'"')).join('')+'</div><div class="row"><button id="exit98" class="btn ghost">'+exit+'</button></div></section>','dim');
   v.querySelector('#exit98').onclick=home;return v
  }
  return {map4,map5,prep,loot}
@@ -30246,7 +30243,7 @@ function Boot105(){
 {let late=false;const nap=ms=>new Promise(r=>setTimeout(r,ms));
  // 一张一张来，不抢正在用的网速
  const rest=async()=>{
-  if(Art105.host){for(const k of ['font','por','bg'])await Art105.pack(k).catch(()=>{});return}
+  if(Art105.host){for(const k of ['font','bg','cast','por'])await Art105.pack(k).catch(()=>{});return}
   if(!Art105.web)return;
   for(const n of ['hero-title','bg-title','bg-act1','bg-act2','bg-act3','bg-rest','bg-shop','bg-ruin','bg-act4','bg-act5']){await Promise.race([Art105.loaded(img105(n)),nap(9000)])}
  };
@@ -30356,7 +30353,7 @@ cardHtml=function(o){
   if(q){const k=Object.keys(SK).find(k=>SK[k].n===q[1].trim());gain=k&&ICK[k]}
   if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=icName(RELICS[k].ic);gg=grade105(k)}}}
  let icon=(key&&ICK[key])||gain||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
- if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;
+ if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;if(glyph==='夺')icon='third-eye';
  const parts=String(o.desc||'').split('\n'),cmp=[],notes=[],lines=[];
  for(const s of parts){let q;
   if(q=/^威力 (\d+%) → (\d+%)$/.exec(s))cmp.push(['威力',q[1],q[2]]);
@@ -30367,7 +30364,9 @@ cardHtml=function(o){
  if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1]+' · '+q[2];step='新武功'}else kind=tag;
  const why=(lv&&lv.why)||'',rec=!!(lv&&lv.rec);
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
- return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
+ // 平时只留一句效果和关键数字；点一下卡片，其余的才展开
+ const mo=!!o.seal&&(lines.length>1||!!lv&&(notes.length>0||!!why)),more=mo&&lines.length>1?`<span class="more"><br>${lines.slice(1).map(esc).join('<br>')}</span>`:'';
+ return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${mo?' mo':lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${mo?esc(lines[0]||'')+more:lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt more">${notes.join('　')}</div>`:''}${why?`<div class="why${mo?' more':''}">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}${mo?'<div class="mh105">点开看全部</div>':''}</div></button>`};
 // ---------- 场景 ----------
 const Scene105={name:'title',by(el){
   const t=el.querySelector('.panel h2,.ev88 h2')?.textContent||'';
@@ -30409,16 +30408,6 @@ function dress105(el,html){
  Scene105.name=Scene105.by(root)}
 {const f=setUI;setUI=function(html,cls){const el=f.apply(this,arguments);try{dress105(el,html)}catch(e){wlErr(e,'dress105')}return el}}
 {const f=fitPanel;fitPanel=function(el){requestAnimationFrame(()=>{if(!el||!el.isConnected||el.classList?.contains('pg105'))return;f(el)})}}
-// 奇遇插图：背景交给场景图，这里只画人
-paintIllus=function(cv,id){if(!cv)return;id=String(id||'x');const th=evTheme(id),root=cv.closest('.layer'),n=THEME105[th]||(run?'act'+Math.min(5,run.act||1):'act1');if(root){root.dataset.th=n;Scene105.name=n}
- cv.classList?.add('who105');cv.width=1000;cv.height=440;const g=cv.getContext('2d');g.imageSmoothingEnabled=true;const Y=424;
- const shadow=(x,w)=>{g.fillStyle='rgba(6,4,8,.5)';g.beginPath();g.ellipse(x,Y,w,w*.16,0,0,7);g.fill()};
- const hero=x=>{shadow(x,110);Hero76.paint(g,x,Y,330,false,.6,0,0,0,-1,0)};
- const put=(k,x,s=1)=>{const a=Art74.idOf({sk:k});if(a==null)return;const z=(a<50?230:a<108?320:360)*s;shadow(x,z*.3);try{Art74.paint(g,a,x,Y,z,true,.8,0,0,0,0,0,0,0)}catch(e){/* 图还没到：先只留影子 */}};
- const map={yanjia:['ch5'],wanxiang:['m_eye'],mushroom:['m_fung'],treasure:null,ambush:['m_mouse','m_racoon'],gamble:['m_racoon'],seer:['m_wisp'],duel:['r_ting'],miner:['m_mole'],refugee:['m_rlz']};
- hero(250);let foe=map[id];if(foe===undefined){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;foe=th==='caravan'?['m_racoon']:[EV_NPC[h%EV_NPC.length]]}
- if(foe)foe.forEach((k,i)=>put(k,700+i*170-(foe.length-1)*60,foe.length>1?.85:1));
- else if(ok105(img105('bg-ruin'))){const ic=icCanvas('open-treasure-chest','gold');if(ic){shadow(700,110);g.drawImage(ic.cv,590,Y-196,210,210)}}};
 // ---------- 标题 ----------
 {const f=showTitle;showTitle=function(){const r=f.apply(this,arguments);try{title105()}catch(e){wlErr(e,'title105')}return r}}
 function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.dataset.d105)return;el.dataset.d105=1;const row=el.querySelector('.row');if(!row)return;Scene105.name='title';
@@ -30429,12 +30418,63 @@ function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.
  row.replaceWith(main);main.after(sub);el.appendChild(tools);el.querySelector('.stampbox')?.remove();
  const h=el.querySelector('.help');if(h&&bestGet().floor)h.remove()}
 
+// ================= V105：奇遇插图。故事里是谁、是什么，就画谁、画什么 =================
+// 写法：种类:名字@横坐标*大小。a=前三幕的角色编号  f=四五幕的角色编号  n=另备的全身像  p=场景物件  o=机关和宝物  b=头像（圆框）
+// 全部是游戏原来的图，这里只负责摆放。
+const EVP105={
+ // 第一幕
+ yanjia:'p:crate@870*4 n:yan@690*.62',wanxiang:'p:console2@880*2.6 a:19@680',pod:'o:pod@700*1.35',mushroom:'a:27@650 a:7@870*.7',fleet:'a:129@700',stone:'p:boulder_b@700*1.5 o:star@700*.5',
+ sig1:'p:dish@860*2.6 a:19@650*.8',sig2:'p:hull@700*2.2 o:scroll@860*.6',sig3:'o:scroll@700*1.3',refugee:'p:wreck@760*1.5 a:29@600*.7',duel:'a:109@700',spring:'o:spring@680*1.5 a:7@900*.7',miner:'p:ore1@890*2 n:yan@680*.95',
+ stream:'p:holo@860*2 a:19@640*.8',zealot:'a:80@700',egg:'a:49@700',warship:'p:wreck@720*1.7',seer:'n:xuling@700*.85',bento:'n:erya@700*.9',gravity:'a:48@890*.7 a:70@660*.9',mirror:'f:17@700',bounty:'o:page@700*1.4',
+ tea:'n:yan@620*.9 n:yan@870*.72',crystalrain:'o:cluster@890*.9 n:erya@670*.88',envoy:'a:34@700',swordtomb:'p:rocks_g@850*1.4 p:stele@660*5',dice:'a:70@700',zhaoqin:'a:125@700',blackdoc:'a:79@700',trapped:'p:hut@620*1.6 f:32@800*.75',
+ scout:'a:78@700',gupool:'p:goo@740*7 a:37@620*.75 a:5@860*.75',icecave:'p:icepil@880*2.2 a:17@670*.9',puppets:'a:41@610*.95 a:40@850*.95',replay:'p:holo@880*2 a:137@660*.95',smith:'p:brazier@880*2.8 n:yan@660*.95',
+ master88:'a:94@700',warrant88:'o:page@700*1.4',relay88:'p:cart@870*2.8 a:55@660*.95',shadow88:'f:17@700',
+ // 第二幕
+ a2seat:'a:127@700',a2bet:'p:sacks@890*2.2 n:erya@670*.88',a2gene:'p:coffin@860*2.4 a:79@650*.95',a2fung:'a:24@590*.85 a:27@745*.8 a:31@900*.9',a2ref:'a:60@700',a2cage:'p:cage@860*2.2 a:36@640*.9',a2press:'a:69@700',a2train:'a:82@700',
+ cargo88:'p:cont@860*2.4 a:78@640*.95',furnace88:'a:30@700*1.25',runner88:'a:25@700',flag88:'p:flagR@610*2.4 a:31@790',
+ // 第三幕
+ e3_lanjin:'a:60@890*.75 a:92@650*.95',e3_black:'p:sacks@890*2.2 a:11@660',e3_fold:'o:gate@570*.85 o:gate@740*.85 o:gate@910*.85',e3_bet:'a:60@700',e3_probe:'p:holo@870*2 a:19@640*.85',e3_fan:'n:yan@700',e3_invite:'a:99@700',e3_white:'a:80@700',
+ jail88:'p:cage@880*2.4 a:106@650*.95',mind88:'a:73@700',assist88:'a:92@700',void88:'p:cont@860*2.2 o:chest2@650*.9',
+ // 第四幕
+ bell88:'o:bell@700*1.45',sky88:'f:42@700',seat88:'n:yan@620*.9 a:27@860*.8',tower99_chain:'p:cage@880*2.4 f:36@650',tower99_once:'f:17@700',tower99_forge:'f:42@700',tower99_lost:'f:17@620*.9 f:17@850*.9',tower99_bridge:'p:pylon@890*2.6 a:29@680*.85',
+ tower99_auction:'a:64@700',tower99_lamp:'p:lantern@600*2.8 f:32@800*.85',tower99_rain:'n:xuling@700*.85',tower99_bounty:'f:38@700',tower99_mirror:'f:17@700',tower99_stove:'p:hut@790*2 p:brazier@590*2.6',tower99_years:'o:page@700*1.4',tower99_fight:'f:37@620*.9 f:37@860*.8',
+ tower99_clash:'p:wreck2@720*1.6',tower99_mine:'p:cont@860*2.4 f:36@640*.95',tower99_shade:'f:41@700',tower99_archive:'o:scroll@640*1.1 o:fire@850*1.05',tower99_borrow:'f:40@700',tower99_ferry:'p:hull@720*2.2 o:fire@870*.75',tower99_tunnel:'o:lock@640*.9 o:chest2@850',tower99_dice:'f:44@700',
+ // 三条主线各自的奇遇（q幕线）
+ q10:'n:erya@650*.88 a:19@880*.7',q20:'p:holo@880*2 n:erya@650*.88',q30:'p:cont@870*2.4 n:erya@640*.88',q11:'p:egg@900*4 b:xiaoshi@690',q21:'b:xiaoshi@630 a:97@880*.8',q31:'o:gate@890*1.05 b:xiaoshi@650',q12:'n:erya@640*.88 o:lock@870*.8',q22:'o:page@880*.95 n:erya@650*.88',q32:'o:page@890*.9 a:46@660',
+ // 地图上的宝箱、祭坛、赌局、黑市、伏击
+ treasure:'o:chest2@720*1.15',altar:'o:stele@700*1.3',gamble:'a:70@700',black:'p:sacks@890*2.2 a:11@660',ambush:'a:6@620*.9 a:36@850*.9'};
+// 奇遇挑战里的对手：蓝金的机甲、护卫机、白胡子高手、剑手、教官、火灵、狱卒、公主……
+const EVFOE105={blue:92,guard:60,master:94,sword:109,trainer:82,fire:30,jailer:106,royal:125,bet:70,mind:73,escort:54,flag:31,hunter:55,rival:55};
+const EvArt105=(()=>{
+ const Y=424,parse=s=>s.split(' ').map(t=>{const [,k,n,x,z]=/^(\w):([\w]+)@(\d+)(?:\*([\d.]+))?$/.exec(t);return {k,n,x:+x,z:+(z||1)}});
+ const file=o=>o.k==='f'?'foes/'+o.n:'npc/'+o.n;
+ function shadow(g,x,w){g.fillStyle='rgba(6,4,8,.5)';g.beginPath();g.ellipse(x,Y,w,w*.16,0,0,7);g.fill()}
+ function one(g,o){const {k,n,x,z}=o;
+  if(k==='a'){const a=+n,h=(a<50?230:a<108?320:360)*z;shadow(g,x,h*.3);try{Art74.paint(g,a,x,Y,h,true,.8,0,0,0,0,0,0,0)}catch(e){/* 图还没到：先只留影子 */}}
+  else if(k==='p'){g.save();g.translate(x,Y+6);const s=Ground105.prop(g,n,0,0,z*2.4);g.restore();return s}
+  else if(k==='b'){const im=img105('face/'+n),R=140*z,cy=Y-R-18;if(!ok105(im)){im.addEventListener?.('load',o.again,{once:true});return}g.save();g.beginPath();g.arc(x,cy,R,0,7);g.fillStyle='#2b2632';g.fill();g.save();g.clip();g.drawImage(im,x-R*1.12,cy-R*.98,R*2.24,R*2.24);g.restore();g.lineWidth=11;g.strokeStyle='#120f16';g.stroke();g.lineWidth=5;g.strokeStyle='#e8b04b';g.stroke();g.restore()}
+  else if(k==='o'){shadow(g,x,84*z);Dev105.obj(g,n,x,Y+8,250*z)}
+  else{const im=img105(file(o));if(!ok105(im)){im.addEventListener?.('load',o.again,{once:true});return}const h=340*z,w=h*im.naturalWidth/im.naturalHeight,q=min105(1,430*z/w);shadow(g,x,h*.3);g.save();g.translate(x,Y+8);g.scale(-1,1);g.drawImage(im,-w*q/2,-h*q,w*q,h*q);g.restore()}}
+ const min105=Math.min;
+ function paint(cv,id){
+  const th=evTheme(id),root=cv.closest('.layer'),n=THEME105[th]||(run?'act'+Math.min(5,run.act||1):'act1');if(root){root.dataset.th=n;Scene105.name=n}
+  cv.classList?.add('who105');cv.width=1000;cv.height=440;const g=cv.getContext('2d'),list=parse(EVP105[id]||'a:11@700');
+  const draw=()=>{if(!cv.isConnected&&draw.done)return;g.clearRect(0,0,1000,440);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';shadow(g,250,110);Hero76.paint(g,250,Y,330,false,.6,0,0,0,-1,0);for(const o of list){o.again=draw;one(g,o)}draw.done=true};draw()}
+ return {paint,parse}
+})();
+paintIllus=function(cv,id){if(cv)EvArt105.paint(cv,String(id||'x'))};
+
 // ================= V105：天塔地图。先看这一站有什么，再决定进不进 =================
 const NODE105={battle:['crossed-swords','#e2604a','#8e291d'],elite:['crowned-skull','#f0a040','#8f4a12'],dream:['night-sleep','#8c78e0','#46368f'],event:['perspective-dice-six-faces-random','#5ea6e6','#235a92'],shop:['shop','#3fae8d','#1a6452'],rest:['meditation','#62b36a','#27643a'],boss:['dragon-head','#e2483d','#7c1a1c'],fogq:['uncertainty','#77707f','#3a3542'],treasure:['open-treasure-chest','#e8b04b','#84571a'],gamble:['rolling-dices','#c776d8','#6a2f7c']};
 const TELL105={dream:['旧友来访。能学一门武功，或者拿一件遗物。','不用打'],event:['有得有失，选完马上见效。','不用打'],shop:['买药、秘籍和遗物，还能花晶石换一批货。','不用打'],rest:['回复 35% 生命，或者练一晚拳，或者把一门武功推高一重。','不用打'],fogq:['走近了才看得清是什么。','']};
 // 这一层会遇到谁：和战斗里挑怪用同一份名单
 function foes105(f){const out=[];try{const n=actN(),si=sceneIdx(f);const add=k=>{if(k&&!out.includes(k)&&MONK[k]&&Art74.idOf({sk:k})!=null)out.push(k)};
   const skin=(A3()?line3():curLine()).skin||{};if(!A3())for(const m of MONS)if(m.sc&&m.sc.includes(si))add(m.k);for(const l of Object.values(skin))for(const k of l)add(k)}catch(e){wlErr(e,'foes105')}return out.slice(0,3)}
+// 这一幕守关的是谁：画像、名字、拿手的招
+const GUARD105={jianhun:['舰魂','虫巢母舰','母舰主炮、舰炮点射、舰载虫舱'],queen:['阿刻','噬星族女皇','万虫归巢、女皇之吻、虫刺雨'],capt:['塞洛斯','四阶护航舰长','轨道齐射、震荡榴弹、扫射'],gesa:['戈萨','赤鳞族冠军','恒星坠落、赤鳞王座、冠军连击'],flame:['炎煌','星焰族四强','超新星、双子太阳、陨日冲锋'],zero:['零式','机械族裁判','绝对演算、格式化、数据锁定'],
+ lingkong:['绫空','虚灵族天骄','千层折、维度锁、归墟一刺'],tianmo:['第七号','育形族造的替身','偷天换日、千藏改造场、失控'],moheng:['墨衡','渊衡族首席法官','黑洞收押、终审、天秤崩塌']};
+function guard105(){try{const a=run.act||1;if(a===4||a===5){const i=a===4?8:16,late=a===4?['岳无疆','负天武神，天下第一','负天掌、拔地飞岩、万钧破阵']:['白昼议长','七阶，五席之一','日落连坠、白昼审判、日轮砸地'];return {n:late[0],role:late[1],mv:late[2],img:'./art105/foes/'+i+'.webp',big:1}}
+  if(run.line?.[a]==null||a===1&&(run.floorsDone||0)<1)return null;const k=run.bossPick?.[a]||LINES[a][run.line[a]].boss,g=GUARD105[k];if(!g)return null;return {n:g[0],role:g[1],mv:g[2],img:k==='jianhun'?'./art105/face/jianhunb.webp':faceFor(g[0])}}catch(e){wlErr(e,'guard105');return null}}
 function map105(root){
  const mp=root.querySelector('.map');if(!mp||mp.dataset.d105)return;mp.dataset.d105=1;root.classList.add('mp105');const late=mp.classList.contains('late100');
  for(const nd of mp.querySelectorAll('.node')){const k=Object.keys(NODE105).find(k=>nd.classList.contains(k))||'battle',[ic,c,d]=NODE105[k];nd.dataset.k=k;nd.style.setProperty('--c',c);nd.style.setProperty('--k',d);
@@ -30443,15 +30483,16 @@ function map105(root){
  const pk=document.createElement('aside');pk.className='pk105';mp.appendChild(pk);
  const av=[...mp.querySelectorAll('.node.avail')],join=mp.querySelector('.join83:not([disabled])'),gate=mp.querySelector('.gate89');let sel=null;if(gate)gate.style.display='none';
  const foot=`<div class="st105"><span>生命 <b>${Math.ceil(run.hp)}</b> / ${S.maxHp}</span><span class="cy">晶石 <b>${run.crystals}</b></span></div>`;
- const icons=(ks)=>{let h='',t=[];for(const k of ks){const id=Art74.idOf({sk:k});if(id==null)continue;h+=`<img src="${Art74.icon(id)}" alt="${esc(MONK[k]?.n||'')}" title="${esc(MONK[k]?.n||'')}">`;if(MONK[k])t.push(MONK[k].d||MONK[k].n)}return h?`<div class="fo105">${h}</div><p class="ft">${esc(t.slice(0,2).join('；'))}</p>`:''};
- const paint=(kind,name,text,body,tag,go,k)=>{const c=NODE105[k]||NODE105.battle;pk.style.setProperty('--c',c[1]);pk.innerHTML=`<div class="kd">${kind}</div><h3>${esc(name)}</h3><p>${esc(text)}</p>${body||''}${tag?`<div class="mo105">${tag}</div>`:''}<div class="sp"></div>${foot}<div class="go105"><button class="btn ghost bg105" type="button">行囊</button><button class="btn" type="button">${go}</button></div>`;
+ const icons=(ks)=>{let h='',t=[];for(const k of ks){const id=Art74.idOf({sk:k});if(id==null)continue;h+=`<img src="${Art74.icon(id)}" alt="${esc(MONK[k]?.n||'')}" title="${esc(MONK[k]?.n||'')}">`;if(MONK[k])t.push(MONK[k].d||MONK[k].n)}return h?`<div class="fo105">${h}</div>`:''};
+ const G=guard105(),strip=G?`<div class="gd105"><i${G.big?' class="wide"':''} style="background-image:url(${Art105.now(G.img)})"></i><div><em>这一幕守关</em><b>${esc(G.n)}</b><span>${esc(G.mv.split('、').slice(0,2).join('、'))}</span></div></div>`:'';
+ const paint=(kind,name,text,body,tag,go,k)=>{const c=NODE105[k]||NODE105.battle;pk.style.setProperty('--c',c[1]);pk.innerHTML=`<div class="kd">${kind}</div><h3>${esc(name)}</h3><p>${esc(text)}</p>${body||''}${tag?`<div class="mo105">${tag}</div>`:''}<div class="sp"></div>${k==='boss'?'':strip}${foot}<div class="go105"><button class="btn ghost bg105" type="button">行囊</button><button class="btn" type="button">${go}</button></div>`;
   pk.querySelector('.bg105').onclick=()=>{const b=bag();if(b)b.click();else mp.classList.toggle('sideopen')};return pk.querySelector('.go105 .btn:last-child')};
  function show(nd){sel=nd;av.forEach(a=>a.classList.toggle('sel',a===nd));const k=nd.dataset.k;let btn;
-  if(late){const nm=nd.nextElementSibling?.classList.contains('route100')?nd.nextElementSibling.textContent:NT[k]?.n||'';btn=paint(NT[k]?.n||'下一站',nm,nd.title&&nd.title!==nm?nd.title:TELL105[k]?.[0]||'打赢才能继续往上。','','',/battle|elite|boss/.test(k)?'应战':'进去看看',k)}
+  if(late){const nm=nd.nextElementSibling?.classList.contains('route100')?nd.nextElementSibling.textContent:NT[k]?.n||'';const ai=Act84.cfg.findIndex((c,i)=>c.n===nm&&(i>=(run.a84?.next||0)||i===8)),A=run.act===4&&ai>=0?Act84.cfg[ai]:null,wt=run.act===5&&/白昼/.test(nm);btn=paint(NT[k]?.n||'下一站',nm,A?A.line:nd.title&&nd.title!==nm?nd.title:TELL105[k]?.[0]||'打赢才能继续往上。',A||wt?`<div class="bs105 late"><i style="background-image:url(${Art105.now('./art105/foes/'+(wt?16:ai)+'.webp')})"></i></div>`:'','',/battle|elite|boss/.test(k)?'应战':'进去看看',k)}
   else{const d=run.map[+nd.dataset.f][+nd.dataset.i],f=(run.base||0)+d.f+1,sc=sceneOf(f),m=d.mod&&MODS[d.mod],tag=m?`<b>${esc(m.n)}</b>${esc(m.d)}`:'';
    if(k==='battle'){const ch=CHAMPS[sceneIdx(f)+1];btn=paint('擂台战',sc.n,'撑到时间结束，或者打倒场上的异种提前过关。',icons(foes105(f)),tag||(ch?`<b>异种</b>${esc(ch.n)}会带着宝箱出现`:''),'开打',k)}
    else if(k==='elite')btn=paint('精英擂台',sc.n,'对手只有一个，但是很硬。打赢能偷走它一样本事。',icons(foes105(f)),tag,'应战',k);
-   else if(k==='boss')btn=paint('首领',NT.boss.n||sc.n,'这一幕的最后一关。打赢就去下一幕。',(()=>{const a=Art74.actors.find(a=>a.role==='boss'&&(NT.boss.n||'').includes(a.name));return a?`<div class="fo105 bo"><img src="${Art74.icon(a.id)}" alt=""></div>`:''})(),tag,'决战',k);
+   else if(k==='boss')btn=paint('首领',G?.n||NT.boss.n||sc.n,'这一幕的最后一关。打赢就去下一幕。',G?`<div class="bs105"><i style="background-image:url(${Art105.now(G.img)})"></i><div><em>${esc(G.role)}</em>${G.mv.split('、').map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`:'',tag,'决战',k);
    else btn=paint(NT[k]?.n||'',sc.n,TELL105[k]?.[0]||'',`<div class="fo105 ic">${svg105(NODE105[k][0])}</div>`,TELL105[k]?.[1]?`<b>${TELL105[k][1]}</b>`:'',k==='shop'?'去逛逛':k==='rest'?'歇一晚':'进去看看',k)}
   btn.onclick=()=>{nd.dataset.ok=1;nd.click()}}
  if(join||gate){const c=Team83.round();const b=paint('跨星联战',c.title,c.tip,'','<b>'+esc(c.name)+'</b>会和你并肩作战','并肩上阵','elite');b.onclick=()=>(gate||join).click()}
@@ -30503,7 +30544,104 @@ addEventListener('resize',()=>setTimeout(()=>fitDeck105(UI.firstElementChild),80
   if(free()&&n<(UI.firstElementChild?1:2)){show(line.shift());timer=setTimeout(pump,450)}else timer=setTimeout(pump,350)};
  relicToast=function(id){if(!RELICS[id])return;run._newRelic=id;line.push(id);if(line.length>4)line.shift();pump()}}
 
-// ================= V105：战斗界面。左上状态、正中首领和躲法、底部武功 =================
+// ================= V105：第五幕的对白和前四幕同一个样子 =================
+// 场景铺满，说话的人站两边，名字、身份、字框和前四幕一样；多了「上一句」和「存档退出」
+const Talk105=(()=>{
+ const f=n=>'./art105/face/'+n+'.webp',S=i=>'./seat79-'+i+'.webp';
+ // 名字：[头像, 身份, 颜色]
+ const WHO={
+  历飞雨:[null,'天下第一 · 后勤杂工','#ff6a5a','R'],
+  老许:[f('laoxu'),'长明星 · 修船工','#8ab8ff'],许照:[f('xuzhao'),'长明星 · 老许的女儿','#ffa05a'],
+  赫隆:[f('helong'),'四阶 · 贵族','#ff7a5a'],同伴:[f('maizhu'),'四阶 · 贵族','#c79bff'],贵族:[f('guizu'),'四阶 · 贵族','#e0be78'],
+  裁决官:[f('caijue'),'万星裁决庭','#6fd8b0'],白昼:[f('baizhou'),'五席议长 · 七阶','#fff2b0'],
+  盘古:[null,'三万年前的逆天者','#d8cdb8'],心魔:[f('xinmo'),'另一个历飞雨','#c79bff'],
+  帝无咎:[f('wujiu'),'天骄塔守擂者','#ffbf5a'],岳无疆:[f('wujiang'),'天骄塔守擂者','#e6d3a8'],
+  阿七:[f('qihao'),'从前叫第七号','#ff7090'],
+  赤曜:[S(1),'五席议长','#ff6a4a'],沧溟:[S(2),'五席议长','#6ac8ff'],万相:[S(3),'五席议长','#9aff7a'],玄穹:[S(4),'首席议长','#d8d0ff']
+ };
+ // 这几场人就画在场景正中，不再放头像
+ const HIDE={fallen:'白昼',palm:'白昼',old:'盘古',seal:'盘古'};
+ function who(name,key){
+  const k=castOf(name),c=k&&CAST[k],w=WHO[name]||(c?[null,c[0],c[1],c[2]]:null);if(!w)return {title:'',col:'#ffd23c'};
+  let face=w[0]||(SPRITE_DATA._faces2||{})[k||name];if(face?.includes('/seat79-'))face=Art105.now(face);
+  return {face:HIDE[key]===name?null:face,here:HIDE[key]===name,title:w[1],col:w[2]||'#ffd23c',side:w[3]==='R'?'R':'L'}
+ }
+ const html=(title,name,back)=>'<section class="sheet98 panel movie98"><div class="art98"><canvas aria-hidden="true"></canvas></div><div class="vstage"></div>'+
+  '<header><button id="exit98">'+back+'</button><button id="prev98" aria-label="上一句">‹ 上一句</button></header><div class="cap105"><span>'+title+'</span><h2>'+name+'</h2></div><button id="skip98"></button>'+
+  '<div class="say98" role="button" tabindex="0" aria-live="polite"><div class="vn-box"><div class="vn-name"><b></b><i></i></div><p></p></div><button class="next98" aria-label="继续">▼</button></div></section>';
+ function mount(v,key,array){
+  const stg={L:null,R:null},line=v.querySelector('.say98'),q=s=>line.querySelector(s),stage=v.querySelector('.vstage');let tm=null,full='';
+  const stop=()=>{clearInterval(tm);tm=null};
+  return {
+   get busy(){return !!tm},
+   finish(){stop();q('p').textContent=full},
+   paint(j){
+    stop();const [name,what]=array[j].split('|'),nar=name==='旁白',w=nar?{col:'#ffd23c'}:who(name,key);full=what;
+    line.dataset.hero=name==='历飞雨'?'yes':'no';line.dataset.nar=nar?'yes':'no';line.style.setProperty?.('--vc',w.col);
+    q('b').textContent=nar?'':name;q('i').textContent=w.title||'';
+    if(w.face)stg[w.side]={face:w.face,col:w.col};
+    v.dataset.first=j?'no':'yes';v.dataset.cast=!w.here&&(stg.L||stg.R)?'yes':'no';
+    if(stage){stage.innerHTML=vnStage(stg,w.face?w.side:'');if(v.animate)faces76(stage,()=>!!tm)}
+    q('p').textContent=what;
+    if(v.animate&&!REDUCED){let n=0;q('p').textContent='';tm=setInterval(()=>{if(!line.isConnected)return stop();n+=2;q('p').textContent=what.slice(0,n);if(n>=what.length)stop()},22)}
+   }}
+ }
+ return {html,mount,who,WHO}
+})();
+// ---------- 第四幕开场 ----------
+const OPEN4_105=[
+ {t:'旧门后面是一道往上的石阶。敲门声从最顶上传下来。两下，两下。'},
+ {who:'禾二丫',t:'我爹说，这扇门焊了一百年。门那头是天骄塔，每届冠军领完奖，都要上塔顶走一趟。'},
+ {who:'禾二丫',t:'上去的有，下来的，一个都没有。'},
+ {who:'地球代表团长',t:'地球已经自由了。飞雨，这一趟，你可以不去。'},
+ {who:'历飞雨',t:'上面有人问，换班的来了没有。'},
+ {who:'小石',t:'大哥哥，他是不是……还没吃饭？'},
+ {who:'历飞雨',t:'二丫，面多下一碗。我去叫他下来吃。'},
+ {who:'曜衡（主持）',t:'天骄战，开打。一层一位守擂者，打到塔顶，才算天下第一。'}];
+
+// ================= V105：设置、名册、航行簿、武学与存档：和其他整页一个样 =================
+const Pages105=(()=>{
+ const root=()=>UI.firstElementChild,dev=/[?&](stage|lab|dev)=/.test(location.search);
+ const tabs=(names,on)=>'<div class="cdxt">'+names.map((n,i)=>'<button type="button" class="btn ct'+(i===on?'':' ghost')+'" data-tab="'+i+'">'+n+'</button>').join('')+'</div>';
+ // ---------- 设置：分成四页，一页装得下，不用滚 ----------
+ const PAGE={画质:0,招式光效:0,密集特效减弱:0,伤害数字:0,观众弹幕:0,帧数显示:0,数值监控:0,音效:1,音乐:1,击败强敌震动:1,重击反馈:1,手机摇杆:2,摇杆位置:2,按键大小:2,操作区高度:2};
+ const TIP={画质:'卡顿就选中或低',招式光效:'自己招式有多亮',密集特效减弱:'敌人多的时候自动变淡',伤害数字:'打中时跳出来的数',观众弹幕:'飘在画面上的话',手机摇杆:'放在哪一边',摇杆位置:'跟着手指走，或者固定',按键大小:'右下角三个按钮',操作区高度:'离屏幕底边多远',击败强敌震动:'手机会震一下',重击反馈:'重招打中时的停顿'};
+ let tab=0;
+ function settings(){
+  const el=root(),b=el?.querySelector('.sb105'),h=el?.querySelector('.sh105');if(!el?.classList.contains('set105')||!b||!h||h.querySelector('.cdxt'))return;
+  const touch=TOUCH.dev,names=['画面','声音和震动',touch?'操作':'按键'];h.insertAdjacentHTML('beforeend',tabs(names,tab));
+  for(const r of b.querySelectorAll('.setrow,.row97')){const s=r.querySelector('span'),n=(s?.textContent||'').trim(),t=PAGE[n]??0;r.dataset.pg=t;if(!dev&&/帧数显示|数值监控/.test(n))r.dataset.pg='x';if(TIP[n]&&!s.querySelector('small')){const m=document.createElement('small');m.textContent=TIP[n];s.appendChild(m)}}
+  for(const e of b.querySelectorAll('.setnote'))e.dataset.pg='x';
+  for(const e of b.children)if(!e.dataset.pg&&!e.classList.contains('settingsExtra97'))e.dataset.pg=2;
+  const show=()=>{for(const e of b.querySelectorAll('[data-pg]'))e.classList.toggle('off105',e.dataset.pg!==String(tab));h.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('ghost',+x.dataset.tab!==tab));b.scrollTop=0};
+  h.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>{tab=+x.dataset.tab;show()}));show()}
+ {const f=showSettings;showSettings=function(){const r=f.apply(this,arguments);try{settings()}catch(e){wlErr(e,'set105')}return r}}
+ // ---------- 名册：有进度的任务画进度条，剪影看得清，奇遇用故事里的人做图标 ----------
+ const LIFE={k1:500,k2:2000,k3:5000,k4:10000};
+ function codex(){
+  const p=root()?.querySelector('.cdxp');if(!p||p.dataset.d105p)return;p.dataset.d105p=1;const h=p.querySelector('h2'),q=/(\d+) \/ (\d+)/.exec(h?.textContent||'');
+  if(q){const i=document.createElement('i');i.className='pb105';i.style.setProperty('--v',Math.min(1,q[1]/q[2]).toFixed(3));p.querySelector('.sh105')?.appendChild(i)}
+  if(CDX_TAB==='q')p.querySelectorAll('.cq').forEach((e,i)=>{const d=QUESTS[i];if(!d)return;const ok=!!CDX.q[d[0]],b=e.querySelector('b');b.textContent=d[1];e.insertAdjacentHTML('afterbegin','<span class="qi105">'+svg105(ok?'trophy':d[4].relic?'swap-bag':'laurel-crown')+'</span>');
+   const m=LIFE[d[0]];if(m&&!ok){const v=Math.min(m,CDX.st.kills||0);e.insertAdjacentHTML('beforeend','<i class="pb105" style="--v:'+(v/m).toFixed(3)+'"></i><u>'+v+' / '+m+'</u>')}});
+  if(CDX_TAB==='ev')p.querySelectorAll('.cg').forEach((e,i)=>{const d=Quest88.all[i],o=d&&EvArt105.parse(EVP105[d.id]||'a:11@0').find(o=>o.k==='a'||o.k==='f'||o.k==='n'||o.k==='b'),c=e.querySelector('.cgi');if(!o||!c)return;const src=o.k==='a'?Art74.icon(+o.n):Art105.now('./art105/'+(o.k==='f'?'foes/'+o.n:o.k==='b'?'face/'+o.n:'npc/'+o.n)+'.webp');c.className='cgi spr';c.textContent='';c.style.cssText='background-image:url('+src+');background-size:contain;'});}
+ {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);try{codex()}catch(e){wlErr(e,'cdx105')}return r}}
+ // ---------- 武学与存档：标题、分页、返回键的位置和别的页一样 ----------
+ function ledger(el){
+  const s=el?.querySelector?.('.ledger97')||(el?.matches?.('.ledger97')?el:null);if(!s||s.dataset.d105)return;s.dataset.d105=1;const layer=s.closest('.layer'),h=s.querySelector('header'),n=s.querySelector('nav'),m=s.querySelector('main'),back=s.querySelector('#goHome97');
+  s.classList.add('panel');h.className='sh105';h.querySelector('small')?.remove();const h2=h.querySelector('h2');h.textContent='';h.appendChild(h2);n.className='cdxt';for(const b of n.children){b.className='btn ct'+(b.getAttribute('aria-pressed')==='true'?'':' ghost')}h.appendChild(n);m.classList.add('sb105');
+  const f=document.createElement('div');f.className='sf105';back.className='btn';f.appendChild(back);s.appendChild(f);layer.classList.add('pg105','sheet','led105');layer.classList.remove('scrolly','dim','deep','cover97')}
+ // ---------- 航行簿：三条线、三件证物、每条线的对手，一眼看清 ----------
+ const WHO=[['jianhunb','gesa','lingkong','zhuyin'],['ake','yanhuang','qihao','qiancang'],['jian','lingshi','moheng','yao']];
+ journal77=function(){
+  const clear=cleared77(),store=read77(),seats=Seats77.items,face=n=>Art105.now('./art105/face/'+n+'.webp');
+  const line=(p,k)=>{const ok=clear.includes(k);return '<article class="'+(ok?'ok':'')+'" style="--ink:'+p.ink+'"><header>'+emblem77(k)+'<div><b>'+p.name+'</b><em>'+(ok?'证物　'+p.proof:'证物还没找到')+'</em></div></header><p>'+esc(ok?'《'+p.ending+'》　'+p.note:p.lead)+'</p><div class="wh105">'+WHO[k].map((w,i)=>(ok||i<1?'<i style="background-image:url('+face(w)+')"></i>':'<i class="no">？</i>')).join('')+'</div></article>'};
+  const seat=(s,i)=>{const ok=store.seats.includes(s.id);return '<figure class="'+(ok?'ok':'')+'"><img src="'+Art105.now('./seat79-'+i+'.webp')+'" alt=""><figcaption><b>'+esc(s.who.slice(0,2))+'</b><span>第 '+s.f+' 层　'+esc(ok?s.n:'没遇到')+'</span></figcaption></figure>'};
+  const el=setUI('<div class="panel"><h2>航行簿</h2><div class="sub">光阴蝉的证物　'+clear.length+' / 3　　'+(clear.length===3?'第四幕已开放':'三条线都走完，就能打开第四幕')+'</div><div class="log105"><div class="ln105">'+paths77.map(line).join('')+'</div><h3>五位议长留下的东西　'+seats.filter(s=>store.seats.includes(s.id)).length+' / 5</h3><div class="st5105">'+seats.map(seat).join('')+'</div></div><div class="row">'+(clear.length===3?'<button class="btn ghost" id="secret77">翻开第十七页</button>':'')+'<button class="btn" id="back77">返回</button></div></div>','dim');
+  el.querySelector('#back77').onclick=showTitle;const s=el.querySelector('#secret77');if(s)s.onclick=()=>convergence77(journal77);uiKey=e=>{if(e.code==='Escape')showTitle()}};
+ return {settings,codex,ledger}
+})();
+
+// ================= V105：战斗界面。左上状态、正中首领、底部武功 =================
 const SKC105={wrench:'#e2cba6',xianglong:'#ffb84d',dugu:'#eee7da',tanzhi:'#86e2ac',hama:'#a9d862',yunv:'#c3e6ff',qiankun:'#b9a6ff',jiuyang:'#ff9a5a',lingbo:'#8fd6ff',yiyang:'#ffd27a',liumai:'#6fe0c0',taiji:'#cfc5ff',zhemei:'#96d8ff',bangfa:'#a5d684',jiuyin:'#ff93a2',xixing:'#cc88ff',anran:'#e6abc0'};
 const Hud105=(()=>{
  const P=CTX105,{min,max,round,floor,ceil,PI,sin,cos,abs}=Math,cl=x=>min(1,max(0,x));
@@ -30563,6 +30701,8 @@ const Hud105=(()=>{
    let ly=hy+bh+13;if(!TOUCH.dev){const dk=1-player.dashCd/S.dashCd;bar(L-4,ly,bw*.4,3.5,dk,'#8fd6ff','#8fd6ff',0,null,1);bar(L+bw*.44,ly,bw*.36,3.5,b.a84?.ready?1:ultK(),'#ffb84d','#ffb84d',0,null,1);ly+=8}
    const tags=[];if(run.hp<S.maxHp*.3)tags.push(['背水一战 +25%','#ff9a86']);if(b.rageT>b.time)tags.push(['杀意 +20%','#ffb780']);if(b.pcT>b.time)tags.push(['必定暴击','#ffdf9a']);if(b.drill)tags.push(['演武 +25%','#a5f0da']);if(b.mod&&MODS[b.mod])tags.push([MODS[b.mod].n,'#d2c4ff']);
    let tx=L-3;for(const [t,c] of tags){T(t,tx,ly+11,12,c,'left',{st:2.4});tx+=wid(t,12)+9}if(tags.length)ly+=16;
+   // 第五幕的目标：放在血条下面，不挡场子中间
+   if(b.a98&&!b.won&&!b.a98.sky){const s=Chapter98.status(b);if(!/^击败/.test(s)){const w=wid(s,14)+24;rr(L-4,ly+4,w,23,7);g.fillStyle='rgba(20,18,26,.82)';g.fill();g.fillStyle='#e8b04b';g.fillRect(L-4,ly+9,3,13);T(s,L+7,ly+20.5,14,'#ffdf9a','left',{st:0});ly+=28}}
    // 正中：没有强敌时是倒计时，有强敌时是血条
    const foes=[...new Set([b.boss,b.elite,b.champ,b.rival,b.open78,b.a84?.e])].filter(e=>e&&!e.dead&&e.hp>0&&(!b.open78||e!==b.open78||b.first81?.wave>=2)),timed=(b.dur<1e8||b.open78)&&!b.won;
    const cw=min(small?410:560,tall?W-28:W*.48),cx=W/2+(tall?0:small?8:0),x0=cx-cw/2,cy0=tall?ly+8:Tp;let y=cy0;
@@ -30593,7 +30733,7 @@ const Hud105=(()=>{
    if(b.open78)Cargo81.guide(b);if(b.team83)Team83.labels(b);if(b.a84)Act84.labels(b);
    const obj=Dev105.ok()&&!b.team83?null:b.team83?.aim?.goals[b.team83.aim.index]||b.a84?.goal||b.a84?.aim?.safe;if(obj)pointer(obj,'#78ffe3','bullseye');
    if(b.a84?.ready){const q=scr(player.x,player.y);g.strokeStyle='#ffe489';g.lineWidth=2.8;g.beginPath();g.arc(q.x,q.y-42,9+sin(b.time*5)*2,0,PI*2);g.stroke()}
-   // 强敌的招名、躲法和蓄力条，跟在它头顶（54-cast.js）
+   // 强敌的绝招名，在它头顶闪一下（54-cast.js）
    Cast105.draw(b,g,T,{small,top:max(foes.length?yMax:y,tall?max(y,ly)+44:0)});
   }catch(e){wlErr(e,'hud105')}finally{g.restore()}}
  // 伤害数字：挤在一起就合并成一个
@@ -30675,165 +30815,50 @@ const Foe105=(()=>{
  return {open,at}
 })();
 
-// ================= V105：强敌出招时，招名、躲法和蓄力条跟在它头顶 =================
-// 只管显示。什么时候出招、打多疼，一概不动：蓄力条读的是地上已经摆好的预警还剩多久。
+// ================= V105：强敌放绝招时，招名在它头顶闪一下 =================
+// 只报绝招的名字，不到一秒就收走；普通招不报，也不写怎么躲，不挡画面。只管显示，不碰战斗。
 const Cast105=(()=>{
- const {min,max,PI,abs,sin,hypot}=Math,cl=x=>min(1,max(0,x));
- // 躲法：没有写明的招，从这里找
- const HINT={
-  // 虫巢母舰 · 舰魂
-  旋涡弹幕:'钻弹缝',放出虫群:'先清小虫',主炮扫射:'侧移躲开',舰魂冲锋:'闪开红线',虫巢潮汐:'躲进白圈',虫巢陨星:'离开落点',舰炮点射:'左右横移',侧舷齐射:'站它正前方',拦截网:'站在格子中间',舰载虫舱:'跑出圆圈',母舰主炮:'站进光缝里',
-  // 女皇阿刻、塞洛斯
-  酸液喷吐:'往两边跑',虫刺雨:'一直跑别停',女皇之吻:'侧移躲直线',卵囊孵化:'先打卵囊',万虫归巢:'杀出一条路',脉冲步枪:'左右横移',扫射:'绕着他跑',震荡榴弹:'跑出圆圈',无人机重组:'先打无人机',轨道齐射:'一直跑别停',
-  // 戈萨、炎煌、零式
-  曲速突进:'侧闪',烈日连珠:'绕着他跑',三连爪:'连闪三次',冠军亲卫:'先清小怪',赤鳞拳风:'绕到侧面',冠军连击:'往两边跑',冠军威压:'钻弹缝',赤鳞突袭:'往前跑',恒星坠落:'离开落点',赤鳞王座:'站进光缝里',
-  日珥:'绕圈跑',太阳风:'冲刺穿过去',焰之牢笼:'待在圈中间',陨日冲锋:'连闪三次',超新星:'躲进蓝影子',双子太阳:'一直跑别停',预判射击:'突然变向',方阵收束:'钻弹缝',镜像分析:'先打真身',数据锁定:'马上离开原地',绝对演算:'站进光缝里',格式化:'躲进蓝圈',
-  // 绫空、第七号、墨衡
-  叠刃:'离开交叉点',镜域:'真身有影子',折空步:'跑出圆圈',维度切片:'找弹幕空格',回音:'别走老路',千层折:'找带金光的','维度锁 · 囚':'圈最小时撞三次','伪 · 偷天换日':'快打断它','黑洞 · 收押':'贴边站三秒',终审:'站到安全格',归墟一刺:'看准带影子的',仿形:'侧移躲开',血肉形态:'离开红色',抽样:'冲刺躲针',增殖:'先清小的',适应:'换一种打法',千藏改造场:'稳住别慌','第七号 · 失控':'抓紧打',
-  法槌:'跑出圆圈',事件视界:'往外跑',传唤:'往反方向跑',陪审团:'砸举有罪的',重力判决:'离开重力圈',天秤崩塌:'离他远点',
-  // 烛阴、千藏、曜衡
-  烛火:'绕到侧面',龙息:'绕到他背后',闭目:'看火光躲',烛龙摆尾:'冲刺穿过去',昼夜分界:'跑到没火那边',长夜:'看火光躲',烛照九阴:'站没光的那格',开眼:'贴着他转',千藏针:'冲刺甩开',藏品展:'先打真身',收藏:'冲刺躲光',变相:'跑出圆圈',标本框:'别碰框边',千藏归一:'冲刺甩开',复刻:'先清复制品',收藏终章:'跟着空隙走',
-  光幕:'离开交叉点',审判之光:'冲刺甩开',禁令:'不能冲刺快跑',改判:'快打断他',积分清零:'马上离开原地',天穹审判:'站没光的那格',规则改写:'先别打他',光照之处:'跟着空隙走',
-  // 异种和精英的族里绝技
-  熔核坍缩:'往外跑',虫潮吞天:'杀出一条路',孢语迷心:'跑出孢子雾',暗潮漩涡:'往外跑',轨道轰炸:'离开落点',万箭齐发:'站进空地',岩甲共振:'冲刺穿过去',极寒领域:'离他远点',冰封千里:'从缝里冲出去',电磁脉冲:'先躲两秒半',轨道激光:'站进光缝里',赤鳞拔刀斩:'留意身后',根须缠绕:'一直跑别停',虫后之卵:'先打碎卵',
-  // 天赋里会喊出来的几招
-  镇魂钟:'跑出圆圈',威压:'跑出圆圈',时停:'钻弹缝',群狼令:'先清小怪',血祭:'先清小怪',王之号令:'先清近卫'};
- // 原来写得太长的躲法，头顶放不下，换成短的
- const SHORT={'锁圈最小时，撞边三次':'圈最小时撞三次','第二次蓄力时用偷天换日':'快打断它','首次黑洞，贴边站三秒':'贴边站三秒','离开残影，引他打空':'离开残影','站进太极图反弹':'站进太极图'};
- // 喊出招名以后，隔一会儿才在地上摆预警的绝技
- let late=null;const wind=n=>{if(!late){late=new Set;try{for(const k in B3K)for(const u of [].concat(B3K[k].ult||[],B3K[k].fin||[]))late.add(u.n)}catch(_){}}return late.has(n)?1.2:0};
- // 出手前有起手动作的招；分几拍打出来的招
- const WIND=new Set(['破阵冲锋','三连突','蚀地毒阵','震地环','唤群兽','裂地重击','穿云刺','瞬身袭','追魂珠','三连爪','骨刃突袭','扇形骨刺']),WAVES=new Set(['陨日冲锋','变相','龙息','血肉形态','女皇之吻']);
- const tags=new WeakMap();let seen=new WeakSet(),host=null,cur=null,live=[],shown=false,quiet=0;const box=[];
- const chief=(b,e)=>e===b.boss||!!b.a84&&e===b.a84.e&&(b.a84.i===8||b.kind==='boss');
- function put(b,e,name,ult,hint,dur,soft){
-  if(host!==b)reset(b);const t=b.time,old=tags.get(e);
-  // 顺手喊的小招不打断正在蓄的大招
-  if(soft&&old&&t<old.end&&(old.ult||!old.soft&&(t<old.start+.5||old.hit!=null&&t<old.hit)))return;
-  const g={e,name,ult:!!ult,soft:!!soft,hint:SHORT[hint]||hint||HINT[name]||'',start:t,end:t+(ult?1.7:1.25),dur:dur||1.5,imp:[],from:t,hit:null,done:-9,ox:null,oy:0};
-  const w=ult?wind(name):0;if(w){g.hit=t+w;g.pre=1}
-  // 有的招先摆预警再喊名字，同一瞬间摆下的也算它的
-  sweepNew(b,g);tags.set(e,g);live=live.filter(x=>x.e!==e);live.push(g);cur=g;
-  if(ult&&chief(b,e)&&!e.swept105){e.swept105=1;b.sweep105={g,at:t,pic:portrait(b,e)}}}
- const on=(b,e,name,ult,hint,dur)=>{try{put(b,e,name,ult,hint,dur)}catch(x){wlErr(x,'cast105')}};
- function say(e,name,ult=false,hint=''){const b=battle;if(!b||!e||!name||b.won||b.dead||e.dead||!Field89.known(e,b))return;try{put(b,e,name,ult,hint,1.4,true)}catch(x){wlErr(x,'cast105')}}
- // 第五幕：每一手都有自己的名字
+ const {min,max,abs,hypot}=Math,cl=x=>min(1,max(0,x)),LIFE=.95;
+ const tags=new WeakMap(),box=[];let live=[],host=null,quiet=false;
+ function on(b,e,name,ult){try{
+  if(host!==b){host=b;live=[]}if(!ult||!name)return;
+  const g={e,name,start:b.time,end:b.time+LIFE,ox:null,oy:0};tags.set(e,g);live=live.filter(x=>x.e!==e);live.push(g)}catch(x){wlErr(x,'cast105')}}
+ // 第五幕：每一位议长的绝招名
  function fifth(b,z,n){
-  const e=b.a84.e,k=z.key,f=z.phase;let r;
-  if(z.white)r=f===3?[['白昼直拳','侧闪'],['白昼连拳','侧闪'],['日轮砸地','跑出大圈',1],['碎光乱舞','钻弹缝']][n%4]:[['日光普照','站进光缝里'],['七日连珠','一直跑别停'],['日落连坠','离开落点',1],['白昼审判',f===1?'离他远点':'钻弹缝']][n%4];
-  else if(z.shadow){const c=z.echoes[n%max(z.echoes.length,1)];r=n%3===0?['踩你的影子','一直往前跑',1]:['liumai','dugu','xianglong'].includes(c)?['偷学 · '+SK[c].n,'钻弹缝']:c==='taiji'||c==='jiuyang'?['偷学 · '+SK[c].n,'离他远点']:['抢你一步','侧闪']}
-  else r={gun:['一枪七船','侧移躲枪线',n%3===2],court:n%2?['当庭拿人','侧闪']:['判你有罪','跑出红圈',1],cages:n%2?['铁索拿人','侧闪']:['牢门落锁','跑出红圈',1],archive:['三笔改史','站进光缝里',n%3===2],hold:n%2?['双钉齐下','离开落点',1]:['神钉落地','离开落点'],convoy:['十字封锁','躲开十字',n%3===2],guards:n%3!==2?['禁军冲阵','侧闪']:['破阵箭雨','跑出红圈',1]}[k];
-  if(r)on(b,e,r[0],!!r[2],r[1],1.6)}
- function reset(b){host=b;seen=new WeakSet();cur=null;live=[];sweepNew(b,null)}
- // 地上的一处预警，什么时候会打到人
- function due(b,k,o){const t=b.time;
-  if(k==='tz')return o.dmg>0&&o.warn>.05?t+o.warn-(o.t||0):null;
-  if(k==='lasers')return t+(o.warn||0)-(o.t||0);
-  if(k==='signals')return o.end;
-  if(k==='bz')return t+(o.warn||0)-(o.t||0);
-  if(k==='cv')return o.land?t+o.land-(o.t||0):o.k==='pull'?t+(o.dur||0):null;
-  if(o.k==='bomb'||o.k==='storm')return t+(o.land||0)-(o.t||0);
-  if(o.k==='pool')return t+(o.grow||0)-(o.t||0);
-  if(o.k==='wave')return t-(o.t||0)+max(0,hypot(player.x-o.x,player.y-o.y)-20)/(o.v||300);
-  return null}
- function sweepNew(b,g){
-  const see=(k,L)=>{if(L)for(const o of L)if(o&&!seen.has(o)){seen.add(o);if(g){const a=due(b,k,o);if(a!=null&&a>b.time+.04&&a<b.time+7)g.imp.push(a)}}};
-  see('tz',b.tz);see('lasers',b.lasers);see('hz',b.hz);see('bz',b.bz);see('cv',b.cv);see('signals',b.a98?.signals);
-  for(const k of ['nova','bkFmt'])if(b[k]&&!seen.has(b[k])){seen.add(b[k]);if(g)g.imp.push(b.time+b[k].dur-(b[k].t||0))}}
- // 写在它自己身上的蓄力
- function own(b,e,n){const t=b.time,L=[];
-  if(e.act==='wind'&&e.actT>0&&!e.duel84&&!e.warp&&(WIND.has(n)||e.ab==='slam'))L.push(t+e.actT);
-  if(n==='舰魂冲锋'&&e.chg&&e.chg.t<e.chg.warn)L.push(t+e.chg.warn-e.chg.t);
-  if(n==='曲速突进'&&e.warp&&e.warp.t<e.warp.wind)L.push(t+e.warp.wind-e.warp.t);
-  if(e.chan&&(n==='改判'||n==='伪 · 偷天换日'))L.push(t+e.chan.dur-e.chan.t);
-  if(e.cvCast&&e.cvCast.sk===n)L.push(t+e.cvCast.wind-e.cvCast.t);
-  const a=b.a84;if(a&&a.e===e&&a.aim&&a.aim.end>t)L.push(a.aim.end);
-  const c=b.clash87;if(c&&c.e===e&&c.cast&&c.cast.end>t)L.push(c.cast.end);
-  return L}
- function step(b){
-  if(host!==b)reset(b);const t=b.time;
-  if(cur&&(cur.e.dead||t>cur.start+(cur.ult?4.4:WAVES.has(cur.name)?2.6:.12)))cur=null;
-  sweepNew(b,cur);
-  live=live.filter(g=>!g.e.dead&&b.enemies.includes(g.e)&&tags.get(g.e)===g);
-  for(const g of live){const L=[...g.imp,...own(b,g.e,g.name)].filter(a=>a>t).sort((x,y)=>x-y);
-   if(g.hit==null){if(L.length&&t<g.start+1.6){g.hit=L[0];g.from=t-g.start<.12?g.start:t}}
-   else if(t<g.hit){if(!g.pre&&L.length&&abs(L[0]-g.hit)>.02)g.hit=L[0]}
-   else{if(g.done<g.hit){g.done=g.hit;g.pre=0}const n=L.find(a=>a>g.hit+.3);if(n&&n<t+4.5){g.from=max(g.hit,t-.05);g.hit=n}}
-   if(g.hit!=null)g.end=max(g.end,g.hit+.4)}
-  live=live.filter(g=>t<g.end)}
- // 首领的画像，只在大字划过时用
- function portrait(b,e){try{const n=Actors100.idOf(b,e);if(n>=0){const i=new Image();Art105.load(i,'./art105/foes/'+n+'.webp');return i}
-   const id=Art74.idOf(e);if(id<0)return null;const c=document.createElement('canvas');c.width=c.height=420;const g=c.getContext('2d');g.imageSmoothingQuality='high';Art74.paint(g,id,210,356,420/1.35,false,.8,0,0,0,0,0,0,0,0,0,1,null);return c}catch(_){return null}}
+  const k=z.key,f=z.phase;let r='';
+  if(z.white)r=f===3?(n%4===2?'日轮砸地':''):(n%4===2?'日落连坠':n%4===3&&f===1?'白昼审判':'');
+  else if(z.shadow)r=n%3===0?'踩你的影子':'';
+  else r={gun:n%3===2&&'一枪七船',court:n%2===0&&'判你有罪',cages:n%2===0&&'牢门落锁',archive:n%3===2&&'三笔改史',hold:n%2===1&&'双钉齐下',convoy:n%3===2&&'十字封锁',guards:n%3===2&&'破阵箭雨'}[k]||'';
+  if(r)on(b,b.a84.e,r,true)}
  const hits=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
  function slab(g,x,y,w,h,s){g.beginPath();g.moveTo(x+s,y);g.lineTo(x+w,y);g.lineTo(x+w-s,y+h);g.lineTo(x,y+h);g.closePath()}
- function strip(g,x,y,w,h,k,ult,flash){
-  g.fillStyle='#0b0a0fe0';g.fillRect(x-1.5,y-1.5,w+3,h+3);
-  if(k>0){const l=g.createLinearGradient(x,0,x+w,0);l.addColorStop(0,ult?'#ffb02e':'#d99a4a');l.addColorStop(1,ult?'#fff1a8':'#ffe2ad');g.fillStyle=k>.82&&k<1&&sin(k*90)>0?'#ffffff':l;g.fillRect(x,y,w*k,h)}
-  if(flash>0){g.globalAlpha*=flash;g.fillStyle='#fff6d8';g.fillRect(x-2,y-2,w+4,h+4)}}
- const wid=(g,f,t)=>{g.font=f;return g.measureText(t).width};
- function sizes(small,ult){return ult?{n:small?25:33,h:small?14:18,H:small?33:43,b:small?6:7}:{n:small?17:22,h:small?13:16,H:small?23:29,b:small?4:5}}
- const fill=(g,t)=>t.hit==null?null:t.hit<=t.from?1:cl((battle.time-t.from)/(t.hit-t.from));
- // 牌子：左边招名，右边躲法，底下蓄力条
- function plate(g,TT,t,x,y,z,W0){
-  const u=t.ult,fn='400 '+z.n+'px '+FH105,fh='700 '+z.h+'px '+FP,wn=wid(g,fn,t.name)+(u?30:20),wh=t.hint?wid(g,fh,t.hint)+(u?22:18):0,w=wn+wh,s=z.H*.26;
-  const now=battle.time,k=fill(g,t);
-  if(wh){slab(g,x+wn-s-1,y+(u?z.H*.13:0),wh+s,z.H*(u?.76:1),s*(u?.76:1));g.fillStyle='#17141df0';g.fill();TT(t.hint,x+wn+(wh-s*.6)/2-1,y+z.H/2+z.h*.36,z.h,u?'#fff1d6':'#ffe2b4','center',{st:0})}
-  slab(g,x,y,wn,z.H,s);
-  if(u){const l=g.createLinearGradient(0,y,0,y+z.H);l.addColorStop(0,'#d9342a');l.addColorStop(.55,'#a81a18');l.addColorStop(1,'#6d0d10');g.fillStyle=l;g.fill();g.lineWidth=2;g.strokeStyle='#2a0507';g.stroke();
-   g.strokeStyle='#ffd67a';g.lineWidth=1.6;g.beginPath();g.moveTo(x+s+4,y+3);g.lineTo(x+wn-6,y+3);g.moveTo(x+6,y+z.H-3);g.lineTo(x+wn-s-4,y+z.H-3);g.stroke();
-   TT(t.name,x+wn/2,y+z.H/2+z.n*.35,z.n,'#ffe27a','center',{h:1,st:z.n*.16,sc:'#4a0709'})}
-  else{g.fillStyle='#2b1a1ef2';g.fill();g.lineWidth=1.4;g.strokeStyle='#e0713f';g.stroke();TT(t.name,x+wn/2,y+z.H/2+z.n*.35,z.n,'#ffe9c9','center',{h:1,st:2.4,sc:'#1a0c0e'})}
-  const f=cl(1-(now-t.done)/.22);if(k!=null)strip(g,x+2,y+z.H+(u?4:3),w-6,z.b,now>=t.hit?1:k,u,now-t.done<.22?f:0);return w}
- const size=(g,t,z)=>({w:wid(g,'400 '+z.n+'px '+FH105,t.name)+(t.ult?30:20)+(t.hint?wid(g,'700 '+z.h+'px '+FP,t.hint)+(t.ult?22:18):0),h:z.H+z.b+6});
+ const size=(g,t,small)=>{const n=small?25:33;g.font='400 '+n+'px '+FH105;return {n,w:g.measureText(t.name).width+30,h:small?33:43}};
+ function plate(g,TT,t,z){const s=z.h*.26,l=g.createLinearGradient(0,0,0,z.h);
+  slab(g,0,0,z.w,z.h,s);l.addColorStop(0,'#d9342a');l.addColorStop(.55,'#a81a18');l.addColorStop(1,'#6d0d10');g.fillStyle=l;g.fill();g.lineWidth=2;g.strokeStyle='#2a0507';g.stroke();
+  g.strokeStyle='#ffd67a';g.lineWidth=1.6;g.beginPath();g.moveTo(s+4,3);g.lineTo(z.w-6,3);g.moveTo(6,z.h-3);g.lineTo(z.w-s-4,z.h-3);g.stroke();
+  TT(t.name,z.w/2,z.h/2+z.n*.35,z.n,'#ffe27a','center',{h:1,st:z.n*.16,sc:'#4a0709'})}
+ function mood(v){if(v!==quiet){quiet=v;document.body.classList.toggle('ult105',v)}}
  function draw(b,g,TT,o){
-  if(!b||b.trial88||b.won||b.dead){if(shown||quiet){shown=false;quiet=0;document.body.classList.remove('sweep105','cast105','ult105')}box.length=0;return}
-  step(b);const small=o.small,tall=H>W,t=b.time,sw=b.sweep105,su=sw?(t-sw.at)/1.25:2;
-  const me=scr(player.x,player.y),mh=(small?60:78),mw=small?25:33,hero={x:me.x-mw,y:me.y-mh,w:mw*2,h:mh+10};
-  const block=[hero];if(TOUCH.dev)block.push({x:W-(tall?172:182)-safe73.r,y:H-(tall?196:192)-safe73.b,w:400,h:400});
-  box.length=0;const mood=live.some(q=>q.ult)?2:live.length?1:0;if(mood!==quiet){quiet=mood;document.body.classList.toggle('cast105',mood>0);document.body.classList.toggle('ult105',mood>1)}
+  box.length=0;if(!b||b!==host||b.trial88||b.won||b.dead)return mood(false);
+  const t=b.time,small=o.small,tall=H>W;live=live.filter(q=>!q.e.dead&&b.enemies.includes(q.e)&&t<q.end);mood(live.length>0);if(!live.length)return;
+  const me=scr(player.x,player.y),mh=small?60:78,mw=small?25:33,block=[{x:me.x-mw,y:me.y-mh,w:mw*2,h:mh+10}];
+  if(TOUCH.dev)block.push({x:W-(tall?172:182)-safe73.r,y:H-(tall?196:192)-safe73.b,w:400,h:400});
   // 第五幕血条下还有一行阶段提示，让出它的位置
-  if(b.a98)o.top+=o.small?30:40;
-  let band=null;if(sw&&su<1)band=big(b,g,TT,sw,su,o,hero);if(!!band!==shown){shown=!!band;document.body.classList.toggle('sweep105',shown)}
-  if(band)box.push(band);
-  const top=max(o.top+4,40),bot=H-safe73.b-(tall?20:small?66:84),L=8+safe73.l,R=W-8-safe73.r,done=[];
-  for(const q of [...live].sort((a,c)=>(c.ult?1:0)-(a.ult?1:0)||c.start-a.start)){
-   if(band&&sw.g===q&&su<.86)continue;
-   const e=q.e,z=sizes(small,q.ult),d=size(g,q,z),p=scr(e.x,e.y),hx=e._q?e._q.x*PX:p.x,hy=(e._q&&e._q.top!=null?e._q.top*PX:p.y-(small?70:95))-(small?5:8);
-   const off=p.x<-10||p.x>W+10||hy>H+10||p.y<top-20,pad=off?30:0;
-   const fit=c=>({x:min(R-pad-d.w,max(L+pad,c.x)),y:min(bot-d.h,max(top,c.y)),w:d.w,h:d.h});
-   const B=[...block,...done],bad=c=>B.some(k=>hits(c,k)),base={x:hx-d.w/2,y:hy-d.h};let c=fit(base);
-   if(bad(c)){const T=[],hR=hero.x+hero.w+5,hL=hero.x-d.w-5;
-    for(const k of B)T.push({x:base.x,y:k.y-d.h-5},{x:k.x-d.w-6,y:base.y},{x:k.x+k.w+6,y:base.y},{x:base.x,y:k.y+k.h+5});
-    T.push({x:hR,y:top},{x:hL,y:top},{x:hR,y:hero.y},{x:hL,y:hero.y},{x:base.x,y:top});
+  const top=max(o.top+(b.a98?small?34:44:4),40),bot=H-safe73.b-(tall?20:small?66:84),L=8+safe73.l,R=W-8-safe73.r;
+  for(const q of [...live].reverse()){
+   const e=q.e,z=size(g,q,small),p=scr(e.x,e.y),hx=e._q?e._q.x*PX:p.x,hy=(e._q&&e._q.top!=null?e._q.top*PX:p.y-(small?70:95))-(small?5:8);
+   const fit=c=>({x:min(R-z.w,max(L,c.x)),y:min(bot-z.h,max(top,c.y)),w:z.w,h:z.h}),bad=c=>block.some(k=>hits(c,k)),base={x:hx-z.w/2,y:hy-z.h};let c=fit(base);
+   if(bad(c)){const T=[],hero=block[0];
+    for(const k of block)T.push({x:base.x,y:k.y-z.h-5},{x:k.x-z.w-6,y:base.y},{x:k.x+k.w+6,y:base.y},{x:base.x,y:k.y+k.h+5});
+    for(const x of [hero.x+hero.w+5,hero.x-z.w-5])T.push({x,y:top},{x,y:hero.y});T.push({x:base.x,y:top});
     const ok=T.map(fit).filter(k=>!bad(k)).sort((a,k)=>hypot(a.x-base.x,a.y-base.y)-hypot(k.x-base.x,k.y-base.y));if(ok.length)c=ok[0]}
-   // 牌子跟着头走，让开主角的那点偏移慢慢挪，不闪来闪去
-   const dx=c.x-base.x,dy=c.y-base.y,m=REDUCED?1:min(1,(performance.now()-(q.pt||0))/90);if(q.ox==null){q.ox=dx;q.oy=dy}else{q.ox+=(dx-q.ox)*m;q.oy+=(dy-q.oy)*m}q.pt=performance.now();
-   const now={...fit({x:base.x+q.ox,y:base.y+q.oy})},clash=block.some(k=>hits(now,k)),x=clash?c.x:now.x,y=clash?c.y:now.y;done.push({x:x-3,y:y-3,w:d.w+6,h:d.h+6});q.box={x,y,w:d.w,h:d.h};box.push(q.box);
-   const a=t-q.start,al=cl(a*12)*cl((q.end-t)*6),pop=REDUCED?1:q.ult?1+cl(1-a/.14)*.4:1+cl(1-a/.1)*.12;
-   g.save();g.globalAlpha=al;g.translate(x+d.w/2,y+d.h);g.scale(pop,pop);g.translate(-d.w/2,-d.h);plate(g,TT,q,0,0,z);
-   // 它在屏幕外：牌子贴边，箭头指过去
-   if(off){const r=Math.atan2(p.y-(y+d.h/2),p.x-(x+d.w/2)),lx=p.x<x?-9:p.x>x+d.w?d.w+9:d.w/2,ly=lx===d.w/2?(p.y<y?-8:d.h+6):z.H/2;g.save();g.translate(lx,ly);g.rotate(r);g.beginPath();g.moveTo(8,0);g.lineTo(-5,-7);g.lineTo(-5,7);g.closePath();g.fillStyle=q.ult?'#ffd15c':'#ff9a6a';g.fill();g.lineWidth=2;g.strokeStyle='#14090b';g.stroke();g.restore()}
-   else if(abs(q.ox)<d.w*.5&&y+d.h<hy+12){g.beginPath();const tx=min(d.w-14,max(14,hx-x));g.moveTo(tx-5,d.h-1);g.lineTo(tx+5,d.h-1);g.lineTo(tx,d.h+5);g.closePath();g.fillStyle=q.ult?'#ffd67a':'#e0713f';g.fill()}
-   g.restore()}}
- // 大首领第一次放绝招：招名从屏幕中间划过去
- function big(b,g,TT,sw,u,o,hero){
-  const q=sw.g,small=o.small,tall=H>W,e3=x=>1-(1-cl(x))**3,inn=REDUCED?1:e3(u/.2),out=REDUCED?0:cl((u-.82)/.18)**2,al=REDUCED?cl(u*8)*cl((1-u)*6):1;
-  const h=min(tall?88:small?66:104,max(46,hero.y-6-(o.top+4))),y=max(o.top+4,min(hero.y-h-6,tall?H*.36-h/2:H*.5)),sk=h*.42,dx=(-W*1.1)*(1-inn)+W*1.1*out;
-  g.save();g.globalAlpha=al;g.translate(dx,0);
-  slab(g,-sk*2,y,W+sk*4,h,sk);const l=g.createLinearGradient(0,y,0,y+h);l.addColorStop(0,'#c92a22f2');l.addColorStop(.5,'#8e1415f2');l.addColorStop(1,'#4d080bf2');g.fillStyle=l;g.fill();
-  g.save();g.clip();g.fillStyle='#ffffff10';for(let i=-1;i<9;i++){const x=i*W/7+(u*W*.5)%(W/7);slab(g,x,y,W/20,h,sk);g.fill()}
-  // 只用游戏原来的首领图
-  const P=sw.pic,ok=P&&(P.width||P.naturalWidth)&&(P.complete??true)&&(P.naturalWidth??1)>0;const pw=h*(tall?1.7:2.1);if(ok){const iw=P.naturalWidth||P.width,ih=P.naturalHeight||P.height,r=pw/max(iw,ih)*1.15;g.imageSmoothingQuality='high';g.drawImage(P,(tall?W*.16:W*.24)-iw*r/2+dx*.08,y+h*.5-ih*r*.36,iw*r,ih*r)}
-  g.restore();g.fillStyle='#ffd67a';g.fillRect(-W,y+2.5,W*3,2);g.fillRect(-W,y+h-4.5,W*3,2);
-  const cx=tall?W*.6:W*.55,who=Field89.identity(b,q.e)[1];let fs=min(small?46:70,h*(tall?.52:.62));g.font='400 '+fs+'px '+FH105;const wn=g.measureText(q.name).width,mw=tall?W*.68:W*.56;if(wn>mw)fs*=mw/wn;const tx=cx+(REDUCED?0:(1-e3(u/.34))*W*.4-u*10);
-  TT(q.name,tx,y+h*(tall&&q.hint&&h>58?.40:.5)+fs*.36,fs,'#ffe27a','center',{h:1,st:fs*.15,sc:'#3a0507'});
-  const s2=small?13:18,half=min(wn,mw)/2*(fs/fs);if(!tall){TT(who,tx-half-14,y+h*.5+s2*.4,s2,'#ffd9c2','right',{st:3,sc:'#3a0507'});if(q.hint)TT(q.hint,tx+half+14,y+h*.5+s2*.4,s2+1,'#fff3dc','left',{st:3,sc:'#3a0507'})}
-  else if(q.hint&&h>58)TT(q.hint,tx,y+h-11,15,'#fff3dc','center',{st:3,sc:'#3a0507'});
-  const k=fill(g,q);if(k!=null)strip(g,W*.28,y+h+1,W*.44,small?5:7,b.time>=q.hit?1:k,true,0);
-  g.restore();return {x:0,y,w:W,h:h+8}}
+   // 跟着头走；让开主角的那点偏移慢慢挪，不闪来闪去
+   const dx=c.x-base.x,dy=c.y-base.y,now=performance.now(),m=REDUCED?1:min(1,(now-(q.pt||0))/90);if(q.ox==null){q.ox=dx;q.oy=dy}else{q.ox+=(dx-q.ox)*m;q.oy+=(dy-q.oy)*m}q.pt=now;
+   const at=fit({x:base.x+q.ox,y:base.y+q.oy}),k=block.some(v=>hits(at,v))?c:at;q.box={x:k.x,y:k.y,w:z.w,h:z.h};box.push(q.box);block.push({x:k.x-3,y:k.y-3,w:z.w+6,h:z.h+6});
+   const a=t-q.start,pop=REDUCED?1:1+cl(1-a/.12)*.4;g.save();g.globalAlpha=cl(a*14)*cl((q.end-t)*5);g.translate(k.x+z.w/2,k.y+z.h);g.scale(pop,pop);g.translate(-z.w/2,-z.h);plate(g,TT,q,z);g.restore()}}
  // 伤害数字别压在牌子上
  const covers=(x,y)=>{for(const k of box)if(x>k.x-6&&x<k.x+k.w+6&&y>k.y-2&&y<k.y+k.h+14)return true;return false};
- return {covers,boxes:()=>box,on,say,fifth,draw,HINT,SHORT,tag:e=>tags.get(e),live:()=>live}
+ return {LIFE,covers,boxes:()=>box,on,fifth,draw,tag:e=>tags.get(e),live:()=>live}
 })();
 
 // ================= V105：画面保险 =================
@@ -31155,8 +31180,10 @@ sceneGlow=function(d,t){const f=d.def;if(!f||!f.G)return;const s=d.s||1,gy=f.gy?
 
 // ================= V105：特效贴图与上色 =================
 const FXM105={"whirl":[0,0,448,448,1],"slash":[450,0,224,448,1],"nova":[676,0,208,208,8],"burst":[0,450,160,160,8],"bolt":[1510,0,512,80,-4],"swirl":[642,450,320,320,1],"crack":[964,450,320,320,1],"crust":[1286,450,320,320,1],"rim":[1608,450,320,320,1],"taiji":[0,772,320,320,1],"warn":[322,772,320,320,1],"hot":[644,772,320,320,1],"safe":[966,772,320,320,1],"pool":[1288,772,288,288,1],"palm":[1578,772,256,256,1],"claw":[0,1094,256,256,1],"ice":[258,1094,256,256,1],"charge":[516,1094,240,240,1],"dhead":[758,1094,250,236,1],"dragon":[1010,1094,768,164,1],"smoke":[0,1352,120,120,4],"flame":[482,1352,80,100,8],"beam":[1124,1352,512,96,1],"orb":[1930,450,96,96,1],"star":[1836,772,96,96,1],"halo":[1934,772,96,96,1],"sword":[1780,1094,256,64,1],"rock":[0,1474,56,56,8],"needle":[1638,1352,256,52,1]};
+// 首领各自的地纹（开源图案库 GeoPattern，MIT；做法在 bake/zones/）
+const FXZ105={"wave":[0,0,130,741,1],"hive":[132,0,264,305,1],"circuit":[398,0,288,288,1],"shard":[688,0,150,257,1],"ring":[840,0,256,256,1],"seal":[132,307,210,243,1],"scale":[344,307,240,240,1],"chain":[586,307,240,240,1],"arrow":[828,307,260,171,1],"diamond":[132,552,282,165,1]};
 const Fx105=(()=>{
- const im=img105('fx'),{PI,cos,sin,min,max,abs,hypot,atan2,floor,sqrt}=Math,TAU=PI*2,sat=x=>x<0?0:x>1?1:x;
+ const im=img105('fx'),im2=img105('fx2'),{PI,cos,sin,min,max,abs,hypot,atan2,floor,sqrt}=Math,TAU=PI*2,sat=x=>x<0?0:x>1?1:x;
  const hx=c=>{const n=parseInt(c.slice(1,7),16);return[n>>16,n>>8&255,n&255]},mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),str=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
  // 每门武功一套颜色：暗、主、亮、芯
  const RAMP={iron:['#2b0f0b','#c4501b','#ffb35c','#fff3d2'],gold:['#3a1203','#df7a10','#ffc845','#fff8d8'],steel:['#101c38','#5f92d8','#cfe5ff','#ffffff'],jade:['#06302f','#1fb89a','#9ff5df','#ffffff'],venom:['#12290a','#4f9a22','#b4ee55','#f7ffd6'],frost:['#122850','#64b4ee','#d6f3ff','#ffffff'],
@@ -31168,7 +31195,7 @@ const Fx105=(()=>{
  const cache=new Map();let bytes=0;const CAP=26e6;
  function ready(){return ok105(im)}
  function tex(n,k){const id=n+'|'+(k||'');let t=cache.get(id);if(t){cache.delete(id);cache.set(id,t);return t}
-  const m=FXM105[n],[x,y,w,h,f]=m,cols=f<0?1:(n==='burst'||n==='nova')?4:f,rows=f<0?-f:(n==='burst'||n==='nova')?2:1,W=w*cols,H=h*rows,c=layerCanvas(W,H),g=c.getContext('2d',k?{willReadFrequently:true}:undefined);g.drawImage(im,x,y,W,H,0,0,W,H);
+  const z2=FXZ105[n],m=z2||FXM105[n],[x,y,w,h,f]=m,cols=f<0?1:(n==='burst'||n==='nova')?4:f,rows=f<0?-f:(n==='burst'||n==='nova')?2:1,W=w*cols,H=h*rows,c=layerCanvas(W,H),g=c.getContext('2d',k?{willReadFrequently:true}:undefined);g.drawImage(z2?im2:im,x,y,W,H,0,0,W,H);
   if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1];for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<2&&v>st[j+1])j++;const q=mix(R[j],R[j+1],sat((v-st[j])/(st[j+1]-st[j])));L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
     const d=g.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4)if(a[i+3]){const v=a[i]*3;a[i]=L[v];a[i+1]=L[v+1];a[i+2]=L[v+2]}
     // 上完色搬到显存画布，反复贴图更快
@@ -31179,13 +31206,18 @@ const Fx105=(()=>{
  // 地面图案填充：坐标钉在地上，不跟着变形
  const pats=new WeakMap();
  function pat(g,n,k){let m=pats.get(g);if(!m){m=new Map();pats.set(g,m)}const id=n+'|'+(k||''),t=tex(n,k);let p=m.get(id);if(!p||p.t!==t){if(m.size>14)m.clear();p=g.createPattern(t.c,'repeat');p.t=t;m.set(id,p)}return p}
+ // 每个首领的危险范围：花纹 + 颜色。红边都一样，看到红边就要躲；绿边是安全的地方
+ const ZA={126:['hive','#b45cff'],127:['scale','#ff4a2e'],128:['chain','#ff4f9a'],129:['arrow','#6f9bff'],130:['wave','#ff9326'],131:['circuit','#8fdcff'],132:['shard','#a99bff'],133:['diamond','#ff3a55'],134:['seal','#e2b04a'],135:['ring','#ff5a3a'],136:['diamond','#c8d64a'],137:['ring','#ffd75a']},
+  ZF=[['arrow','#ffb53a'],['chain','#7fa8ff'],['ring','#ff9a2e'],['circuit','#d8d08a'],['wave','#4fb0ff'],['arrow','#c9d6ff'],['seal','#c07bff'],['scale','#ff4a3a'],['diamond','#e0903f'],['arrow','#ffb050'],['seal','#f0c060'],['chain','#a59ae0'],['circuit','#a8c8ff'],['diamond','#ffcf5a'],['wave','#6fb8ff'],['scale','#ff6a4a'],['ring','#ffe28a'],['shard','#b070ff']];
+ let ze=null,zv=null;
+ function zone(){const b=battle,e=b&&(b.a84?.e||b.boss);if(!e||!ok105(im2))return null;if(e===ze)return zv;ze=e;zv=null;try{const f=Actors100.idOf(b,e),t=f>=0?ZF[f]:e===b.boss?ZA[Art74.idOf(e)]:null;if(t){const c=hx(t[1]),w='zw'+t[1],h='zh'+t[1];if(!RAMP[w]){RAMP[w]=[mix(c,[10,4,10],.9),mix(c,[12,4,12],.72),mix(c,[20,6,14],.3),c].map(str);RAMP[h]=[mix(c,[24,6,10],.62),mix(c,[20,6,10],.18),mix(c,[255,255,255],.45),[255,255,246]].map(str)}zv={n:t[0],w,h,c:t[1]}}}catch(x){wlErr(x,'zone105')}return zv}
  const Z=.62; // 贴图像素 → 世界单位
  function area(g,n,k,path){g.save();g.scale(Z,Z);g.beginPath();path(1/Z);g.fillStyle=pat(g,n,k);g.fill('evenodd');g.restore()}
  function line(g,P,w,style,z=1){g.save();if(z!==1)g.scale(z,z);g.beginPath();g.moveTo(P[0].x/z,P[0].y/z);for(let i=1;i<P.length;i++)g.lineTo(P[i].x/z,P[i].y/z);g.lineWidth=w/z;g.lineCap=g.lineJoin='round';g.strokeStyle=style;g.stroke();g.restore()}
  const FL={};function flare(g,x,y,r,c,s=1){if(!(r>.1))return;const a=g.globalAlpha;g.globalAlpha=a*s*.8;g.drawImage(lightTex(c.length>7?c.slice(0,7):c),x-r,y-r,r*2,r*2);g.globalAlpha=a}
  // 沿路径贴一条能量带（弯的也行）：off 滚动，宽 w
  function ribbon(g,P,w,k,off=0,n='beam'){if(P.length===2){const a=P[0],b=P[1],L=hypot(b.x-a.x,b.y-a.y);if(L<.5||w<.3)return;const h=FXM105[n][3],z=w/h,W0=FXM105[n][2],o=((off/z)%W0+W0)%W0;g.save();g.translate(a.x,a.y);g.rotate(atan2(b.y-a.y,b.x-a.x));g.scale(z,z);g.translate(-o,-h/2);g.fillStyle=pat(g,n,k);g.fillRect(o,.5,L/z,h-1);g.restore();return}const t=tex(n,k),S0=t.w/(w/t.h);let d=off;for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=hypot(b.x-a.x,b.y-a.y);if(L<.01)continue;g.save();g.translate(a.x,a.y);g.rotate(atan2(b.y-a.y,b.x-a.x));let x=0;while(x<L){let u=((d%S0)+S0)%S0;const seg=min(L-x,S0-u);if(seg<.01){d+=.02;x+=.02;continue}g.drawImage(t.c,u/S0*t.w,0,max(1,seg/S0*t.w),t.h,x-.12,-w/2,seg+.24,w);x+=seg;d+=seg}g.restore()}}
- return {im,ready,tex,put,pat,area,line,flare,ribbon,ramp,RAMP,SKR,pr,Z,sat,clear(){cache.clear();bytes=0},get bytes(){return bytes}}
+ return {im,zone,ready,tex,put,pat,area,line,flare,ribbon,ramp,RAMP,SKR,pr,Z,sat,clear(){cache.clear();bytes=0},get bytes(){return bytes}}
 })();
 addEventListener('pageshow',()=>Fx105.clear());
 // ---------- 敌人的预警、光束、爆发、弹丸：形状和判定范围一样 ----------
@@ -31202,18 +31234,18 @@ addEventListener('pageshow',()=>Fx105.clear());
  guard('field',(g,x,y,r,k,p,t,low,inner=0,safe=false,kind='',active=false)=>{if(!(r>1))return;k=sat(k);g.save();g.translate(x,y);const A=g.globalAlpha,ring=(R,w,c,a=1)=>{if(R<=0)return;g.globalAlpha=A*a;g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.arc(0,0,R,0,TAU);g.stroke()};
   const shape=R=>z=>{circ(g,R,z);if(inner>0&&inner<R)circ(g,inner,z)};
   if(safe){g.globalAlpha=A*.8;F.area(g,'safe',null,shape(r));ring(r+2,5,'#04100d',.45);ring(r-1.5,3,'#6ff0c8',.95);g.globalAlpha=A;g.lineWidth=5;g.lineCap='round';g.strokeStyle='#e9fff6';g.beginPath();g.arc(0,0,r-5,-PI/2,-PI/2+TAU*k);g.stroke();g.restore();return}
-  if(active){g.globalAlpha=A*.8;F.area(g,'crust',F.pr(p),shape(r));if(kind==='vortex'||p.k==='void'){g.globalAlpha=A*.85;F.put(g,'swirl',F.pr(p),0,0,r*2,r*2,-t*2)}ring(r+2,5,'#12060a',.4);ring(r-1.2,2.6,'#ff6a45',.95);if(inner)ring(inner,3,'#7df0cc');g.restore();return}
-  g.globalAlpha=A*.88;F.area(g,'warn',null,shape(r));
-  const R=inner>0?inner+(r-inner)*k:r*(.12+.88*k);g.globalAlpha=A*(.42+.5*k);F.area(g,'hot',null,shape(R));
-  if(!low){g.globalAlpha=A*(.12+.35*k*k);F.flare(g,0,0,r*1.05,'#ff4a20',1)}
+  const zn=F.zone();if(active){g.globalAlpha=A*.8;F.area(g,zn?zn.n:'crust',zn?zn.h:F.pr(p),shape(r));if(kind==='vortex'||p.k==='void'){g.globalAlpha=A*.85;F.put(g,'swirl',F.pr(p),0,0,r*2,r*2,-t*2)}ring(r+2,5,'#12060a',.4);ring(r-1.2,2.6,'#ff6a45',.95);if(inner)ring(inner,3,'#7df0cc');g.restore();return}
+  g.globalAlpha=A*.88;zn?F.area(g,zn.n,zn.w,shape(r)):F.area(g,'warn',null,shape(r));
+  const R=inner>0?inner+(r-inner)*k:r*(.12+.88*k);g.globalAlpha=A*(.42+.5*k);zn?F.area(g,zn.n,zn.h,shape(R)):F.area(g,'hot',null,shape(R));
+  if(!low){g.globalAlpha=A*(.12+.35*k*k);F.flare(g,0,0,r*1.05,zn?zn.c:'#ff4a20',1)}
   ring(r+2,5,'#14060a',.5);ring(r-1.4,2.8,'#ff5236',.8+.2*k);if(R<r-3)ring(R,2.4,'#ffd38a',.75);if(inner)ring(inner,3.4,'#7df0cc');
   if(kind==='vortex'&&!low){g.globalAlpha=A*.5;F.put(g,'swirl',F.pr(p),0,0,r*1.9,r*1.9,-t*2)}g.restore()});
  // 直线预警：裂缝从起点烧到终点；发射：一道实心光柱
  guard('beam',(g,P,r,u,p,t,low,fire=false,enemy=true)=>{if(!P||P.length<2||!(r>0))return;r=max(2,r);u=sat(u);const a=P[0],b=P.at(-1),ang=atan2(P[1].y-a.y,P[1].x-a.x),A=g.globalAlpha;g.save();
-  if(!fire){const n=P.length-1,z=u*n,i=min(n-1,floor(z)),f=z-i,q={x:P[i].x+(P[i+1].x-P[i].x)*f,y:P[i].y+(P[i+1].y-P[i].y)*f},H=P.slice(0,i+1);H.push(q);
-   g.globalAlpha=A*.45;F.line(g,P,2*r+4,'#12060a');g.globalAlpha=A*.78;F.line(g,P,2*r,'#ff4a30');g.globalAlpha=A;F.line(g,P,max(2,2*r-5),'#24060a');F.line(g,P,max(2,2*r-5),F.pat(g,'warn'),F.Z);
-   if(u>.01){g.globalAlpha=A*(.55+.45*u);F.line(g,H,max(2,2*r-5),F.pat(g,'hot'),F.Z)}
-   if(!low){g.globalAlpha=A*.9;F.put(g,'charge',F.pr(p),a.x,a.y,r*3.2,r*3.2,-t*5);F.flare(g,q.x,q.y,r*1.6,'#ffb060',.7)}g.restore();return}
+  if(!fire){const zn=F.zone(),n=P.length-1,z=u*n,i=min(n-1,floor(z)),f=z-i,q={x:P[i].x+(P[i+1].x-P[i].x)*f,y:P[i].y+(P[i+1].y-P[i].y)*f},H=P.slice(0,i+1);H.push(q);
+   g.globalAlpha=A*.45;F.line(g,P,2*r+4,'#12060a');g.globalAlpha=A*.78;F.line(g,P,2*r,'#ff4a30');g.globalAlpha=A;F.line(g,P,max(2,2*r-5),'#24060a');F.line(g,P,max(2,2*r-5),zn?F.pat(g,zn.n,zn.w):F.pat(g,'warn'),F.Z);
+   if(u>.01){g.globalAlpha=A*(.55+.45*u);F.line(g,H,max(2,2*r-5),zn?F.pat(g,zn.n,zn.h):F.pat(g,'hot'),F.Z)}
+   if(!low){g.globalAlpha=A*.9;F.put(g,'charge',F.pr(p),a.x,a.y,r*3.2,r*3.2,-t*5);F.flare(g,q.x,q.y,r*1.6,zn?zn.c:'#ffb060',.7)}g.restore();return}
   const k=1-u*u,pk=F.pr(p),pull=t*-900;g.globalAlpha=A*k*.55;if(!low)F.ribbon(g,P,r*3.1,pk,pull);if(enemy){g.globalAlpha=A*k*.7;F.line(g,P,2*r,'#ff5236')}g.globalAlpha=A*k;F.ribbon(g,P,r*2*(1.06-.5*u),pk,pull);
   if(!low){F.flare(g,a.x,a.y,r*2.2,p.c,.8);F.put(g,'burst',pk,b.x,b.y,r*4.4,r*4.4,ang,floor(2+u*5));F.put(g,'star',pk,a.x,a.y,r*2.6,r*2.6,t*3)}g.restore()});
  // 落招：震波 + 炸开 + 裂地 + 碎石

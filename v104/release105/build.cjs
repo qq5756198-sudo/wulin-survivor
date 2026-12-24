@@ -25,13 +25,15 @@ let html=read(here('base/index.html'));
  const pre=`<script>(function(){var h=/(^|\\.)githack\\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search),l=h?${JSON.stringify(['ink0','ink1','ink2','ink3','core','face'].map(k=>'art105/pack/'+packs[k][0]))}:['ink80-0.webp','ink80-1.webp','ink80-2.webp','ink80-3.webp','art105/hero-rig.webp','art105/fx.webp','art105/props.webp','art105/objs.webp'];l.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as=h?'script':'image';if(!h&&/^http/.test(location.protocol))k.crossOrigin='anonymous';k.href='./'+u;document.head.appendChild(k)})})()</script>\n`;
  html=html.replace(r,()=>{if(!first)return'';first=false;return pre})}
 // 启动页的小头像直接写进网页；进度条说清楚在等什么
-html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/png;base64,'+fs.readFileSync(path.join(client,'feiyu.png')).toString('base64')+'" alt="">');
+html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/webp;base64,'+fs.readFileSync(path.join(client,'icon/boot.webp')).toString('base64')+'" alt="">');
+// 浏览器标签、加到手机桌面、分享出去时用的图，都是现在的主角
+{const x='<link rel="icon" type="image/png" href="./feiyu.png">';assert.equal(html.split(x).length,2);html=html.replace(x,'<link rel="icon" type="image/png" href="./icon/180.png">\n<link rel="apple-touch-icon" href="./icon/180.png">\n<meta property="og:image" content="./icon/og.jpg">')}
 {const a="return {progress(n,total){",b="'正在准备角色 · '+Math.floor(100*n/total)+'%'";for(const x of [a,b])assert.equal(html.split(x).length,2,x);html=html.replace(a,'return {progress(n,total,what){').replace(b,"(what||'正在准备角色')+' · '+Math.floor(100*n/total)+'%'")}
 {const x="'游戏启动未完成，请重新加载。');";assert.equal(html.split(x).length,2);html=html.replace(x,"'游戏启动未完成，请重新加载。'+(err?'（'+String(err.message||(err.target&&err.target.src?'主程序没有下载完':'')||err.type||'').slice(0,80)+'）':''));")}
 html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
 const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
 html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
-html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css'))+'\n'+read(here('ui7.css')))+'</style></head>');
+html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css'))+'\n'+read(here('ui7.css'))+'\n'+read(here('ui8.css')))+'</style></head>');
 const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
 const boot='bootWulin().catch(window.WLStart.fail);';rep(boot,mods.join('\n')+'\n'+boot);
 rep('window.__wl={version:104,patch:0','window.__wl={version:105,patch:0');rep('<span>V104</span>','<span>V105</span>');rep('武林幸存者　／　V104','武林幸存者　／　V105');rep('JSON.stringify({version:104,at:p.t})','JSON.stringify({version:105,at:p.t})');

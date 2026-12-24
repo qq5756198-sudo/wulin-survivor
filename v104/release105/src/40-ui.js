@@ -11,7 +11,7 @@ cardHtml=function(o){
   if(q){const k=Object.keys(SK).find(k=>SK[k].n===q[1].trim());gain=k&&ICK[k]}
   if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=icName(RELICS[k].ic);gg=grade105(k)}}}
  let icon=(key&&ICK[key])||gain||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
- if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;
+ if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;if(glyph==='夺')icon='third-eye';
  const parts=String(o.desc||'').split('\n'),cmp=[],notes=[],lines=[];
  for(const s of parts){let q;
   if(q=/^威力 (\d+%) → (\d+%)$/.exec(s))cmp.push(['威力',q[1],q[2]]);
@@ -22,7 +22,9 @@ cardHtml=function(o){
  if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1]+' · '+q[2];step='新武功'}else kind=tag;
  const why=(lv&&lv.why)||'',rec=!!(lv&&lv.rec);
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
- return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt">${notes.join('　')}</div>`:''}${why?`<div class="why">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}</div></button>`};
+ // 平时只留一句效果和关键数字；点一下卡片，其余的才展开
+ const mo=!!o.seal&&(lines.length>1||!!lv&&(notes.length>0||!!why)),more=mo&&lines.length>1?`<span class="more"><br>${lines.slice(1).map(esc).join('<br>')}</span>`:'';
+ return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${mo?' mo':lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${mo?esc(lines[0]||'')+more:lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt more">${notes.join('　')}</div>`:''}${why?`<div class="why${mo?' more':''}">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}${mo?'<div class="mh105">点开看全部</div>':''}</div></button>`};
 // ---------- 场景 ----------
 const Scene105={name:'title',by(el){
   const t=el.querySelector('.panel h2,.ev88 h2')?.textContent||'';
@@ -64,16 +66,6 @@ function dress105(el,html){
  Scene105.name=Scene105.by(root)}
 {const f=setUI;setUI=function(html,cls){const el=f.apply(this,arguments);try{dress105(el,html)}catch(e){wlErr(e,'dress105')}return el}}
 {const f=fitPanel;fitPanel=function(el){requestAnimationFrame(()=>{if(!el||!el.isConnected||el.classList?.contains('pg105'))return;f(el)})}}
-// 奇遇插图：背景交给场景图，这里只画人
-paintIllus=function(cv,id){if(!cv)return;id=String(id||'x');const th=evTheme(id),root=cv.closest('.layer'),n=THEME105[th]||(run?'act'+Math.min(5,run.act||1):'act1');if(root){root.dataset.th=n;Scene105.name=n}
- cv.classList?.add('who105');cv.width=1000;cv.height=440;const g=cv.getContext('2d');g.imageSmoothingEnabled=true;const Y=424;
- const shadow=(x,w)=>{g.fillStyle='rgba(6,4,8,.5)';g.beginPath();g.ellipse(x,Y,w,w*.16,0,0,7);g.fill()};
- const hero=x=>{shadow(x,110);Hero76.paint(g,x,Y,330,false,.6,0,0,0,-1,0)};
- const put=(k,x,s=1)=>{const a=Art74.idOf({sk:k});if(a==null)return;const z=(a<50?230:a<108?320:360)*s;shadow(x,z*.3);try{Art74.paint(g,a,x,Y,z,true,.8,0,0,0,0,0,0,0)}catch(e){/* 图还没到：先只留影子 */}};
- const map={yanjia:['ch5'],wanxiang:['m_eye'],mushroom:['m_fung'],treasure:null,ambush:['m_mouse','m_racoon'],gamble:['m_racoon'],seer:['m_wisp'],duel:['r_ting'],miner:['m_mole'],refugee:['m_rlz']};
- hero(250);let foe=map[id];if(foe===undefined){let h=0;for(const c of id)h=(h*31+c.charCodeAt(0))>>>0;foe=th==='caravan'?['m_racoon']:[EV_NPC[h%EV_NPC.length]]}
- if(foe)foe.forEach((k,i)=>put(k,700+i*170-(foe.length-1)*60,foe.length>1?.85:1));
- else if(ok105(img105('bg-ruin'))){const ic=icCanvas('open-treasure-chest','gold');if(ic){shadow(700,110);g.drawImage(ic.cv,590,Y-196,210,210)}}};
 // ---------- 标题 ----------
 {const f=showTitle;showTitle=function(){const r=f.apply(this,arguments);try{title105()}catch(e){wlErr(e,'title105')}return r}}
 function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.dataset.d105)return;el.dataset.d105=1;const row=el.querySelector('.row');if(!row)return;Scene105.name='title';

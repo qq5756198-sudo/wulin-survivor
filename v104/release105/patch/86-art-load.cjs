@@ -14,7 +14,6 @@ module.exports=x=>{
  rep("if(group)group[k]=F105[k]}","if(group)Object.defineProperty(group,k,{enumerable:true,configurable:true,get:()=>Art105.now(F105[k])})}");
  rep("if(group)group[name]=file;","if(group)Object.defineProperty(group,name,{enumerable:true,configurable:true,get:()=>Art105.now(file)});");
  rep("function faceCut(src){if(src.includes('seat79-')||src.includes('art105/'))return src;","function faceCut(src){{const s=Art105.orig(src);if(s.includes('seat79-')||s.includes('art105/'))return src}");
- rep("!=='function')return;if(src.includes('art105/')){","!=='function')return;if(Art105.orig(src).includes('art105/')){");
  rep("who=entries.find(k=>F[k]===src)","who=entries.find(k=>F[k]===src||Art105.orig(F[k])===Art105.orig(src))");
  // 开场：等齐必须的图再进标题
  rep("  await loadSprites();\n  try{","  const wait105=Boot105();\n  await loadSprites();await wait105;\n  try{");

@@ -1,0 +1,7 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const http=require('http'),fs=require('fs'),path=require('path');const root='/home/claude/qq5756198-sudo/wulin-survivor/v104/dist/client';
+const T={'.js':'application/javascript','.html':'text/html; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{let u=decodeURIComponent(new URL(q.url,'http://x').pathname);const f=path.join(root,u==='/'?'index.html':u);if(!fs.existsSync(f)||!fs.statSync(f).isFile()){r.writeHead(404);return r.end()}r.writeHead(200,{'Content-Type':T[path.extname(f)]||'x/x'});fs.createReadStream(f).pipe(r)});
+srv.listen(0,'127.0.0.1',async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:900,height:900}});await p.goto('http://127.0.0.1:'+srv.address().port+'/');await p.waitForFunction(()=>!document.getElementById('boot'));await p.waitForTimeout(2500);
+ const ids=Array.from({length:138},(_,i)=>i).filter(i=>i>=108||[14,67,11,81,24,27,31,33,40,41,46,56,60,64,65,66,69,70,71,72,73,75,76,77,78,79,80,82,89,91,94,95,97,99,100,103,105,106].includes(i));
+ for(const id of ids){const u=await p.evaluate(id=>{const c=document.createElement('canvas');c.width=c.height=600;const g=c.getContext('2d');g.imageSmoothingQuality='high';Art74.paint(g,id,300,520,600/1.35,false,.8,0,0,0,0,0,0,0,0,0,1,null);return c.toDataURL()},id);fs.writeFileSync(__dirname+'/r'+id+'.png',Buffer.from(u.split(',')[1],'base64'))}
+ console.log(ids.length);await b.close();process.exit()})

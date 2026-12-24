@@ -6,11 +6,13 @@ module.exports=client=>{
  const out=path.join(client,'art105/pack'),size=f=>fs.statSync(path.join(client,f)).size;
  const ls=(d,r)=>fs.readdirSync(path.join(client,d)).filter(f=>r.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>d+'/'+f);
  const groups={
-  core:['hero-rig','fx','objs','props','hero-title','hero-bust','lu-full','bg-title','bg-act1'].map(n=>'art105/'+n+'.webp').concat(ls('art105/tile',/\.webp$/)),
+  core:['hero-rig','fx','fx2','objs','props','hero-title','hero-bust','lu-full','bg-title','bg-act1'].map(n=>'art105/'+n+'.webp').concat(ls('art105/tile',/\.webp$/)),
   ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
   // 十六位大侠的立绘单独一包，进了标题再下载
   por:ls('art105/face',/^(zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/),
-  face:ls('art105/face',/^(erya|tuan|lu|xiaoshi|jian|yan|jun|chi|shi|he|yao|xing)\.webp$/).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
+  face:ls('art105/face',/^(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng)\.webp$/).concat(ls('art105/npc',/\.webp$/)),
+  // 首领、宿敌和配角的半身像，还有五位议长：也是进了标题再下载
+  cast:ls('art105/face',/\.webp$/).filter(f=>!/\/(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng|zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/.test(f)).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
   bg:ls('art105',/^bg-(?!title|act1\.).*\.webp$/),
   font:ls('fonts',/\.woff2$/)
  };

@@ -1,4 +1,4 @@
-// ================= V105：战斗界面。左上状态、正中首领和躲法、底部武功 =================
+// ================= V105：战斗界面。左上状态、正中首领、底部武功 =================
 const SKC105={wrench:'#e2cba6',xianglong:'#ffb84d',dugu:'#eee7da',tanzhi:'#86e2ac',hama:'#a9d862',yunv:'#c3e6ff',qiankun:'#b9a6ff',jiuyang:'#ff9a5a',lingbo:'#8fd6ff',yiyang:'#ffd27a',liumai:'#6fe0c0',taiji:'#cfc5ff',zhemei:'#96d8ff',bangfa:'#a5d684',jiuyin:'#ff93a2',xixing:'#cc88ff',anran:'#e6abc0'};
 const Hud105=(()=>{
  const P=CTX105,{min,max,round,floor,ceil,PI,sin,cos,abs}=Math,cl=x=>min(1,max(0,x));
@@ -58,6 +58,8 @@ const Hud105=(()=>{
    let ly=hy+bh+13;if(!TOUCH.dev){const dk=1-player.dashCd/S.dashCd;bar(L-4,ly,bw*.4,3.5,dk,'#8fd6ff','#8fd6ff',0,null,1);bar(L+bw*.44,ly,bw*.36,3.5,b.a84?.ready?1:ultK(),'#ffb84d','#ffb84d',0,null,1);ly+=8}
    const tags=[];if(run.hp<S.maxHp*.3)tags.push(['背水一战 +25%','#ff9a86']);if(b.rageT>b.time)tags.push(['杀意 +20%','#ffb780']);if(b.pcT>b.time)tags.push(['必定暴击','#ffdf9a']);if(b.drill)tags.push(['演武 +25%','#a5f0da']);if(b.mod&&MODS[b.mod])tags.push([MODS[b.mod].n,'#d2c4ff']);
    let tx=L-3;for(const [t,c] of tags){T(t,tx,ly+11,12,c,'left',{st:2.4});tx+=wid(t,12)+9}if(tags.length)ly+=16;
+   // 第五幕的目标：放在血条下面，不挡场子中间
+   if(b.a98&&!b.won&&!b.a98.sky){const s=Chapter98.status(b);if(!/^击败/.test(s)){const w=wid(s,14)+24;rr(L-4,ly+4,w,23,7);g.fillStyle='rgba(20,18,26,.82)';g.fill();g.fillStyle='#e8b04b';g.fillRect(L-4,ly+9,3,13);T(s,L+7,ly+20.5,14,'#ffdf9a','left',{st:0});ly+=28}}
    // 正中：没有强敌时是倒计时，有强敌时是血条
    const foes=[...new Set([b.boss,b.elite,b.champ,b.rival,b.open78,b.a84?.e])].filter(e=>e&&!e.dead&&e.hp>0&&(!b.open78||e!==b.open78||b.first81?.wave>=2)),timed=(b.dur<1e8||b.open78)&&!b.won;
    const cw=min(small?410:560,tall?W-28:W*.48),cx=W/2+(tall?0:small?8:0),x0=cx-cw/2,cy0=tall?ly+8:Tp;let y=cy0;
@@ -88,7 +90,7 @@ const Hud105=(()=>{
    if(b.open78)Cargo81.guide(b);if(b.team83)Team83.labels(b);if(b.a84)Act84.labels(b);
    const obj=Dev105.ok()&&!b.team83?null:b.team83?.aim?.goals[b.team83.aim.index]||b.a84?.goal||b.a84?.aim?.safe;if(obj)pointer(obj,'#78ffe3','bullseye');
    if(b.a84?.ready){const q=scr(player.x,player.y);g.strokeStyle='#ffe489';g.lineWidth=2.8;g.beginPath();g.arc(q.x,q.y-42,9+sin(b.time*5)*2,0,PI*2);g.stroke()}
-   // 强敌的招名、躲法和蓄力条，跟在它头顶（54-cast.js）
+   // 强敌的绝招名，在它头顶闪一下（54-cast.js）
    Cast105.draw(b,g,T,{small,top:max(foes.length?yMax:y,tall?max(y,ly)+44:0)});
   }catch(e){wlErr(e,'hud105')}finally{g.restore()}}
  // 伤害数字：挤在一起就合并成一个

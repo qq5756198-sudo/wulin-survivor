@@ -9,7 +9,7 @@ function Boot105(){
 {let late=false;const nap=ms=>new Promise(r=>setTimeout(r,ms));
  // 一张一张来，不抢正在用的网速
  const rest=async()=>{
-  if(Art105.host){for(const k of ['font','por','bg'])await Art105.pack(k).catch(()=>{});return}
+  if(Art105.host){for(const k of ['font','bg','cast','por'])await Art105.pack(k).catch(()=>{});return}
   if(!Art105.web)return;
   for(const n of ['hero-title','bg-title','bg-act1','bg-act2','bg-act3','bg-rest','bg-shop','bg-ruin','bg-act4','bg-act5']){await Promise.race([Art105.loaded(img105(n)),nap(9000)])}
  };

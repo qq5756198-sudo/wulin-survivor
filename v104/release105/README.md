@@ -18,7 +18,12 @@ npm test
 | --- | --- |
 | `src/40-ui.js`、`45-map.js`、`47-sheet.js`、`48-fit.js` | 三选一吊牌、场景页、路线图、整页、字号自适应和遗物提示排队 |
 | `src/50-hud.js` | 战斗里的血条、武功图标、伤害数字合并 |
-| `src/54-cast.js`、`patch/54-cast.cjs` | 强敌头顶的招名、躲法、蓄力条；首领第一次放绝招时的大字。只读预警时间，不改战斗 |
+| `src/54-cast.js`、`patch/54-cast.cjs` | 强敌放绝招时，招名在头顶闪一下就收；不报普通招，不写躲法 |
+| `src/43-events.js`、`patch/46-events.cjs` | 每件奇遇画谁、摆什么东西的对照表（102 件），试炼对手的长相也在这里 |
+| `src/48-talk5.js`、`patch/48-act5.cjs` | 第五幕的对白、动作页、选强化用前四幕同一套页面；第四幕的开场白 |
+| `src/49-pages.js`、`patch/47-pages.cjs` | 设置分三页、名册图标和进度条、武学与存档、航行簿 |
+| `patch/40-faces.cjs` | 谁说话用哪张头像。首领、宿敌、配角都用他在场上的那张原画 |
+| `ui8.css` | 第二轮统一：吊牌、守关首领、名册、第五幕、夺按钮、加载页 |
 | `src/30-smart.js` | 升级推荐和理由、合招进度 |
 | `src/60-ground.js`、`70-fx.js`、`72-skills.js`、`75-objects.js` | 地面、特效材质、全部武功、机关道具 |
 | `src/20-hero.js` | 主角骨骼贴图，动作曲线沿用旧版 |
@@ -27,6 +32,7 @@ npm test
 | `src/58-relics.js`、`patch/90-relics.cjs` | 遗物级别 C B A S SS SSS X，6 件国宝（SSS）和 8 件神话残留（X） |
 | `src/59-live.js` | 16 位大侠会动的立绘，用开源引擎 Iki（`art105/iki.js`）；不支持时显示静止图 |
 | `bake/portraits/` | 立绘怎么来的：游戏原画用 Real-ESRGAN 放大，再换色 |
+| `bake/zones/` | 首领危险范围的花纹：用开源的 GeoPattern 生成，每位首领一种花纹加一种颜色（`art105/fx2.webp`，对照表在 `src/70-fx.js`） |
 | `bake/` | 离线生成美术：场景、地砖、特效贴图用 GLSL 在浏览器里渲染成图；主角、敌人、头像由游戏原图处理成卡通风 |
 | `fonts.py` | 从得意黑、Noto Sans SC 裁出用到的字。改了文字要重跑 |
 
