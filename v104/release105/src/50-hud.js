@@ -24,7 +24,8 @@ const Hud105=(()=>{
    const just=b.fired105?.[k],hot=just!=null?cl(1-(t-just)/.28):0;
    g.save();g.translate(x+s/2,y+s/2);if(hot)g.scale(1+hot*.1,1+hot*.1);g.translate(-s/2,-s/2);
    rr(0,0,s,s,s*.24);const l=g.createLinearGradient(0,0,s*.6,s);l.addColorStop(0,'#38333f');l.addColorStop(1,'#17151b');g.fillStyle=l;g.globalAlpha=.88;g.fill();g.globalAlpha=1;
-   const m=mates(k),lp=m?run.skills[m[0]]||0:0,ic=icon(ICK[k]||ICG[a.ic]||'fist',c,round(s*.7));if(ic){g.globalAlpha=wait?.72:1;g.drawImage(ic,s*.15,s*.15,s*.7,s*.7);g.globalAlpha=1}
+   const m=mates(k),lp=m?run.skills[m[0]]||0:0;g.globalAlpha=wait?.72:1;
+   if(!Moves110.draw(g,k,s/2,s/2,s*.94,s*.94)){const ic=icon(ICK[k]||ICG[a.ic]||'fist',c,round(s*.7));if(ic)g.drawImage(ic,s*.15,s*.15,s*.7,s*.7)}g.globalAlpha=1
    if(wait){g.save();rr(0,0,s,s,s*.24);g.clip();g.beginPath();g.moveTo(s/2,s/2);g.arc(s/2,s/2,s,-PI/2,-PI/2+wait*PI*2);g.closePath();g.fillStyle='#08070cb8';g.fill();g.restore()}
    if(hot){rr(0,0,s,s,s*.24);g.lineWidth=2.4;g.strokeStyle=c;g.globalAlpha=hot;g.stroke();g.globalAlpha=1}
    // 合招进度：金边走满就能合

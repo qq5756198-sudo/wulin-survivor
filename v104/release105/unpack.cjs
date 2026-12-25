@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const hash=b=>require('node:crypto').createHash('sha256').update(b).digest('hex');
 module.exports=function unpack(client,manifest){
  if(!manifest){
-  const file=path.join(__dirname,'../../docs/releases/v109-files.sha256');
+  const file=path.join(__dirname,'../../docs/releases/v110-files.sha256');
   if(!fs.existsSync(file))return;
   manifest=new Map(fs.readFileSync(file,'utf8').trimEnd().split(/\r?\n/).map(l=>[l.slice(66),l.slice(0,64)]));
  }
@@ -13,7 +13,7 @@ module.exports=function unpack(client,manifest){
   if(!p.startsWith(prefix))continue;
   const f=p.slice(prefix.length);
   if(/^art105\/pack\/[a-z]+\d*-[a-f0-9]{10}\.js$/.test(f))packs.push([f,h]);
-  if(/^(?:ink80-[0-3]|art105\/(?:(?:face|npc|foes)\/[\w-]+|lu-full))\.webp$/.test(f)&&!fs.existsSync(path.join(client,f)))missing.add(f);
+  if(/^(?:ink80-[0-3]|art105\/(?:(?:face|npc|foes)\/[\w-]+|lu-full|moves110))\.webp$/.test(f)&&!fs.existsSync(path.join(client,f)))missing.add(f);
  }
  const total=missing.size;
  if(!total)return 0;

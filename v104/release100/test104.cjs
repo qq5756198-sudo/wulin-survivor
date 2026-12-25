@@ -22,7 +22,7 @@ const a=engine('?stage=52');
 const result=a.call(checks+`
  UI.firstElementChild.querySelector('.next98').click();
  const b=battle,e=b.a84.e,I=Ink104,A=Tactics104;
- assert.equal(window.__wl.version,109);assert.equal(A.id(e,b),154);
+ assert.equal(window.__wl.version,110);assert.equal(A.id(e,b),154);
  const move104=(x,y,vx,vy)=>Object.assign(player,{x,y,vx,vy});
  const npc={x:0,y:0,type:'mantis'},kit=['slam','charge','pools','blink'];
  const open104=()=>A.choose({...npc},kit,0);

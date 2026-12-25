@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V109</title>
+<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V110</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse 80% 26rem at 30% 0%,#342a31,transparent),#131118;color:#f7eee0;font:15px/1.5 "Microsoft Yahei",sans-serif}main{max-width:1050px;padding:24px clamp(12px,3vw,30px) 44px;margin:auto}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #534243;padding-bottom:16px}h1,h2,strong{font-family:"STKaiti","KaiTi","Songti SC",serif}h1{font-size:clamp(27px,4.5vw,40px);letter-spacing:.1em;margin:0}small{color:#d0af7a;letter-spacing:.14em}nav{font-size:14px;gap:18px}a{color:#ebc381;text-decoration:none}a:first-child{color:#ffefd9}a:hover{text-decoration:underline}
 .hall107{--script107:"STKaiti","KaiTi","Kaiti SC",var(--font-head,"Songti SC"),serif;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.2vw,15px);width:100%;text-align:center}
@@ -43,12 +43,33 @@
 #ui .sheet .sb105:has(.hall107){display:block!important;overflow-y:auto!important}
 
 
+/* 同一张图用于图鉴和选招。冷却、合招进度和品阶仍在外层绘制。 */
+#ui .move110,.inkpage110 .move110{display:block;background-size:500% 600%;background-repeat:no-repeat;aspect-ratio:1;width:100%;height:auto;pointer-events:none}
+#ui .pair110{display:block;position:relative;aspect-ratio:1;width:100%}
+#ui .pair110 .move110:first-child{width:86%}
+#ui .pair110 .move110:last-child{position:absolute;width:54%;bottom:0;right:0}
+#ui#ui .sheet .cg .cgi.ink110{display:block;box-sizing:border-box;overflow:hidden;padding:2px;image-rendering:auto}
+#ui#ui .sheet .cg .cgi.ink110>.move110,#ui#ui .sheet .cg .cgi.ink110>.pair110{width:100%;height:100%}
+#ui#ui .tk .art .hero107,#ui#ui .tk .art .only110{position:absolute;inset:0;display:block;min-height:0;max-width:100%;height:100%;width:auto;aspect-ratio:1;margin:auto;pointer-events:none;image-rendering:auto}
+#ui#ui .tk .art .hero107 .move110{position:absolute;width:clamp(17px,36%,42px);bottom:0;right:0;background-color:#191520f5;box-shadow:0 0 0 1px #b29467;border-radius:24%}
+.inkpage110{--card:#25202c;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(142px,42vw),1fr));gap:12px}
+.inkpage110 article{background:radial-gradient(ellipse at top,#413545,var(--card) 74%);border:1px solid #4b4049;border-radius:10px;padding:10px 8px 13px;text-align:center}
+.inkpage110 article strong{display:block;font-size:clamp(16px,2.2vw,20px);line-height:1.4;letter-spacing:.03em}
+.inkpage110 article small{letter-spacing:.03em;font-size:13px}
+.inkpage110 .move110{width:92%;margin:0 auto 7px}
+.inkpage110 .combo110{border-color:#806146}
+#moves110{scroll-margin:12px}
+#moves110 h2{color:#f9ead4;padding-top:17px;border-top:1px solid #51424b;letter-spacing:.1em}
+#moves110 a{font-size:14px;font-weight:400;letter-spacing:0;float:right;line-height:2.5}
+@media(max-width:520px){.inkpage110{gap:8px}}
+
 .hall107{margin-top:18px}.hall107 .voice107,.hall107 .eff107{text-wrap:balance}p{color:#b8abb1;font-size:13px} @media(max-width:720px){nav{font-size:13px;gap:14px}main{padding-top:16px}}
-</style></head><body><main>
-<header><div><small>武林幸存者　·　V109</small><h1>群侠谱</h1></div>
-<nav><a href="./index.html">进入游戏</a><a href="./index.html?motion=127">前三幕敌人</a><a href="./foes.html?id=16">第四、五幕敌人</a></nav></header>
+</style></head><body id="top"><main>
+<header><div><small>武林幸存者　·　V110</small><h1>群侠谱</h1></div>
+<nav><a href="./index.html">进入游戏</a><a href="#moves110">武功图谱</a><a href="./index.html?motion=127">前三幕敌人</a><a href="./foes.html?id=16">第四、五幕敌人</a></nav></header>
 <section aria-label="十六位侠客"></section><p>点选画像可查看人物与招式，左右切换。</p>
-</main><script src="./art105/pack/por-3c18dfc792.js"></script><script>
+<div id="moves110"><h2>武功图谱<a href="#top">回到群侠谱 ↑</a></h2><div class="inkpage110"></div></div>
+</main><script src="./art105/pack/por-5e30c3c1ee.js"></script><script>
 // 同一份人物资料用于江湖名册、升级选择和独立预览。只读武功配置，不碰解锁和存档。
 const Hall107=(()=>{
  const list=[
@@ -103,4 +124,22 @@ const Hall107=(()=>{
 })();
 
 Hall107.mount(document.querySelector("section"),(im,file)=>{const b=self.WLP105?.por?.[file.slice(2)];im.src=b?"data:image/webp;base64,"+b:file},new URLSearchParams(location.search).get("hero"));
+</script><script src="./art105/pack/moves-9cd3e02dde.js"></script><script>
+// 独立图谱只读取发布时的武功目录，不访问存档。
+(()=>{
+ const moves=[["wrench","扳手"],["xianglong","游龙十八爪"],["dugu","醉仙九剑"],["tanzhi","惊堂飞签"],["hama","当阳大吼"],["yunv","剑器舞"],["qiankun","飞剑归鞘"],["jiuyang","血气方刚"],["lingbo","扑朔迷离步"],["yiyang","一指禅"],["liumai","永字剑气"],["taiji","太极拳"],["zhemei","招安符"],["bangfa","负荆棍法"],["jiuyin","黑虎掏心"],["xixing","借命大法"],["anran","霸王掌"],["f_longxiao","龙啸九天"],["f_jianying","醉影迷离"],["f_shengsi","招安归鞘"],["f_liumai","永字一指"],["f_yunvtaiji","太极剑阵"],["f_duwu","瘴气借命"],["f_bangzhang","霸王请罪"],["f_jiuyin","掏心飞签"],["f_yinyang","阴阳大轮"],["f_jianzhang","剑掌双绝"],["f_dufu","毒符"],["f_xuantie","陌刀横扫"]],host=document.querySelector('.inkpage110');
+ const src=self.WLP105?.moves?.['art105/moves110.webp'];
+ const img=src?'data:image/webp;base64,'+src:'./art105/moves110.webp';
+ // 同一份图片只设置一次，方便手机浏览器复用。
+ host.style.setProperty('--atlas110','url("'+img+'")');
+ for(const [i,[key,name]] of moves.entries()){
+  const a=document.createElement('article'),icon=document.createElement('span'),n=document.createElement('strong'),m=document.createElement('small');
+  const combo=key.startsWith('f_');
+  icon.className='move110';icon.style.backgroundImage='var(--atlas110)';icon.style.backgroundPosition=(i%5)*25+'% '+Math.floor(i/5)*20+'%';
+  n.textContent=name;m.textContent=Hall107.byKey[key]?.name||(combo?'合招':'历飞雨');
+  if(combo)a.className='combo110';
+  a.append(icon,n,m);host.append(a)
+ }
+})();
+
 </script></body></html>

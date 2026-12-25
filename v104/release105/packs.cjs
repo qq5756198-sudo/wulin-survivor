@@ -6,6 +6,7 @@ module.exports=client=>{
  const out=path.join(client,'art105/pack'),size=f=>fs.statSync(path.join(client,f)).size;
  const ls=(d,r)=>fs.readdirSync(path.join(client,d)).filter(f=>r.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>d+'/'+f);
  const groups={
+  moves:['art105/moves110.webp'],
   core:['hero-rig','fx','fx2','objs','props','hero-title','hero-bust','lu-full','bg-title','bg-act1'].map(n=>'art105/'+n+'.webp').concat(ls('art105/tile',/\.webp$/)),
   ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
   // 十六位大侠的立绘单独一包，进了标题再下载

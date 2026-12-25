@@ -243,3 +243,6 @@
 
 # V109: restore from the face pack
 /dist/client/art105/npc/yao-rig.webp
+
+# V110: restore from the moves pack
+/dist/client/art105/moves110.webp

@@ -16,7 +16,8 @@ const Fx105=(()=>{
  function ready(){return ok105(im)}
  function tex(n,k){const id=n+'|'+(k||'');let t=cache.get(id);if(t){cache.delete(id);cache.set(id,t);return t}
   const z2=FXZ105[n],m=z2||FXM105[n],[x,y,w,h,f]=m,cols=f<0?1:(n==='burst'||n==='nova')?4:f,rows=f<0?-f:(n==='burst'||n==='nova')?2:1,W=w*cols,H=h*rows,c=layerCanvas(W,H),g=c.getContext('2d',k?{willReadFrequently:true}:undefined);g.drawImage(z2?im2:im,x,y,W,H,0,0,W,H);
-  if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1];for(let i=0;i<256;i++){const v=i/255;let j=0;while(j<2&&v>st[j+1])j++;const q=mix(R[j],R[j+1],sat((v-st[j])/(st[j+1]-st[j])));L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
+  if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1],ink=!z2&&/^(slash|needle|sword|claw|ribbon|whirl|bolt|star|swirl|burst|flame|beam|nova|rock|orb|ice)$/.test(n)&&k!=='danger';
+    for(let i=0;i<256;i++){const v=ink?(i<44?.06:i<98?.29:i<163?.48:i<220?.76:.99):i/255;let j=0;while(j<2&&v>st[j+1])j++;const q=mix(R[j],R[j+1],sat((v-st[j])/(st[j+1]-st[j])));L[i*3]=q[0];L[i*3+1]=q[1];L[i*3+2]=q[2]}
     const d=g.getImageData(0,0,W,H),a=d.data;for(let i=0;i<a.length;i+=4)if(a[i+3]){const v=a[i]*3;a[i]=L[v];a[i+1]=L[v+1];a[i+2]=L[v+2]}
     // 上完色搬到显存画布，反复贴图更快
     const o=layerCanvas(W,H);const og=o.getContext('2d');g.putImageData(d,0,0);og.drawImage(c,0,0);c.width=c.height=0;t={c:o,w,h,n:abs(f),cols}}catch(_){g.globalCompositeOperation='source-atop';g.fillStyle=ramp(k)[1];g.globalAlpha=.7;g.fillRect(0,0,W,H);t={c,w,h,n:abs(f),cols}}}else t={c,w,h,n:abs(f),cols};

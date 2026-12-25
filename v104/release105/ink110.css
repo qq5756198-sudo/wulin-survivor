@@ -1,0 +1,19 @@
+/* 同一张图用于图鉴和选招。冷却、合招进度和品阶仍在外层绘制。 */
+#ui .move110,.inkpage110 .move110{display:block;background-size:500% 600%;background-repeat:no-repeat;aspect-ratio:1;width:100%;height:auto;pointer-events:none}
+#ui .pair110{display:block;position:relative;aspect-ratio:1;width:100%}
+#ui .pair110 .move110:first-child{width:86%}
+#ui .pair110 .move110:last-child{position:absolute;width:54%;bottom:0;right:0}
+#ui#ui .sheet .cg .cgi.ink110{display:block;box-sizing:border-box;overflow:hidden;padding:2px;image-rendering:auto}
+#ui#ui .sheet .cg .cgi.ink110>.move110,#ui#ui .sheet .cg .cgi.ink110>.pair110{width:100%;height:100%}
+#ui#ui .tk .art .hero107,#ui#ui .tk .art .only110{position:absolute;inset:0;display:block;min-height:0;max-width:100%;height:100%;width:auto;aspect-ratio:1;margin:auto;pointer-events:none;image-rendering:auto}
+#ui#ui .tk .art .hero107 .move110{position:absolute;width:clamp(17px,36%,42px);bottom:0;right:0;background-color:#191520f5;box-shadow:0 0 0 1px #b29467;border-radius:24%}
+.inkpage110{--card:#25202c;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(142px,42vw),1fr));gap:12px}
+.inkpage110 article{background:radial-gradient(ellipse at top,#413545,var(--card) 74%);border:1px solid #4b4049;border-radius:10px;padding:10px 8px 13px;text-align:center}
+.inkpage110 article strong{display:block;font-size:clamp(16px,2.2vw,20px);line-height:1.4;letter-spacing:.03em}
+.inkpage110 article small{letter-spacing:.03em;font-size:13px}
+.inkpage110 .move110{width:92%;margin:0 auto 7px}
+.inkpage110 .combo110{border-color:#806146}
+#moves110{scroll-margin:12px}
+#moves110 h2{color:#f9ead4;padding-top:17px;border-top:1px solid #51424b;letter-spacing:.1em}
+#moves110 a{font-size:14px;font-weight:400;letter-spacing:0;float:right;line-height:2.5}
+@media(max-width:520px){.inkpage110{gap:8px}}

@@ -8,17 +8,18 @@
   Hall107.mount(box.querySelector('.masters107'),(img,src)=>Art105.load(img,src))
  }else if(CDX_TAB==='sk'){
   const keys=Object.keys(SK);box.querySelectorAll('.cdxg .cg').forEach((c,i)=>{
-   const h=Hall107.byKey[keys[i]],icon=c.querySelector('.cgi');
-   if(!h||!icon||c.classList.contains('lock'))return;
-   const im=new Image();im.onload=()=>{icon.textContent='';icon.classList.add('hface107');icon.style.backgroundImage='url('+im.src+')'};
-   Art105.load(im,Hall107.file(h))
+   const icon=c.querySelector('.cgi');
+   if(!icon||c.classList.contains('lock'))return;
+   const art=Moves110.html(keys[i]);if(art){icon.classList.add('ink110');icon.innerHTML=art}
   })
  }
  return r
 }}
 {const card107=cardHtml;cardHtml=function(o){
- const html=card107.apply(this,arguments),v=Smart105.ctx?.[o.i],h=v&&v.t!=='stat'&&v.t!=='fuse'&&Hall107.byKey[v.k];
- if(!h||!o.seal||!String(o.name).includes(h.skill))return html;
- return html.replace(/<div class="art"[^>]*>[\s\S]*?<\/div><div class="tb">/,()=>'<div class="art"><span class="hero107" style="--tone107:'+h.c+'"><img alt="'+h.name+'" src="'+Art105.now(Hall107.file(h))+'"></span></div><div class="tb">')
+ const html=card107.apply(this,arguments);
+ if(!o.seal)return html;
+ const key=Moves110.match(o.name,Smart105.ctx?.[o.i]);if(!key)return html;
+ const h=Hall107.byKey[key],stamp=Moves110.html(key);if(!stamp)return html;
+ const art=h?'<span class="hero107" style="--tone107:'+h.c+'"><img alt="'+h.name+'" src="'+Art105.now(Hall107.file(h))+'">'+stamp+'</span>':'<span class="only110">'+stamp+'</span>';
+ return html.replace(/<div class="art"[^>]*>[\s\S]*?<\/div><div class="tb">/,()=>'<div class="art">'+art+'</div><div class="tb">')
 }}
-

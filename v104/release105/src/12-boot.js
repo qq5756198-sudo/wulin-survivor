@@ -1,7 +1,7 @@
 // ================= V105：开场等图、之后在后台补图 =================
 // 主角、特效、地面、物件的图没到齐就不进标题，免得打起来看不到人
 function Boot105(){
- const names=['hero-rig','fx','objs','props'],jobs=names.map(n=>Art105.loaded(img105(n)));
+ const names=['hero-rig','fx','objs','props','moves110'],jobs=names.map(n=>Art105.loaded(img105(n)));
  if(Art105.host)jobs.push(...['ink0','ink1','ink2','ink3','core','face'].map(k=>Art105.pack(k)));
  let n=0;for(const j of jobs)j.then(()=>{n++;if(n<jobs.length)window.WLStart.progress(n,jobs.length,'正在下载图片')},()=>{});
  let timer;return Promise.race([Promise.all(jobs),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('角色资源未加载完成，请检查连接')),110000)})]).then(()=>null,e=>e).finally(()=>clearTimeout(timer))
