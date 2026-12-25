@@ -1,14 +1,22 @@
-# 武林幸存者 · V110
+# 武林幸存者 · V111
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html?stage=5)　[挑战白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html?stage=5)　[挑战白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+
+[白昼议长立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/foes.html?id=16&demo=1&portrait=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/foes.html?id=0&demo=1)
 
 ## 本次更新
+
+- 白昼议长沿用第一版人类面孔、银发金冠和白金长袍。对话、议席和 17 张战斗图使用同一造型。蓄力时七柄日刃收拢，出手时展开。三阶段逐步加深日蚀，近身时给玩家让出视野。
+- 第四、五幕重绘 43 个敌人和奇遇角色，共 131 张战斗图。保留历飞雨、分身、曜衡、禾二丫和小石。十六位侠客按身份与招式重新绘制。
+- 五幕的精英、宿敌和首领跟随攻击时机蓄力与收招。第四、五幕动作图鉴新增「实战节奏」，可暂停、慢放或拖动。战斗中隐藏头顶的招式名横幅，缩小伤害数字，避开白昼的脸。原战斗数值、命中判定和存档格式保持不变。
+
+## 往期更新
 
 - V110 以历飞雨的手绘墨线、硬边明暗和曜衡的异星轮廓统一五幕画面。历飞雨、分身、曜衡、禾二丫、小石保持原画。怪物和其他配角复用与基准相符的分层图及动作帧，保留现有战斗时序。
 - 新画 16 位群侠、29 张武功图、9 幅背景和 19 个场景物件。选招卡、武功名册和战斗栏使用同一套招式图。点群侠谱内的「武功图谱」可浏览普通武功和固定合招，游戏内仍按进度解锁。
@@ -20,13 +28,13 @@
 - V107 按人物身份重绘项羽、花木兰、曹操、荆轲。游戏内打开「江湖名册 → 群侠」可查看十六位侠客、招式和人物细节。修正前三幕部分敌人的关节色块。
 - V106 统一李白、公孙大娘、张飞、廉颇、裴旻、鲁智深及五幕敌人的画风。历飞雨和分身保留原画。
 
-[人物美术基准与复核步骤](docs/art-direction.md)　[查看项羽](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/portraits.html?hero=xiangyu)　[查看花木兰](https://raw.githack.com/qq5756198-sudo/wulin-survivor/506fc785d3778408315967209953564f3b6019fd/v104/dist/client/portraits.html?hero=mulan)
+[人物美术基准与复核步骤](docs/art-direction.md)　[查看项羽](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/portraits.html?hero=xiangyu)　[查看花木兰](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6821706e260f0d640ae60be8b1991cf530ef4287/v104/dist/client/portraits.html?hero=mulan)
 
 ## 开发入口
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-619cc999e062.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-b3064e2db425.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
@@ -45,7 +53,7 @@ npm run dev
 
 打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取 215 张独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V110 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V111 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -63,4 +71,4 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V110 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V111 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
