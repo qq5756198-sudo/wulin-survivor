@@ -1,5 +1,5 @@
 'use strict';
-// V110 调整全套美术：同样的随机数、同样的走位，V104 和 V110 每一秒的战斗数字必须完全一样。
+// V111 精修全套美术：同样的随机数、同样的走位，V104 和 V111 每一秒的战斗数字必须完全一样。
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../release98');
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
@@ -31,7 +31,7 @@ const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','
 for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
  if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
  assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 = V110 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V104 = V111 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};
@@ -57,14 +57,19 @@ console.log('V104 = V110 combat numbers:',n,'fights,',sec,'seconds,',ids.length,
  for(const r of o.R){assert(r.length>=4&&r.every(x=>x.t&&!/undefined|NaN/.test((x.who||'')+x.t)));assert(r.some(x=>x.who==='陆行舟'))}
  for(const m of o.mem)for(const x of m)assert(typeof x.t==='string'&&x.t);
  console.log('Story: opening',o.pro.length,'voices, camp',o.camp.length,'people,',o.R.length,'replays,',o.mem.length,'memories')}
-// 头顶绝招名：只报绝招，不到一秒就收，不写躲法；分身喊招不显示
+// 技能事件仍可追踪，但不能在实战中绘出名字，白昼审判也不例外。
+assert(!fs.readFileSync(path.join(cl,fs.readFileSync(path.join(cl,'index.html'),'utf8').match(/wulin-[\da-f]+\.js/)[0]),'utf8').includes('Cast105.draw('));
+assert.equal(b('?stage=52').call(`(()=>{const e={x:0,y:0},o={a84:{e},time:1,enemies:[e]};Cast105.fifth(o,{white:true,phase:1},3);
+ Cast105.update(o);const active=Cast105.live().some(q=>q.name==='白昼审判')&&Cast105.boxes().length===0;
+ o.time+=1;Cast105.update(o);return active&&Cast105.live().length===0})()`),true);
+
 {const o=JSON.parse(b('?stage=4').call(`(()=>{const go=(act,line)=>{dialog=(q,next)=>{if(next)next()};battle=null;newRun();Object.assign(run,{act,base:[0,0,15,25][act],pos:{f:act===1?14:9,type:'boss',mod:null,gift:-1},route:line,line:{1:line,2:line,3:line},bossPick:{1:LINES[1][line].boss,2:LINES[2][line].boss,3:LINES[3][line].boss},cqDone:true,boonDone:true,xm:0});run.rv={id:['','ting','yan','lanpo'][act],who:{},seen:{},mc:{},wc:{},n:0};run.rv.ids=[run.rv.id];if(act===3)run.rv3=run.rv;run.skills.xianglong=3;computeStats();sbCore('boss');const o=battle,ult=new Set,bad=[],all=new Set;let long=0;
   for(let i=0;i<60*45&&battle===o&&!o.dead&&!o.won;i++){if(o.paused)o.paused=false;player.x+=Math.cos(i/90)*1.4;player.y+=Math.sin(i/70)*1.1;player.inv=1;updateBattle(1/60);if(o.boss?.cast89)all.add(o.boss.cast89.name+(o.boss.cast89.ult?'':'~'));for(const g of Cast105.live()){if(!o.enemies.includes(g.e))continue;ult.add(g.name);long=Math.max(long,g.end-g.start);if(!(g.e===o.boss||g.e===o.elite||g.e===o.rival||g.e===o.champ||g.e===o.open78))bad.push(g.name)}}
   let clone=0;if(o.boss&&!o.boss.dead){const n=o.enemies.length;b3Clone(o.boss,.03,'影子',9);for(const e of o.enemies.slice(n)){Field89.cue(e,'叠刃',true);if(Cast105.tag(e))clone++}}
   return {ult:[...ult],plain:[...all].filter(n=>n.endsWith('~')&&ult.has(n.slice(0,-1))),bad,clone,long}};
  return JSON.stringify({fights:[[1,0],[1,1],[1,2],[2,0],[2,1],[2,2],[3,0],[3,1],[3,2]].map(x=>go(...x)),err:wlErrList().map(e=>[e.site,e.msg])})})()`));
  let n=0;for(const f of o.fights){assert.deepEqual(f.bad,[]);assert.deepEqual(f.plain,[],'普通招也报了名');assert.equal(f.clone,0,'分身也显示了招名');assert(f.long<1);n+=f.ult.length}
- assert.deepEqual(o.err,[]);assert(n>=5);console.log('Casts:',o.fights.length,'boss fights,',n,'ultimates named, gone within one second')}
+ assert.deepEqual(o.err,[]);assert(n>=5);console.log('Casts:',o.fights.length,'boss fights,',n,'ultimate events, no overhead banners')}
 // 一到五幕统一：第五幕说话的人都有头像，每件奇遇都有对应的图，每位首领的危险范围都有自己的花纹加颜色
 {const cli=path.join(__dirname,'../dist/client'),o=JSON.parse(b('?stage=4').call(`(()=>{const say={};for(const k in Plot98)for(const x of Plot98[k][2]){const n=x.split('|')[0];(say[n]=say[n]||[]).push(k)}
   const face={};for(const n in say)face[n]=say[n].map(k=>{const w=Talk105.who(n,k);return w.here?'scene':w.face||''});

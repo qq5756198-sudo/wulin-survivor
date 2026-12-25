@@ -21,7 +21,7 @@ const Hall107=(()=>{
  const byKey=Object.fromEntries(list.map(h=>[h.key,h]));
  const file=h=>'./art105/face/'+h.id+'.webp';
  function stamp(h){return '<span class="seal107" aria-hidden="true">'+h.seal+'</span>'}
- function mount(root,load,first){
+ function mount(root,load,first,skillIcon){
   if(!root||root.dataset.bound107)return;root.dataset.bound107='1';
   root.classList.add('hall107');
   const d=document.createElement('dialog');d.className='folio107';d.setAttribute('aria-labelledby','masterName107');
@@ -29,7 +29,7 @@ const Hall107=(()=>{
   const el=s=>d.querySelector(s),btn=[],art=[];let at=0;
   const paint=i=>{
     at=(i+list.length)%list.length;const h=list[at];d.style.setProperty('--tone107',h.c);
-    el('.rank107').innerHTML=stamp(h)+h.title;el('h2').textContent=h.name;el('.tech107').textContent=h.skill;
+    el('.rank107').innerHTML=stamp(h)+h.title;el('h2').textContent=h.name;const skill=el('.tech107');skill.textContent=h.skill;if(skillIcon)skill.insertAdjacentHTML('afterbegin',skillIcon(h.key));
     el('.voice107').textContent='“'+h.line+'”';el('.eff107').textContent=h.effect;
     el('.turn107 span').textContent=String(at+1).padStart(2,'0')+'　/　'+list.length;
     const large=art[at].cloneNode(false);large.alt=h.name;if(!large.src)load(large,file(h));el('.picture107').replaceChildren(large);

@@ -69,6 +69,7 @@ function dress105(el,html){
 // ---------- 标题 ----------
 {const f=showTitle;showTitle=function(){const r=f.apply(this,arguments);try{title105()}catch(e){wlErr(e,'title105')}return r}}
 function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.dataset.d105)return;el.dataset.d105=1;const row=el.querySelector('.row');if(!row)return;Scene105.name='title';
+ const brand=el.querySelector('h1');if(brand)brand.setAttribute('aria-label','武林幸存者');
  UI.firstElementChild.classList.add('tl105');const go=el.querySelector('#go'),main=document.createElement('div'),sub=document.createElement('div'),tools=document.createElement('div');main.className='main105';sub.className='sub105';tools.className='tool105';
  const IC={meta:'swap-bag',life:'scroll-unfurled',cdx:'open-book',gallery74:'evil-minion',book77:'compass',records97:'notebook',set:'spanner',fs:'extra-time'},SH={meta:'遗物',life:'生平',cdx:'名册',gallery74:'图鉴',book77:'航行簿',records97:'武学',set:'设置',fs:'全屏'};
  for(const b of [...row.children]){if(b===go){main.appendChild(b);continue}if(/^(re\d|duoOpen90)$/.test(b.id)||!IC[b.id]){b.id==='duoOpen90'?sub.appendChild(b):sub.prepend(b);continue}

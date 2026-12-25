@@ -110,7 +110,7 @@ const Foes100=(()=>{
    ellipse(g,0,0,66,57,c,1,-1.26,.26);g.restore()
   }g.restore()
  }
- const eyes=[[70,22],[65,51],[73,31],[76,35],[88,44],[63,25],[45,44],[68,55],[58,28],[12,30],[77,34],[62,36],[70,39],[50,30],[60,20],[71,44],[58,40],[76,38]];
+ const eyes=[[70,22],[65,51],[73,31],[76,35],[88,44],[63,25],[45,44],[68,55],[58,28],[12,30],[77,34],[62,36],[70,39],[50,30],[60,20],[71,44],[59,42],[76,38]];
  function draw(g,id,x,y,size,time,opt={}){
   const main=image(id);
   const a=opt.action??(opt.wind||opt.cast?(Motion100.big(id)?12:Motion100.tiny(id)?2:10):0);
@@ -124,9 +124,10 @@ const Foes100=(()=>{
   const phase=opt.phase||1,wind=smooth(opt.wind||0),k=smooth(opt.cast||0),hit=smooth(opt.hurt||0),walk=smooth(opt.move||0);
   const t=time+(opt.seed||0),c=id===16&&phase===3?'#ff9b68':colors[id],m=opt.pose;
   const stride=opt.gait??t*(metal?4.8:6.9),small=opt.low;
-  const drift=live ? .32 : 1,breath=sin(t*(metal?1.54:1.92)),swing=sin(stride);
-  const moving=opt.still||id===34||id===13?0:walk;
+  const drift=live ? .32 : 1,breath=id===16?(1-wind)*sin(t*1.24):sin(t*(metal?1.54:1.92)),swing=sin(stride);
+  const moving=opt.still||id===34||id===13?0:id===16?walk*(1-wind)*.64:walk;
   const quiet=live&&!opt.wind&&!opt.cast;
+  const kinetics=Motion111.late(id,t,stride,moving,wind,k,hit,u,!!(opt.wind||opt.cast||opt.lock)&&a>=6,!opt.still&&!opt.down&&!opt.low&&!opt.reduced);
   const bob=opt.still||id===34?0:fly?3+breath*(live?1.25:2.1)+moving*.65*swing:
    (.35+.35*breath+moving*(1-cos(stride*2))*(metal?.72:1.04));
   const push=live?(metal?2.5:3.35):5,side=id===9?-1:1;
@@ -143,20 +144,20 @@ const Foes100=(()=>{
     g.fillStyle='#08051488';g.beginPath();g.ellipse(0,-1,w*.36,6.5,0,0,pi2);g.fill();
     if(major)ellipse(g,0,-1,w*.38,7.2,c+'91',.75)
    }
-   g.translate(dx+rig.dx*scale,dy-rig.dy*scale);
+   g.translate(dx+rig.dx*scale+(kinetics?.x||0),dy-rig.dy*scale+(kinetics?.y||0));
    if(!small&&!opt.still){
     g.save();
-    if(live)g.globalAlpha*=quiet ? .4:.68;
+    if(live&&id!==16)g.globalAlpha*=quiet ? .4:.68;
     const ambient=t*drift;
-    if(id===16){crown(g,ambient*(phase===3?-.27:.18),c,53,7,phase);if(phase>1)crown(g,-ambient*.33,c,46,14,phase)}
+    if(id===16){Motion111.eclipse(g,t,phase,wind,k,opt.reduced,opt.gallery,!!alt)}
     else if([2,3,6,8,10,13,17].includes(id))crown(g,ambient*(id===17?-.39:.21),c,45,id===6?6:id===13?4:8,phase);
-    if([2,6,13,16,17].includes(id))satellite(g,id,ambient,c,phase,k,false);
+    if([2,6,13,17].includes(id))satellite(g,id,ambient,c,phase,k,false);
     if([1,11,19,29,36].includes(id))chain(g,-30,-55,1.78+sin(t*1.4)*.12,51,ambient,c,k);
     if(id===4||id===22||id===32){
      for(let i=0;i<3;i++)ellipse(g,0,-12,55-i*3,10+i*4,c+'bd',1.35,ambient+i*1.4,ambient+i*1.4+1.86,-.12)
     }
-    if(major||id===35){
-     for(let j=0;j<(id===16?13:7);j++){
+    if((major&&id!==16)||id===35){
+     for(let j=0;j<7;j++){
       const p=(ambient*.38+.618*j)%1;
       circle(g,cos(7*j+.5*t)*48+3*sin(p*5),-8-89*p,(.24+sin(PI*p)*.88),c+'b5')
      }
@@ -166,7 +167,7 @@ const Foes100=(()=>{
    g.save();
    // Keep proportions fixed. Weight shifts come from a planted foot or floating centre of mass.
    const lean=side*(moving*(.025+swing*.016)+(metal?.028:.04)*(k-wind)-hit*.027)+(live&&!opt.still&&id!==34?breath*.004:0)+(m?.[2]||0)*.002;
-   g.translate(0,-h*.27);g.rotate(lean+rig.angle*scale);g.translate(0,h*.27);
+   g.translate(0,-h*.27);g.rotate(lean+rig.angle*scale+(kinetics?.r||0));g.translate(0,h*.27);
    if(alt&&id===9)g.scale(-1,1);
    if(rig.echo>.1&&!small){g.save();g.globalAlpha*=.16*rig.echo;g.drawImage(im,-w*.5-13,-h-1,w,h);g.restore()}
    if(id===17&&k>.12&&!live){
@@ -174,7 +175,7 @@ const Foes100=(()=>{
    }
    // Alternate drawings are contact poses with different anatomy. Use the
    // articulated rest model for breathing, walking, aiming and recovery.
-   if(alt||opt.still||opt.down||!Rig103.draw(g,id,im,w,h,t,stride,moving,wind,k,hit,bob,opt.reduced)){
+   if(alt||opt.still||opt.down||!Rig103.draw(g,id,im,w,h,t,stride,moving,wind,k,hit,bob,opt.reduced,kinetics)){
     g.drawImage(im,-w*.5,-h,w,h)
    }
    if(!small&&major&&!alt&&!opt.still&&(!live||wind>.05)){
@@ -187,7 +188,7 @@ const Foes100=(()=>{
    g.restore();
    if(!small&&!opt.still){
     g.save();if(live)g.globalAlpha*=quiet ? .42:.7;
-    if([2,6,13,16,17].includes(id))satellite(g,id,t*drift,c,phase,k,true);
+    if([2,6,13,17].includes(id))satellite(g,id,t*drift,c,phase,k,true);
     if(id===1||id===11)chain(g,27,-41,1.28+.11*cos(1.35*t)-k*1.26,32,t*drift,c,k);
     if(id===8&&!quiet){
      for(let j=0;j<6;j++){

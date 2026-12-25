@@ -331,7 +331,7 @@ const Rig103=(()=>{
  // The local skeleton only consumes gait, impact, recovery and breathing clocks.
  // Time cannot start a new attack. Feet alternate stance and swing. A held tool
  // rotates about the grip and child joints inherit the complete parent transform.
- function draw(g,id,im,w,h,t,gait,move,wind,cast,hit,bob,reduced){
+ function draw(g,id,im,w,h,t,gait,move,wind,cast,hit,bob,reduced,force111){
   const model=prepare(id,im);if(!model)return false;
   const {page,W,H,parts,stack}=model;
   const small=id>=18&&id<=34,clock=t*(pace[id]||2.25+(id%5)*.14)+id*.83;
@@ -401,6 +401,28 @@ const Rig103=(()=>{
     case 'claw':angle=-.1*drag+.092*wind-.14*cast;x=.66*press+1.44*drive;y=-1.13*press+.88*brake;break;
     case 'talon':angle=.128*lag-.12*brake;y=.64*lag;break;
     case 'ray':angle=.052*drag+.039*wind-.06*cast;y=-.59*press;break;
+   }
+   if(force111){
+    const {style,press:load,snap,after,lag,inhale,plant}=force111;
+    const recoil=snap*.76+after*.48;
+    switch(kind){
+     case 'arm':case 'fist':case 'claw':
+      x+=side*(.54*lag+.59*plant)+.92*(recoil-load);
+      y-=.87*inhale+.53*plant*side+.82*load;
+      angle+=side*(.052*lag+.069*load-.082*recoil);break;
+     case 'pole':case 'hammer':case 'blade':
+      angle+=side*(.031*lag+.037*plant+(kind==='pole'?.067:.1)*load-.062*recoil);
+      x+=(style==='spear'?1.57:.87)*(recoil-load);y-=.58*inhale+.51*plant+.77*load;break;
+     case 'weight':case 'shield':case 'book':case 'gun':
+      y-=.64*inhale+.59*plant+.82*load;angle+=side*(.025*lag-.041*load+.02*after);break;
+     case 'head':angle-=force111.r*.84;y-=.69*inhale;x+=.44*lag;break;
+     case 'chain':case 'lock':case 'balance':
+      angle+=side*(.073*lag+.088*sin(gait-1.45)*walk-.108*after);break;
+     case 'mane':case 'cloth':case 'drift':case 'tail':case 'fin':
+      angle+=side*(.041*lag-.043*plant+.083*after-.046*load);x-=.76*after;y-=.65*lag;break;
+     case 'orb':case 'wing':case 'ray':case 'eye':case 'needle':
+      angle+=side*(.041*lag-.044*load+.036*after);y-=.73*lag+.77*load;break;
+    }
    }
    g.translate(px+x*X*b,py+y*Y*b);g.rotate(angle*b*sp);g.translate(-px,-py)
   }

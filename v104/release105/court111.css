@@ -1,0 +1,21 @@
+.stage,.library,.acts{border-radius:2px;box-shadow:inset 0 0 0 1px #ac8b5578,0 8px 26px #07051180}
+.stage{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 13%,#211b26),#100d15 75%)}
+.stage:before,.stage:after{display:block;position:absolute;content:"";width:40%;height:1px;left:30%;pointer-events:none;background:linear-gradient(90deg,transparent,#bb996b,transparent);border:0;transform:none}
+.stage:before{top:5px}.stage:after{bottom:5px;top:auto}
+header a,#play,#speed,#cycle,#moves button,#roster button{border-radius:2px}
+#roster button[aria-pressed=true],#moves button[aria-pressed=true]{box-shadow:inset 2px 0 #dba25b;background:linear-gradient(100deg,#592122,#28202a);color:#ffe4b1}
+#moves button:hover,#moves button:focus-visible{color:#ffe8b8;background:#43313b}
+h2{color:#efce93}
+
+.eclipse111 .stage{background:radial-gradient(ellipse at 50% 37%,#623222 0%,#291a20 38%,#110d18 63%,#090812 95%);box-shadow:inset 0 0 0 1px #ce96577d,0 8px 28px #06050ce0}
+.eclipse111 .stage:before,.eclipse111 .stage:after{width:72%;left:14%;background:linear-gradient(90deg,transparent,#a77843,#ffda91,#a77843,transparent)}
+.eclipse111 h1{color:#ffe2a5;letter-spacing:.08em}
+
+.stage>div:first-child{position:relative}
+#face111{display:none;position:absolute;right:clamp(9px,2.3vw,30px);bottom:0;min-height:40px;min-width:49px;font:600 15px/1 var(--brush);letter-spacing:.08em;color:#ffdb97;border-bottom:1px solid #ba8757}
+.eclipse111 #face111{display:block}
+#closeUp111{width:min(94vw,88dvh,450px);aspect-ratio:1;padding:0;border:1px solid #cfa569;box-shadow:0 0 0 4px #100c11,0 0 0 5px #634524;color:#ffeecc;background:radial-gradient(ellipse at 50% 32%,#553120,#211626 52%,#100d13);overflow:hidden}
+#closeUp111::backdrop{background:#07050de8}
+#closeUp111 img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#closeUp111 span{position:absolute;top:48%;left:0;right:0;text-align:center}
+#closeUp111 button{position:absolute;top:6px;right:6px;background:#0f0912de;color:#ffe5ac;width:44px;height:44px;font-size:30px;line-height:1;z-index:1}

@@ -5,7 +5,7 @@
  if(CDX_TAB==='hl'){
   const title=box.querySelector('h2');if(title)title.textContent='群侠谱';
   box.querySelector('.pb105')?.remove();
-  Hall107.mount(box.querySelector('.masters107'),(img,src)=>Art105.load(img,src))
+  Hall107.mount(box.querySelector('.masters107'),(img,src)=>Art105.load(img,src),null,Moves110.html)
  }else if(CDX_TAB==='sk'){
   const keys=Object.keys(SK);box.querySelectorAll('.cdxg .cg').forEach((c,i)=>{
    const icon=c.querySelector('.cgi');

@@ -10,8 +10,9 @@ const run=new Function('require','__dirname','fs','path','assert',setup+';return
 const test=run('?stage=4');
 const go=test.call;
 const textures=Array.from({length:45},(_,id)=>{
- const file=fs.readFileSync(path.join(cwd,'foes100',id+'.png'));
- return {naturalWidth:file.readUInt32BE(16),naturalHeight:file.readUInt32BE(20),complete:true}
+ const file=fs.readFileSync(path.join(cwd,'art105/foes',id+'.webp'));
+ assert.equal(file.toString('ascii',12,16),'VP8X');
+ return {naturalWidth:file.readUIntLE(24,3)+1,naturalHeight:file.readUIntLE(27,3)+1,complete:true}
 });
 go('const tex103='+JSON.stringify(textures));
 const result=go(`
@@ -83,7 +84,7 @@ for(let i=0;i<45;i++){
   if(a.parent!=null)assert(a.parent<a.j)
  }
  verify103('IV-V '+i+' '+Foes100.names[i],(g,t,m,wind,cast)=>{
-  assert(Foes100.draw(g,i,125,264,150,t,{move:m,gait:m?t*5:0,wind,cast,live:true,low:true,flat:true,cel:0}))
+  assert(Foes100.draw(g,i,125,264,150,t,{move:m,gait:m?t*5:0,wind,cast,live:true,low:false,flat:true,cel:0}))
  });
  const frozen=t=>jointFrames103(g=>Foes100.draw(g,i,125,264,150,t,{live:true,still:true,low:true,flat:true}))[0];
  assert.equal(frozen(0),frozen(1.5))

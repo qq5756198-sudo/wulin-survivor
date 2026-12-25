@@ -4,6 +4,19 @@
  const KIND={slash:'steel',palm:'gold',bigpalm:'ghost',bolt:'jade',qi:'ray',ring:'gold',vortex:'void',taiji:'frost',image:'azure',line:'void',beam:'ray'};
  const rk=o=>F.SKR[o.sk]||(o.col&&o.col[0]==='#'?o.col:KIND[o.kind]);
  const A0=()=>min(1,fxK()*1.6);
+ // 贴着斩击的前缘走笔。明暗三层共用实际出刀角度，低配与密集战斗不绘制。
+ function edge111(g,r,s,f,shade){
+  const alpha=g.globalAlpha;g.save();g.scale(r,r*s);g.rotate((f-.5)*.17);
+  const arc=(d,th,lo,hi,col,a)=>{
+    g.beginPath();g.arc(0,0,d,lo,hi);
+    for(let j=6;j>=0;j--){const u=j/7,a=lo+(hi-lo)*u,k=d-th*sin(PI*u)*.17;g.lineTo(k*cos(a),k*sin(a))}g.closePath();
+    g.fillStyle=col;g.globalAlpha=alpha*a;g.fill()
+  };
+  arc(.99,.31,-.76,.94,'#170f25',.59);
+  arc(.998,.31,-.78,.93,shade,.88);
+  arc(1,.135,-.51,.82,'#fff2cd',.92);
+  g.restore()
+ }
  // 金龙：龙头跟着掌力走，龙身沿走过的路弯过去
  function dragon(g,o,fire,low){const a=atan2(o.vy,o.vx),r=min(30,max(17,(o.r||17)*.92))*(o.sk==='f_jianzhang'?.78:1),v=min(1,o.t*4),L=r*(1.2+v*5.4),out=sat((o.life-o.t)/.16);const A=g.globalAlpha*out;g.save();g.translate(o.x,o.y);g.rotate(a);if(cos(a)<0)g.scale(1,-1);
   const D0=hypot(o.x-player.x,o.y-player.y+8);const N=low?9:16,wave=u=>sin(u*5.4-o.t*13)*r*.62*sin(PI*min(1,u*1.08))*(.35+.65*u);F.flare(g,-r*.3,0,r*3,fire?'#ff7a2a':'#ffb63c',.55*out);
@@ -36,7 +49,7 @@
      if(o.sk==='jiuyin'){g.globalAlpha=A*sat((1-f)*1.7);put(g,'claw',key,cos(o.ang)*R*.62,sin(o.ang)*R*.62,R*1.25,R*1.25*(.55+.5*e),o.ang+.62);break}
      if(full){const sp=o.ang+e*5.2;g.globalAlpha=A*sat((1-f)*1.9);put(g,'whirl',key,0,0,R*2.12,R*2.12,sp);if(!many){g.globalAlpha*=.6;put(g,'whirl',key,0,0,R*1.62,R*1.62,sp-.9)}g.globalAlpha=A*sat((1-f)*2.4);
       if(o.sk==='bangfa')put(g,'needle','bamboo',0,0,R*2,R*.13,sp+PI*.95);else if(o.sk==='f_xuantie'||o.sk==='dugu')put(g,'sword',o.sk==='dugu'?'steel':'stone',cos(sp+PI*.95)*R*.5,sin(sp+PI*.95)*R*.5,R*1.1,R*.27,sp+PI*.95);break}
-     const s=sat(sin(min(o.arc,2.84)/2)/.988),turn=o.ang+(e-1)*o.arc*.34;g.rotate(turn);g.globalAlpha=A*sat((1-f)*2.6);g.save();g.scale(.82+.18*e,s);put(g,'slash',key,0,0,R*1.06,R*2.12,0,0,0,.5);if(!many&&f>.12){g.globalAlpha*=.5;g.rotate(-.24);put(g,'slash',key,0,0,R*.86,R*1.72,0,0,0,.5)}g.restore();
+     const s=sat(sin(min(o.arc,2.84)/2)/.988),turn=o.ang+(e-1)*o.arc*.34;g.rotate(turn);g.globalAlpha=A*sat((1-f)*2.6);g.save();g.scale(.82+.18*e,s);put(g,'slash',key,0,0,R*1.06,R*2.12,0,0,0,.5);if(!many&&f>.06&&s>.15)edge111(g,R,1,f,F.ramp(key)[2]);if(!many&&f>.12){g.globalAlpha*=.5;g.rotate(-.24);put(g,'slash',key,0,0,R*.86,R*1.72,0,0,0,.5)}g.restore();
      if(!many){g.globalAlpha=A*sat((1-f)*2.2);put(g,'star',key,cos(o.arc*.42)*R*.95,sin(o.arc*.42)*R*.95,R*.42*(1-f),R*.42*(1-f),f*3);if(o.wr){for(let j=0;j<5;j++){const a=(j-2)*.3+.2,d=R*(.8+f*.5);put(g,'rock','iron',cos(a)*d,sin(a)*d,6*(1-f)+2,6*(1-f)+2,f*9+j,j)}}}break}
     case 'palm':if(o.sk==='qiankun'||o.sk==='anran'){const a=atan2(o.vy,o.vx),r=max(26,o.r*1.5);F.ribbon(g,[{x:x-o.vx*.16,y:y-o.vy*.16},{x,y}],r*1.1,key,v*-600);if(!Moves110.draw(g,o.sk,x,y,r*2,r*2,o.sk==='qiankun'?a+.56:a+1.32))put(g,'palm',key,x,y,r*2,r*2,a+PI/2)}else dragon(g,o,o.sk==='f_longxiao',many);break;
     case 'bigpalm':palm(g,o,k,many);break;

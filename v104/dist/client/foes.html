@@ -88,7 +88,7 @@ h1{font:700 clamp(30px,3.1vw,51px)/1.25 var(--brush);margin:6px 0 0;letter-spaci
 <script>// ================= V105：取图 =================
 // 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
 const Art105=(()=>{
- const P={"foe0":["foe0-50929a1116.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp"],"foe1":["foe1-bc4c9972f4.js","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp"],"foe2":["foe2-4061468655.js","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp"],"foe3":["foe3-1fc2e3751a.js","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp"],"foe4":["foe4-ddb5334d36.js","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ const P={"cast":["cast-1b5a1d9334.js","art105/face/afu.webp","art105/face/ake.webp","art105/face/baizhou.webp","art105/face/caijue.webp","art105/face/chi.webp","art105/face/chixiao.webp","art105/face/dayin.webp","art105/face/duanluo.webp","art105/face/fenxi.webp","art105/face/gesa.webp","art105/face/guangyi.webp","art105/face/guanli.webp","art105/face/guizu.webp","art105/face/helong.webp","art105/face/huowei.webp","art105/face/jiangying.webp","art105/face/jianhunb.webp","art105/face/jingsheng.webp","art105/face/jixie.webp","art105/face/jizhe.webp","art105/face/jun2.webp","art105/face/kalong.webp","art105/face/lanpo.webp","art105/face/lanyin.webp","art105/face/lingkong.webp","art105/face/lingshi.webp","art105/face/luzhan.webp","art105/face/mantuo.webp","art105/face/moheng.webp","art105/face/mujia.webp","art105/face/qiancang.webp","art105/face/qihao.webp","art105/face/qingjie.webp","art105/face/shengyan.webp","art105/face/shi.webp","art105/face/shuji.webp","art105/face/tianjiao.webp","art105/face/tingchong.webp","art105/face/tui.webp","art105/face/wujiang.webp","art105/face/wujiu.webp","art105/face/wuzetian.webp","art105/face/xing.webp","art105/face/xinmo.webp","art105/face/xuling.webp","art105/face/xuzhao.webp","art105/face/yanhuang.webp","art105/face/yexiao.webp","art105/face/yin.webp","art105/face/yingsun.webp","art105/face/yisela.webp","art105/face/yishi.webp","art105/face/zhezhi.webp","art105/face/zhuyin.webp","seat79-0.webp","seat79-1.webp","seat79-2.webp","seat79-3.webp","seat79-4.webp"],"foe0":["foe0-e269838f6f.js","art105/foes/0-a.webp","art105/foes/0.webp","art105/foes/1-a.webp","art105/foes/1.webp","art105/foes/2-a.webp","art105/foes/2.webp","art105/foes/3-a.webp","art105/foes/3.webp","art105/foes/4-1.webp","art105/foes/4-2.webp","art105/foes/4-3.webp","art105/foes/4-4.webp","art105/foes/4-5.webp","art105/foes/4-6.webp","art105/foes/4-7.webp","art105/foes/4-8.webp","art105/foes/4-9.webp","art105/foes/4-10.webp","art105/foes/4-11.webp","art105/foes/4-12.webp","art105/foes/4-13.webp","art105/foes/4-14.webp","art105/foes/4-15.webp","art105/foes/4-16.webp","art105/foes/4.webp"],"foe1":["foe1-036aab9268.js","art105/foes/5-a.webp","art105/foes/5.webp","art105/foes/6-a.webp","art105/foes/6.webp","art105/foes/7-a.webp","art105/foes/7.webp","art105/foes/8-1.webp","art105/foes/8-2.webp","art105/foes/8-3.webp","art105/foes/8-4.webp","art105/foes/8-5.webp","art105/foes/8-6.webp","art105/foes/8-7.webp","art105/foes/8-8.webp","art105/foes/8-9.webp","art105/foes/8-10.webp","art105/foes/8-11.webp","art105/foes/8-12.webp","art105/foes/8-13.webp","art105/foes/8-14.webp","art105/foes/8-15.webp","art105/foes/8-16.webp","art105/foes/8.webp"],"foe2":["foe2-902daa6ea4.js","art105/foes/9-a.webp","art105/foes/9.webp","art105/foes/10-a.webp","art105/foes/10.webp","art105/foes/11-a.webp","art105/foes/11.webp","art105/foes/12-a.webp","art105/foes/12.webp","art105/foes/13-a.webp","art105/foes/13.webp","art105/foes/14-a.webp","art105/foes/14.webp"],"foe3":["foe3-8a3d5d3d8c.js","art105/foes/15-a.webp","art105/foes/15.webp","art105/foes/16-1.webp","art105/foes/16-2.webp","art105/foes/16-3.webp","art105/foes/16-4.webp","art105/foes/16-5.webp","art105/foes/16-6.webp","art105/foes/16-7.webp","art105/foes/16-8.webp","art105/foes/16-9.webp","art105/foes/16-10.webp","art105/foes/16-11.webp","art105/foes/16-12.webp","art105/foes/16-13.webp","art105/foes/16-14.webp","art105/foes/16-15.webp","art105/foes/16-16.webp","art105/foes/16.webp","art105/foes/17-1.webp","art105/foes/17-2.webp","art105/foes/17-3.webp","art105/foes/17-4.webp","art105/foes/17-5.webp","art105/foes/17-6.webp","art105/foes/17-7.webp","art105/foes/17-8.webp","art105/foes/17-9.webp","art105/foes/17-10.webp","art105/foes/17-11.webp","art105/foes/17-12.webp","art105/foes/17-13.webp","art105/foes/17-14.webp","art105/foes/17-15.webp","art105/foes/17-16.webp","art105/foes/17.webp"],"foe4":["foe4-61671c6e0f.js","art105/foes/18-a.webp","art105/foes/18.webp","art105/foes/19-a.webp","art105/foes/19.webp","art105/foes/20-a.webp","art105/foes/20.webp","art105/foes/21-a.webp","art105/foes/21.webp","art105/foes/22-a.webp","art105/foes/22.webp","art105/foes/23-a.webp","art105/foes/23.webp"],"foe5":["foe5-eeefa45ce9.js","art105/foes/24-a.webp","art105/foes/24.webp","art105/foes/25-a.webp","art105/foes/25.webp","art105/foes/26-a.webp","art105/foes/26.webp","art105/foes/27-a.webp","art105/foes/27.webp","art105/foes/28-a.webp","art105/foes/28.webp","art105/foes/29-a.webp","art105/foes/29.webp"],"foe6":["foe6-d9f3a800e7.js","art105/foes/30-a.webp","art105/foes/30.webp","art105/foes/31-a.webp","art105/foes/31.webp","art105/foes/32-a.webp","art105/foes/32.webp","art105/foes/33-a.webp","art105/foes/33.webp","art105/foes/34-a.webp","art105/foes/34.webp","art105/foes/35-a.webp","art105/foes/35.webp"],"foe7":["foe7-1e4209c5c8.js","art105/foes/36-a.webp","art105/foes/36.webp","art105/foes/37-a.webp","art105/foes/37.webp","art105/foes/38-a.webp","art105/foes/38.webp","art105/foes/39-a.webp","art105/foes/39.webp","art105/foes/40-a.webp","art105/foes/40.webp","art105/foes/41-a.webp","art105/foes/41.webp","art105/foes/42-a.webp","art105/foes/42.webp"],"foe8":["foe8-9d3e8b77e0.js","art105/foes/43-a.webp","art105/foes/43.webp","art105/foes/44-a.webp","art105/foes/44.webp"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
  for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
  const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
  const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
@@ -142,7 +142,7 @@ const Art105=(()=>{
  if(host&&typeof MutationObserver!=='undefined'){const root=document.getElementById('ui');if(root)new MutationObserver(records=>{for(const m of records)for(const node of m.addedNodes){if(node.nodeType!==1)continue;refresh(node);for(const x of node.querySelectorAll('[style*="art105/"],[style*="seat79-"]'))refresh(x)}}).observe(root,{childList:true,subtree:true})}
  return {load,now,orig,pack,loaded,host,web,log,names:Object.keys(P),has:s=>where.has(norm(s)),state:()=>({host,done:[...done],urls:urls.size,log})}
 })();
-</script><script src="./foes100/motion.js?v=110" defer></script><script src="./foes100/rig103.js" defer></script><script src="./foes100/paint.js?v=110" defer></script><script src="./foes100/ink104.js?v=110" defer></script><script src="./foes100/book.js?v=110" defer></script>
+</script><script src="./foes100/motion.js?v=111" defer></script><script src="./foes100/rig103.js?v=111" defer></script><script src="./foes100/paint.js?v=111" defer></script><script src="./foes100/ink104.js?v=111" defer></script><script src="./foes100/book.js?v=111" defer></script>
 <style>@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}
@@ -164,12 +164,141 @@ h2{font-size:24px;border-color:#ffffff12}h2 span{font-family:inherit;font-size:1
 #moves button{background:#26232e;box-shadow:inset 0 0 0 1px #ffffff14}
 #play,#speed,#cycle{border:0;background:#26232e;box-shadow:inset 0 0 0 1px #ffffff1f}#play{background:var(--gold);color:#1a1208;box-shadow:none}
 #current{font-size:26px}
-</style></head>
+.stage,.library,.acts{border-radius:2px;box-shadow:inset 0 0 0 1px #ac8b5578,0 8px 26px #07051180}
+.stage{background:radial-gradient(ellipse at center,color-mix(in srgb,var(--tone) 13%,#211b26),#100d15 75%)}
+.stage:before,.stage:after{display:block;position:absolute;content:"";width:40%;height:1px;left:30%;pointer-events:none;background:linear-gradient(90deg,transparent,#bb996b,transparent);border:0;transform:none}
+.stage:before{top:5px}.stage:after{bottom:5px;top:auto}
+header a,#play,#speed,#cycle,#moves button,#roster button{border-radius:2px}
+#roster button[aria-pressed=true],#moves button[aria-pressed=true]{box-shadow:inset 2px 0 #dba25b;background:linear-gradient(100deg,#592122,#28202a);color:#ffe4b1}
+#moves button:hover,#moves button:focus-visible{color:#ffe8b8;background:#43313b}
+h2{color:#efce93}
+
+.eclipse111 .stage{background:radial-gradient(ellipse at 50% 37%,#623222 0%,#291a20 38%,#110d18 63%,#090812 95%);box-shadow:inset 0 0 0 1px #ce96577d,0 8px 28px #06050ce0}
+.eclipse111 .stage:before,.eclipse111 .stage:after{width:72%;left:14%;background:linear-gradient(90deg,transparent,#a77843,#ffda91,#a77843,transparent)}
+.eclipse111 h1{color:#ffe2a5;letter-spacing:.08em}
+
+.stage>div:first-child{position:relative}
+#face111{display:none;position:absolute;right:clamp(9px,2.3vw,30px);bottom:0;min-height:40px;min-width:49px;font:600 15px/1 var(--brush);letter-spacing:.08em;color:#ffdb97;border-bottom:1px solid #ba8757}
+.eclipse111 #face111{display:block}
+#closeUp111{width:min(94vw,88dvh,450px);aspect-ratio:1;padding:0;border:1px solid #cfa569;box-shadow:0 0 0 4px #100c11,0 0 0 5px #634524;color:#ffeecc;background:radial-gradient(ellipse at 50% 32%,#553120,#211626 52%,#100d13);overflow:hidden}
+#closeUp111::backdrop{background:#07050de8}
+#closeUp111 img{width:100%;height:100%;object-fit:contain;cursor:zoom-out}
+#closeUp111 span{position:absolute;top:48%;left:0;right:0;text-align:center}
+#closeUp111 button{position:absolute;top:6px;right:6px;background:#0f0912de;color:#ffe5ac;width:44px;height:44px;font-size:30px;line-height:1;z-index:1}
+</style><script>// 图鉴和实战共用。时间来自角色自己的动作时钟，不改技能、预警和伤害。
+const Motion111=(()=>{
+ const {sin,cos,PI,min,max}=Math;
+ const clamp=v=>max(0,min(1,v));
+ const curve=v=>(v=clamp(v),v*v*(3-2*v));
+ const bell=(x,l,m,h)=>x<m?curve((x-l)/(m-l)):1-curve((x-m)/(h-m));
+ // 早期武者：握武器的一臂与平衡臂分工，躯干转动先于肘，头部稳住视线。
+ function early(a,t,phase,move,wind,cast,hit,m){
+   if(a.id<50||a.id>137)return null;
+   const act=!!m&&(m.slot===1||m.slot===2||m.slot===5),peak=m?.peak||.5;
+   const u=act?(m.u<peak?.5*m.u/peak:.5+.5*(m.u-peak)/(1-peak)):0;
+   const hold=act?max(wind*.85,bell(u,0,.31,.5)):wind;
+   const snap=act?bell(u,.38,.5,.7):cast;
+   const follow=act?bell(u,.52,.705,.96):0;
+   const floating=a.lift||a.kind==='hover'||a.kind==='spin';
+   const heaviness=a.kind==='root'||a.id>=126?.75:a.id>=108?1.1:.96;
+   const cycle=t*(1.57+.07*(a.id%8))+.73*a.id;
+   const turn=sin(phase-.38)*move,rest=(1-.83*max(hold,snap,follow,hit))*(1-.6*move);
+   const breath=rest*(.82*sin(cycle)+.18*sin(2*cycle-.9)),settle=rest*sin(cycle-.79);
+   return {hold,snap,follow,settle,turn,breath,
+    x:(.68*settle+1.04*turn-1.3*hold+1.82*snap+.34*follow-.86*hit)*heaviness,
+    y:(floating?1.42:.58)*breath-.97*hold+.48*snap-.44*follow,
+    r:heaviness*(.014*settle+.018*turn-.025*hold+.042*snap+.012*follow-.029*hit)}
+ }
+ // 入势帧、回收帧。命中帧始终服从真实技能。长预警期间稳住姿势。
+ const sequences={
+  4:{8:[5,6,3,2]},8:{10:[4,9,9,4],8:[4,6,7,4],12:[4,9,10,4]},
+  16:{3:[4,5,10,2],8:[6,7,14,2],9:[2,6,10,2],11:[2,2,2,1]},
+  17:{13:[4,9,3,1],8:[4,6,4,1],10:[1,1,2,1]}
+ };
+ function exposure(id,q,u,duration,reduced){
+   const steps=sequences[id]?.[q.peak],boss=!!steps;
+   if(u<.5){
+    if(!boss||reduced||duration<.42)return u>=.325?q.pre||0:0;
+    return u<.115?0:u<.255?steps[0]:q.pre||steps[1];
+   }
+   const v=(u-.5)*2;
+   if(!boss||reduced)return v<(q.follow?.46:.62)?q.peak:v<.78?q.follow||0:0;
+   // 不在同一姿势停上半秒。重击落地时保留一小段停顿。
+   return v<(id===8?.34:.28)?q.peak:v<.54?steps[2]:v<.78?steps[3]:0
+ }
+ const roles=['spear','chain','spell','book','coil','spear','spell','chop','stone','gun','scale','chain','wing','needle','gun','spear','sun','claw'];
+ function late(id,t,gait,move,wind,cast,hit,u,onStrike,enabled){
+  if(!enabled||id>=18&&id<=35)return null;
+  const style=roles[id]||(['chain','gun','spear','claw','claw','spear','chop','claw','spear'][id-36]);
+  const thrust=style==='spear'||style==='claw',heavy=style==='stone'||style==='chop'||style==='chain';
+  const air=style==='wing'||style==='sun'||style==='spell'||style==='needle'||style==='coil';
+  const beat=t*(id===16?1.24:heavy?1.6:air?1.82:2.06)+id*.94;
+  const rest=(1-max(wind,cast,hit))*(1-.55*move)*(id===16?.47:1);
+  const inhale=sin(beat)*rest,lag=sin(beat-.78)*rest,plant=sin(gait-.35)*move;
+  const press=onStrike?max(wind*.84,bell(u,.02,.28,.5)):wind;
+  const snap=onStrike?bell(u,.435,.515,.69):cast*.5;
+  const after=onStrike?bell(u,.55,.73,.98):0;
+  const side=id===9?-1:1,travel=thrust?3.5:heavy?1.9:air?1.15:2;
+  const push=style==='gun'?-2.9:travel;
+  return {style,press,snap,after,lag,plant,inhale,
+   x:side*(.7*lag+(air?1.25:.74)*plant-travel*.66*press+push*snap+push*.29*after-.85*hit),
+   y:air?-1.74*inhale-2.3*press+1.9*snap:((heavy?2.2:1.1)*press-.58*inhale+.52*plant+(heavy?1.14:-.54)*snap),
+   r:side*(.013*lag+.017*plant+(heavy?-.059:-.035)*press+(style==='gun'?-.055:thrust?.064:.043)*snap+.024*after-.039*hit)}
+ }
+ // 白昼议长。在身后绘制日蚀，危险区、弹道和碰撞盒仍由原战斗层负责。
+ function eclipse(g,t,phase,wind,cast,reduced,gallery,cel){
+  const late=phase===3,mid=phase===2;
+  const gold=late?'#ff7943':mid?'#ffb13c':'#ffce67',light=late?'#ffd886':'#fff1b4';
+  const shade=late?'#280d1b':'#0c0815';
+  const press=reduced?0:wind,release=reduced?0:cast;
+  const still=1-max(press,release),slow=reduced?0:sin(t*.93)*still;
+  const r=40+(phase-1)*1.55-press*4+release*2.8+slow*.5;
+  const arc=(d,a,b,c,w)=>{
+   g.beginPath();g.arc(0,0,d,a,b);g.strokeStyle=c;g.lineWidth=w;g.stroke()
+  };
+  g.save();
+  g.translate(0,-50);g.lineCap='butt';g.lineJoin='miter';
+  const base=g.globalAlpha;
+  g.globalAlpha=base*(gallery?.93:reduced?.13:.23+press*.18);
+  g.fillStyle='#090713';g.beginPath();g.arc(0,0,r,0,2*PI);g.fill();
+  g.globalAlpha=base*(gallery?.96:reduced?.49:.68+.2*max(press,release));
+  arc(r,0,2*PI,shade,3.4);
+  arc(r,.055*PI,1.945*PI,gold,late?2.15:1.48);
+  arc(r-1.3,.73*PI,1.46*PI,light,.76);
+  arc(r-1.3,1.54*PI,1.91*PI,light,.76);
+  if(phase>1){
+   const gap=.04+.07*press;
+   for(let j=0;j<7;j++){
+    const a=1.5*PI+(j-3)*.49+.016*slow;
+    arc(r+3.6,a-.235+gap,a+.235-gap,gold,.89);
+    if(late)arc(r+5.3,a-.22+gap,a+.04,light,.45)
+   }
+  }
+  // 本体自带七刃。切到单独的招式帧时由画笔接续，避免出现两排刀尖。
+  if(cel&&!reduced){
+   for(let j=-3;j<=3;j++){
+    const d=1-Math.abs(j)/3;
+    const reach=51+4*d+phase*.7+release*4-press*5+slow*.5;
+    const w=2.36+.95*d+.32*phase,y=r-6;
+    g.save();g.rotate(j*(.52-.198*press+.062*release)+.018*slow);
+    g.beginPath();g.moveTo(-w*.46,-y);g.lineTo(-w,-r-1);g.lineTo(0,-reach);
+    g.lineTo(w,-r-1);g.lineTo(w*.46,-y);g.closePath();
+    g.fillStyle=shade;g.fill();g.strokeStyle=gold;g.lineWidth=1;g.stroke();
+    g.beginPath();g.moveTo(-w*.66,-r-1);g.lineTo(0,-reach+2);
+    g.lineTo(.1,-y);g.fillStyle=light;g.fill();
+    g.restore()
+   }
+  }
+  g.restore()
+ }
+ return {early,late,exposure,eclipse}
+})();
+</script></head>
 <body>
 <header><i class="seal">武</i><strong>百怪图鉴</strong><small>武林幸存者　／　第四、五幕</small><a href="./">回到游戏</a></header>
 <main>
 <section class="library"><h2>出场名册<span>共 45 位</span></h2><nav id="filters" aria-label="选择图鉴分类"></nav><div id="roster" aria-label="选择对手"></div></section>
 <section class="stage"><div><div id="which"></div><h1></h1></div><canvas id="mat" aria-label="动作演示"></canvas>
 <div id="control"><div id="current"></div><button id="play">暂停</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="动作进度"><button id="speed">1×</button></div></section>
-<section class="acts"><h2>动作拆解<span id="counter"></span></h2><div id="moves" aria-label="选择动作"></div><button id="cycle" aria-pressed="false" title="切换单次、单招循环或依次播放">播放方式 · 单次</button></section>
+<section class="acts"><h2>动作拆解<span id="counter"></span></h2><div id="moves" aria-label="选择动作"></div><button id="cycle" aria-pressed="false" title="切换单次、单招循环、依次播放或实战节奏">播放方式 · 单次</button></section>
 </main></body></html>
