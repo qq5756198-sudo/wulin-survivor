@@ -1,0 +1,14 @@
+/* 只在标题与设置显示开关，战斗画面不增加覆盖层。 */
+#ui#ui .tl105 .snd109{position:absolute;top:max(14px,calc(var(--st) + 6px));right:max(16px,calc(var(--sr) + 8px));z-index:2}
+#ui#ui .snd109button{font:600 14px/1 var(--font-body,sans-serif)!important;display:inline-flex;gap:6px;justify-content:center;align-items:center;min-height:42px;padding:9px 14px!important;border-radius:9px;cursor:pointer;color:#ffdd98!important;white-space:nowrap;background:#17151eec!important;border:1px solid #d5a85a87!important;box-shadow:0 2px 7px #0005;touch-action:manipulation}
+#ui#ui .snd109button[data-action=open],#ui#ui .snd109button[data-action=retry]{border-color:#f2c871!important}
+#ui#ui .snd109button:focus-visible{outline:2px solid #ffe5b1;outline-offset:3px}
+#ui#ui .snd109button:active{transform:scale(.97)}
+#ui#ui .snd109button[data-action=open] .wave,#ui#ui .snd109button:not([data-action=open]) .cross{display:none}
+#ui#ui .set105 .sb105>.snd109{grid-column:1/-1;display:flex;align-items:center}
+#ui#ui .snd109 #snd109state{font-size:14px!important;line-height:1.32;flex:1;text-align:left}
+@media(max-aspect-ratio:1/1){
+ #ui#ui .tl105 .snd109{top:max(9px,calc(var(--st) + 5px));right:max(12px,calc(var(--sr) + 4px))}
+ #ui#ui .tl105 .title.t2 .act{left:max(14px,var(--sl));right:124px;text-align:left;line-height:1.28;top:max(16px,calc(var(--st) + 10px));font-size:13px!important}
+ #ui#ui .tl105 .snd109button{padding:9px 10px!important}
+}

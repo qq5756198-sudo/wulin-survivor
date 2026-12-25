@@ -73,5 +73,5 @@ function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.
  const IC={meta:'swap-bag',life:'scroll-unfurled',cdx:'open-book',gallery74:'evil-minion',book77:'compass',records97:'notebook',set:'spanner',fs:'extra-time'},SH={meta:'遗物',life:'生平',cdx:'名册',gallery74:'图鉴',book77:'航行簿',records97:'武学',set:'设置',fs:'全屏'};
  for(const b of [...row.children]){if(b===go){main.appendChild(b);continue}if(/^(re\d|duoOpen90)$/.test(b.id)||!IC[b.id]){b.id==='duoOpen90'?sub.appendChild(b):sub.prepend(b);continue}
   const full=b.textContent.trim(),num=(/· (.+)$/.exec(full)||[])[1];b.classList.add('ti105');b.title=full;b.setAttribute('aria-label',full);b.innerHTML=svg105(IC[b.id])+'<span>'+SH[b.id]+'</span>'+(num&&num!=='0'?'<small>'+esc(num)+'</small>':'');tools.appendChild(b)}
- row.replaceWith(main);main.after(sub);el.appendChild(tools);el.querySelector('.stampbox')?.remove();
+ row.replaceWith(main);main.after(sub);el.appendChild(tools);el.querySelector('.stampbox')?.remove();Audio109.mount(el);
  const h=el.querySelector('.help');if(h&&bestGet().floor)h.remove()}

@@ -10,6 +10,7 @@ const Pages105=(()=>{
   const el=root(),b=el?.querySelector('.sb105'),h=el?.querySelector('.sh105');if(!el?.classList.contains('set105')||!b||!h||h.querySelector('.cdxt'))return;
   const touch=TOUCH.dev,names=['画面','声音和震动',touch?'操作':'按键'];h.insertAdjacentHTML('beforeend',tabs(names,tab));
   for(const r of b.querySelectorAll('.setrow,.row97')){const s=r.querySelector('span'),n=(s?.textContent||'').trim(),t=PAGE[n]??0;r.dataset.pg=t;if(!dev&&/帧数显示|数值监控/.test(n))r.dataset.pg='x';if(TIP[n]&&!s.querySelector('small')){const m=document.createElement('small');m.textContent=TIP[n];s.appendChild(m)}}
+  Audio109.mount(b,true);
   for(const e of b.querySelectorAll('.setnote'))e.dataset.pg='x';
   for(const e of b.children)if(!e.dataset.pg&&!e.classList.contains('settingsExtra97'))e.dataset.pg=2;
   const show=()=>{for(const e of b.querySelectorAll('[data-pg]'))e.classList.toggle('off105',e.dataset.pg!==String(tab));h.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('ghost',+x.dataset.tab!==tab));b.scrollTop=0};
