@@ -54,18 +54,18 @@ addEventListener('pageshow',()=>Fx105.clear());
  // 范围预警：石头裂开、从中间往外烧红，烧到边就落招
  guard('field',(g,x,y,r,k,p,t,low,inner=0,safe=false,kind='',active=false)=>{if(!(r>1))return;k=sat(k);g.save();g.translate(x,y);const A=g.globalAlpha,ring=(R,w,c,a=1)=>{if(R<=0)return;g.globalAlpha=A*a;g.lineWidth=w;g.strokeStyle=c;g.beginPath();g.arc(0,0,R,0,TAU);g.stroke()};
   const shape=R=>z=>{circ(g,R,z);if(inner>0&&inner<R)circ(g,inner,z)};
-  if(safe){g.globalAlpha=A*.8;F.area(g,'safe',null,shape(r));ring(r+2,5,'#04100d',.45);ring(r-1.5,3,'#6ff0c8',.95);g.globalAlpha=A;g.lineWidth=5;g.lineCap='round';g.strokeStyle='#e9fff6';g.beginPath();g.arc(0,0,r-5,-PI/2,-PI/2+TAU*k);g.stroke();g.restore();return}
-  const zn=F.zone();if(active){g.globalAlpha=A*.8;F.area(g,zn?zn.n:'crust',zn?zn.h:F.pr(p),shape(r));if(kind==='vortex'||p.k==='void'){g.globalAlpha=A*.85;F.put(g,'swirl',F.pr(p),0,0,r*2,r*2,-t*2)}ring(r+2,5,'#12060a',.4);ring(r-1.2,2.6,'#ff6a45',.95);if(inner)ring(inner,3,'#7df0cc');g.restore();return}
-  g.globalAlpha=A*.88;zn?F.area(g,zn.n,zn.w,shape(r)):F.area(g,'warn',null,shape(r));
-  const R=inner>0?inner+(r-inner)*k:r*(.12+.88*k);g.globalAlpha=A*(.42+.5*k);zn?F.area(g,zn.n,zn.h,shape(R)):F.area(g,'hot',null,shape(R));
-  if(!low){g.globalAlpha=A*(.12+.35*k*k);F.flare(g,0,0,r*1.05,zn?zn.c:'#ff4a20',1)}
-  ring(r+2,5,'#14060a',.5);ring(r-1.4,2.8,'#ff5236',.8+.2*k);if(R<r-3)ring(R,2.4,'#ffd38a',.75);if(inner)ring(inner,3.4,'#7df0cc');
+  if(safe){g.globalAlpha=A*.8;F.area(g,'safe',null,shape(r));ring(r+1,7,'#02100f',.85);ring(r-1.5,3.5,'#67ffcd',1);g.globalAlpha=A;g.lineWidth=5;g.lineCap='round';g.strokeStyle='#e9fff6';g.beginPath();g.arc(0,0,r-5,-PI/2,-PI/2+TAU*k);g.stroke();g.restore();return}
+  const zn=F.zone();if(active){g.globalAlpha=A*.59;F.area(g,zn?zn.n:'crust',zn?zn.h:F.pr(p),shape(r));if(kind==='vortex'||p.k==='void'){g.globalAlpha=A*.58;F.put(g,'swirl',F.pr(p),0,0,r*2,r*2,-t*2)}ring(r+2,5,'#12060a',.4);ring(r-1.2,2.6,'#ff6a45',.95);if(inner)ring(inner,3,'#7df0cc');g.restore();return}
+  g.globalAlpha=A*.56;zn?F.area(g,zn.n,zn.w,shape(r)):F.area(g,'warn',null,shape(r));
+  const R=inner>0?inner+(r-inner)*k:r*(.12+.88*k);g.globalAlpha=A*(.26+.42*k);zn?F.area(g,zn.n,zn.h,shape(R)):F.area(g,'hot',null,shape(R));
+  if(!low){g.globalAlpha=A*(.06+.16*k*k);F.flare(g,0,0,r*1.05,zn?zn.c:'#ff4a20',1)}
+  ring(r+1,6,'#14060a',.76);ring(r-1.4,2.9,'#ff6143',.86+.14*k);if(R<r-3)ring(R,2.4,'#ffd38a',.75);if(inner)ring(inner,3.4,'#7df0cc');
   if(kind==='vortex'&&!low){g.globalAlpha=A*.5;F.put(g,'swirl',F.pr(p),0,0,r*1.9,r*1.9,-t*2)}g.restore()});
  // 直线预警：裂缝从起点烧到终点；发射：一道实心光柱
  guard('beam',(g,P,r,u,p,t,low,fire=false,enemy=true)=>{if(!P||P.length<2||!(r>0))return;r=max(2,r);u=sat(u);const a=P[0],b=P.at(-1),ang=atan2(P[1].y-a.y,P[1].x-a.x),A=g.globalAlpha;g.save();
   if(!fire){const zn=F.zone(),n=P.length-1,z=u*n,i=min(n-1,floor(z)),f=z-i,q={x:P[i].x+(P[i+1].x-P[i].x)*f,y:P[i].y+(P[i+1].y-P[i].y)*f},H=P.slice(0,i+1);H.push(q);
-   g.globalAlpha=A*.45;F.line(g,P,2*r+4,'#12060a');g.globalAlpha=A*.78;F.line(g,P,2*r,'#ff4a30');g.globalAlpha=A;F.line(g,P,max(2,2*r-5),'#24060a');F.line(g,P,max(2,2*r-5),zn?F.pat(g,zn.n,zn.w):F.pat(g,'warn'),F.Z);
-   if(u>.01){g.globalAlpha=A*(.55+.45*u);F.line(g,H,max(2,2*r-5),zn?F.pat(g,zn.n,zn.h):F.pat(g,'hot'),F.Z)}
+   g.globalAlpha=A*.68;F.line(g,P,2*r+4,'#12060a');g.globalAlpha=A*.95;F.line(g,P,2*r,'#ff694b');g.globalAlpha=A*.84;F.line(g,P,max(2,2*r-5),'#24060a');F.line(g,P,max(2,2*r-5),zn?F.pat(g,zn.n,zn.w):F.pat(g,'warn'),F.Z);
+   if(u>.01){g.globalAlpha=A*(.32+.42*u);F.line(g,H,max(2,2*r-5),zn?F.pat(g,zn.n,zn.h):F.pat(g,'hot'),F.Z)}
    if(!low){g.globalAlpha=A*.9;F.put(g,'charge',F.pr(p),a.x,a.y,r*3.2,r*3.2,-t*5);F.flare(g,q.x,q.y,r*1.6,zn?zn.c:'#ffb060',.7)}g.restore();return}
   const k=1-u*u,pk=F.pr(p),pull=t*-900;g.globalAlpha=A*k*.55;if(!low)F.ribbon(g,P,r*3.1,pk,pull);if(enemy){g.globalAlpha=A*k*.7;F.line(g,P,2*r,'#ff5236')}g.globalAlpha=A*k;F.ribbon(g,P,r*2*(1.06-.5*u),pk,pull);
   if(!low){F.flare(g,a.x,a.y,r*2.2,p.c,.8);F.put(g,'burst',pk,b.x,b.y,r*4.4,r*4.4,ang,floor(2+u*5));F.put(g,'star',pk,a.x,a.y,r*2.6,r*2.6,t*3)}g.restore()});

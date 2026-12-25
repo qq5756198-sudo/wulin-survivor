@@ -22,12 +22,12 @@ const Got105=(()=>{
  {const f=note;note=function(t){try{if(typeof t==='string'&&battle&&run&&state==='battle'&&RE.test(t))hear(t)}catch(e){wlErr(e,'got105')}return f.apply(this,arguments)}}
  // 选完以后：和选之前比一比，变了什么就列什么
  let was=null,name='';
- const snap=()=>({hp:run.hp,max:S.maxHp,cr:run.crystals,sk:{...run.skills},rel:[...run.relics],dmg:S.dmg,crit:S.crit,cm:S.critMul,armor:S.armor,speed:S.speed,dodge:S.dodge});
+ const snap=()=>({hp:Math.ceil(run.hp),max:S.maxHp,score:run.score2||0,cr:run.crystals,sk:{...run.skills},rel:[...run.relics],dmg:S.dmg,crit:S.crit,cm:S.critMul,armor:S.armor,speed:S.speed,dodge:S.dodge});
  const keep=()=>{if(run&&S&&state!=='battle')was=snap()};
  document.addEventListener('click',e=>{const c=e.target?.closest?.('button');if(!c||c.closest('.vnlayer'))return;keep();if(!c.matches('.ok105,.tk,.pick88'))name=''},true);
  const mark=c=>{keep();name=(c.querySelector('.name,b')?.textContent||'').trim()};
  function diff(a,b,cash=true){const o=[],n=(v,t,u='')=>{if(v)o.push([t+' '+(v>0?'+':'-')+Math.abs(v)+u,v>0])},r=Math.round;
-  n(r(b.max-a.max),'生命上限');n(r(b.hp-a.hp),'生命');if(cash)n(r(b.cr-a.cr),'晶石');n(r((b.dmg/a.dmg-1)*100),'伤害','%');n(r((b.crit-a.crit)*100),'暴击率','%');n(r((b.cm-a.cm)*100),'暴击伤害','%');n(r(b.armor-a.armor),'护甲');n(r((b.speed/a.speed-1)*100),'移速','%');n(r(((b.dodge||0)-(a.dodge||0))*100),'闪避','%');
+  n(r(b.max-a.max),'生命上限');n(r(b.hp-a.hp),'生命');if(cash)n(r(b.cr-a.cr),'晶石');n(b.score-a.score,'积分');n(r((b.dmg/a.dmg-1)*100),'伤害','%');n(r((b.crit-a.crit)*100),'暴击率','%');n(r((b.cm-a.cm)*100),'暴击伤害','%');n(r(b.armor-a.armor),'护甲');n(r((b.speed/a.speed-1)*100),'移速','%');n(r(((b.dodge||0)-(a.dodge||0))*100),'闪避','%');
   for(const k in b.sk)if(SK[k]&&b.sk[k]!==a.sk[k])o.push([a.sk[k]?SK[k].n+' '+a.sk[k]+' 重到 '+b.sk[k]+' 重':'学会 '+SK[k].n,true]);
   for(const k of b.rel)if(!a.rel.includes(k)&&RELICS[k])o.push(['得到 '+RELICS[k].n+'：'+RELICS[k].d,true]);return o}
  const f=resultPanelBase;resultPanelBase=function(title,msg){
@@ -35,13 +35,17 @@ const Got105=(()=>{
   try{const at=UI.querySelector('.sb105,.panel>p');if(from&&at?.appendChild&&run){const D=diff(from,snap()),d=document.createElement('div');d.className='gain105';
     if(what){const h=document.createElement('b');h.textContent='你选了：'+what;d.appendChild(h)}
     for(const [t,good] of D){const s=document.createElement('span');s.textContent=t;if(!good)s.className='bad';d.appendChild(s)}
-    if(D.some(x=>/生命/.test(x[0]))){const s=document.createElement('span');s.className='now';s.textContent='现在生命 '+Math.ceil(run.hp)+' / '+S.maxHp;d.appendChild(s)}else if(!D.length&&what){const s=document.createElement('span');s.className='now';s.textContent='身上没有变化';d.appendChild(s)}
+    if(D.some(x=>/生命/.test(x[0]))){const s=document.createElement('span');s.className='now';s.textContent='现在生命 '+Math.ceil(run.hp)+' / '+S.maxHp;d.appendChild(s)}
     if(d.childNodes.length)at.tagName==='P'?at.after(d):at.appendChild(d)}}catch(e){wlErr(e,'got105')}return r};
- // 商队：买下的药当场就吃，说清楚回了多少
- document.addEventListener('click',e=>{const b=e.target?.closest?.('[data-buy]');if(!b||b.disabled||!run)return;const it=b.closest('.shopitem')||b.parentElement,nm=it?.querySelector('.nm'),ds=it?.querySelector('.ds')?.textContent||'';if(!nm)return;
-  const n=(nm.childNodes[0]?.textContent||nm.textContent).replace(/\s*·\s*遗物\s*$/,'').trim(),a=snap();
-  setTimeout(()=>{try{if(!run)return;const s=snap();if(s.cr>=a.cr)return;const D=diff(a,s,false).map(x=>x[0]).filter(t=>!t.startsWith('得到 '));show(n,ds+(D.length&&!D.every(t=>ds.replace(/\s/g,'').includes(t.replace(/\s/g,'')))?'（'+D.join('，')+'）':'')+(/生命/.test(ds)?life():''),{verb:verb(n)||'买到'})}catch(x){wlErr(x,'got105')}},0)},true);
- return {show,mark,hear}
+ // 同一次交易同步取差值，避免刷新或离开后混算其他奖励。
+ function bought(it,from){
+  try{
+   const now=snap(),D=diff(from,now,false).map(x=>x[0]).filter(t=>!t.startsWith('得到 '));
+   const effect=it.relic?it.d:D.join('，')||it.d;
+   show(it.n,effect+(from.hp!==now.hp||from.max!==now.max?life():''),{verb:verb(it.n)||'买到'})
+  }catch(e){wlErr(e,'got105.buy')}
+ }
+ return {show,mark,hear,snap,diff,bought}
 })();
 // ================= V105：完美闪避 =================
 {const f=perfectDodge;perfectDodge=function(){const b=battle,was=b&&b.pdT,r=f.apply(this,arguments);if(b&&b.pdT!==was){b.pd105=b.time;tone(880,1760,.13,.07,'triangle');if(TOUCH.dev&&navigator.vibrate)try{navigator.vibrate(18)}catch(_){}}return r}}

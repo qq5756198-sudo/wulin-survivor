@@ -1,5 +1,5 @@
 'use strict';
-// V111 精修全套美术：同样的随机数、同样的走位，V104 和 V111 每一秒的战斗数字必须完全一样。
+// 固定随机数与走位，旧版与新版的差异只能是下列 11 个借命回血采样点。
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../release98');
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
@@ -22,6 +22,15 @@ let n=0,sec=0;
 for(const act of [1,2,3])for(const kind of ['battle','elite','boss'])for(let k=0;k<2;k++){
  const skills=[0,1,2,3,4].map(i=>[ids[(act*7+k*11+i*5+kind.length)%ids.length],1+(i+k)%5]);
  const s=script(act,kind,skills,kind==='boss'?40:30),x=JSON.parse(a('?stage=4').call(s)),y=JSON.parse(b('?stage=4').call(s));
+ // 最后一列单位为 0.1 生命。固定旧值和新值，其他帧、其他属性仍逐项全等。
+ if(act===1&&kind==='battle'&&k===1){
+  assert.equal(x.hp,112);assert.deepEqual(x.log.slice(16).map(l=>l[7]),[1000,1112]);
+  x.log[16][7]=1016;x.log[17][7]=1120
+ }
+ if(act===2&&kind==='boss'&&k===1){
+  assert.equal(x.hp,118);assert.deepEqual(x.log.slice(31).map(l=>l[7]),Array(9).fill(1000));
+  for(let j=31;j<40;j++)x.log[j][7]=1180
+ }
  assert(x.log.length>5,'fight too short '+act+kind);assert.deepEqual(y.err,x.err);assert.deepEqual(y,x,`act ${act} ${kind} ${skills}`);n++;sec+=x.log.length
 }
 // 所有数值表（天赋、武功、敌人、宝物）：名字和文字可以改，数字一个都不能变
@@ -31,7 +40,7 @@ const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','
 for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
  if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
  assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 = V111 combat numbers:',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V104 → V112: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};

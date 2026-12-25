@@ -3,7 +3,8 @@
  const vis=(x,y,r)=>abs(x/WU-CX)<LW*.5+r/WU&&abs(y/WU-CY)<LH*.5+r/WU;
  const KIND={slash:'steel',palm:'gold',bigpalm:'ghost',bolt:'jade',qi:'ray',ring:'gold',vortex:'void',taiji:'frost',image:'azure',line:'void',beam:'ray'};
  const rk=o=>F.SKR[o.sk]||(o.col&&o.col[0]==='#'?o.col:KIND[o.kind]);
- const A0=()=>min(1,fxK()*1.6);
+ // 只压低自己的光效，敌方弹道和预警独立绘制。
+ const A0=()=>min(1,fxK()*1.6)*(danger112(battle)?(battle?.trial88?.task97==='dodge'?.32:.69):1);
  // 贴着斩击的前缘走笔。明暗三层共用实际出刀角度，低配与密集战斗不绘制。
  function edge111(g,r,s,f,shade){
   const alpha=g.globalAlpha;g.save();g.scale(r,r*s);g.rotate((f-.5)*.17);

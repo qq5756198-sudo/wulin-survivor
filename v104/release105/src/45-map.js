@@ -1,6 +1,14 @@
 // ================= V105：天塔地图。先看这一站有什么，再决定进不进 =================
-const NODE105={battle:['crossed-swords','#e2604a','#8e291d'],elite:['crowned-skull','#f0a040','#8f4a12'],dream:['night-sleep','#8c78e0','#46368f'],event:['perspective-dice-six-faces-random','#5ea6e6','#235a92'],shop:['shop','#3fae8d','#1a6452'],rest:['meditation','#62b36a','#27643a'],boss:['dragon-head','#e2483d','#7c1a1c'],fogq:['uncertainty','#77707f','#3a3542'],treasure:['open-treasure-chest','#e8b04b','#84571a'],gamble:['rolling-dices','#c776d8','#6a2f7c']};
-const TELL105={dream:['旧友来访。能学一门武功，或者拿一件遗物。','不用打'],event:['有得有失，选完马上见效。','不用打'],shop:['买药、秘籍和遗物，还能花晶石换一批货。','不用打'],rest:['回复 35% 生命，或者练一晚拳，或者把一门武功推高一重。','不用打'],fogq:['走近了才看得清是什么。','']};
+const NODE105={
+ altar:['sword-altar','#eb706b','#892e43'],black:['two-coins','#da97e5','#572775'],ambush:['claw-slashes','#fe8846','#81331d'],
+ battle:['crossed-swords','#e2604a','#8e291d'],elite:['crowned-skull','#f0a040','#8f4a12'],dream:['night-sleep','#8c78e0','#46368f'],event:['perspective-dice-six-faces-random','#5ea6e6','#235a92'],shop:['shop','#3fae8d','#1a6452'],rest:['meditation','#62b36a','#27643a'],boss:['dragon-head','#e2483d','#7c1a1c'],fogq:['uncertainty','#77707f','#3a3542'],treasure:['open-treasure-chest','#e8b04b','#84571a'],gamble:['rolling-dices','#c776d8','#6a2f7c']};
+const TELL105={
+ altar:['献血提升武功，交晶石换遗物，也可以砸掉祭坛。','不用打'],
+ ambush:['虫群会从四面扑来。敌人更多，时间更短。','准备迎战'],
+ black:['用晶石购买药品、武功或遗物。','不用打'],
+ treasure:['外星遗迹里有一只宝箱，先看看机关。',''],
+ gamble:['选一项试炼，完成后领取奖励。',''],
+ dream:['旧友来访。能学一门武功，或者拿一件遗物。','不用打'],event:['有得有失，选完马上见效。','不用打'],shop:['买药、秘籍和遗物，还能花晶石换一批货。','不用打'],rest:['回复 35% 生命，或者练一晚拳，或者把一门武功推高一重。','不用打'],fogq:['走近了才看得清是什么。','']};
 // 这一层会遇到谁：和战斗里挑怪用同一份名单
 function foes105(f){const out=[];try{const n=actN(),si=sceneIdx(f);const add=k=>{if(k&&!out.includes(k)&&MONK[k]&&Art74.idOf({sk:k})!=null)out.push(k)};
   const skin=(A3()?line3():curLine()).skin||{};if(!A3())for(const m of MONS)if(m.sc&&m.sc.includes(si))add(m.k);for(const l of Object.values(skin))for(const k of l)add(k)}catch(e){wlErr(e,'foes105')}return out.slice(0,3)}
