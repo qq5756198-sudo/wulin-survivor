@@ -1,24 +1,31 @@
-# 武林幸存者 · V112
+# 武林幸存者 · V113
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?stage=5)　[挑战白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?stage=5)　[挑战白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[白昼议长立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/foes.html?id=16&demo=1&portrait=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/foes.html?id=0&demo=1)
+[白昼议长立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/foes.html?id=16&demo=1&portrait=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/foes.html?id=0&demo=1)
 
 ## 本次更新
+
+- 奇遇可以当场拿钱、补血或练功，也可以换几场助战，或约定打赢后领取回报。选项会写明还需赢几场，行囊里的「奇遇回报」可以查看进度。
+- 例如捡到会跑的蘑菇，可以趁热喝汤保命，种下去等它长成，或练习完美闪避回血。已满血时，喝汤改为增加生命上限和当前生命。
+- 五位议长的旧事保留遗物和剧情，走委托会领到 30 晶石和各自不同的奖励。第四幕的救援、密道与旧人重逢仍然取决于你的行动。
+- [第四幕临时试玩](https://raw.githack.com/qq5756198-sudo/wulin-survivor/60e21a10945ea149717d423c285f1b77504a01bc/v104/dist/client/index.html?stage=4) · [奖励规则与测试](docs/releases/v113.md) · [事件回归测试](v104/release105/test-events113.cjs)
+
+## 往期更新
+
+### V112
 
 - 商队和黑市显示药品本次能回多少生命，满血时不能购买即时回血药。借命、遗物和天赋的上限加成全部算完再限血。战斗临时加成在结算时结束。
 - 给二丫送副本会显示实际获得的生命和积分。武当茶按常驻上限加 20 再回满。宝箱补丸显示实际回血量，抽取次数、固定晶石和开局加赠分开计数。
 - 祭坛、黑市和虫潮伏击各有图标和说明。第 7 层后仍接跨星联战「火海围攻」。三步过阵的陪练免伤，需要在攻击命中时冲刺闪避 3 次。
 - 战况密集时用金色短线标出主角位置，调暗己方技能和弹幕。调整红色预警的填色与边界，竖屏奖励卡和药品说明可以纵向阅读。
 - [第四、五幕临时试玩](https://raw.githack.com/qq5756198-sudo/wulin-survivor/b6c73a63521b13c99060644cb7b47a74ca0943fe/v104/dist/client/index.html?stage=test)可选配装，正常进度仍从首页继续。查看[回归记录](docs/releases/v112.md)及[专项测试](v104/release105/test-life112.cjs)。
-
-## 往期更新
 
 ### V111
 
@@ -44,7 +51,7 @@
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-f8283e59ffc1.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-474ebc16940a.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
@@ -63,7 +70,7 @@ npm run dev
 
 打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取 215 张独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V112 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V113 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -81,4 +88,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V112 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V113 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+
