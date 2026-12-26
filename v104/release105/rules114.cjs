@@ -48,6 +48,8 @@ module.exports=({rep,read,here})=>{
  rep("const use=tUse;tUse=function(){","const use=tUse;tUse=function(){if(Elite114.modern())return Elite114.use();");
  rep("setInterval(()=>{const T=run&&run.teq&&TAL[run.teq];","setInterval(()=>{if(Elite114.modern())return Elite114.pad(q,battle);const T=run&&run.teq&&TAL[run.teq];");
  rep("put(mob73tal,!t?","if(Elite114.modern())return put(mob73tal,Elite114.display(b).label);put(mob73tal,!t?");
+ // Canvas 会忽略 lineWidth=0，导致就绪时的字沿用进度环的粗描边。
+ rep("g.lineWidth=o.st??max(2.5,size*.17);g.strokeStyle=o.sc||'#0b0a0fd9';if(g.lineWidth)P.strokeText.call(g,t,x,y,o.m||9999);","if(o.st!==0){g.lineWidth=o.st??max(2.5,size*.17);g.strokeStyle=o.sc||'#0b0a0fd9';P.strokeText.call(g,t,x,y,o.m||9999)}");
  rep("dial(W-44,y,34,'夺','Q',","if(Elite114.modern()){const q=Elite114.display(b);return dial(W-44,y,34,q.mark,'Q',q.label,q.k,q.c,q.on||q.ready,q.off)}dial(W-44,y,34,'夺','Q',");
  // 游戏时间驱动第二段与变身。伤害通过已有战斗结算，不在角色对象挂全局定时器。
  rep("Road113.dash(b,p);","Road113.dash(b,p);Elite114.dash(b,p);");
