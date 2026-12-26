@@ -1,0 +1,32 @@
+'use strict';
+// 复用 V112 的事件入口、剧情标记与胜利流程，保留旧存档的原有状态。
+module.exports=({rep})=>{
+ rep("function choose(e,full=false){","function choose(e,full=false){return Road113.choices(e,raw113(e),full)}\n function raw113(e){");
+ rep("     if(/^(回复|回满)[\\d 生命%]+$/.test(desc)&&run.hp>=S.maxHp)return money(t,30);","");
+ rep("   if(full)return [...pin,...ok];\n   const priority=[...pin,...ok.filter(o=>o.tag)];\n   const rest=ok.filter(o=>!o.tag);\n   let list=[...priority,...(e.pool?shuffle(rest):rest)].slice(0,3);\n   if(!list.length)list=[money('帮忙跑腿',40)];\n   if(list.length<2)list.push(upgrade('在旁观摩'));\n   if(list.every(o=>o.trial||/失去|扣|花 |生命 -|押|输掉/.test(o.d)))list[list.length-1]=money('替他们跑腿',35);\n   return list","   return [...pin,...ok];");
+ rep("let closed=false,chosen=returning,dispose=null;","let closed=false,chosen=returning,dispose=null;const wage=Road113.commission(it.id);");
+ rep("}else run.crystals+=30;\n        if(it.after)","}else wage.r();\n        if(it.after)");
+ rep("i?'晶石 +30':esc(it.d)","i?esc(wage.d):esc(it.d)");
+ rep("award==='委托报酬'?'<b>晶石 +30</b>'","award==='委托报酬'?'<b>'+esc(wage.d)+'</b>'");
+ rep("const info=returning?'':\n        '<div class=\"prize77\">'","const info=returning||!chosen?'':\n        '<div class=\"prize77\">'");
+ rep("award||'选第一项可得遗物'","award||'随身遗物'");
+ rep("const opts=ev.pool.filter(o=>!o.need||o.need());","const opts=Road113.route(a,routeK(),ev.pool).filter(o=>!o.need||o.need());");
+ rep("rar:i?1:3,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o===QEV[3][2].pool[1]?juryText112():o.d","rar:2,seal:sealHtml(ev.ic,'alien'),name:o.t,desc:o.d");
+ rep("const opts=dr.o()","const opts=Road113.dream(dr,dr.o())",2);
+ rep("function choicePanel(sub,title,text,ic,illus,opts){","function choicePanel(sub,title,text,ic,illus,opts){\n  opts=Road113.facility(illus,opts);");
+ rep("const el=setUI(`<div class=\"panel\" style=\"max-width:640px\"><div class=\"sub\" style=\"letter-spacing:.03em\">打 坐","Road113.rest(opts);\n  const el=setUI(`<div class=\"panel\" style=\"max-width:640px\"><div class=\"sub\" style=\"letter-spacing:.03em\">打 坐");
+ rep("const tip=(note88?note88+' · ':'')+summary(s,o.d);","const gain113=summary(s,'');const tip=(note88?note88+' · ':'')+(gain113?gain113+(o.wait?' · '+o.wait:''):o.d);");
+ rep("const tip=z.title99?","let tip=z.title99?");
+ rep("'保住了最后一点生命');","'保住了最后一点生命');if(ok&&!z.title99&&z.o.wait&&!tip.includes(z.o.wait))tip+=' · '+z.o.wait;");
+ rep("Quest88.enter(battle);","Quest88.enter(battle);Road113.enter(battle);");
+ rep("if(run.flags.wanxiang)run.hp=Math.max(1,run.hp-S.maxHp*.08);","if(run.flags.wanxiang)run.hp=Math.max(1,run.hp-S.maxHp*.08);if(run.flags.donor113)run.hp=Math.max(1,run.hp-S.maxHp*.06);");
+ rep("p.needRelease=true;sfx('dash');fxSpr('dust',p.x,p.y+28","p.needRelease=true;Road113.dash(b,p);sfx('dash');fxSpr('dust',p.x,p.y+28");
+ rep("b.pdT=b.time+1.2;b.pcT=b.time+2.5;","b.pdT=b.time+1.2;b.pcT=b.time+2.5;Road113.dodge(b);");
+ rep("if(Charms86.block(d))return;Tour97.hitBy(battle,d);","if(Charms86.block(d)||Road113.block(battle,p))return;Tour97.hitBy(battle,d);");
+ rep("run.hp-=d;p.inv=.7;battle.lastHurtT=","run.hp-=d;Road113.took(battle);p.inv=.7;battle.lastHurtT=");
+ rep("function endBattle(){if(battle.a98)","function endBattle(){Road113.settle(battle);if(battle.a98)");
+ rep("function flagLines(){return Quest88.flags()+","function flagLines(){return Road113.flags()+Quest88.flags()+");
+ rep("class=\"pick88 ${o.tag?","data-lane=\"${o.lane}\" class=\"pick88 ${o.tag?");
+ rep("const hurt=challenge?.trial.lose||'10%';","const hurt=challenge?.trial.lose?challenge.trial.lose+' 点':'10%';");
+ rep("<div class=\"list99\">'+skillRows()+relicRows()","<div class=\"list99\">'+Road113.flags()+skillRows()+relicRows()");
+};

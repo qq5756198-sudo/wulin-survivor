@@ -12,7 +12,7 @@ const docs = path.resolve(root, '../docs');
 const target = name => path.resolve(root, name);
 const digest = b => createHash('sha256').update(b).digest('hex');
 const sha = name => digest(fs.readFileSync(name));
-const manifest = new Map(fs.readFileSync(path.join(docs, 'releases/v112-files.sha256'), 'utf8')
+const manifest = new Map(fs.readFileSync(path.join(docs, 'releases/v113-files.sha256'), 'utf8')
  .trimEnd().split(/\r?\n/).map(line => [line.slice(66), line.slice(0,64)]));
 const verify = process.argv.includes('--verify');
 const paper = process.argv.includes('--pdf');
@@ -62,8 +62,8 @@ if (paper) {
   for (const [file,expected] of manifest) {
    const name=target(file);
    assert(name.startsWith(root+path.sep));
-   assert.equal(sha(name),expected,'与 V112 清单不同 '+file);
+   assert.equal(sha(name),expected,'与 V113 清单不同 '+file);
   }
-  console.log('V112 文件校验通过',manifest.size,'个工程文件，含',n,'个客户端文件');
+  console.log('V113 文件校验通过',manifest.size,'个工程文件，含',n,'个客户端文件');
  }
 }

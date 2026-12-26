@@ -1,0 +1,17 @@
+/* 用处以文字和颜色同时标明，选项不再用稀有度暗示优先顺序。 */
+#ui#ui .ev105 .pick88[data-lane]{--lane113:#f2ce89;grid-template-columns:minmax(0,1fr) auto!important;column-gap:6px!important}
+#ui#ui .ev105 .pick88:is([data-lane=guard],[data-lane=heal]){--lane113:#89e5bc}
+#ui#ui .ev105 .pick88:is([data-lane=tempo],[data-lane=move]){--lane113:#90daf1}
+#ui#ui .ev105 .pick88:is([data-lane=future],[data-lane=skill]){--lane113:#d1b7ff}
+#ui#ui .ev105 .pick88:is([data-lane=attack],[data-lane=trial]){--lane113:#ffa789}
+#ui#ui .ev105 .pick88[data-lane] em{color:var(--lane113)!important;background:#19161f!important;box-shadow:inset 0 0 0 1px currentColor!important;white-space:nowrap;justify-self:end}
+#ui#ui .ev105 .pick88[data-lane] b{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere}
+#ui#ui .ev105 .pick88[data-lane] span{white-space:normal!important;line-height:1.38!important}
+#ui#ui .road113{color:#e9dfcc;text-align:left;font-size:14px;line-height:1.5;background:#231e2b;border-left:3px solid #d2b2ee;padding:.4em .8em;margin:.4em 0}
+#ui#ui .road113 summary{cursor:pointer;color:#e3c9ff;font-weight:bold}
+#ui#ui .road113 b{color:#ffc771}
+@media(max-width:540px),(max-height:580px){
+ #ui#ui .ev105 .pick88[data-lane] em{font-size:12px!important;padding:5px 7px!important}
+ #ui#ui .ev105 .pick88[data-lane] b{font-size:18px!important}
+ #ui#ui .ev105 .pick88[data-lane] span{font-size:14px!important}
+}

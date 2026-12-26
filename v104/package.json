@@ -3,6 +3,6 @@
   "scripts": {
     "dev": "node release99/preview.cjs",
     "build:client": "node release105/build.cjs",
-    "test": "node release97/test.cjs && node release98/test.cjs && node release99/test.cjs && node release100/test.cjs && node release105/test.cjs && node release105/test-art.cjs && node release105/test-sound109.cjs && node release105/test-ink110.cjs && node release105/test-life112.cjs"
+    "test": "node release97/test.cjs && node release98/test.cjs && node release99/test.cjs && node release100/test.cjs && node release105/test.cjs && node release105/test-art.cjs && node release105/test-sound109.cjs && node release105/test-ink110.cjs && node release105/test-life112.cjs && node release105/test-events113.cjs"
   }
 }
