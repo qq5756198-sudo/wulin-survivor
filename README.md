@@ -1,22 +1,29 @@
-# 武林幸存者 · V114
+# 武林幸存者 · V115
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[白昼议长立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/foes.html?id=16&demo=1&portrait=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/foes.html?id=0&demo=1)
+[白昼议长立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/foes.html?id=16&demo=1&portrait=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/foes.html?id=0&demo=1)
 
 ## 本次更新
 
-- 新开一局，打赢裂锋后开箱学会「回身裂空斩」。第一下穿过敌群，2 秒内再按一次就能杀回来。只在正式精英战学新招，首领、宿敌、联战和试炼不教招。
-- 20 招主动技和 20 招变身技都没有品级，一场带一招。电脑按 Q，手机点「夺」。从起手算起冷却 12 秒，变身持续 5 至 6 秒。旧局继续沿用原有天赋规则。
-- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/a2c01ae85061b0c778e6ecfa62259600dd1479ea/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
+- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
+- 10 幅插图、15 句对白。地球代表团长撕掉了卖地球的契约，却不肯替陆行舟签下生死状。看完前 11 句，先选残卷、行囊和开局奖励。最后 4 句之后，历飞雨接手开幕战。
+- 点击画面或按空格、回车继续。左右方向键可以回看当前段落，按 Esc 跳过。保留原有的三阵战斗、白色掌印和击败裂锋后的开箱奖励。
+- [序章对白](v104/release105/prologue115.json) · [分镜与交互](v104/release105/prologue115.js) · [开场测试](v104/release105/test-intro115.cjs)
 
 ## 往期更新
+
+### V114
+
+- 新开一局，打赢裂锋后开箱学会「回身裂空斩」。第一下穿过敌群，2 秒内再按一次就能杀回来。只在正式精英战学新招，首领、宿敌、联战和试炼不教招。
+- 20 招主动技和 20 招变身技都没有品级，一场带一招。电脑按 Q，手机点「夺」。从起手算起冷却 12 秒，变身持续 5 至 6 秒。旧局继续沿用原有天赋规则。
+- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/cbfa09aa338de97bce2e91e5ad05d4344e428241/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
 
 ### V113
 
@@ -57,7 +64,7 @@
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-0bb2e2d48a53.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-d4fc913b5aba.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
@@ -74,9 +81,9 @@ cd wulin-survivor
 npm run dev
 ```
 
-打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取 215 张独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
+打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取 225 张独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V114 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V115 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -94,5 +101,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V114 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V115 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
 
