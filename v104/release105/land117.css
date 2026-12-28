@@ -1,0 +1,77 @@
+/* 地点预览保持现有塔图和过场的排版 */
+#ui#ui .pk105[data-land117],#ui#ui .prep100[data-land117]{
+ background-color:#171421!important;background-image:linear-gradient(#0b09166b,#0f0c19c9 28%,#151321f5 53%),var(--place117,none)!important;
+ background-size:cover,100% auto!important;background-repeat:no-repeat!important;background-position:center top!important;text-shadow:0 1px 3px #090711}
+#ui#ui .tip117{display:block;color:#f6d99f;font-size:clamp(12px,1.45vw,15px);line-height:1.45;margin-top:.4em}
+#ui#ui .atlas117{
+ position:fixed;inset:0;width:100%;height:100%;pointer-events:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);place-items:center;max-width:none!important;max-height:none!important;
+ padding:max(env(safe-area-inset-top),2vh) max(3vw,env(safe-area-inset-right)) max(env(safe-area-inset-bottom),2vh) max(3vw,env(safe-area-inset-left));
+ background:radial-gradient(ellipse at 42% 12%,#2c2638,#15121f 50%,#0b0a12);color:#f6efdb;overflow:hidden;box-sizing:border-box;text-align:left}
+.atlas117 *{box-sizing:border-box}
+.atlas117 .folio117{position:relative;width:min(100%,max(770px,152vh),1130px);height:min(100%,920px);min-width:0;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:clamp(9px,1.9vh,20px);font:500 16px/1.4 "Microsoft YaHei",sans-serif}
+.folio117 header,.folio117 header div{display:flex;align-items:center;gap:16px}
+.folio117 header{justify-content:space-between}
+.folio117 header span{color:#e1ba7b;font-size:13px;letter-spacing:.14em}
+.folio117 header b{order:-1;font:800 clamp(22px,3.5vh,34px)/1.4 KaiTi,"STKaiti",serif;letter-spacing:.08em}
+.folio117 a{color:#e2d2bb;font-size:14px;text-decoration:none;white-space:nowrap}
+.folio117 nav,.folio117 footer{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#ui .folio117 button,body>button.from117{border:1px solid #e6ce9c3d;background:#231f2d;box-shadow:none;color:#e8ddcc;border-radius:4px;padding:0 6px;min-width:0;min-height:clamp(36px,5.6vh,48px);white-space:nowrap;cursor:pointer;font:inherit;touch-action:manipulation}
+#ui .folio117 button[aria-pressed=true]{background:#432e27;color:#ffdc96;border-color:#d2a254}
+#ui .folio117 button:is(:focus-visible,:hover),body>button.from117:focus-visible{outline:1px solid #f3d59d;outline-offset:-2px}
+.folio117 .scroll117{display:grid;min-height:0;min-width:0;grid-template-columns:minmax(0,1fr) min(24%,212px);gap:14px}
+.folio117 .sheet117{display:grid;overflow:hidden;margin:0;min-height:0;grid-template-rows:minmax(0,1fr) auto;border:1px solid #8c7656;border-radius:6px;background:#17141f}
+.folio117 .frame117{position:relative;overflow:hidden;background:var(--place117,none) center 32%/cover no-repeat}
+.folio117 .fog117{position:absolute;inset:0;background:linear-gradient(0deg,#17141f 0%,#17141f8f 12%,transparent 36%),linear-gradient(25deg,#0b0818a8,transparent 43%)}
+.folio117 .scene117{position:absolute;left:3.7%;bottom:3%;text-shadow:0 2px 5px #0d0813,0 0 14px #0d0813}
+.folio117 .scene117 small{font-weight:700;color:var(--light117);letter-spacing:.13em;font-size:clamp(12px,1.9vh,16px)}
+.folio117 h2{font:800 clamp(25px,5.2vh,52px)/1.3 KaiTi,STKaiti,serif;letter-spacing:.08em;color:#fff6df;margin:4px 0 0}
+.folio117 .script117{padding:4px 3.7% clamp(8px,2.2vh,20px);font-size:clamp(14px,2.2vh,18px);color:#fff7e7;line-height:1.52}
+.folio117 .script117 p{margin:0}
+.folio117 .rule117{color:#f4cc85;font-size:.95em;margin-top:.34em}
+.folio117 .list117{position:relative;display:flex;flex-direction:column;gap:4px;overflow:auto;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#b7945c #191624}
+#ui .folio117 [data-view]{flex:1 0 auto;border:0;background:#ffffff06;display:flex;align-items:center;justify-content:flex-start;gap:.75em;padding:0 12px;color:#c7bfd2;text-align:left}
+.folio117 [data-view] i{display:block;transform:rotate(45deg);width:.46em;height:.46em;border:1px solid #826f65}
+#ui .folio117 [aria-current=page]{color:#ffe5af;background:linear-gradient(95deg,#6e482e80,#3e3044a8)}
+.folio117 [aria-current=page] i{background:#ffdf9d;border-color:#ffe1a7}
+.folio117 footer{grid-template-columns:1fr 1.75fr 1fr;gap:12px}
+#ui .folio117 footer button{min-height:clamp(40px,6vh,54px)}
+#ui .folio117 #fight117{background:linear-gradient(#ffe2a1,#d9a65d);color:#28190f;border:1px solid #ffe1ac;font-weight:800;letter-spacing:.12em}
+.folio117.wide117 .scroll117{grid-template-columns:1fr;grid-template-rows:1fr}
+.folio117.wide117 :is(.list117,.script117,.scene117,.fog117){display:none}
+.folio117.wide117 .frame117{background-size:contain;background-position:center}
+body>button.from117{display:block;position:fixed;left:max(7px,env(safe-area-inset-left));top:26%;z-index:2147483611;background:#100e1fcb;border-color:#ecce8b9c;color:#ffe2a7;pointer-events:auto;font-size:14px;padding:5px 11px}
+body>button.from117[hidden]{display:none!important}
+@media(max-width:680px) and (orientation:portrait){
+ .atlas117 .folio117{gap:10px;font-size:14px}
+ .folio117 header div{display:flex;align-items:flex-start;flex-direction:column;gap:1px}
+ .folio117 header span{font-size:11px}
+ .folio117 nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .folio117:not(.wide117) .scroll117{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:10px}
+ .folio117 .list117{flex-direction:row;touch-action:pan-x;scrollbar-width:none}
+ #ui .folio117 [data-view]{min-height:42px;gap:7px}
+ .folio117 .script117{font-size:15px;padding:6px 4% 13px}
+ .folio117 footer{gap:6px;grid-template-columns:1fr 1.46fr 1fr}
+}
+@media(max-height:505px){
+ #ui#ui .atlas117{padding-block:5px}
+ .atlas117 .folio117{gap:5px;font-size:13px}
+ .folio117 header b{font-size:17px}
+ .folio117 header span{font-size:11px}
+ .folio117 h2{font-size:22px;margin:0}
+ .folio117 .script117{font-size:13px;padding:1px 3.7% 6px}
+ .folio117 .scroll117{gap:6px}
+ #ui .folio117 button,#ui .folio117 footer button{min-height:32px}
+ #ui .folio117 [data-view]{padding:0 6px;gap:6px}
+}
+@media(max-height:390px) and (orientation:landscape){
+ .folio117 header div{display:none}
+ .folio117 header{position:absolute;top:39px;left:6px;z-index:2;padding:4px 10px;background:#16121fad}
+ .folio117 header a{font-size:12px}
+ .atlas117 .folio117{grid-template-rows:auto minmax(0,1fr) auto}
+}
+.folio117 .frame117::before{content:"正在展开画卷…";position:absolute;top:27%;width:100%;text-align:center;letter-spacing:.12em;font-size:14px;color:#d8c49d}
+.folio117.ready117 .frame117::before{display:none}
+#ui .atlas117 .folio117 button{font-family:inherit}
+@media(min-width:750px) and (min-height:620px){#ui .folio117 [data-view]{padding-left:16px}}
+@media(min-width:1000px) and (max-height:590px){.folio117 .frame117{background-position:center 30%}}
+@media(max-height:540px) and (orientation:landscape){.folio117 .script117{display:flex;flex-direction:column;gap:2px}.folio117 .rule117{margin:0}}

@@ -6,6 +6,9 @@ module.exports=client=>{
  const out=path.join(client,'art105/pack'),size=f=>fs.statSync(path.join(client,f)).size;
  const ls=(d,r)=>fs.readdirSync(path.join(client,d)).filter(f=>r.test(f)).sort((a,b)=>a.localeCompare(b,'en',{numeric:true})).map(f=>d+'/'+f);
  const groups={
+  // 以六处地点为一包，按关卡请求。小型机关独立，战斗页不预载全册。
+  ...Object.fromEntries(Array.from({length:11},(_,i)=>['view'+i,Array.from({length:6},(_,j)=>'art105/vista117/'+String(i*6+j).padStart(2,'0')+'.webp')])),
+  devices:['art105/vista117/tools.webp'],
   // 分开取十幅开场图，跳过时不用等后面的图。
   ...Object.fromEntries(ls('art105/intro115',/\.webp$/).map(f=>['intro'+path.basename(f,'.webp'),[f]])),
   moves:['art105/moves110.webp'],

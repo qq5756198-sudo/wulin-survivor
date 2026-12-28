@@ -5,6 +5,11 @@ const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../relea
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
 const make=file=>new Function('require','__dirname',(file?setup.replace(/const name=read.*\n/,"const name='"+file+"';\n"):setup)+';return engine')(require,old);
 const V104='wulin-3b05019d8a8c.js',a=make(V104),b=make();
+// 旧版逐帧断言需要相同的机关抽签和触发时刻。只在这个对照中给双方使用 V104
+// 的机关输入，V117 的实际机关和每张场地由 test-land117.cjs 独立验证。
+const baseline=fs.readFileSync(path.join(cl,V104),'utf8');
+const sample=(from,to)=>{const a=baseline.indexOf(from),b=baseline.indexOf(to,a+1);assert(a>=0&&b>a);return baseline.slice(a,b).trim()};
+const sameField='shrSpawn=('+sample('function shrSpawn(){','const STELE_BUFF=')+');updShr=('+sample('function updShr(dt){','function drawShrLo(){')+');';
 const script=(act,kind,skills,secs)=>`(()=>{
  dialog=(q,next)=>{if(next)next()};battle=null;newRun();
  Object.assign(run,{act:${act},base:[0,0,15,25][${act}],pos:{f:'${kind}'==='boss'?(${act}===1?14:9):5,type:'${kind}',mod:null,gift:-1},route:0,line:{1:0,2:0,3:0},bossPick:{},cqDone:true,boonDone:true,xm:0});
@@ -21,7 +26,7 @@ const ids=JSON.parse(a('?stage=4').call('JSON.stringify(Object.keys(SK))'));
 let n=0,sec=0;
 for(const act of [1,2,3])for(const kind of ['battle','elite','boss'])for(let k=0;k<2;k++){
  const skills=[0,1,2,3,4].map(i=>[ids[(act*7+k*11+i*5+kind.length)%ids.length],1+(i+k)%5]);
- const s=script(act,kind,skills,kind==='boss'?40:30),x=JSON.parse(a('?stage=4').call(s)),y=JSON.parse(b('?stage=4').call(s));
+ const s=script(act,kind,skills,kind==='boss'?40:30),x=JSON.parse(a('?stage=4').call(s)),y=JSON.parse(b('?stage=4').call(sameField+s));
  // 最后一列单位为 0.1 生命。固定旧值和新值，其他帧、其他属性仍逐项全等。
  if(act===1&&kind==='battle'&&k===1){
   assert.equal(x.hp,112);assert.deepEqual(x.log.slice(16).map(l=>l[7]),[1000,1112]);
@@ -40,7 +45,7 @@ const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','
 for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
  if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
  assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 → V116: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V104 → V117 with matching device inputs: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};
