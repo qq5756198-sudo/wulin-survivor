@@ -2,17 +2,17 @@
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[三人新立绘 · 进舱后点「看立绘」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/foes.html?id=0&demo=1)
+[三人新立绘 · 进舱后点「看立绘」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/foes.html?id=0&demo=1)
 
 ## 本次更新
 
-**[直接回船舱，演练奇遇或看新立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，前三段故事都能连玩三回。演练只用临时进度，正式闯塔请点上方「进入游戏」。
+**[直接回船舱，演练奇遇或看新立绘](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，前三段故事都能连玩三回。演练只用临时进度，正式闯塔请点上方「进入游戏」。
 
 - 打完开幕战回船，可以找禾二丫、地球代表团长和小石聊天，也能看陆行舟赛前留下的影像。12 个话题随便问，也可以直接出发。聊过的事，有人会记得。
 - 汤锅里有人喊救命，赏金榜上还有一个历飞雨，逃出来的难民船又开回了封锁线。三段奇遇各有两个后续。留意行囊里的约定，过几层再看当初的决定带来了什么。
@@ -22,7 +22,7 @@
 
 ### V115 · 地球不卖
 
-- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
+- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
 - 10 幅插图、15 句对白。地球代表团长撕掉了卖地球的契约，却不肯替陆行舟签下生死状。看完前 11 句，先选残卷、行囊和开局奖励。最后 4 句之后，历飞雨接手开幕战。
 - 点击画面或按空格、回车继续。左右方向键可以回看当前段落，按 Esc 跳过。保留原有的三阵战斗、白色掌印和击败裂锋后的开箱奖励。
 - [序章对白](v104/release105/prologue115.json) · [分镜与交互](v104/release105/prologue115.js) · [开场测试](v104/release105/test-intro115.cjs)
@@ -33,7 +33,7 @@
 
 - 新开一局，打赢裂锋后开箱学会「回身裂空斩」。第一下穿过敌群，2 秒内再按一次就能杀回来。只在正式精英战学新招，首领、宿敌、联战和试炼不教招。
 - 20 招主动技和 20 招变身技都没有品级，一场带一招。电脑按 Q，手机点「夺」。从起手算起冷却 12 秒，变身持续 5 至 6 秒。旧局继续沿用原有天赋规则。
-- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/0328c13817372376c31032c99debd5bb14faf8b0/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
+- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/7b5dc19bca729a5dfcfe43256d85aeeba5d686eb/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
 
 ### V113
 
@@ -74,7 +74,7 @@
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-65aff743d91d.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-1a7d835e01d6.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
