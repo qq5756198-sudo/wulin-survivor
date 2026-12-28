@@ -4,7 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),asse
 const cl=path.join(__dirname,'../dist/client'),html=fs.readFileSync(path.join(cl,'index.html'),'utf8'),js=fs.readFileSync(path.join(cl,/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1]),'utf8');
 const from=js.indexOf('const Art105='),src=js.slice(from,js.indexOf('\n})();',from)+6),packs=JSON.parse(/const P=(\{.*?\}),where=/.exec(src)[1]);
 const walk=d=>fs.readdirSync(path.join(cl,d),{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(d+'/'+e.name):d+'/'+e.name);
-const want=[...walk('art105').filter(f=>f.endsWith('.webp')),...walk('fonts').filter(f=>f.endsWith('.woff2')),...fs.readdirSync(cl).filter(f=>/^(ink80|seat79)-\d\.webp$/.test(f))].sort();
+const want=[...walk('art105').filter(f=>f.endsWith('.webp')||/^art105\/(?:floor118\/\d+|npc\/ey_\w+)\.png$/.test(f)),...walk('fonts').filter(f=>f.endsWith('.woff2')),...fs.readdirSync(cl).filter(f=>/^(ink80|seat79)-\d\.webp$/.test(f))].sort();
 const box={self:{}};let have=[];
 for(const [k,[file,...list]] of Object.entries(packs)){vm.runInNewContext(fs.readFileSync(path.join(cl,'art105/pack',file),'utf8'),box);const o=box.self.WLP105[k];assert.deepEqual(Object.keys(o),list);for(const f of list){assert(Buffer.from(o[f],'base64').equals(fs.readFileSync(path.join(cl,f))),f);have.push(f)}}
 assert.deepEqual(have.sort(),want,'有图没进包');assert.deepEqual(fs.readdirSync(path.join(cl,'art105/pack')).sort(),Object.values(packs).map(p=>p[0]).sort());

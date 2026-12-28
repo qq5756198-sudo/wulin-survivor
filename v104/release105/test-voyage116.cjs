@@ -31,8 +31,8 @@ test(()=>{
 test(()=>{
  const v=Voyage116;Object.assign(run,{boonDone:true,scrollDone:true,cqDone:true,packDone:true});
  run.pos=run.map[0][0];run.pos.done=true;cycle78.assign(run);finishFloor82();Save97.checkpoint(true);showRoute82();
- assert(UI.innerHTML.includes('回舱'));assert(UI.innerHTML.includes('陆行舟'));assert(UI.innerHTML.includes('赛前留影'));
- for(let i=0;i<4;i++)for(let j=0;j<3;j++){v.home(()=>{},i,j);assert(UI.innerHTML.includes('data-topic'));assert(!UI.innerHTML.includes('undefined'))}
+ assert(UI.innerHTML.includes('回舱'));assert(!UI.innerHTML.includes('陆行舟'));assert(!UI.innerHTML.includes('赛前留影'));assert(!UI.innerHTML.includes('data-who="2"'));
+ for(const i of [0,1,3])for(let j=0;j<3;j++){v.home(()=>{},i,j);assert(UI.innerHTML.includes('data-topic'));assert(!UI.innerHTML.includes('undefined'))}
  v.data().heard['1-1']=1;assert(v.lead('icecave','').includes('捉拿'));Save97.checkpoint(true);
  assert(Save97.saved().r.flags.voyage116.heard['1-1']);Save97.resume();assert(UI.innerHTML.includes('回舱'));
  const card=UI.firstElementChild.querySelector('#go116');card.click();card.click();assert(v.data().home);assert(Save97.saved().r.flags.voyage116.home);
@@ -78,7 +78,7 @@ test(()=>{
  const before=JSON.stringify(Object.entries(localStorage));Voyage116.preview();assert(demo116&&preview115);
  assert(UI.innerHTML.includes('奇遇演练'));assert.equal(JSON.stringify(Object.entries(localStorage)),before);
  UI.firstElementChild.querySelector('#faces116').onclick({type:'click'});
- assert(UI.innerHTML.includes('1 · 3')&&UI.innerHTML.includes('alt="禾二丫"'));
+ assert(UI.innerHTML.includes('1 · 4')&&UI.innerHTML.includes('alt="禾二丫"'));
  UI.firstElementChild.querySelector('#back116').click();
  UI.firstElementChild.querySelector('#try116').click();assert(UI.innerHTML.includes('汤'));assert(UI.innerHTML.includes('赏金'))
 },'?dock=1');

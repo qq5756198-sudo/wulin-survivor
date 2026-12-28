@@ -6,7 +6,7 @@ const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pi
 const make=file=>new Function('require','__dirname',(file?setup.replace(/const name=read.*\n/,"const name='"+file+"';\n"):setup)+';return engine')(require,old);
 const V104='wulin-3b05019d8a8c.js',a=make(V104),b=make();
 // 旧版逐帧断言需要相同的机关抽签和触发时刻。只在这个对照中给双方使用 V104
-// 的机关输入，V117 的实际机关和每张场地由 test-land117.cjs 独立验证。
+// 的机关输入，V118 的实际机关和每张场地由 test-land117.cjs 独立验证。
 const baseline=fs.readFileSync(path.join(cl,V104),'utf8');
 const sample=(from,to)=>{const a=baseline.indexOf(from),b=baseline.indexOf(to,a+1);assert(a>=0&&b>a);return baseline.slice(a,b).trim()};
 const sameField='shrSpawn=('+sample('function shrSpawn(){','const STELE_BUFF=')+');updShr=('+sample('function updShr(dt){','function drawShrLo(){')+');';
@@ -45,7 +45,7 @@ const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','
 for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
  if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
  assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 → V117 with matching device inputs: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V104 → V118 with matching device inputs: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};
@@ -66,9 +66,9 @@ console.log('V104 → V117 with matching device inputs: only 11 expected HP delt
  const L=c=>rebirthLines(c),R=[[1,0,{f:1,kind:'battle'}],[2,0,{f:4,kind:'elite'}],[3,1,null],[9,2,{f:22,kind:'boss'}],[0,1,null]].map(([n,wins,last])=>L({n,wins,last}));
  return JSON.stringify({pro:[...new Set(PROLOGUE.map(x=>x.who).filter(Boolean))],long:Math.max(...PROLOGUE.map(x=>x.t.length)),camp:Object.keys(CAMP),talks:Object.values(CAMP).map(c=>c.talks.length),cp:campGet(),face:['陆行舟','小石','小石（隔墙）'].map(faceFor),R,mem:MEMS.map(memDialog)})})()`));
  for(const n of ['陆行舟','小石','历飞雨','禾二丫','地球代表团长'])assert(o.pro.includes(n),'开头没有 '+n);assert(o.long<=60,'开头有一句太长');
- assert.deepEqual(o.camp,['he','tz','lx','yj']);assert(o.talks.every(n=>n===6));assert.equal(o.cp.lx,0);assert.equal(o.cp.yj,3);
+ assert.deepEqual(o.camp,['he','tz','yj']);assert(o.talks.every(n=>n===6));assert.equal(o.cp.lx,0);assert.equal(o.cp.yj,3);
  for(const f of o.face)assert(/art105\/face\/\w+\.webp/.test(f||'')&&require('node:fs').existsSync(require('node:path').resolve(__dirname,'../dist/client',f)),'没有头像');
- for(const r of o.R){assert(r.length>=4&&r.every(x=>x.t&&!/undefined|NaN/.test((x.who||'')+x.t)));assert(r.some(x=>x.who==='陆行舟'))}
+ for(const r of o.R){assert(r.length>=4&&r.every(x=>x.t&&!/undefined|NaN/.test((x.who||'')+x.t)));assert(!r.some(x=>x.who==='陆行舟'));assert(r.some(x=>x.who==='历飞雨'))}
  for(const m of o.mem)for(const x of m)assert(typeof x.t==='string'&&x.t);
  console.log('Story: opening',o.pro.length,'voices, camp',o.camp.length,'people,',o.R.length,'replays,',o.mem.length,'memories')}
 // 技能事件仍可追踪，但不能在实战中绘出名字，白昼审判也不例外。

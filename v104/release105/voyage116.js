@@ -7,7 +7,7 @@ const Voyage116=(()=>{
  const face=k=>'./art105/face/'+k+'.webp';
  const pic=(root,sel,path)=>{const img=root.querySelector(sel);if(img)Art105.load(img,path)};
  const cast=[
-  ['禾二丫','船主 · 比武令','erya','她把比武令压在账本下，伸手来抢你手里的扳手。',[
+  ['禾二丫','禾星商船 · 船主','erya','她数完人头，才把手里的账本合上。「还好。你这份工钱，我还得接着付。」',[
    ['我在你船上干了多久？','禾二丫　整三年。头一天你把货舱门卸了，说想看看锁是怎么开的。','历飞雨　我后来装回去了。','禾二丫　对，装在了外头。我在里面过了一夜。'],
    ['扳手还给你？','禾二丫　我爹那把？你拿着吧。你刚上船时连自己家在哪儿都不知道，就认得它。','历飞雨　拿着它，我就记得下一步怎么出手。','禾二丫　行。下次别拿它给我剥核桃。'],
    ['押上所有的船，你不怕？','禾二丫　怕。所以你得活着回来，替我搬完这船货。','历飞雨　算加班吗？','禾二丫　算。你问我第三次了。']
@@ -17,11 +17,7 @@ const Voyage116=(()=>{
    ['为什么写着四百一十二年前？','地球代表团长　那年雪山落了火。几十个门派上山，到山脚时，通缉令还贴着。','历飞雨　后来呢？','地球代表团长　后来他们把赏金凑起来，找你。悬赏令上「捉拿」改成了「寻人」。'],
    ['地球第一的名牌呢？','地球代表团长　给你留着？','历飞雨　名牌写的谁？','地球代表团长　陆行舟。','历飞雨　那就别改了。给我另写张。搬货的，历飞雨。']
   ]],
-  ['陆行舟','赛前留影 · 未播出','lu','留影停在他提笔之前。画面角落里，你正蹲在地上修一把椅子。',[
-   ['他为什么看着我的手？','陆行舟　师傅，往左半寸。','历飞雨　螺丝往左就松了。','陆行舟　我说你的掌。刚才你接了我三招，椅子上的灰都没掉。','历飞雨　小声点。船主以为我只会搬货。'],
-   ['重看签字前的十秒','陆行舟　借我个橘子。','历飞雨　你不怕死？','陆行舟　怕得要命。可我刚跟小石说，剥完这个我就回来。','画面里，陆行舟把剥了一半的橘子放进孩子手里。'],
-   ['播放没播完的报名','陆行舟　地球，陆行舟。','画外音　行了，录好了。','陆行舟　等等，再录一个。替补也得报名。','历飞雨　地球，历飞雨。工钱另算啊。']
-  ]],
+  null, // 旧档 2-* 已退役，保留小石原来的 3-* 进度。
   ['小石','橘子 · 玉蝉','xiaoshi','小石往你身边挪了挪，给你留出半个空箱子。',[
    ['想看看这只蝉吗？','小石　它怎么不叫？','历飞雨　它上次一叫，我端着一碗面从战国跑到了好几百年以后。','小石　那面凉了吧？','历飞雨　没凉。卖面的人找不着了。'],
    ['我以前也来过这儿吗？','小石　你怎么知道我要问这个？','历飞雨　我梦见过这艘船掉下去。好几回。','小石　那下一回，你早点叫醒我。我也能帮忙。'],
@@ -33,7 +29,7 @@ const Voyage116=(()=>{
   const owner=run,f=data(),person=cast[who],heard=f.heard;
   battle=null;state='story';clearUI();
   const has=(i,j)=>!!heard[i+'-'+j],count=i=>cast[i][4].filter((_,j)=>has(i,j)).length;
-  const links=cast.map(([n,r],i)=>'<button class="crew116" data-who="'+i+'"><img alt=""><span><b>'+n+'</b><em>'+r+'</em><small>'+count(i)+' / 3</small></span></button>').join('');
+  const links=cast.map((row,i)=>{if(!row)return '';const [n,r]=row;return '<button class="crew116" data-who="'+i+'"><img alt=""><span><b>'+n+'</b><em>'+r+'</em><small>'+count(i)+' / 3</small></span></button>'}).join('');
   let panel='';
   if(person){
    const [n,r,k,desc,topics]=person,q=topics[topic];
@@ -42,12 +38,12 @@ const Voyage116=(()=>{
     '<div class="topics116">'+topics.map(([t],i)=>'<button data-topic="'+i+'" aria-pressed="'+(i===topic)+'">'+(has(who,i)?'✓　':'›　')+t+'</button>').join('')+'</div></article></div>'
   }else panel='<div class="crewrow116">'+links+'</div>';
   const v=setUI('<section class="dock116"><img class="bg116" alt=""><header><div><small>首战之后　／　禾星商船</small><h2>'+(person?'船舱旧话':'回舱，歇一会儿')+'</h2></div><span>'+(person?'':'想跟谁聊聊？随时可以出发。')+'</span></header>'+panel+
-    '<footer>'+(person?'<button id="back116">‹ 回到船舱</button>':'')+(demo116?'<button id="try116">奇遇演练</button><button id="faces116">看立绘</button>':'')+'<button class="gold116" id="go116">继续上路　›</button></footer></section>','port116');
-  pic(v,'.bg116','./art105/intro115/crew.webp');
+    '<footer>'+(person?'<button id="back116">‹ 回到船舱</button>':'')+(demo116?'<button id="try116">奇遇演练</button><button id="faces116">看表情</button>':'')+'<button class="gold116" id="go116">继续上路　›</button></footer></section>','port116');
+  pic(v,'.bg116','./art105/bg-shop.webp');
   const valid=()=>owner===run&&UI.firstElementChild===v;
-  if(!person)for(const b of v.querySelectorAll('[data-who]')){const i=+b.dataset.who;pic(b,'img',face(cast[i][2]));b.onclick=()=>{if(valid())home(done,i)}}
+  if(!person)for(const b of v.querySelectorAll('[data-who]')){const i=+b.dataset.who;pic(b,'img',i===0?Mood118.file('smile'):face(cast[i][2]));b.onclick=()=>{if(valid())home(done,i)}}
   else{
-   pic(v,'.bust116 img',face(person[2]));
+   pic(v,'.bust116 img',who===0?Mood118.file(['smile','calm','worry'][topic]||'smile'):face(person[2]));
    for(const b of v.querySelectorAll('[data-topic]'))b.onclick=()=>{
     if(!valid())return;const i=+b.dataset.topic;
     heard[who+'-'+i]=1;if(!demo116)Save97.checkpoint(true);home(done,who,i)
@@ -378,16 +374,15 @@ const Voyage116=(()=>{
   if(id==='tower99_stove'&&f?.endingId==='kitchen')return '你一闻就知道，那群小厨子来过了。'+text;
   if(id==='tower99_bounty'&&f?.endingId==='bench')return '欠条上的天魔手印，被人大大方方贴在了门口。'+text;
   if(id==='tower99_lamp'&&f?.endingId==='dawn')return '熟悉的手电信号亮了三下。十九号又回来了。'+text;
-  if(id==='replay'&&f?.heard?.['2-2'])return '回放里，「地球，陆行——」又断了。这回你带着他赛前那段完整的报名。';
   if(id==='smith'&&f?.heard?.['0-1'])return '「这把扳手怎么缺了个口？」你想起二丫的叮嘱，把一小块核桃壳从缝里抠出来。';
   if(id==='bento'&&f?.heard?.['3-2'])return '小石往你那份饭里又撒了把葱。团长说不饿，肚子却响了三声。';
   return text
  }
  function gallery(index=0){
   clearUI();state='story';
-  const names=['禾二丫','陆行舟','白昼议长'],who=['erya','lu','baizhou'][index];
-  const v=setUI('<section class="dock116 faces116"><header><small>人物立绘　／　'+(index+1)+' · 3</small></header><div class="bigpic116"><img alt="'+names[index]+'"></div><footer>'+names.map((n,i)=>'<button data-art="'+i+'" class="'+(index===i?'gold116':'')+'">'+n+'</button>').join('')+'<button id="back116">返回</button></footer></section>','port116');
-  pic(v,'.bigpic116 img',face(who));for(const b of v.querySelectorAll('[data-art]'))b.onclick=()=>gallery(+b.dataset.art);
+  const names=['日常','交易','开心','担心'],who=['calm','trade','smile','worry'][index];
+  const v=setUI('<section class="dock116 faces116"><header><small>禾二丫　／　'+(index+1)+' · 4</small></header><div class="bigpic116"><img alt="禾二丫" title="'+names[index]+'"></div><footer>'+names.map((n,i)=>'<button data-art="'+i+'" class="'+(index===i?'gold116':'')+'">'+n+'</button>').join('')+'<button id="back116">返回</button></footer></section>','port116');
+  pic(v,'.bigpic116 img',Mood118.file(who));for(const b of v.querySelectorAll('[data-art]'))b.onclick=()=>gallery(+b.dataset.art);
   v.querySelector('#back116').onclick=()=>home(showRoute82);uiKey=e=>press(e,()=>home(showRoute82))
  }
  function preview(){
@@ -427,16 +422,17 @@ const Voyage116=(()=>{
   }
   g.restore()
  }
- let bust;
- function warrant(g,im,x,y,z){
+ const portraits=new WeakMap();
+ function bustArt(g,im,x,y,z){
+  let bust=portraits.get(im);
   if(!bust){
    const c=document.createElement('canvas');c.width=c.height=520;const d=c.getContext('2d');
    d.drawImage(im,0,0,520,520);d.globalCompositeOperation='destination-in';
    const m=d.createLinearGradient(0,335,0,517);m.addColorStop(0,'#000');m.addColorStop(.47,'#000d');m.addColorStop(1,'#0000');
-   d.fillStyle=m;d.fillRect(0,0,520,520);bust=c
+   d.fillStyle=m;d.fillRect(0,0,520,520);bust=c;portraits.set(im,c)
   }
   const a=405*z;g.save();g.translate(x,y);g.scale(-1,1);g.drawImage(bust,-a*.5,-a,a,a);g.restore()
  }
- return {sun,warrant,home,preview,offer,route,routeText,conclude,receipt,flags,lead,enter,settle,dash,first,due,mail,episode,echo,book,data,arts}
+ return {sun,bustArt,home,preview,offer,route,routeText,conclude,receipt,flags,lead,enter,settle,dash,first,due,mail,episode,echo,book,data,arts}
 })();
 

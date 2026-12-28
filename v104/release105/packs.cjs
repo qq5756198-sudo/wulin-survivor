@@ -9,6 +9,8 @@ module.exports=client=>{
   // 以六处地点为一包，按关卡请求。小型机关独立，战斗页不预载全册。
   ...Object.fromEntries(Array.from({length:11},(_,i)=>['view'+i,Array.from({length:6},(_,j)=>'art105/vista117/'+String(i*6+j).padStart(2,'0')+'.webp')])),
   devices:['art105/vista117/tools.webp'],
+  floor:ls('art105/floor118',/\.png$/),
+  mood:ls('art105/npc',/^ey_.*\.png$/),
   // 分开取十幅开场图，跳过时不用等后面的图。
   ...Object.fromEntries(ls('art105/intro115',/\.webp$/).map(f=>['intro'+path.basename(f,'.webp'),[f]])),
   moves:['art105/moves110.webp'],
@@ -16,7 +18,7 @@ module.exports=client=>{
   ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
   // 十六位大侠的立绘单独一包，进了标题再下载
   por:ls('art105/face',/^(zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/),
-  face:ls('art105/face',/^(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng)\.webp$/).concat(ls('art105/npc',/\.webp$/)),
+  face:ls('art105/face',/^(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng)\.webp$/).concat(ls('art105/npc',/^(?!ey_).*\.webp$/)),
   // 首领、宿敌和配角的半身像，还有五位议长：也是进了标题再下载
   cast:ls('art105/face',/\.webp$/).filter(f=>!/\/(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng|zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/.test(f)).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
   bg:ls('art105',/^bg-(?!title|act1\.).*\.webp$/),
