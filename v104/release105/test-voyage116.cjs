@@ -77,6 +77,9 @@ test(()=>{
 test(()=>{
  const before=JSON.stringify(Object.entries(localStorage));Voyage116.preview();assert(demo116&&preview115);
  assert(UI.innerHTML.includes('奇遇演练'));assert.equal(JSON.stringify(Object.entries(localStorage)),before);
+ UI.firstElementChild.querySelector('#faces116').onclick({type:'click'});
+ assert(UI.innerHTML.includes('1 · 3')&&UI.innerHTML.includes('alt="禾二丫"'));
+ UI.firstElementChild.querySelector('#back116').click();
  UI.firstElementChild.querySelector('#try116').click();assert(UI.innerHTML.includes('汤'));assert(UI.innerHTML.includes('赏金'))
 },'?dock=1');
 console.log('V116: 133 distinct scripts, 6650 solvable boards, 36 story paths, 81 route builds, save/resume, 8 dash effects, isolated dock.');

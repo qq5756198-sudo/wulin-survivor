@@ -54,7 +54,7 @@ const Voyage116=(()=>{
    };
    v.querySelector('#back116').onclick=()=>{if(valid())home(done)}
   }
-  if(demo116){v.querySelector('#try116').onclick=demoMenu;v.querySelector('#faces116').onclick=gallery}
+  if(demo116){v.querySelector('#try116').onclick=demoMenu;v.querySelector('#faces116').onclick=()=>gallery(0)}
   const leave=()=>{if(!valid())return;f.home=true;clearUI();if(!demo116)Save97.checkpoint(true);done()};
   v.querySelector('#go116').onclick=leave;
   uiKey=e=>press(e,()=>person?home(done):leave())
