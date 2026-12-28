@@ -21,8 +21,8 @@ go(`
 const cwd=path.join(__dirname,'../dist/client');
 const dir=path.join(cwd,'foes100');
 const index=fs.readFileSync(path.join(cwd,'index.html'),'utf8');
-assert(index.includes('V115 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
-assert.equal(go('window.__wl.version'),115);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
+assert(index.includes('V116 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
+assert.equal(go('window.__wl.version'),116);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
 assert(go("UI.innerHTML.includes('map late100')&&UI.innerHTML.includes('node ')&&UI.innerHTML.includes('mapinner')"));
 const sizes={};
 for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.png'))){
