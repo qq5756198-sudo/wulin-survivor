@@ -137,7 +137,7 @@ go(`
 assert.equal(test.storage.size,0);
 console.log('Verified 36-44, map saves, victory and Chapter 5, isolated test mode');
 const oldSave=go('fresh99();run.a84.next=4;run.floorsDone=39;delete run.a84.tower99;JSON.stringify(run)');
-const saved={wlxcz_act4:oldSave,wlxcz_act4_progress:oldSave,wlxcz_best:JSON.stringify({routes:[0,1,2],floor:39,act4:1})};
+const saved={'v121.wlxcz_act4':oldSave,'v121.wlxcz_act4_progress':oldSave,'v121.wlxcz_best':JSON.stringify({routes:[0,1,2],floor:39,act4:1})};
 const live=engine('',saved);
 const resumed=live.call("Act84.resume();assert.equal(run.a84.next,4);const t=run.a84.tower99;assert.equal(t.rows[t.cursor].f,4);assert.equal(run.floorsDone,39);JSON.stringify(t)");
 const copy=engine('',Object.fromEntries(live.storage));assert.equal(copy.call('Act84.resume();JSON.stringify(run.a84.tower99)'),resumed);
