@@ -44,6 +44,10 @@ module.exports=({rep,read,here})=>{
  rep("if(inside(c.z,player))hurt(Math.round(S.maxHp*s.d.force)","if(o?.i===4&&!b.a98&&inside(c.z,player))c.missed121=true;\n  if(inside(c.z,player))hurt(Math.round(S.maxHp*s.d.force)");
  rep("s.cast=null;s.due=t+s.d.gap;e.actT=1.05;","if(o?.i===4&&!b.a98&&!c.missed121)March121.window4(b);\n   s.cast=null;s.due=t+s.d.gap;e.actT=1.05;");
  rep("if(i===2&&good){hit(b,.19,p,true);","if(i===4&&!struck)March121.window4(b);\n   if(i===2&&good){hit(b,.19,p,true);");
+ rep("'撑到时间结束，或者打倒场上的异种提前过关。',icons(foes105(f))","March121.preview(k,f,'撑到时间结束，或者打倒场上的异种提前过关。'),icons(foes105(f))");
+ rep("'对手只有一个，但是很硬。打赢能偷走它一样本事。',icons(foes105(f))","March121.preview(k,f,'对手只有一个，但是很硬。打赢能偷走它一样本事。'),icons(foes105(f))");
+ rep("'这一幕的最后一关。打赢就去下一幕。',G?`<div class=\"bs105\"","March121.preview(k,f,'这一幕的最后一关。打赢就去下一幕。'),G?`<div class=\"bs105\"");
+ rep("'<section class=\"sheet98 panel\"><header><span>'+label","'<section class=\"sheet98 panel'+(html.includes('data-jump')?' lab121':'')+'\"><header><span>'+label");
  const boot="bootWulin().catch(window.WLStart.fail);";
  rep(boot,read(here('march121.js'))+'\n'+boot);
 };

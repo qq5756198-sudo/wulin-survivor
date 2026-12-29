@@ -31,7 +31,7 @@ function early(){
  render(pre);sweep(pre,pre.open78);assert.equal(pre.m121.n,1);assert(pre.echo97);paid(pre);assert.equal(run.rerolls,2);
  for(let r=0;r<3;r++){
   const b=start(1,r),m=b.m121;
-  render(b);assert(m.goal);const initial=run.crystals;
+  render(b);assert(m.goal);assert(M.preview('battle',4,'').length>8);const initial=run.crystals;
   if(!r){at(m.goal);take(b,35)}
   if(r===1)sweep(b,m.goal);
   if(r===2){at(m.goal);take(b,1);assert.equal(m.count,1);at(m.goal);take(b,1)}
@@ -173,6 +173,7 @@ for(const a of [2,3,53]){
     updateBattle(1/60)
    }
    assert(battle.m121.goal);March121.draw(LC,battle);Field87.hud();
+   assert(March121.preview('battle',battle.floor,'').includes(run.act===2?'守旗':'蓝圈'));
    if(run.act===2){
     player.x=battle.m121.goal.x;player.y=battle.m121.goal.y;player.vx=player.vy=0;
     for(let i=0;i<90;i++){battle.paused=false;updateBattle(1/60)}

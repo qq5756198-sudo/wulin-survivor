@@ -7,7 +7,7 @@
 <link rel="icon" type="image/png" href="./icon/180.png">
 <link rel="apple-touch-icon" href="./icon/180.png">
 <meta property="og:image" content="./icon/og.jpg">
-<link rel="preload" as="script" href="./wulin-bed4cd207950.js">
+<link rel="preload" as="script" href="./wulin-d2df5af199eb.js">
 <style id="base105">@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}:root{--k0:#0b0a0f;--k1:#131118;--k2:#1b1922;--k3:#26232e;--k4:#35313e;--k5:#4d4857;--k6:#736c7d;--k7:#a59d9c;--b1:#cfc5b6;--b2:#f4ecdc;--b3:#ffffff;--ac:#e8b04b;--acd:#a8722a;--ack:#4a3216;--acl:#ffdf9a;--rd:#e2483d;--rdd:#8c2620;--rdk:#3b1518;--rdl:#ff9a86;--jd:#49c7a4;--jdd:#1f7a66;--jdk:#12302d;--jdl:#a5f0da;--vi:#9b82ea;--vid:#5a45a8;--vik:#251e42;--vil:#d2c4ff;--bl:#5fb4ea;--bld:#2c6da0;--blk:#142b42;--bll:#bfe4ff}</style>
 <style>
 /* 死亡细胞式界面：近黑深紫底、细亮边、切角、饱和色高光、像素字体整数倍缩放 */
@@ -2939,6 +2939,33 @@ html.touch #tc.on button#tcq[data-elite114] b:before{font-size:.55em;padding-rig
 #ui .proof121 small{display:block;color:#b4ddd4;margin-top:.35em;font-size:.94em}
 #ui .side .proof121{font-size:13px;line-height:1.45;margin:.3em 0}
 @media(max-height:440px){#ui .proof121{margin:3px auto;padding:3px 8px;font-size:13px}}
+
+/* 章节演练仍用神殿场景，菜单独立衬底，窄屏支持自然滚动。 */
+#ui#ui .sheet98.lab121:not(.movie98)>article{
+ display:block!important;align-self:center!important;position:relative!important;
+ width:min(728px,calc(100% - 32px - var(--sl) - var(--sr)))!important;box-sizing:border-box;
+ max-height:calc(100dvh - 86px - var(--st) - var(--sb))!important;overflow-y:auto!important;
+ padding:clamp(12px,2.4vmin,22px)!important;background:rgba(14,14,26,.94)!important;
+ margin:0 auto max(16px,calc(9dvh - 16px))!important;
+ border:1px solid #ceb38580!important;border-radius:12px;touch-action:pan-y;
+ box-shadow:0 12px 28px #08061477!important
+}
+#ui#ui .sheet98.lab121:not(.movie98)>article>p{font-size:14px!important;line-height:1.45!important;text-align:center!important;max-width:none!important;width:auto!important;margin:0 0 12px!important;color:#e2dacc!important}
+#ui#ui .lab121 :is(.paths98,.preset98){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%!important;gap:9px!important;margin:0!important}
+#ui#ui .lab121 .paths98{margin-top:14px!important}
+#ui#ui .lab121.sheet98 [data-kit]{margin:0!important;font-size:15px!important;padding:8px 3px!important;min-height:42px!important}
+#ui#ui .lab121.sheet98 [data-jump]{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-height:72px!important;margin:0!important;padding:12px 4px!important;background:linear-gradient(145deg,#383343,#242033)!important;border:1px solid #85788a50!important}
+#ui#ui .lab121 [data-jump] :is(small,span){font:400 14px/1.25 var(--font-body)!important;color:#d1c8d7!important}
+#ui#ui .lab121.sheet98 [data-jump] strong{color:#ffe2aa!important;font-size:21px!important}
+#ui#ui .lab121 :is([data-jump],[data-kit]):focus-visible{outline:2px solid #ffce79!important;outline-offset:-3px}
+@media(max-width:560px){#ui#ui .lab121 .paths98{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-height:510px){
+ #ui#ui .sheet98.lab121:not(.movie98)>article{max-height:calc(100dvh - 68px - var(--st) - var(--sb))!important;margin:0 auto max(7px,var(--sb))!important;padding:8px 12px!important}
+ #ui#ui .lab121.sheet98 [data-jump]{padding:6px 2px!important;gap:2px!important}
+ #ui#ui .lab121 .paths98{margin-top:7px!important}
+ #ui#ui .lab121.sheet98 [data-kit]{min-height:36px!important}
+ #ui#ui .sheet98.lab121:not(.movie98)>article>p{margin-bottom:6px!important}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="ui"></div>
@@ -2973,4 +3000,4 @@ window.WLStart=(()=>{
  },done(){finished=true;clearTimeout(timer);window.removeEventListener('error',scriptError,true);box.remove()},fail};
 })();
 </script>
-<script defer id="wulinScript" src="./wulin-bed4cd207950.js"></script></body></html>
+<script defer id="wulinScript" src="./wulin-d2df5af199eb.js"></script></body></html>

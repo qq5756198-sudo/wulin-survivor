@@ -465,5 +465,24 @@ const March121=(()=>{
   if(!Elite114.modern()||run.weaver90)return '';
   return run.act===2?' 旗圈里站稳拿两分，冲出去追第二面旗，赢了拿五分，输了白忙。':' 裁决炮盯上你了。把他们引进蓝圈，自己先撤。'
  }
- return {brief,summary,echo,trial,enter,step,cast,dash,dodge,close,window4,sun,imitate,rewards,won,receipt,info,side,tip,label,choices,fit,draw}
+ function preview(k,f,fallback){
+  if(!run||!Elite114.modern()||run.weaver90||landDemo117||demo116||echoTrial121||routeK()==null)return fallback;
+  const a=run.act,r=run.m121||{},boss=k==='boss',elite=k==='elite';
+  let goal='';
+  if(a===1){
+   if(boss)return r.proof>=2?['原片接通。六成血时，看台助你充能 30。','小石在场。六成血时，他会替你挡弹护身。','航标已接通。六成血时，舰炮会反打首领。'][routeK()]:'首领战。打赢后保留武功、遗物，回满生命。';
+   if(elite||f%2===0||(r.proof||0)<2)goal=jobs[routeK()]+'。'+(r.proof?'胜后多拿 15 晶石。':'胜后多换一次牌。')
+  }
+  if(a===2){
+   if(boss)return r.flags?'援旗 ×'+r.flags+'，完美闪避清弹并额外充能 10。':'海选决赛。打赢就拿到正赛席位。';
+   if((r.flags||0)<3)goal='守旗拿 2 分，圈内冲刺争 5 分。'
+  }
+  if(a===3){
+   if(boss)return '六阶倒下，七阶接战。把敌人留在蓝圈里，自己闪开。';
+   goal='引敌入蓝圈，自己出圈，让裁决炮打他们。'
+  }
+  const win=elite?'击败精英可学招。':'撑到结束或击败异种。';
+  return goal?win+goal:elite?'击败精英可学招。宿敌和首领不掉招式。':fallback
+ }
+ return {preview,brief,summary,echo,trial,enter,step,cast,dash,dodge,close,window4,sun,imitate,rewards,won,receipt,info,side,tip,label,choices,fit,draw}
 })();
