@@ -18,7 +18,7 @@ const Craft121=(()=>{
  function change(i){
   if(!Elite114.equip()||!Number.isInteger(i)||!source(i)||state==='battle'&&!battle?.paused)return false;
   run.forms114.ink121=i;
-  if(state==='map'&&!battle)Save97.checkpoint();
+  if(state==='map'&&!run.forms114.lab)Elite114.change(run.forms114.eq);
   return true
  }
  function rows(){
@@ -27,7 +27,8 @@ const Craft121=(()=>{
   const choices=styles.map((z,j)=>{const k=source(j);return k?'<button type="button" style="--ink:'+z.c+'" data-ink121="'+j+'" aria-pressed="'+(j===i)+'">'+Moves110.html(k)+'<span>'+z.n+'</span></button>':''}).join('');
   return '<div class="rowInk121">'+choices+'</div><p><b style="color:'+s.c+'">'+q.n+' × '+SK[source(i)].n+'</b>　'+s.txt+'</p><small>收招时生效 · 一次只选一种。完美闪避让冷却缩短 1.5 秒，每轮最多两次。</small>'
  }
- function picker(){const h=rows();return h?'<div class="ink121">'+h+'</div>':''}
+ function refresh(){for(const el of UI.querySelectorAll(".stylePick121"))el.innerHTML=rows()}
+ function picker(){const h=rows();return h?'<div class="ink121 stylePick121">'+h+'</div>':''}
  function learnText(o){
   if(!Elite114.modern()||!Elite114.equip()||o.t!=='new')return '';
   const i=styles.findIndex(s=>s.k.includes(o.k));
@@ -36,7 +37,7 @@ const Craft121=(()=>{
  document.addEventListener('click',ev=>{
   const el=ev.target?.closest?.('[data-ink121]');if(!el)return;
   const root=el.closest('.ink121');if(!root||!change(Number(el.getAttribute('data-ink121'))))return;
-  root.innerHTML=rows();sfx('slash')
+  refresh();sfx('slash')
  });
  function start(q){
   const b=battle;if(!b||b.trial88||b.v58wr||b.a84?.unseal)return;
@@ -87,16 +88,15 @@ const Craft121=(()=>{
    if(t>=.39&&v.pulses===1){v.pulses=2;deal(b,v,near(z,72),.135)}
   }else if(v.i===1&&t<.95){
    const es=near(z,207);
-   if(!v.pulses){
-    v.pulses=1;
-    if(es.length>=3||es.some(e=>big(b,e)))healPct(.03)
+   if(!v.pulses&&(es.length>=3||es.some(e=>big(b,e)))){
+    v.pulses=1;healPct(.03)
    }
    for(const e of es){
     if(big(b,e)||e.act==='charge'||e.shield)continue;
     const d=len(z,e)||1,r=min(1,dt*4)*max(0,d-39)/d;
     e.x+=(z.x-e.x)*r;e.y+=(z.y-e.y)*r
    }
-   if(t>.63&&v.pulses===1){v.pulses++;deal(b,v,near(z,126),.16)}
+   if(t>.63&&!v.crush){v.crush=1;deal(b,v,near(z,126),.16)}
   }else if(v.i===2&&t<1){
    if(!v.pulses){v.pulses++;const es=near(p,141);deal(b,v,es,.105);
     for(const e of es)if(!big(b,e)&&live(e)){const k=285/(len(e,p)||1);e.kbx=(e.x-p.x)*k;e.kby=(e.y-p.y)*k}
@@ -118,12 +118,16 @@ const Craft121=(()=>{
   const U=w2l(0,0);g.save();
   try{
    g.translate(U.x,U.y);g.scale(1/WU,1/WU);g.lineCap='round';
-   if(b.echo121)Echo121.draw(g,b);
+   
    if(b.flash121>b.time){
     g.strokeStyle='#ffdf8d';g.lineWidth=3;g.beginPath();g.arc(p.x,p.y,39+(b.time+.38-b.flash121)*26,0,PI*2);g.stroke()
    }
    if(!v)return;
    const t=b.time-v.t,c=v.c,z=v.at;
+   if(v.hammer&&t>=.28&&t<.62&&!REDUCED){
+    const h=(t-.28)/.34;g.globalAlpha=(1-h)*.78;
+    Moves110.draw(g,'wrench',z.x,z.y-28-74*(1-h)**3,100,100,h*.6)
+   }
    if(REDUCED){g.globalAlpha=.46;g.lineWidth=3;g.strokeStyle=c;g.beginPath();g.arc(v.i===2?p.x:z.x,v.i===2?p.y:z.y,v.i===2?116:64,0,2*PI);g.stroke();return}
    const alpha=min(1,max(.42,fxK()+.16))*max(0,min(1,(1.09-t)*4));
    const stroke=(fn,w=4,k=1)=>{g.globalAlpha=k*alpha;g.lineWidth=w;g.strokeStyle=c;g.beginPath();fn();g.stroke();g.globalAlpha=alpha};
@@ -153,5 +157,5 @@ const Craft121=(()=>{
    }
   }finally{g.restore()}
  }
- return {styles,selected,source,change,picker,learnText,start,dodge,finish,segment,tick,draw}
+ return {styles,selected,source,change,refresh,picker,learnText,start,dodge,finish,segment,tick,draw}
 })();

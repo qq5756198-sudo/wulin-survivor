@@ -19,7 +19,7 @@ function pilot(){
   keys.KeyD=dx>18;keys.KeyA=dx< -18;keys.KeyW=dy< -18;keys.KeyS=dy>18;
   keys.Space=!!(!o&&j%101===42);
   if(j>4&&((!b.q114&&b.time>=(b.ready114||0))||b.q114&&b.time-b.q114.t>.36))tUse();
-  if(j%13===1)Craft121.draw(LC,b);
+  if(j%13===1){Craft121.draw(LC,b);Echo121.front(LC,b)}
   updateBattle(1/30);
   if(!Number.isFinite(run.hp+p.x+p.y))throw Error('invalid health or pos')
  }

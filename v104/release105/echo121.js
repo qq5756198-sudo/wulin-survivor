@@ -32,7 +32,7 @@ const Echo121=(()=>{
    return '<button class="master121" style="--ink:'+s.c+'" id="school121'+i+'" aria-pressed="'+(i===pick)+'"><img alt=""><span><small>'+h.name+' · '+h.skill+'</small><b>'+s.n+'</b><em>'+txt[i]+'</em></span></button>'
   }).join('');
   const v=shell('短篇试招　／　独立进度',title,
-   '<div class="story121"><p><b>禾二丫</b>　货单上写着空箱。刚才，里面有人敲了三下。</p><p><b>箱里的人</b>　先别开门！两把金锁都得拆掉，留一把就会响警报。</p></div>'+
+   '<div class="story121"><p><b>禾二丫</b>　货单上写着空箱。刚才，里面有人敲了三下。</p><p><b>箱里的人</b>　别砸门！拆掉两把金锁，再把守卫引开。</p></div>'+
    '<div class="schools121">'+cards+'</div><p class="hint121"><strong>选一门武功配回身裂空斩。</strong> '+key()+' 穿过去，2 秒内再按一次杀回来。走进或穿过两把金锁，击败守卫。</p>',
    back+'<button class="play121" id="go121">进货舱　›</button>');
   const buttons=Craft121.styles.map((s,i)=>{
@@ -44,9 +44,10 @@ const Echo121=(()=>{
   exit(v);const go=bind(v,'go121',()=>start(0));uiKey=e=>{if(e.code==='Enter'&&e.target?.tagName!=='BUTTON')go.click()}
  }
  function split(onPick,main=false){
+  const introduction=main?'<p>咚，咚，咚。历飞雨朝货舱敲了三下，门里也回了三下。他用扳手撬开两把金锁。</p>':'';
   const opts=first.map((s,i)=>'<button class="fork121" id="line121'+i+'"><b>'+s+'</b><span>'+(i?'把电给广播室。':'把电给救生舱。')+(main?'接下来三战，':'下一战，')+work[i]+'</span></button>').join('');
   const v=shell(main?'船舱旧话　／　支线':'三声敲门　／　换班',
-   '货单上，十二个人算一只空箱。','<div class="story121"><p><b>老韩</b>　我们造了这条船。船卖了，他们说焊在船上的东西都得跟着走。</p><p><b>历飞雨</b>　你们也焊上去了？</p><p><b>老韩</b>　我也是头一回听说。借你条电线，救生舱和广播室只能开一个。</p></div><div class="forks121">'+opts+'</div>',
+   '货单上，十二个人算一只空箱。','<div class="story121">'+introduction+'<p><b>老韩</b>　我们造了这条船。船一卖，他们说焊在船上的东西都得跟着走。</p><p><b>历飞雨</b>　你们也焊上去了？</p><p><b>老韩</b>　我也是头一回听说。就剩这点电，救生舱和广播室只能开一个。</p></div><div class="forks121">'+opts+'</div>',
    main?'<button id="later121">再想想</button>':back+'<p class="hint121">击败监工，拦下拖船。红线亮时，横向闪开。</p>',1);
   for(let i=0;i<2;i++)bind(v,'line121'+i,()=>onPick(i));
   if(main)bind(v,'later121',()=>onPick(-1));else exit(v)
@@ -59,7 +60,7 @@ const Echo121=(()=>{
   run.pos=run.map[stage?5:2][0];run.pos.type='battle';run.pos.mod=null;run.scenes[run.pos.f]=stage?1:0;computeStats();run.hp=S.maxHp;state='map';
   sbCore('battle');
   const b=battle;Object.assign(b,{champDone:true,rvChecked:true,_chS:true,_chD:true,rvDueF:0,supAt:0,mod:null,bounty:null,no7pace:true,shr:[],hz:[],dur:stage?60:48,chest:null,ult:0,skillT:{[k]:1.35,wrench:.65}});
-  const z=b.echo121={stage,way,prev:{x:0,y:0},locks:stage?[]:[{x:118,y:0},{x:-118,y:0}],casts:0,next:2.9,beat:0,salvo:1.7,shot:0,aid:11,cut:6.5};
+  b.echo121={stage,way,prev:{x:0,y:0},locks:stage?[]:[{x:118,y:0},{x:-118,y:0}],casts:0,next:2.9,beat:0,salvo:1.7,shot:0,cut:6.5};
   const c=stage?{...RIVALS.mujia,n:'押船监工',ab:['charge','slam','ring'],spd:91}:{...CHAMPS[1],n:'熔铁守卫',ab:['charge','triple'],spd:70};
   const e=mkChampLike(c,stage?2420:1050,stage?200:178,0,{_pw:1,_paced:1,_h15:1,_b16:1,noChest:true,dmg:stage?12:8,adm:stage?12:8,xp:0,actT:2.25});
   b.enemies.push(e);b.champ=e;
@@ -90,7 +91,7 @@ const Echo121=(()=>{
  }
  function aid(b,id){
   if(id===1)return hammer(b,b.art121);
-  if(!b.medic121&&run.hp<S.maxHp&&b.time>=(b.echo121?8:b.dur<96?b.dur*.5:13)){
+  if(!b.medic121&&run.hp<S.maxHp&&b.time>=(b.echo121?8:b.dur<96?min(10,b.dur*.38):10)){
    b.medic121=true;healPct(.15);puff(player.x,player.y,10,'#89f1bf',122,3,.44)
   }
  }
@@ -143,14 +144,30 @@ const Echo121=(()=>{
    back+'<button id="menu121">换一门武功</button><button class="play121" id="retry121">'+(won?'另一个结局　›':'重试本关　›')+'</button>',won?2:0);
   exit(v);bind(v,'menu121',menu);bind(v,'retry121',()=>{if(won)way=1-way;start(leg)})
  }
+ function front(g,b){
+  const z=b.echo121;
+  if(!z||z.done)return;
+  const u=w2l(0,0);g.save();
+  try{
+   g.translate(u.x,u.y);g.scale(1/WU,1/WU);
+   g.lineJoin='round';g.lineCap='round';g.globalAlpha=1;
+   draw(g,b);
+   const p=player;
+   if(b.enemies.some(e=>!e.dead&&e.y>=p.y&&hypot(e.x-p.x,e.y-p.y)<e.r+51)){
+    g.beginPath();g.moveTo(p.x-8,p.y-62);g.lineTo(p.x,p.y-56);g.lineTo(p.x+8,p.y-62);
+    g.lineWidth=6;g.strokeStyle='#170f1d';g.stroke();
+    g.lineWidth=3;g.strokeStyle='#ffedb6';g.stroke()
+   }
+  }finally{g.restore()}
+ }
  function draw(g,b){
   const z=b.echo121,p=player,t=b.time;if(!z||z.stage)return;
   for(const s of z.locks){
    if(s.open&&t-s.t>.38)continue;
-   const a=Math.atan2(s.y-p.y,s.x-p.x),r=32+2*sin(t*4);
+   const a=Math.atan2(s.y-p.y,s.x-p.x),r=32+(REDUCED?0:2*sin(t*4));
    g.save();
    try{
-    g.strokeStyle=s.open?'#80ffcc':'#ffce66';g.fillStyle='#241728';g.lineWidth=3;
+    g.strokeStyle=s.open?'#80ffcc':'#ffce66';g.fillStyle='#241728';g.lineWidth=3;g.shadowColor='#180e16';g.shadowBlur=3;
     if(!s.open&&hypot(s.x-p.x,s.y-p.y)>104){
      g.save();g.translate(p.x,p.y);g.rotate(a);g.beginPath();g.moveTo(50,-6);g.lineTo(59,0);g.lineTo(50,6);g.stroke();g.restore()
     }
@@ -162,7 +179,7 @@ const Echo121=(()=>{
   }
  }
  // 普通首战后选择是否接下委托，按实际胜场结算。读取存档不会重复发放。
- function dock(f){return demo116||!run||Duo90.main()||Duo90.guest()?'':'<button id="knock121">'+(run.knock121?'已接应 · '+first[run.knock121.id]:'货舱 · 三声敲门')+'</button>'}
+ function dock(){return demo116||!run||Duo90.main()||Duo90.guest()?'':'<button id="knock121">'+(run.knock121?'已接应 · '+first[run.knock121.id]:'货舱 · 三声敲门')+'</button>'}
  function openDock(v,done){
   if(demo116||!run||Duo90.main()||Duo90.guest())return;
   const el=v.querySelector('#knock121');if(!el)return;
@@ -179,9 +196,12 @@ const Echo121=(()=>{
   if(!active(b)||!b.won||b.dead||b.knockDone121||b.v58wr)return;
   b.knockDone121=true;run.knock121.left--
  }
+ function news(b){
+  return b.knockDone121&&run.knock121?.left===0?receipt():''
+ }
  function receipt(){
   const x=run?.knock121;if(!x)return '';
   return '<div class="ink121"><b>三声敲门 · '+first[x.id]+'</b><p>'+(x.left?'还剩 '+x.left+' 战。'+work[x.id]:x.id?'广播里有人敲了三下。老韩回信了，今天整座港口都停了工。':'十三把扳手摆在你舱门口。老韩留了张纸条，隔壁船上也有人敲门，去不去？')+'</p></div>'
  }
- return {menu,start,pass,direct,outcome,result,draw,dock,openDock,step,settle,receipt}
+ return {menu,start,pass,direct,outcome,result,front,news,dock,openDock,step,settle,receipt}
 })();

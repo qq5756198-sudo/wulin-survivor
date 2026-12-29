@@ -12,7 +12,7 @@ module.exports=({rep,read,here})=>{
  rep("if(manual||q.dur)sfx('slash');", "Craft121.finish(q,manual);\n if(manual||q.dur)sfx('slash');");
  rep("Road113.dodge(b);", "Road113.dodge(b);Craft121.dodge(b);");
  rep("Elite114.tick(b,dt);if(S.regen", "Elite114.tick(b,dt);Craft121.tick(b,dt);Echo121.step(b);if(S.regen");
- rep("if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));", "if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));\n  if(b.echo121||b.art121||b.flash121>b.time)Safe105.one('ink121',()=>Craft121.draw(LC,b));");
+ rep("if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));", "if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));\n  if(b.art121||b.flash121>b.time)Safe105.one('ink121',()=>Craft121.draw(LC,b));");
  rep("return '<section class=\"book114\">'+header+", "return '<section class=\"book114\">'+header+(!archive?Craft121.picker()+Echo121.receipt():'')+");
  rep("+(on?'已装备':'换上')+'</button></aside>'", "+(on?'已装备':'换上')+'</button></aside>'+Craft121.picker()");
  rep("desc:s.d[lv]+stTxt(o.k,lv)+powTxt(lv,o.t==='new')", "desc:s.d[lv]+stTxt(o.k,lv)+powTxt(lv,o.t==='new')+Craft121.learnText(o)");
@@ -28,6 +28,12 @@ module.exports=({rep,read,here})=>{
  rep("if(b.open78){Cargo81.finish(b)}else if(b.kind", "if(b.echo121){Echo121.outcome(b)}else if(b.open78){Cargo81.finish(b)}else if(b.kind");
  rep("击败正式精英学招。按「'+key()+'」发动，冷却 12 秒。", "击败正式精英学招。按「'+key()+'」发动，冷却 '+(battle?.echo121?'5.5':'12')+' 秒。");
  rep(":1-ready/12,ready:ready===0,", ":1-ready/(b?.echo121?5.5:12),ready:ready===0,");
+ rep("if(b.twin)Weave90.draw(b);", "if(b.twin)Weave90.draw(b);\n   if(b.echo121)Safe105.one('locks121',()=>Echo121.front(LC,b));");
+ rep("clock=b.open78?Cargo81.label(b):b.won?'过关了，去捡晶石'", "clock=b.echo121?.done?'':b.open78?Cargo81.label(b):b.won?'过关了，去捡晶石'");
+ rep("if(SET.noChat97)return;", "if(SET.noChat97||battle?.echo121)return;");
+ rep("const c=document.querySelector('#tal99,#bag98');if(c)c.textContent='招式 · '+q.n;", "Craft121.refresh();const c=document.querySelector('#tal99,#bag98');if(c)c.textContent='招式 · '+q.n;");
+ rep("${Story97.result(b)||", "${Echo121.news(b)}${Story97.result(b)||");
+ rep("${Elite114.offer(b)}<p class=\"sub\">", "${Elite114.offer(b)}${Echo121.news(b)}<p class=\"sub\">");
  const boot='bootWulin().catch(window.WLStart.fail);';
  rep(boot,read(here('craft121.js'))+'\n'+read(here('echo121.js'))+'\n'+boot);
 };
