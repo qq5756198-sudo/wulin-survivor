@@ -67,6 +67,27 @@ function env(){
  assert.equal(run('MUZ.playing'),'title');assert.equal(c.doc.starts,2);
  run("SET.mus=0;mzTick()");assert(run('MUSG.gain.value===0 && SFXG.gain.value>0'));
  run("SET.vol=0;Audio109.change('open')");assert(run('SET.mus>0 && SET.vol>0 && !muted'));
+ // Rapid background/foreground, same track, delayed resume and stale decode.
+ run("TOUCH.dev=true;Sound89.leave();Sound89.leave();mzTick()");await tick();
+ assert(run("AC.state==='suspended'&&!fxReady120()"));
+ run("Sound89.enter();Sound89.enter();mzTick()");await tick();
+ assert.equal(c.doc.starts,2);assert.equal(run('AC.state'),'running');
+ run("Audio109.change('mute');Sound89.leave();Sound89.enter();mzTick()");await tick();
+ assert(run("muted&&MUSG.gain.value===0&&SFXG.gain.value===0&&!fxReady120()"));
+ run("Audio109.change('open');SET.vol=0;musicVol()");assert(!run('fxReady120()'));
+ run("AC.state='interrupted';let retry120=0;AC.resume=()=>{retry120++;return new Promise(()=>{})};for(let i=0;i<10;i++)Sound89.wake(true);");
+ assert.equal(run('retry120'),1);
+ run("AC.resume=()=>{retry120++;AC.state='running';return Promise.resolve()};Sound89.wake(true,true)");
+ assert.equal(run('retry120'),2);
+ run("state='story';MUZ.scr=null;MUZ.wait89=0;mzTick();MUZ.wait89=0;mzTick();state='title'");
+ await tick();assert.equal(c.doc.starts,2);
+ run("mzTick();state='story';mzTick();MUZ.wait89=0;mzTick()");await tick();
+ assert.equal(run("MUZ.playing"),'story');assert.equal(c.doc.starts,3);
+ assert.equal(run("Object.keys(MUZ.buf).length"),1);
+ run("state='title';mzTick();MUZ.wait89=0;mzTick();Sound89.leave()");await tick();
+ assert.equal(c.doc.starts,3);
+ run("Sound89.enter();mzTick()");await tick();
+ assert.equal(c.doc.starts,4);assert.equal(run('MUZ.playing'),'title');
  assert.equal(run('wlErrList().length'),0);
  console.log('Audio: 25 original files match, both fallback paths, short response, offline/retry, mute, interrupt, closed context and duplicate requests OK')
 })().catch(e=>{console.error(e);process.exitCode=1});

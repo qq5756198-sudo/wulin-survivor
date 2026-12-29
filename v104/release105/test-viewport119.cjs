@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const old=path.resolve(__dirname,'../release98'),base=path.resolve(__dirname,'../dist/client');
 const read=name=>fs.readFileSync(path.join(base,name),'utf8'),html=read('index.html');
 const file=html.match(/src="\.\/(wulin-[a-f0-9]+\.js)"/)[1];
-assert(html.includes('V120 ·'));
+assert(html.includes('V120.1 ·'));
 assert(!read(file).includes('orientation.lock('));
 const css=fs.readFileSync(path.join(__dirname,'viewport119.css'),'utf8').trim();
 assert(html.includes(css));
@@ -102,7 +102,10 @@ run(`
  TOUCH.dev=true;innerWidth=390;innerHeight=844;request119();request119();
  assert.equal(q119.length,1);tick119();assert.equal(W,390);assert.equal(H,844);
  SET.roam97=true;SET.left97=false;
- pad119('tcz').onpointerdown(point119(1));pad119('tcd').onpointerdown(point119(2));
+ pad119('tcz').onpointerdown(point119(1));assert(!TOUCH.on); // A floating stick starts under the finger.
+ events.pointermove.forEach(f=>f({...point119(1,130,660),type:'pointermove'}));
+ assert(TOUCH.on&&TOUCH.mx===1&&TOUCH.my===0);
+ pad119('tcd').onpointerdown(point119(2));
  pad119('tcu').onpointerdown(point119(3));assert(TOUCH.on&&keys.Space&&keys.KeyE);
  event119('orientationchange');innerWidth=844;innerHeight=390;request119();tick119();
  assert(!TOUCH.on&&!keys.Space&&!keys.KeyE);assert.equal(TOUCH.mx,0);assert.equal(TOUCH.my,0);

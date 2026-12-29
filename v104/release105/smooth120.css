@@ -1,0 +1,7 @@
+/* V120.1. Keep the moving stick and button presses local to the touch layer. */
+html.touch #tc.on #tcs.act i{will-change:transform;transition:none!important}
+html.touch #tc.on :is(#tcz,#tcs,button){-webkit-touch-callout:none;-webkit-user-select:none;touch-action:none}
+html.touch #tc.on #tcp{top:calc(var(--st) + 8px);right:calc(var(--sr) + 9px)}
+html.touch #tc.on button:is(#tcd,#tcu,#tcq){contain:layout style;transition-property:transform,opacity}
+html.touch #tc.on button:is(#tcd,#tcu,#tcq).dn{transition-duration:0s}
+body.duel87{overscroll-behavior:none}
