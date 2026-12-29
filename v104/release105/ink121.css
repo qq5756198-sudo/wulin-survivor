@@ -15,8 +15,10 @@
 #ui .schools121,#ui .forks121{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1vw,12px)}
 #ui .forks121{grid-template-columns:repeat(2,minmax(0,1fr))}
 #ui .hull121 button,.ink121 button{font:inherit;cursor:pointer;color:#f9e5bf;border:1px solid #836644;position:relative;border-radius:4px;background:#201821;padding:8px 14px;line-height:1.38;min-height:42px;touch-action:manipulation;box-sizing:border-box;letter-spacing:0;text-shadow:none}
-#ui .hull121 .master121{display:flex;align-items:flex-end;overflow:hidden;text-align:left;padding:0;isolation:isolate;min-height:clamp(145px,26.5vh,244px);background:linear-gradient(165deg,#443847,#151020 80%);border-color:#6d5860}
-#ui .master121 img{display:block;position:absolute;z-index:-1;inset:0;object-position:50% 39%;width:100%;height:68%;object-fit:cover;pointer-events:none}
+#ui .hull121 .master121{display:flex;align-items:flex-end;overflow:hidden;text-align:left;padding:0;isolation:isolate;min-height:clamp(192px,28vh,244px);background:linear-gradient(165deg,#443847,#151020 80%);border-color:#6d5860}
+#ui .master121 img{display:block;position:absolute;z-index:-1;inset:0;object-position:50% 30%;width:100%;height:68%;object-fit:cover;pointer-events:none}
+#ui #school1211 img,#ui #school1212 img{object-position:50% 11%}
+#ui #school1213 img{object-position:50% 25%}
 #ui .master121 span{pointer-events:none;display:grid;gap:2px;padding:33px 11px 11px;width:100%;background:linear-gradient(transparent,#15101df7 33%,#100e19)}
 #ui .master121 b,.dot121{display:block;color:var(--ink);font-size:1.17em;font-weight:900}
 #ui .master121 small,#ui .master121 em{font-size:max(.78em,13px);color:#f4e6cf;font-style:normal}
