@@ -2,19 +2,19 @@
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/foes.html?id=0&demo=1)
 
 ## 本次更新
 
 ### V121 · 三声敲门
 
-**[短篇试招，直接进货舱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?echo=1)**　[主线从头玩](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html)　[保留的 V120](https://github.com/qq5756198-sudo/wulin-survivor/tree/77a46ac38a87811dc3b56f7327feeba147a011e2)
+**[短篇试招，直接进货舱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?echo=1)**　[主线从头玩](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html)　[保留的 V120](https://github.com/qq5756198-sudo/wulin-survivor/tree/77a46ac38a87811dc3b56f7327feeba147a011e2)
 
 货单上写着空箱，里面却有人敲了三下。挑一门武功，穿过两把金锁，击败守卫。救生舱与广播室只能给一边供电。通关后可以带同一门武功重打最后一战，看看另一个选择会发生什么。
 
@@ -26,14 +26,14 @@
 
 ### V120 · 回到迫降现场
 
-**[打开第一关对比和试打](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=0)**　[菌语林](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=2)　[六处战场同机位对照图](docs/visual/v120-scenes.jpg)
+**[打开第一关对比和试打](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=0)**　[菌语林](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=2)　[六处战场同机位对照图](docs/visual/v120-scenes.jpg)
 
 - 山河图右上角可切换「旧景 116」「现景 119」「优化 120」。选中后点「进场试打」，即可在同一关体验对应画面。只切换绘制风格，战斗规则沿用当前版本。演练不写入正式存档。
 - 正常游戏默认使用优化版。第一关恢复焦土、坠落的飞船和余火。菌林、冰洞和矿场用回各自的地表与环境光。矿车留下车辙，残舰后有擦痕，出生点周围减少遮挡。
 - 第四、五幕恢复原来的刻纹圆台。万舰海的水牢、七日同天的太阳等战斗进度会在台面边缘显示。保留原有关卡、机关和 V119 的手机横竖屏与电脑操作。
 - [战场绘制](v104/release105/stage120.js) · [三版对比与存档隔离测试](v104/release105/test-stage120.cjs)
 
-**[地图试打 · 万舰海](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=39)**　[岩甲旧矿](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=6)　[冰晶观礼台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=19)　[七日同天](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?land=51)
+**[地图试打 · 万舰海](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=39)**　[岩甲旧矿](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=6)　[冰晶观礼台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=19)　[七日同天](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?land=51)
 
 ### V119 · 电脑和手机横竖屏
 
@@ -56,7 +56,7 @@
 
 ### 船舱和奇遇
 
-**[回船舱，演练奇遇或看表情](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，前三段故事都能连玩三回。演练只用临时进度，正式闯塔请点上方「进入游戏」。
+**[回船舱，演练奇遇或看表情](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，前三段故事都能连玩三回。演练只用临时进度，正式闯塔请点上方「进入游戏」。
 
 - 打完开幕战回船，可以找禾二丫、地球代表团长和小石聊天。9 个话题随便问，也可以直接出发。聊过的事，有人会记得。
 - 汤锅里有人喊救命，赏金榜上还有一个历飞雨，逃出来的难民船又开回了封锁线。三段奇遇各有两个后续。留意行囊里的约定，过几层再看当初的决定带来了什么。
@@ -66,7 +66,7 @@
 
 ### V115 · 地球不卖
 
-- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
+- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
 - 10 幅插图、15 句对白。地球代表团长撕掉了卖地球的契约，却不肯替陆行舟签下生死状。看完前 11 句，先选残卷、行囊和开局奖励。最后 4 句之后，历飞雨接手开幕战。
 - 点击画面或按空格、回车继续。左右方向键可以回看当前段落，按 Esc 跳过。保留原有的三阵战斗、白色掌印和击败裂锋后的开箱奖励。
 - [序章对白](v104/release105/prologue115.json) · [分镜与交互](v104/release105/prologue115.js) · [开场测试](v104/release105/test-intro115.cjs)
@@ -77,7 +77,7 @@
 
 - 新开一局，打赢裂锋后开箱学会「回身裂空斩」。第一下穿过敌群，2 秒内再按一次就能杀回来。只在正式精英战学新招，首领、宿敌、联战和试炼不教招。
 - 20 招主动技和 20 招变身技都没有品级，一场带一招。电脑按 Q，手机点「夺」。从起手算起冷却 12 秒，变身持续 5 至 6 秒。旧局继续沿用原有天赋规则。
-- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6a02876c811e10e34845b0cc4d1af8071f819dfe/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
+- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/1fc29ad0a5a0ce29c4697aa09cd76a97e04396b8/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
 
 ### V113
 
