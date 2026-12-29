@@ -32,7 +32,7 @@ const Land117=(()=>{
    return b.open78?0:planned(b.floor,b.kind)
  }
  function here(b){return places[idFor(b)]||places[0]}
- function warm(b){const p=here(b);Floor118.warm(p);if(p.tool&&!b.trial88)devices()}
+ function warm(b){const p=here(b);Stage120.warm(p);if(p.tool&&!b.trial88)devices()}
  // 只分配一套环境机关。路线物证、守关谜题、宝箱和剧情伙伴由各自的控制器管理。
  function install(b){
   const p=here(b),k=p.tool;
@@ -113,7 +113,7 @@ const Land117=(()=>{
   if(!v||!p?.name)return;
   v.setAttribute('data-land117',String(p.id));
   v.style.setProperty('--light117',p.color);
-  const im=Floor118.sheet(p);
+  const im=Stage120.sheet(p);
   const apply=()=>{if(v.isConnected&&v.getAttribute?.('data-land117')===String(p.id)){v.style.setProperty('--place117','url("'+im.src+'")');v.classList.add('ready117')}};
   v.classList.remove('ready117');v.style.removeProperty('--place117');
   if(ok105(im))apply();else im.addEventListener?.('load',apply,{once:true})
@@ -148,7 +148,7 @@ const Land117=(()=>{
  ];
  const actFor=i=>sections.findIndex(a=>a.includes(i));
  const tipFor=p=>p.tool?p.device+' · '+actions[p.tool]:p.id>=35&&p.id<=43?Act84.cfg[p.id-35].tip:p.id>=44&&p.id<=52?Chapter98.tasks[fifth[p.id-44]][3]:p.id===60?'装上内把手，救下被关在船舱里的人。':p.id===53?'到这里，歇一会儿。':p.id>=64?'天骄塔 · 奇遇支线':p.id>=54&&p.id<=56?'跨星联战 · 并肩出手':'守关战 · 留意敌人出手前的预警';
- let exit=null,chosen=0;
+ let exit=null,chosen=0,observer=null;
  function back(){if(!landDemo117)return;gallery(chosen)}
  function exitButton(){
   if(!landDemo117||typeof document.createElement!=='function')return;
@@ -162,6 +162,7 @@ const Land117=(()=>{
  function gallery(id=index()){
   if(!landDemo117)return;
   if(exit)exit.hidden=true;
+  observer?.disconnect?.();observer=null;
   clearUI();battle=null;state='story';TOUCH.reset?.();
   const p=places[id]||places[39];chosen=p.id;
   const g=actFor(chosen),xs=sections[g].slice(1),pos=xs.indexOf(chosen);
@@ -171,12 +172,17 @@ const Land117=(()=>{
   const v=setUI('<section class="folio117">'+
    '<header><div><span>武林幸存者　／　山河图</span><b>五幕地图</b></div><a href="'+esc(location.pathname)+'">回到游戏　↗</a></header>'+
    '<nav aria-label="选择篇章">'+sections.map(([title],n)=>'<button data-part="'+n+'" aria-pressed="'+(n===g)+'">'+title+'</button>').join('')+'</nav>'+
-   '<div class="scroll117"><article class="sheet117"><div class="frame117"><canvas class="sample118" aria-hidden="true"></canvas><div class="fog117"></div>'+
+   '<div class="scroll117"><article class="sheet117"><div class="frame117"><canvas class="sample118" aria-hidden="true"></canvas><div class="fog117"></div>'+Stage120.controls()+
    '<div class="scene117"><small>'+sections[g][0]+'　/　'+String(pos+1).padStart(2,'0')+'　·　'+xs.length+'</small><h2>'+p.name+'</h2></div></div>'+
    '<div class="script117"><p>'+p.line+'</p><div class="rule117">'+tipFor(p)+'</div></div></article>'+
    '<div class="list117">'+xs.map(n=>'<button data-view="'+n+'" aria-current="'+(n===chosen?'page':'false')+'"><i></i>'+places[n].name+'</button>').join('')+'</div></div>'+
    '<footer><button id="prev117">‹　上一景</button><button id="fight117">'+(isFight?'进场试打':chosen===60?'进舱修门':chosen===53?'去吃碗面':'看大图')+'</button><button id="next117">下一景　›</button></footer></section>','atlas117');
   const bookView=v.querySelector('.folio117');sceneNode(bookView,p);
+  for(const el of v.querySelectorAll('[data-look]'))el.onclick=()=>{
+   if(el.dataset.look===Stage120.mode)return;
+   Stage120.select(el.dataset.look);gallery(p.id);
+   UI.firstElementChild?.querySelector('[data-look="'+Stage120.mode+'"]')?.focus?.({preventScroll:true})
+  };
   const cv=v.querySelector('.sample118');
   if(cv?.getContext&&typeof cv.getBoundingClientRect==='function'){
    const render=()=>{
@@ -184,13 +190,13 @@ const Land117=(()=>{
     const a=cv.clientWidth,h=cv.clientHeight;if(!a||!h)return;
     const scale=Math.min(2,window.devicePixelRatio||1);
     cv.width=Math.ceil(a*scale);cv.height=Math.ceil(h*scale);
-    const g=cv.getContext('2d'),k=Math.max(a/495,h/370);
-    g.setTransform(scale*k,0,0,scale*k,0,0);
-    Floor118.paint(g,p,0,0,a/k,h/k,Ground105.fill,Ground105.prop)
+    const g=cv.getContext('2d'),k=Math.max(a/714,Math.min(a/454,h/244),h/594);
+    g.setTransform(cv.width/a*k,0,0,cv.height/h*k,0,0);
+    Stage120.sample(g,p,a/k,h/k)
    };
-   for(const im of [Floor118.sheet(p),Ground105.tile(p.tile),img105('props')])if(!ok105(im))im.addEventListener?.('load',render,{once:true});
+   for(const im of new Set([Stage120.sheet(p),Ground105.tile(p.tile),img105('props'),img105('hero-rig')]))if(!ok105(im))im.addEventListener?.('load',render,{once:true});
    if(typeof ResizeObserver==='function'){
-    const obs=new ResizeObserver(()=>{if(!cv.isConnected)obs.disconnect();else render()});obs.observe(cv)
+    observer=new ResizeObserver(render);observer.observe(cv)
    }
    render()
   }
@@ -208,6 +214,7 @@ const Land117=(()=>{
  // 演练沿用真实关卡和现有招式。存档与奖杯走临时的 vault98。
  function launch(id){
   if(!landDemo117||!places[id]||id>=64)return;
+  observer?.disconnect?.();observer=null;
   chosen=id;clearUI();battle=null;TOUCH.reset?.();
   const via=({57:[14,1],58:[14,2],59:[24,1],61:[34,1],62:[34,2],63:[24,2]})[id];
   const ix=via?.[0]??id,route=via?.[1]??0;

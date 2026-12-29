@@ -1,0 +1,25 @@
+/* Isolated map comparison. No additional overlay in combat. */
+#ui .folio117 .views120{display:flex;position:absolute;top:10px;right:10px;gap:3px;z-index:2;background:#100f18eb;border:1px solid #d6b98262;padding:3px;border-radius:6px}
+#ui#ui .folio117 [data-look]{font:600 14px/1.1 "Microsoft YaHei",sans-serif;min-height:36px;padding:0 12px;color:#e8dcc8;border:none;background:transparent}
+#ui#ui .folio117 [data-look][aria-pressed=true]{color:#291b12;background:#edcf93}
+#ui .folio117 .sample118{background:#131320}
+#ui .folio117 .scene117{pointer-events:none}
+@media(max-width:540px),(max-height:510px){
+ #ui .folio117 .views120{top:6px;right:6px;gap:1px;padding:2px}
+ #ui#ui .folio117 [data-look]{padding:0 7px;min-height:33px;font-size:12px}
+ #ui .folio117 .scene117 small{display:none}
+ #ui .folio117 .scene117 h2{font-size:21px}
+}
+@media(max-height:390px) and (orientation:landscape){
+ #ui#ui .folio117 .script117 p{display:none}
+ #ui#ui .folio117 .script117{padding:3px 8px}
+ #ui#ui .folio117 .rule117{line-height:1.25}
+ #ui#ui .folio117 .scene117 h2{font-size:16px}
+ #ui#ui .folio117 .scene117{bottom:6px}
+ #ui#ui .folio117 header{top:43px;left:6px}
+}
+@media(max-width:370px) and (max-height:620px){
+ #ui#ui .folio117 .script117 p{display:none}
+ #ui#ui .folio117 .script117{font-size:13px;padding-bottom:7px}
+ #ui#ui .folio117 .views120{right:50%;transform:translateX(50%)}
+}

@@ -8,12 +8,10 @@ module.exports=ctx=>{
  };
  replaceSection(" Perf85.ground=(sc,x,y,w,h)=>{const ready=ok105(A)"," const rs=Perf85.reset;",`
  function view117(b,x,y,w,h){
-  const p=Land117.here(b),im=Floor118.sheet(p);
-  const key='walk'+p.id+'-'+Number(ok105(im))+'-'+Number(ok105(tile(p.tile)))+'-'+Number(ok105(A));
-  const items=cached(key,x,y,w,h,(g,a,d,u,v)=>{
-   Floor118.paint(g,p,a,d,u,v,fill,prop);return []
-  });
-  Floor118.live(LC,b,p);return items
+  const p=Land117.here(b),im=Stage120.sheet(p),c=b.a84?.c;
+  const key=Stage120.mode+':'+p.id+':'+(c?.hi||'')+(c?.lo||'')+'-'+Number(ok105(im))+'-'+Number(ok105(tile(p.tile)))+'-'+Number(ok105(A));
+  const items=cached(key,x,y,w,h,(g,a,d,u,v)=>Stage120.paint(g,p,a,d,u,v,c));
+  Stage120.live(LC,b,p);return items
  }
  Perf85.ground=(sc,x,y,w,h)=>view117(battle,x,y,w,h);
 `);
@@ -27,8 +25,18 @@ module.exports=ctx=>{
  rep("function endBattle(){Road113","function endBattle(){if(landDemo117)return Land117.back();Road113");
  rep("function map(){\n  clearTransient();battle=null;state='map';NF=9;","function map(){\n  if(landDemo117&&(run.a98.i===0&&run.a98.j>1||run.a98.i===8&&run.a98.j>10))return Land117.back();\n  clearTransient();battle=null;state='map';NF=9;");
  rep("return {map,resume,entry,record,lab,fail,reward,codex,talk,tasks,current}","return {map,resume,entry,record,lab,fail,reward,codex,talk,tasks,current,fieldKit117:testBuild,fieldRun117:make}");
- rep("AMBIENT=th.amb;LC.fillStyle=th.tint;","AMBIENT='#ede9ff';LC.fillStyle='rgba(10,8,24,.03)';");
+
  rep("drawDust(t);drawFog();if(b.team83)","if(b.team83)");
+ // V120 uses the original tile atlas and actual actors in all three previews.
+ rep("return {prop,fill,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k]","return {prop,fill,mood,stage,dais,sigil,gem,tile,softTex,has:k=>!!M[k]");
+ rep("fill(g,sc.tile,CX-LW/2,CY-LH/2,LW,LH);mood(sc,g,CX,CY,LW,LH);","fill(g,sc.tile,CX-LW/2,CY-LH/2,LW,LH);mood(sc,g,CX,CY,LW,LH);if(sc.polish120)Stage120.traces(g,sc,LW/2-CX,LH/2-CY);");
+ rep("[[52,sc.small,.105,0],[130,sc.big,.42,77]]","[[52,sc.small,sc.polish120?.077:.105,0],[130,sc.big,sc.polish120?.32:.42,77]]");
+ rep("out.sort((a,b)=>a.y-b.y);for(const d of out)prop(g,d.type,d.x,d.y,d.s,d.flip,!/^(goo|ggoo|wpool|vent|fire)$/.test(d.type));","out.sort((a,b)=>a.y-b.y);\n  for(const d of out){\n   if(sc.polish120)g.globalAlpha=d.w*d.h>1400?.83:.94;\n   prop(g,d.type,d.x,d.y,d.s,d.flip,!/^(goo|ggoo|wpool|vent|fire)$/.test(d.type))\n  }\n  g.globalAlpha=1;");
+ rep("for(const d of deco){sceneGlow(d,t);","for(const d of deco){if(!Stage120.visible(d))continue;sceneGlow(d,REDUCED?0:t);");
+ rep("for(const d of deco){sceneLight(d,t);","for(const d of deco){if(!Stage120.visible(d))continue;sceneLight(d,REDUCED?0:t);");
+ rep("if(b.team83)Team83.beam(b);drawEliteAura();","Stage120.air(b,t);if(b.team83)Team83.beam(b);drawEliteAura();");
+ rep("const ph=(t*1.2+k*.27+d.seed*.13)%1;","const ph=((t*1.2+k*.27+d.seed*.13)%1+1)%1;");
+ rep("const b=battle,th=floorTheme(b);AMBIENT=th.amb;LC.fillStyle=th.tint;","const b=battle,th=Stage120.tint(Land117.here(b),b.kind==='elite');AMBIENT=th.amb;LC.fillStyle=th.tint;");
  rep("Quest88.enter(battle);Road113.enter(battle);Voyage116.enter(battle);","Quest88.enter(battle);Road113.enter(battle);Voyage116.enter(battle);Land117.warm(battle);");
  rep("if(!b||b.won)return;if(!b.a84&&!b.team83&&!b.shr&&b.kind!=='boss'&&b.time>2.5)shrSpawn();","if(!b||b.won||b.dead||b.paused||state!=='battle')return;if(!b.a84&&!b.team83&&!b.trial88&&!b.shr&&b.kind!=='boss'&&b.time>1.2)shrSpawn();");
  rep("try{updShr(dt);}catch(e)","try{updShr(dt);if(battle)Land117.after(battle)}catch(e)");
@@ -51,7 +59,7 @@ module.exports=ctx=>{
  rep("b.onclick=()=>(gate||join).click()","Land117.mapLook(pk,null,'elite',false,c.act);b.onclick=()=>(gate||join).click()");
  rep("Actors100.face(v.querySelector('canvas'),id);return v","Land117.sceneNode(v.querySelector('.prep100'),Land117.places[35+id]);Actors100.face(v.querySelector('canvas'),id);return v");
  rep("SceneArt98.draw(g,w,h,scene,t/1000);","if(!Land117.cinematic(g,w,h,scene,key))SceneArt98.draw(g,w,h,scene,t/1000);");
- rep("if(Prologue115.ready())Prologue115.warm(0);","if(Prologue115.ready())Prologue115.warm(0);if(!landDemo117&&!labRoute98&&!demo116)Floor118.warm(Land117.places[0]);");
+ rep("if(Prologue115.ready())Prologue115.warm(0);","if(Prologue115.ready())Prologue115.warm(0);if(!landDemo117&&!labRoute98&&!demo116)Stage120.warm(Land117.places[0]);");
  const boot='bootWulin().catch(window.WLStart.fail);';
- rep(boot,read(here('floor118.js'))+'\n'+read(here('land117.js')).replace('/*LAND117*/[]',()=>read(here('places117.json')).trim())+'\n'+boot)
+ rep(boot,read(here('floor118.js'))+'\n'+read(here('stage120.js'))+'\n'+read(here('land117.js')).replace('/*LAND117*/[]',()=>read(here('places117.json')).trim())+'\n'+boot)
 };
