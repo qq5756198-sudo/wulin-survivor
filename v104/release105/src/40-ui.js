@@ -44,7 +44,11 @@ const THEME105={spring:'rest',ice:'act3',caravan:'shop',gamble:'act2',altar:'act
   const c=state==='title'||!run?'#ffb060':act105()[0];SC.fillStyle=c;SC.globalCompositeOperation='lighter';
   for(let i=0;i<30;i++){const s=.3+hash(i,7)*.7,p=(t*.05*s+hash(i,8))%1,x=((hash(i,9)*W*1.2+t*9*s)%(W*1.2))-W*.1,y=H*(1.05-p*1.1),r=1+hash(i,4)*1.8;SC.globalAlpha=sin(p*PI)*.55;SC.beginPath();SC.arc(x+7*sin(t*.8+i),y,r,0,7);SC.fill()}
   SC.globalAlpha=1;SC.globalCompositeOperation='source-over';
-  if(state==='title'&&UI.querySelector('.title')){const h=img105('hero-title');if(ok105(h)){const tall=H>W,hh=tall?min(H*.44,W*.98):min(H*.97,W*.52),ww=hh*h.naturalWidth/h.naturalHeight,b=1+.006*sin(t*1.7),x=tall?W*.5-ww*.5:W-ww*.97-max(0,(W-H*2.3)*.12),y=tall?H*.16:H-hh*.965;
+  if(state==='title'&&UI.querySelector('.title')){const h=img105('hero-title');if(ok105(h)){const tall=H>=W,rail=!tall&&H<=650;
+    // Keep the face above the title in portrait and clear of the tools on short windows.
+    const hh=tall?min(H*.45,W*1.03):min(H*.97,W*(rail?.48:.52)),ww=hh*h.naturalWidth/h.naturalHeight,b=1+.006*sin(t*1.7);
+    const right=rail?max(W*.34,W-ww*.93-146-(TOUCH.dev?safe73.r:0)):W-ww*.97-max(0,(W-H*2.3)*.12);
+    const x=tall?(W-ww)/2:right,y=tall?max(H*.075,TOUCH.dev?safe73.t+9:0):H-hh*.965;
     SC.save();SC.fillStyle='rgba(6,4,8,.55)';SC.beginPath();SC.ellipse(x+ww*.46,y+hh*.965,ww*.46,hh*.045,0,0,7);SC.fill();SC.translate(x,y+hh);SC.scale(1,b);SC.drawImage(h,0,-hh,ww,hh);SC.restore()}}
  }}
 // ---------- 每页套组件 ----------

@@ -21,8 +21,8 @@ go(`
 const cwd=path.join(__dirname,'../dist/client');
 const dir=path.join(cwd,'foes100');
 const index=fs.readFileSync(path.join(cwd,'index.html'),'utf8');
-assert(index.includes('V118 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
-assert.equal(go('window.__wl.version'),117);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
+assert(index.includes('V119 ·'));assert(index.includes('id="act100"'));assert(!index.includes('id="tower99"'));
+assert.equal(go('window.__wl.version'),119);assert.equal(go('window.__wl.patch'),0);assert(!go("UI.innerHTML.includes('海选 · ')"));
 assert(go("UI.innerHTML.includes('map late100')&&UI.innerHTML.includes('node ')&&UI.innerHTML.includes('mapinner')"));
 const sizes={};
 for(const f of fs.readdirSync(dir).filter(x=>x.endsWith('.png'))){
@@ -182,7 +182,7 @@ const draw102=b=>{
  for(const [w,h,m] of [[320,568,true],[667,375,true],[844,390,true],[1440,900,false]]){
   W=w;H=h;TOUCH.dev=m;
   const words=[];
-  SC.fillText=(t,x,y,cap)=>{assert(Number.isFinite(x+y));assert(cap===undefined||cap>0);words.push(t)};
+  SC.fillText=(t,x,y,cap)=>{assert(Number.isFinite(x+y));assert(cap===undefined||cap>0);words.push({t:String(t),x,y,cap,c:SC.fillStyle})};
   SC.measureText=t=>({width:[...t].reduce((n,c)=>n+(c.charCodeAt(0)>128?12:7),0)});
   Field87.hud();Field89.stage();
   const bar=b.bars89;assert(bar);const boxes=[];
@@ -196,7 +196,16 @@ const draw102=b=>{
    assert.equal(FoeTalents102.hit(b,l+4,row.y0+5),e);
    assert(!FoeTalents102.hit(b,bar.x0-60,row.y0+5));
    const p=FoeTalents102.palette(e);
-   {const line=words.map(String).find(t=>t.split('　')[0]===p.items[0].entry.n);assert(line);const left=/还有 ([0-9]+) 门/.exec(line);assert.equal(line.split('　').filter(x=>x&&!x.startsWith('还有 ')).length+(left?+left[1]:0),p.items.length,line)}
+   // V119 paints each tint separately. Count only labels inside this enemy's own chip.
+   const line=words.filter(z=>z.x>=l&&z.x<q&&z.y>=row.y0&&z.y<=row.y0+row.step);
+   assert(line.length);let num=0;
+   for(const z of line){
+    assert(z.x+z.cap<=q+1,'talent width');
+    if(/^[+][0-9]+$/.test(z.t)||/^[0-9]+门天赋$/.test(z.t)){num+=parseInt(z.t,10);continue}
+    const entry=p.items[num++];assert.equal(z.t,entry.entry.n);
+    assert.equal(z.c,FoeTalents102.stateOf(b,e,entry.key)?'#aca4b2':entry.color)
+   }
+   assert.equal(num,p.items.length);
    assert(p.items.every(q=>pane.includes(esc(q.entry.n))));
   }
   rT.layouts++;

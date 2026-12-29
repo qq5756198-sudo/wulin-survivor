@@ -654,12 +654,17 @@ function display(b){
   title:t.n+' · '+(again?q.again:ready>0?ceil(ready)+'秒':'就绪')}
 }
 function pad(el,b){
- const d=display(b);
+ const d=display(b),pc=round(d.k*100),id=d.title||'尚未学会精英招式';
+ const prev=el.pad119;
+ if(prev&&prev.id===id&&prev.pc===pc&&prev.on===!!d.on&&prev.ready===!!d.ready&&(!d.off||!el.hasAttribute('data-elite114'))&&el.querySelector('small').textContent===d.label)return;
+ el.pad119={id,pc,on:!!d.on,ready:!!d.ready};
  if(!d.off)el.setAttribute('data-elite114','1');else el.removeAttribute('data-elite114');
  el.classList.toggle('no',!!d.off);el.classList.toggle('on105',!!d.on);el.classList.toggle('go105',!!d.ready);el.classList.toggle('rdy',!!d.ready);
- el.style.setProperty('--qc',d.c);el.style.setProperty('--k',round(d.k*100)+'%');
- el.querySelector('b').textContent=d.mark;el.querySelector('small').textContent=d.label;
- el.setAttribute('aria-label',d.title||'尚未学会精英招式')
+ el.style.setProperty('--qc',d.c);el.style.setProperty('--k',pc+'%');
+ const mark=el.querySelector('b'),label=el.querySelector('small');
+ if(mark.textContent!==d.mark)mark.textContent=d.mark;
+ if(label.textContent!==d.label)label.textContent=d.label;
+ if(el.getAttribute('aria-label')!==id)el.setAttribute('aria-label',id)
 }
 function draw(g,b){
  const q=b.q114,p=player,t=b.time;
