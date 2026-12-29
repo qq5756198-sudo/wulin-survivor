@@ -1,0 +1,6 @@
+
+/* 与现有行囊、结算共用纸底和字体。 */
+#ui .proof121{max-width:44em;margin:.45em auto;padding:.5em .8em;border-left:2px solid #e7bd70;color:#ffde9f;background:rgba(201,155,76,.08);text-align:left;font-size:clamp(13px,1.8vmin,16px);line-height:1.55;overflow-wrap:anywhere}
+#ui .proof121 small{display:block;color:#b4ddd4;margin-top:.35em;font-size:.94em}
+#ui .side .proof121{font-size:13px;line-height:1.45;margin:.3em 0}
+@media(max-height:440px){#ui .proof121{margin:3px auto;padding:3px 8px;font-size:13px}}

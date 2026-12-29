@@ -8,7 +8,7 @@ const walk=d=>fs.readdirSync(path.join(root,d),{withFileTypes:true}).flatMap(e=>
 // Python 的本地缓存随解释器版本变化，不参与还原或验证。
 const cached=f=>f.includes('/__pycache__/')||/\.py[co]$/.test(f);
 for(const f of m.keys())if(f.startsWith('dist/client/art105/pack/')||cached(f))m.delete(f);
-for(const f of ['restore.cjs','dist/client/portraits.html',...walk('dist/client/art105'),...walk('dist/client/fonts'),...walk('dist/client/music/pack'),...walk('release105'),'dist/client/'+main])if(!m.has(f)&&!cached(f))m.set(f,'');
+for(const f of ['restore.cjs','dist/client/wulin-7681458d97e1.js','dist/client/portraits.html',...walk('dist/client/art105'),...walk('dist/client/fonts'),...walk('dist/client/music/pack'),...walk('release105'),'dist/client/'+main])if(!m.has(f)&&!cached(f))m.set(f,'');
 let changed=0;for(const [f,h] of m)if(fs.existsSync(path.join(root,f))){const n=sha(f);if(n!==h)changed++;m.set(f,n)}
 fs.writeFileSync(path.join(docs,'v121-files.sha256'),[...m].sort((a,b)=>a[0]<b[0]?-1:1).map(([f,h])=>h+'  '+f).join('\n')+'\n');
 console.log(m.size,'个文件，其中客户端',[...m.keys()].filter(f=>f.startsWith('dist/client/')).length,'个，和 V120 不同或新增',changed);
