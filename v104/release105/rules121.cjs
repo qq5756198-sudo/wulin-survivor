@@ -1,0 +1,33 @@
+'use strict';
+// 精确锚点，底稿变更时先报错，防止静默漏装。
+module.exports=({rep,read,here})=>{
+ rep("const preview115=landDemo117||", "const echoTrial121=!labRoute98&&!landDemo117&&!demo116&&new URLSearchParams(location.search).get('echo')==='1';\nconst preview115=echoTrial121||landDemo117||");
+ rep("if(landDemo117)Land117.gallery();else if(demo116)", "if(echoTrial121)Echo121.menu();else if(landDemo117)Land117.gallery();else if(demo116)");
+ rep("function showTitle(){if(landDemo117)", "function showTitle(){if(echoTrial121)return Echo121.menu();if(landDemo117)");
+ rep("Journal97.title(el,row,go,addBtn,set);", "Journal97.title(el,row,go,addBtn,set);\n  addBtn('echo121','三声敲门 · 试招',()=>{location.href=location.pathname+'?echo=1'});");
+ rep("name='wulin_v1';", "name='wulin_v121_trial';");
+ rep("getItem:k=>window.localStorage.getItem(k),setItem:(k,v)=>window.localStorage.setItem(k,v),removeItem:k=>window.localStorage.removeItem(k)", "getItem:k=>window.localStorage.getItem('v121.'+k),setItem:(k,v)=>window.localStorage.setItem('v121.'+k,v),removeItem:k=>window.localStorage.removeItem('v121.'+k)");
+ rep("dialog([{sys:true,who:'系 统',ic:'系',t:b.first81?'检测到残留掌力。来源，地球选手陆行舟。':(cicGet().n||cicGet().wins)?'光阴倒流后的第一战。记忆库重新接入。':'检测到宿主濒临死亡。'},{sys:true,who:'系 统',ic:'系',t:'偷天换日 · 记忆库，启动。'},{sys:true,who:'系 统',ic:'系',t:'解锁：游龙十八爪 · 第一重。'},{sys:true,who:'系 统',ic:'系',t:'斩杀攒满充能后，'+(TOUCH.dev?'点「偷」':'按 E')+'释放「偷天换日」：你学过的全部武功暴涨 8 秒，伤害和出招速度都翻好几倍。再次发动需要攒满斩杀值，并运气 60 秒。'},{who:'历飞雨',ic:'历',t:b.first81?(b.open78.dead?'陆行舟，你那一掌，我记住了。':'陆行舟，剩下半掌，我替你打完。'):'……这一招，我打过很多次。打谁都一样，一爪的事。'}]", "dialog([{sys:true,who:'系 统',ic:'系',t:b.first81?'偷天换日已接入。记下陆行舟那一掌，学会游龙十八爪。':'记忆恢复。游龙十八爪，第一重。'},{who:'历飞雨',ic:'历',t:b.first81?(b.open78.dead?'陆行舟，你那一掌，我记住了。':'陆行舟，剩下半掌，我替你打完。'):'这招我熟。轮到我了。'},{sys:true,who:'系 统',ic:'系',t:'斩杀蓄满后'+(TOUCH.dev?'点「偷」':'按 E')+'，全部武功爆发 8 秒。再用要等 60 秒并重新蓄满。'}]");
+ rep("begin(q);return true", "Craft121.start(q);begin(q);return true");
+ rep("if(manual||q.dur)sfx('slash');", "Craft121.finish(q,manual);\n if(manual||q.dur)sfx('slash');");
+ rep("Road113.dodge(b);", "Road113.dodge(b);Craft121.dodge(b);");
+ rep("Elite114.tick(b,dt);if(S.regen", "Elite114.tick(b,dt);Craft121.tick(b,dt);Echo121.step(b);if(S.regen");
+ rep("if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));", "if(b.q114||b.fx114?.length)Safe105.one('elite114',()=>Elite114.draw(LC,b));\n  if(b.echo121||b.art121||b.flash121>b.time)Safe105.one('ink121',()=>Craft121.draw(LC,b));");
+ rep("return '<section class=\"book114\">'+header+", "return '<section class=\"book114\">'+header+(!archive?Craft121.picker()+Echo121.receipt():'')+");
+ rep("+(on?'已装备':'换上')+'</button></aside>'", "+(on?'已装备':'换上')+'</button></aside>'+Craft121.picker()");
+ rep("desc:s.d[lv]+stTxt(o.k,lv)+powTxt(lv,o.t==='new')", "desc:s.d[lv]+stTxt(o.k,lv)+powTxt(lv,o.t==='new')+Craft121.learnText(o)");
+ rep("+(demo116?'<button id=\"try116\">奇遇演练", "+(!person?Echo121.dock(f):'')+(demo116?'<button id=\"try116\">奇遇演练");
+ rep("if(!person)for(const b of v.querySelectorAll('[data-who]'))", "if(!person)Echo121.openDock(v,done);\n  if(!person)for(const b of v.querySelectorAll('[data-who]'))");
+ rep("function endBattle(){if(landDemo117)", "function endBattle(){if(battle?.echo121)return Echo121.outcome(battle);Echo121.settle(battle);if(landDemo117)");
+ rep("function gameOver(){if(landDemo117)", "function gameOver(){if(battle?.echo121)return Echo121.result(battle,false);if(landDemo117)");
+ rep("function rvEarlyCheck(b){", "function rvEarlyCheck(b){if(b?.echo121)return;");
+ rep("function winBattle(){", "function winBattle(){if(battle?.echo121)return;");
+ rep("function gainXp(v){", "function gainXp(v){if(battle?.echo121)return;");
+ rep("function dropChest(e,boss){", "function dropChest(e,boss){if(battle?.echo121)return;");
+ rep("function director(dt){", "function director(dt){if(battle?.echo121)return Echo121.direct(battle,dt);");
+ rep("if(b.open78){Cargo81.finish(b)}else if(b.kind", "if(b.echo121){Echo121.outcome(b)}else if(b.open78){Cargo81.finish(b)}else if(b.kind");
+ rep("击败正式精英学招。按「'+key()+'」发动，冷却 12 秒。", "击败正式精英学招。按「'+key()+'」发动，冷却 '+(battle?.echo121?'5.5':'12')+' 秒。");
+ rep(":1-ready/12,ready:ready===0,", ":1-ready/(b?.echo121?5.5:12),ready:ready===0,");
+ const boot='bootWulin().catch(window.WLStart.fail);';
+ rep(boot,read(here('craft121.js'))+'\n'+read(here('echo121.js'))+'\n'+boot);
+};

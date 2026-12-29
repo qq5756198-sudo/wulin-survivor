@@ -110,10 +110,10 @@ function story(){
  assert.deepEqual(Object.fromEntries(a.storage),baseline);assert.equal(res[1].length,0);
 }
 function profiles98(){
- const seed={wlxcz_best:JSON.stringify({routes:[0,1,2],floor:44,act4:1,champion84:1})};
+ const seed={'v121.wlxcz_best':JSON.stringify({routes:[0,1,2],floor:44,act4:1,champion84:1})};
  const lab=engine('?stage=4');
  const start=lab.call("assert.equal(run.act,4);JSON.stringify(run)");
- seed.wlxcz_act4=start;seed.wlxcz_meta='{"rep":415}';
+ seed['v121.wlxcz_act4']=start;seed['v121.wlxcz_meta']='{"rep":415}';
  const migrate=engine('',seed);
  migrate.call(`
    assert.equal(state,'title');
@@ -124,7 +124,7 @@ function profiles98(){
    assert.equal(Chapter98.current(),'gun');assert.equal(run.a98.choices.length,1);
    pressX('#exit98');assert.equal(state,'title');
  `);
- assert.equal(migrate.storage.get('wlxcz_act4'),start);
+ assert.equal(migrate.storage.get('v121.wlxcz_act4'),start);
  const reload=engine('',Object.fromEntries(migrate.storage));
  reload.call(`
    Chapter98.resume();assert.equal(Chapter98.current(),'gun');assert.equal(run.a98.choices.length,1);
@@ -134,7 +134,7 @@ function profiles98(){
    assert.equal(run.a98.choices.length,1);assert.equal(bestGet().free98,undefined);
    assert.equal(metaGet().rep,415);
  `);
- const campaign=engine('',{...seed,wlxcz_best:'{"routes":[0,1,2],"act4":1}'});
+ const campaign=engine('',{...seed,'v121.wlxcz_best':'{"routes":[0,1,2],"act4":1}'});
  campaign.call(`
    Act84.resume();run.a84.next=8;run.pos=run.map[8][0];run.level=43;run.skills.taiji=5;
    startBattle('boss');battle.a84.allow=true;battle.a84.e.dead=true;battle.won=true;

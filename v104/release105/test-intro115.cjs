@@ -12,7 +12,7 @@ assert(!lines.some(l=>/队长|陆承舟/.test(l.who+l.t)));
 for(const [i,who,word] of [[0,'四阶拍卖师','地球'],[3,'禾二丫','地球是他们的'],[4,'地球代表团长','不卖'],[6,'禾二丫','七阶比武令'],[7,'曜衡','首战'],[9,'陆行舟','代表地球出战'],[14,'历飞雨','一个字']]){
  assert.equal(lines[i].who,who);assert(lines[i].t.includes(word));
 }
-const old={wlxcz_story77:'{"intro78":true,"seats":[4]}',wlxcz_best:'{"routes":[1]}'};
+const old={'v121.wlxcz_story77':'{"intro78":true,"seats":[4]}','v121.wlxcz_best':'{"routes":[1]}'};
 function check(search,skipAt){
  const {storage,call}=engine(search,old);
  assert.deepEqual(JSON.parse(call('JSON.stringify(PROLOGUE)')),lines);
@@ -39,7 +39,7 @@ function check(search,skipAt){
  assert(call('!battle.paused&&!battle.scene78&&battle.first81.wave===0&&player.inv>0'));
  assert(call('run.route==null'));
  if(search)assert.deepEqual(Object.fromEntries(storage),old);
- else assert.deepEqual(JSON.parse(storage.get('wlxcz_story77')).seats,[4]);
+ else assert.deepEqual(JSON.parse(storage.get('v121.wlxcz_story77')).seats,[4]);
 }
 check('',0);
 check('?intro=1',0);
