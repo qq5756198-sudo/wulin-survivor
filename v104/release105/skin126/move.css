@@ -1,0 +1,36 @@
+/* ================= 动效：翻牌、金边一亮、盖印、按钮下沉 =================
+   只动位移、缩放和透明度，都在半秒以内，不挡点击。系统里开了“减少动态效果”就一样都不放。
+   别处的样式都带 !important，会压住动画里的 transform，所以这里用 translate / rotate / scale 三个单独的属性。 */
+@media(prefers-reduced-motion:no-preference){
+ /* 发牌：一张接一张翻过来。选中之后不再重放 */
+ & .pg105 .cards{perspective:1100px}
+ & .pg105:not(.has105) .cards>.tk{animation:deal126 .4s cubic-bezier(.2,.75,.25,1) backwards;transform-origin:50% 0}
+ & .pg105:not(.has105) .cards>.tk:nth-child(2){animation-delay:.07s}
+ & .pg105:not(.has105) .cards>.tk:nth-child(3){animation-delay:.14s}
+ & .pg105:not(.has105) .cards>.tk:nth-child(4){animation-delay:.2s}
+ & .pg105:not(.has105) .cards>.tk:nth-child(5){animation-delay:.25s}
+ & .pg105:not(.has105) .cards>.tk:nth-child(n+6){animation-delay:.3s}
+ & .ev105:not(.has105) .pick88{animation:row126 .3s ease-out backwards}
+ & .ev105:not(.has105) .pick88:nth-of-type(2){animation-delay:.06s}
+ & .ev105:not(.has105) .pick88:nth-of-type(n+3){animation-delay:.12s}
+ /* 选中：金边一亮，“选”字印盖下来，“确认”跟着亮 */
+ & .sel105 :is(.tk,.pick88).on105{animation:lit126 .38s ease-out}
+ & .sel105 :is(.tk,.pick88).on105::after{animation:seal126 .2s cubic-bezier(.25,1.2,.4,1)}
+ & .sel105.has105 .btn.ok105{animation:lit126 .38s ease-out}
+ /* 确认：选中的那张往上一提，别的隐去 */
+ & .picking :is(.tk,.pick88).picked{animation:take126 .24s ease-out forwards}
+ & .picking :is(.tk,.pick88):not(.picked){opacity:.12}
+ /* 分隔花从中间展开 */
+ & :is(.hd105,.ev105) .rule126{animation:rule126 .5s cubic-bezier(.2,.7,.2,1) backwards}
+ /* 结算的六个数依次浮出来 */
+ & .res105 .statsgrid>*{animation:row126 .32s ease-out backwards}
+ & .res105 .statsgrid>:nth-child(2){animation-delay:.05s}& .res105 .statsgrid>:nth-child(3){animation-delay:.1s}& .res105 .statsgrid>:nth-child(4){animation-delay:.15s}& .res105 .statsgrid>:nth-child(5){animation-delay:.2s}& .res105 .statsgrid>:nth-child(n+6){animation-delay:.25s}
+}
+@media(prefers-reduced-motion:no-preference) and (min-aspect-ratio:1/1){& .pg105:not(.has105) .cards>.tk{animation-name:turn126;transform-origin:50% 50%}}
+@keyframes deal126{from{opacity:0;rotate:1 0 0 -64deg;translate:0 12px}}
+@keyframes turn126{from{opacity:0;rotate:0 1 0 -72deg;translate:-14px 0}}
+@keyframes row126{from{opacity:0;translate:0 10px}}
+@keyframes lit126{from{filter:brightness(1.7) saturate(1.15)}to{filter:brightness(1)}}
+@keyframes seal126{from{opacity:0;scale:2.2}70%{opacity:1;scale:.94}to{scale:1}}
+@keyframes take126{to{translate:0 -10px;filter:brightness(1.25)}}
+@keyframes rule126{from{opacity:0;scale:.2 1}}

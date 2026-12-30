@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V111</title>
+<meta name="theme-color" content="#15131a"><title>群侠谱 · 武林幸存者 V126</title>
 <style>
 *{box-sizing:border-box}html{color-scheme:dark}body{margin:0;background:radial-gradient(ellipse 80% 26rem at 30% 0%,#342a31,transparent),#131118;color:#f7eee0;font:15px/1.5 "Microsoft Yahei",sans-serif}main{max-width:1050px;padding:24px clamp(12px,3vw,30px) 44px;margin:auto}header,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}header{justify-content:space-between;border-bottom:1px solid #534243;padding-bottom:16px}h1,h2,strong{font-family:"STKaiti","KaiTi","Songti SC",serif}h1{font-size:clamp(27px,4.5vw,40px);letter-spacing:.1em;margin:0}small{color:#d0af7a;letter-spacing:.14em}nav{font-size:14px;gap:18px}a{color:#ebc381;text-decoration:none}a:first-child{color:#ffefd9}a:hover{text-decoration:underline}
 .hall107{--script107:"STKaiti","KaiTi","Kaiti SC",var(--font-head,"Songti SC"),serif;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.2vw,15px);width:100%;text-align:center}
@@ -204,8 +204,161 @@ body.book111{background-color:#100e15;background-image:radial-gradient(ellipse 6
 #ui#ui .sheet button.btn:not(.ghost):not(.tab),#ui#ui .pg105 .ft105 button.btn:not(.ghost){border-radius:2px!important}
 
 .hall107{margin-top:18px}.hall107 .voice107,.hall107 .eff107{text-wrap:balance}p{color:#b8abb1;font-size:13px} @media(max-width:720px){nav{font-size:13px;gap:14px}main{padding-top:16px}}
+</style><script>// ================= V105：取图 =================
+// 每张图取不到就换路再取，直到取到为止。githack 上优先用脚本包，不去 GitHub 逐张要图。
+const Art105=(()=>{
+ const P={"skin":["skin-35852d36bc.js","art105/ui126/ava.webp","art105/ui126/barf.webp","art105/ui126/big.webp","art105/ui126/btn0.webp","art105/ui126/btn1.webp","art105/ui126/btn2.webp","art105/ui126/btn3.webp","art105/ui126/card-on.webp","art105/ui126/card-r.webp","art105/ui126/card.webp","art105/ui126/div.webp","art105/ui126/div2.webp","art105/ui126/fret.webp","art105/ui126/lei.webp","art105/ui126/nd-battle.webp","art105/ui126/nd-boss.webp","art105/ui126/nd-dream.webp","art105/ui126/nd-event.webp","art105/ui126/nd-gold.webp","art105/ui126/nd-off.webp","art105/ui126/nd-rest.webp","art105/ui126/rd-dash.webp","art105/ui126/rd-face.webp","art105/ui126/rd-hot.webp","art105/ui126/rd-joy.webp","art105/ui126/rd-knob.webp","art105/ui126/rd-off.webp","art105/ui126/rd-steal.webp","art105/ui126/rd-take.webp","art105/ui126/seal.webp","art105/ui126/sk-a.webp","art105/ui126/sk-b.webp","art105/ui126/sk-c.webp","art105/ui126/sk-m.webp","art105/ui126/sk-n.webp","art105/ui126/sk-on.webp","art105/ui126/sk-s.webp","art105/ui126/sk-ss.webp","art105/ui126/sk-sss.webp","art105/ui126/sk-x.webp","art105/ui126/skr-n.webp","art105/ui126/skr-sss.webp","art105/ui126/tag.webp","art105/ui126/tag0.webp"],"font":["font-c885f5325a.js","fonts/body.woff2","fonts/bold.woff2","fonts/song.woff2"]},where=new Map(),urls=new Map(),back=new Map(),jobs=new Map(),done=new Set();
+ for(const k in P)for(const f of P[k].slice(1))where.set(f,k);
+ const norm=s=>String(s||'').replace(/^\.\//,'').replace(/[?#].*$/,'');
+ const web=/^https?:$/.test(location.protocol),host=web&&(/(^|\.)githack\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search));
+ const log=[],say=t=>{if(log.length<40)log.push(t)};
+ // 等一会儿再试；网络恢复或切回游戏时立刻再试
+ const pause=ms=>new Promise(r=>{const go=()=>{clearTimeout(t);removeEventListener('online',go);document.removeEventListener('visibilitychange',vis);r()},vis=()=>{if(!document.hidden)go()},t=setTimeout(go,ms);addEventListener('online',go);document.addEventListener('visibilitychange',vis)});
+ const wait=n=>Math.min(12000,350*2**n);
+ function script(k,n){return new Promise((ok,no)=>{
+  const s=document.createElement('script');s.async=true;s.src='./art105/pack/'+P[k][0]+(n?'?r='+n:'');
+  let closed=false;const finish=()=>{if(closed)return false;closed=true;clearTimeout(expire);s.remove();return true};
+  const expire=setTimeout(()=>{if(finish())no(new Error('下载超时'))},25000);
+  s.onload=()=>{if(!finish())return;self.WLP105&&self.WLP105[k]?ok():no(new Error('包是空的'))};s.onerror=()=>{if(finish())no(new Error('没有下载到'))};document.head.appendChild(s)})}
+ function unpack(k){
+  const o=self.WLP105[k];delete self.WLP105[k];
+  for(const f in o){let a;if(typeof Uint8Array.fromBase64==='function')a=Uint8Array.fromBase64(o[f]);else{const t=atob(o[f]);a=new Uint8Array(t.length);for(let i=0;i<t.length;i++)a[i]=t.charCodeAt(i)}
+   const type=f.endsWith('.woff2')?'font/woff2':f.endsWith('.png')?'image/png':'image/webp',u=URL.createObjectURL(new Blob([a],{type}));urls.set(f,u);back.set(u,'./'+f);
+   if(type==='font/woff2')font(f,a.buffer)}
+  done.add(k);const s=document.documentElement.style;
+  for(const n of ['hero-title','bg-title']){const u=urls.get('art105/'+n+'.webp');if(u)s.setProperty('--a-'+n,'url('+u+')')}
+  // 边框、按钮、铜牌：样式表里用 --f-名字，包到了就换成包里的地址
+  for(const f in o){const m=/^art105\/ui126\/([\w-]+)\.webp$/.exec(f);if(m)s.setProperty('--f-'+m[1],'url('+urls.get(f)+')')}
+ }
+ function font(f,buf){try{const n=/(\w+)\.woff2$/.exec(f)[1],a=new FontFace(n==='song'?'WLHead':n==='kai'?'WLKai':'WLPix',buf,n==='body'?{weight:'100 500'}:n==='bold'?{weight:'501 900'}:n==='kai'?{unicodeRange:'U+B7,U+2014-2026,U+3000-9FFF,U+FF00-FFEF'}:{});document.fonts.add(a);a.load().catch(()=>{})}catch(_){}}
+ // 一包最多连试 7 次；还不行就先放下，下次谁要用再从头试
+ function pack(k){
+  if(jobs.has(k))return jobs.get(k);
+  const job=(async()=>{for(let n=0;;n++){try{await script(k,n);unpack(k);return}catch(e){say('包 '+k+' '+e.message);if(n>=6){jobs.delete(k);throw new Error('图片没有下载完')}await pause(wait(n))}}})();
+  job.catch(()=>{});jobs.set(k,job);return job}
+ // 给一张图装上地址；src 是平时的相对地址
+ function load(im,src,giveUp){
+  if(!im.addEventListener){im.src=src;return im}
+  const f=norm(src),k=where.get(f);let n=0;
+  const next=()=>{
+   const u=urls.get(f);if(u){im.src=u;return}
+   if(!k||!web||!host&&n<2){im.src=n?src+(web?'?r='+n:''):src;return}
+   pack(k).then(()=>{im.src=urls.get(f)},()=>{if(giveUp&&n>=3)return giveUp(new Error('图片没有下载完'));n++;pause(wait(n)).then(next)})};
+  im.addEventListener('error',()=>{n++;say('图 '+f+' 第 '+n+' 次没取到');if(giveUp&&n>=6)return giveUp(new Error('图片没有下载完'));if(n>40||!web&&n>2)return;pause(wait(n)).then(next)});
+  next();return im}
+ // 有包里的地址就用包里的；orig 反查回平时的地址
+ const now=s=>urls.get(norm(s))||s,orig=s=>back.get(s)||s;
+ // 页面里直接写的 <img> 取不到时也补一次
+ if(web)addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.art105||!t.isConnected)return;const s=t.getAttribute('src');if(where.has(norm(s))){t.art105=true;load(t,s)}},true);
+ const loaded=im=>new Promise(ok=>{if(im.src&&im.complete&&im.naturalWidth)return ok();im.addEventListener('load',()=>ok(),{once:true})});
+ // 对话和奇遇可能早于配角包出现，包到达时只更新仍显示同一张图的元素。
+ function refresh(el){
+  if(!host||!el?.style||el.dataset?.wait108)return;
+  const bg=el.style.backgroundImage||'',src=/url\(["']?(\.\/(?:art105\/[\w/-]+|seat79-\d)\.(?:webp|png))["']?\)/.exec(bg)?.[1];
+  if(!src||!where.has(norm(src)))return;
+  const put=()=>{if(el.isConnected&&el.style.backgroundImage===bg)el.style.backgroundImage=bg.replace(src,now(src))};
+  if(now(src)!==src){put();return}
+  el.dataset.wait108='1';pack(where.get(norm(src))).then(put,()=>{}).finally(()=>{delete el.dataset.wait108;if(el.isConnected&&bg!==el.style.backgroundImage)refresh(el)})
+ }
+ if(host&&typeof MutationObserver!=='undefined'){const root=document.getElementById('ui');if(root)new MutationObserver(records=>{for(const m of records)for(const node of m.addedNodes){if(node.nodeType!==1)continue;refresh(node);for(const x of node.querySelectorAll('[style*="art105/"],[style*="seat79-"]'))refresh(x)}}).observe(root,{childList:true,subtree:true})}
+ return {load,now,orig,pack,loaded,host,web,log,names:Object.keys(P),has:s=>where.has(norm(s)),state:()=>({host,done:[...done],urls:urls.size,log})}
+})();
+
+if(Art105.host)for(const k of ['skin','font'])Art105.pack(k).catch(()=>{});</script><style id="book126">:root{--f-ava:url(./art105/ui126/ava.webp);--f-barf:url(./art105/ui126/barf.webp);--f-big:url(./art105/ui126/big.webp);--f-btn0:url(./art105/ui126/btn0.webp);--f-btn1:url(./art105/ui126/btn1.webp);--f-btn2:url(./art105/ui126/btn2.webp);--f-btn3:url(./art105/ui126/btn3.webp);--f-card-on:url(./art105/ui126/card-on.webp);--f-card-r:url(./art105/ui126/card-r.webp);--f-card:url(./art105/ui126/card.webp);--f-div:url(./art105/ui126/div.webp);--f-div2:url(./art105/ui126/div2.webp);--f-fret:url(./art105/ui126/fret.webp);--f-lei:url(./art105/ui126/lei.webp);--f-nd-battle:url(./art105/ui126/nd-battle.webp);--f-nd-boss:url(./art105/ui126/nd-boss.webp);--f-nd-dream:url(./art105/ui126/nd-dream.webp);--f-nd-event:url(./art105/ui126/nd-event.webp);--f-nd-gold:url(./art105/ui126/nd-gold.webp);--f-nd-off:url(./art105/ui126/nd-off.webp);--f-nd-rest:url(./art105/ui126/nd-rest.webp);--f-rd-dash:url(./art105/ui126/rd-dash.webp);--f-rd-face:url(./art105/ui126/rd-face.webp);--f-rd-hot:url(./art105/ui126/rd-hot.webp);--f-rd-joy:url(./art105/ui126/rd-joy.webp);--f-rd-knob:url(./art105/ui126/rd-knob.webp);--f-rd-off:url(./art105/ui126/rd-off.webp);--f-rd-steal:url(./art105/ui126/rd-steal.webp);--f-rd-take:url(./art105/ui126/rd-take.webp);--f-seal:url(./art105/ui126/seal.webp);--f-sk-a:url(./art105/ui126/sk-a.webp);--f-sk-b:url(./art105/ui126/sk-b.webp);--f-sk-c:url(./art105/ui126/sk-c.webp);--f-sk-m:url(./art105/ui126/sk-m.webp);--f-sk-n:url(./art105/ui126/sk-n.webp);--f-sk-on:url(./art105/ui126/sk-on.webp);--f-sk-s:url(./art105/ui126/sk-s.webp);--f-sk-ss:url(./art105/ui126/sk-ss.webp);--f-sk-sss:url(./art105/ui126/sk-sss.webp);--f-sk-x:url(./art105/ui126/sk-x.webp);--f-skr-n:url(./art105/ui126/skr-n.webp);--f-skr-sss:url(./art105/ui126/skr-sss.webp);--f-tag:url(./art105/ui126/tag.webp);--f-tag0:url(./art105/ui126/tag0.webp)}/* 两张独立图鉴页（foes.html、portraits.html）也换成黑漆描金。这两页没有 #ui，样式直接写 */
+@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}
+@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}
+@font-face{font-family:WLHead;src:url(./fonts/song.woff2) format('woff2');font-display:swap}
+html:root{--paper:#f3e6cc;--ink:#0b0709;--dim:#a8977c;--gold:#f1d28e;--cyan:#93d3b1;--line:#5a4128;
+ --font-head:"WLHead","Songti SC","Noto Serif SC",serif;--font-body:"WLPix","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--brush:var(--font-head);--script107:var(--font-head);--brush111:var(--font-head);
+ --lacq:radial-gradient(130% 70% at 50% -12%,#4a211c8c 0,#2a141500 62%),linear-gradient(180deg,#1b1215 0,#120c0f 46%,#0b0709 100%);
+ --goldtx:linear-gradient(180deg,#fff7dd 16%,#f1d596 52%,#c8974c 90%);
+ --notch:polygon(9.5px 2px,8.6px 5.7px,5.7px 8.6px,2px 9.5px,2px calc(100% - 9.5px),5.7px calc(100% - 8.6px),8.6px calc(100% - 5.7px),9.5px calc(100% - 2px),calc(100% - 9.5px) calc(100% - 2px),calc(100% - 8.6px) calc(100% - 5.7px),calc(100% - 5.7px) calc(100% - 8.6px),calc(100% - 2px) calc(100% - 9.5px),calc(100% - 2px) 9.5px,calc(100% - 5.7px) 8.6px,calc(100% - 8.6px) 5.7px,calc(100% - 9.5px) 2px)}
+html{background:#0b0709}
+body,body.book111{background:var(--lacq) fixed;color:#f3e6cc;font-family:var(--font-body)}
+*{scrollbar-width:thin;scrollbar-color:#7a5a34 transparent}
+/* —— 百怪图鉴 —— */
+header{border:0}
+header strong,main h1,.book111 h1{font:400 30px/1.2 var(--font-head);letter-spacing:.06em;background:var(--goldtx) padding-box;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 2px #000b)}
+header small{color:#a8977c}
+header a{border:0;border-radius:0;box-shadow:none;background:none;border-image:var(--f-btn2) 36 fill/12px/2px stretch;color:#e6d2a6;font:400 15px/1.2 var(--font-head);letter-spacing:.06em;padding:12px 18px}
+button:hover,a:hover{background-color:transparent;color:#fff0c8}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:1px solid #f1d28e;outline-offset:2px}
+.stage,.library,.acts{border:0;border-radius:0;box-shadow:none;background:none;border-image:var(--f-card) 42 fill/14px/2px stretch}
+.eclipse111 .stage{background:radial-gradient(ellipse at 50% 46%,#5a2c1c 0%,#1f1214 46%,#0e090c 80%) padding-box;box-shadow:none}
+.stage:before,.stage:after{content:none;display:none}
+main .stage h1{font-size:clamp(28px,3vw,46px);margin:4px 0 0}
+.eclipse111 h1{letter-spacing:.08em}
+#which{color:#d9b775;font-size:14px;letter-spacing:.06em}
+h2{font:400 21px/1.3 var(--font-head);letter-spacing:.06em;color:#efce93;border-bottom:1px solid #4a3522;padding:14px 18px 11px}
+h2 span{font:400 13px/1.3 var(--font-body);color:#a8977c}
+#filters{border-bottom:1px solid #4a3522;padding:0 6px}
+#filters button{color:#a8977c;font:400 14.5px/1.2 var(--font-head)}
+#filters button[aria-pressed=true]{color:#f6dfa8;box-shadow:none;background:linear-gradient(#f1d28e,#a8763a) center bottom/26px 2px no-repeat}
+#roster button{border:0;border-radius:0;border-bottom:1px solid #2c1f18}
+#roster button[aria-pressed=true]{background:none;border:0;box-shadow:none;border-image:var(--f-btn2) 36 fill/12px/0 stretch;color:#fbe6b6}
+#roster b{font:400 16px/1.25 var(--font-head);letter-spacing:.02em}
+#roster small{color:#a8977c;font:400 13px/1.35 var(--font-body)}
+#moves{gap:8px}
+#moves button{border-radius:0;box-shadow:none;background:none;border-image:var(--f-btn2) 36 fill/12px/1px stretch;color:#dccaa2;font:400 15px/1.2 var(--font-body)}
+#moves button:hover,#moves button:focus-visible{background:none;color:#fff0c8}
+#moves button[aria-pressed=true]{background:none;box-shadow:none;border-image:var(--f-btn1) 30 186 fill/9px 44px/1px stretch;color:#fdefcf;font-family:var(--font-head);text-shadow:0 1px 0 #3a0c08}
+#current{font:400 24px/1.4 var(--font-head);letter-spacing:.06em;color:#f6dfa8}
+#current:before,#current:after{background:linear-gradient(90deg,transparent,#c8964b)}
+#play,#speed,#cycle{border:0;border-radius:0;box-shadow:none;background:none;border-image:var(--f-btn2) 36 fill/12px/2px stretch;color:#e6d2a6;font:400 16px/1 var(--font-head);min-height:46px}
+#play{border-image:var(--f-btn1) 30 186 fill/10px 56px/2px stretch;color:#fdefcf;text-shadow:0 1px 0 #3a0c08;min-width:92px}
+#cycle[aria-pressed=true]{color:#a7dcc4}
+#scrub{-webkit-appearance:none;appearance:none;height:34px;background:transparent}
+#scrub::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#0a0607;box-shadow:0 0 0 1px #7a5832,inset 0 1px 2px #000}
+#scrub::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3cf 0,#e6bd72 34%,#94632a 72%,#5a3614 100%);box-shadow:0 0 0 1px #1a0d06,0 2px 5px #000b}
+#scrub::-moz-range-track{height:8px;border-radius:4px;background:#0a0607;box-shadow:0 0 0 1px #7a5832}
+#scrub::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3cf 0,#e6bd72 34%,#94632a 72%,#5a3614 100%)}
+#face111{border:0;color:#f6dfa8;font:400 15px/1 var(--font-head)}
+#closeUp111{border:0;box-shadow:none;border-image:var(--f-card) 42 fill/16px/0 stretch;background:none;padding:14px}
+#closeUp111 button{top:12px;right:12px;width:42px;height:42px;background:none;border-image:var(--f-btn2) 36 fill/11px/2px stretch;color:#e6d2a6;font-size:24px}
+#closeUp111::backdrop,.folio107::backdrop{background:#070405ec}
+@media(max-width:700px){header strong{font-size:25px}header a{padding:11px 14px;font-size:14px}h2{font-size:19px;padding:11px 14px 9px}main .stage h1{font-size:27px}.stage,.library,.acts{border-image-width:12px}#roster b{font-size:14px}#moves button{font-size:14.5px}#play{min-width:84px}#play,#speed{min-height:42px}}
+@media(orientation:landscape) and (max-height:530px) and (min-width:701px){header strong{font-size:21px}header a{padding:8px 13px}h2{font-size:16px;padding:8px 12px 6px}main .stage h1{font-size:21px}#moves{gap:4px;padding:6px}#moves button{font-size:13.5px;min-height:38px}#current{font-size:18px}#play,#speed,#cycle{min-height:38px;font-size:14px}#roster button{min-height:62px}#roster img{width:44px;height:44px}#filters{padding:0 3px;min-height:38px}#filters button{font-size:12.5px;padding:8px 0}}
+/* —— 群侠谱 —— */
+.book111 main{padding-top:30px}
+.book111 header{border:0;padding-bottom:8px;gap:14px}
+.book111 header:after{content:none}
+.book111 header small{color:#c9a868;letter-spacing:.06em}
+.book111 header h1{font-size:clamp(30px,4.6vw,42px)}
+.book111 nav{gap:8px}
+.book111 nav a,.book111 nav a:first-child{position:relative;border-image:var(--f-btn2) 36 fill/12px/2px stretch;background:none;clip-path:none;box-shadow:none;filter:none;transform:none;color:#e6d2a6;font:400 14.5px/1.2 var(--font-head);letter-spacing:.04em;padding:11px 15px;text-shadow:0 1px 2px #000}
+.book111 nav a:first-child{border-image:var(--f-btn1) 30 186 fill/10px 46px/2px stretch;color:#fdefcf}
+.book111 nav a:before,.book111 nav a:after{content:none;display:none}
+.book111 a:hover{text-decoration:none;color:#fff3d0}
+.book111 #moves110{border:0}
+.book111 #moves110>h2{font:400 26px/1.3 var(--font-head);letter-spacing:.06em;color:#efce93;border:0;border-image:none;background:none;padding:22px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.book111 #moves110>h2:before,.book111 #moves110>h2:after{content:none;display:none}
+.book111 #moves110>h2 a{font:400 14px/1.2 var(--font-body);letter-spacing:0;color:#c9a868}
+.hall107 .master107{border-radius:0;box-shadow:none;background:none;clip-path:none;border-image:none}
+.hall107 .master107:before{content:"";position:absolute;inset:0;clip-path:var(--notch);background:radial-gradient(ellipse 82% 57% at 70% 18%,color-mix(in srgb,var(--tone107) 24%,transparent),transparent),linear-gradient(#2a1d1f,#120c0f)}
+.hall107 .master107 img{clip-path:none}
+.hall107 .master107:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border:0;background:none;clip-path:none;border-image:var(--f-card-r) 42/14px/0 stretch}
+.hall107 .master107:hover{box-shadow:none;filter:brightness(1.08)}
+.hall107 .mark107{display:none}
+.hall107 .caption107{clip-path:var(--notch);background:linear-gradient(transparent,#140c0ee8 50%,#120b0d)}
+.hall107 .caption107 strong{font:400 clamp(17px,2.3vw,25px)/1.2 var(--font-head);color:#f8e7c2;letter-spacing:.03em}
+.hall107 .caption107 small{font:400 clamp(12px,1.3vw,14.5px)/1.25 var(--font-body);color:#d2b478}
+.hall107 .seal107{border:0;outline:0;border-radius:1px;transform:none;background:linear-gradient(180deg,#a8331f,#7c1c14);color:#ffe7bd;font:400 clamp(11px,1.1vw,14px)/1 var(--font-head);box-shadow:inset 0 0 0 1px #d8936a80}
+.hall107 .folio107{border:0;border-radius:0;background:none;box-shadow:none;border-image:var(--f-card) 42 fill/18px/0 stretch;padding:14px}
+.frame107{background:radial-gradient(ellipse at 20% 26%,color-mix(in srgb,var(--tone107) 22%,transparent),transparent 62%)}
+.hall107 .story107 h2{background:var(--goldtx);-webkit-background-clip:text;background-clip:text;color:transparent!important;font:400 clamp(30px,4.2vw,48px)/1.15 var(--font-head)!important;border:0;padding:0}
+.hall107 .story107 p{color:#d8c9ad!important;font-family:var(--font-body)!important}
+.hall107 .story107 .voice107{font:400 clamp(17px,1.9vw,21px)/1.55 var(--font-head)!important;color:#f3e2bd!important}
+.rule107{background:linear-gradient(90deg,#c8964b,transparent)}
+.rank107,.tech107{color:#d9b775;letter-spacing:.04em;font-family:var(--font-body)}.tech107{font:400 22px/1.2 var(--font-head);color:#f6dfa8}
+.hall107 .folio107 button{border:0;border-radius:0;background:none;border-image:var(--f-btn2) 36 fill/11px/2px stretch;color:#e6d2a6}
+.inkpage110 article{border-radius:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;border:0!important;border-image:var(--f-btn2) 36 fill/12px/2px stretch!important}
+.inkpage110 article:before,.inkpage110 article:after{content:none!important;display:none!important}
+.inkpage110 article strong{font:400 15px/1.25 var(--font-head)!important;color:#f3e2bd!important}
+.inkpage110 article small{color:#b59a68!important}
+@media(max-width:560px){.book111 main{padding-top:18px}.book111 nav{display:grid;grid-template-columns:auto auto auto auto;gap:5px;width:100%}.book111 nav a,.book111 nav a:first-child{font-size:12.5px;letter-spacing:0;padding:11px 7px;text-align:center;white-space:nowrap}.inkpage110 article strong{font-size:14px!important}}
+@media(max-width:350px){.book111 nav{grid-template-columns:1fr 1fr}}
 </style></head><body id="top" class="book111"><main>
-<header><div><small>武林幸存者　·　V111</small><h1>群侠谱</h1></div>
+<header><div><small>武林幸存者　·　V126</small><h1>群侠谱</h1></div>
 <nav><a href="./index.html">进入游戏</a><a href="#moves110">武功图谱</a><a href="./index.html?motion=127">前三幕敌人</a><a href="./foes.html?id=16">第四、五幕敌人</a></nav></header>
 <section aria-label="十六位侠客"></section>
 <div id="moves110"><h2>武功图谱<a href="#top">回到群侠谱 ↑</a></h2><div class="inkpage110"></div></div>

@@ -1,6 +1,6 @@
 @font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}
 @font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}
-@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}
+@font-face{font-family:WLHead;src:url(./fonts/song.woff2) format('woff2');font-display:swap}
 :root{--paper:#f4ecdc;--ink:#0c0b10;--dim:#a59d9c;--gold:#e8b04b;--cyan:#49c7a4;--line:#ffffff1a;--brush:WLHead,WLPix,"PingFang SC","Microsoft YaHei",sans-serif}
 html{background:#0c0b10}
 body{font-family:WLPix,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(#0c0b10b0,#0c0b10e0),url(./art105/bg-act4.webp) center/cover fixed;color:var(--paper)}

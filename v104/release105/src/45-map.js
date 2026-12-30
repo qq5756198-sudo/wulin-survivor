@@ -1,7 +1,7 @@
 // ================= V105：天塔地图。先看这一站有什么，再决定进不进 =================
 const NODE105={
- altar:['sword-altar','#eb706b','#892e43'],black:['two-coins','#da97e5','#572775'],ambush:['claw-slashes','#fe8846','#81331d'],
- battle:['crossed-swords','#e2604a','#8e291d'],elite:['crowned-skull','#f0a040','#8f4a12'],dream:['night-sleep','#8c78e0','#46368f'],event:['perspective-dice-six-faces-random','#5ea6e6','#235a92'],shop:['shop','#3fae8d','#1a6452'],rest:['meditation','#62b36a','#27643a'],boss:['dragon-head','#e2483d','#7c1a1c'],fogq:['uncertainty','#77707f','#3a3542'],treasure:['open-treasure-chest','#e8b04b','#84571a'],gamble:['rolling-dices','#c776d8','#6a2f7c']};
+ altar:['u-altar','#eb706b','#892e43'],black:['u-black','#da97e5','#572775'],ambush:['u-ambush','#fe8846','#81331d'],
+ battle:['u-battle','#e2604a','#8e291d'],elite:['u-elite','#f0a040','#8f4a12'],dream:['u-dream','#8c78e0','#46368f'],event:['u-event','#5ea6e6','#235a92'],shop:['u-shop','#3fae8d','#1a6452'],rest:['u-rest','#62b36a','#27643a'],boss:['u-boss','#e2483d','#7c1a1c'],fogq:['u-fogq','#77707f','#3a3542'],treasure:['u-treasure','#e8b04b','#84571a'],gamble:['u-gamble','#c776d8','#6a2f7c']};
 const TELL105={
  altar:['献血提升武功，交晶石换遗物，也可以砸掉祭坛。','不用打'],
  ambush:['虫群会从四面扑来。敌人更多，时间更短。','准备迎战'],

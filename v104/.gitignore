@@ -246,3 +246,7 @@
 
 # V110: restore from the moves pack
 /dist/client/art105/moves110.webp
+
+# V126: restore from the skin and icon packs
+/dist/client/art105/ui126/
+/dist/client/art105/ic126/

@@ -6,6 +6,6 @@ const ACT105=[null,['#ff9d5c','#d9632a','#ffd2ac'],['#c79bff','#7d4fd0','#e6d2ff
 const act105=()=>ACT105[(run&&run.act)||1]||ACT105[1];
 const img105=(()=>{const m=new Map();return n=>{let i=m.get(n);if(!i){i=webImg();i.decoding='async';m.set(n,i);Art105.load(i,'./art105/'+n+'.webp')}return i}})();
 const ok105=i=>i&&i.complete&&i.naturalWidth>0;
-const svg105=(n,c)=>ICP[n]?'<svg class="i105'+(c?' '+c:'')+'" viewBox="0 0 512 512" aria-hidden="true"><path d="'+ICP[n]+'"/></svg>':'';
+const svg105=(n,c)=>Skin126.svg(n,c);
 // 脚本里后插入的旧样式会压在后面，把新样式挪到最后
 {const s=document.getElementById('ui105');if(s)document.head.appendChild(s)}

@@ -1,51 +1,35 @@
 'use strict';
-// 固定随机数与走位，旧版与新版的差异只能是下列 11 个借命回血采样点。
+// V126 只换界面。固定随机数与走位，和冻结的 V125 逐帧对打，结果必须一模一样；数值表和文字也一个字不差。
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../release98');
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
 const make=file=>new Function('require','__dirname',(file?setup.replace(/const name=read.*\n/,"const name='"+file+"';\n"):setup)+';return engine')(require,old);
-const V104='wulin-3b05019d8a8c.js',a=make(V104),b=make();
-// 旧版逐帧断言需要相同的机关抽签和触发时刻。只在这个对照中给双方使用 V104
-// 的机关输入，V118 的实际机关和每张场地由 test-land117.cjs 独立验证。
-const baseline=fs.readFileSync(path.join(cl,V104),'utf8');
-const sample=(from,to)=>{const a=baseline.indexOf(from),b=baseline.indexOf(to,a+1);assert(a>=0&&b>a);return baseline.slice(a,b).trim()};
-const sameField='shrSpawn=('+sample('function shrSpawn(){','const STELE_BUFF=')+');updShr=('+sample('function updShr(dt){','function drawShrLo(){')+');';
+const a=make('wulin-2d141a994be3.js'),b=make();
+const watch=secs=>`const o=battle,log=[];
+ for(let i=0;i<60*${secs}&&battle===o&&!o.dead&&!o.won;i++){
+  if(o.paused)o.paused=false;player.x+=Math.cos(i/90)*1.4;player.y+=Math.sin(i/70)*1.1;player.inv=1;updateBattle(1/60);
+  if(i%60===0)log.push([Math.round(o.time*100),o.kills,o.crystals,o.foes?.length??o.enemies?.length??0,Math.round((o.foes||o.enemies||[]).reduce((n,e)=>n+(e.hp||0),0)),Math.round((o.boss?.hp||0)+(o.elite?.hp||0)+(o.rival?.hp||0)),o.xp??run.xp??0,Math.round(run.hp*10)])
+ }
+ return JSON.stringify({log,err:wlErrList().map(e=>[e.site,e.msg]).slice(0,3),dmg:S.dmg,hp:S.maxHp})`;
 const script=(act,kind,skills,secs)=>`(()=>{
  dialog=(q,next)=>{if(next)next()};battle=null;newRun();
  Object.assign(run,{act:${act},base:[0,0,15,25][${act}],pos:{f:'${kind}'==='boss'?(${act}===1?14:9):5,type:'${kind}',mod:null,gift:-1},route:0,line:{1:0,2:0,3:0},bossPick:{},cqDone:true,boonDone:true,xm:0});
  run.rv={id:['','ting','yan','lanpo'][${act}],who:{},seen:{},mc:{},wc:{},n:0};run.rv.ids=[run.rv.id];if(${act}===3)run.rv3=run.rv;
  for(const [k,l] of ${JSON.stringify(skills)})if(SK[k])run.skills[k]=l;
- computeStats();sbCore('${kind}');const o=battle,log=[];
- for(let i=0;i<60*${secs}&&battle===o&&!o.dead&&!o.won;i++){
-  if(o.paused)o.paused=false;player.x+=Math.cos(i/90)*1.4;player.y+=Math.sin(i/70)*1.1;player.inv=1;updateBattle(1/60);
-  if(i%60===0)log.push([Math.round(o.time*100),o.kills,o.crystals,o.foes?.length??o.enemies?.length??0,Math.round((o.foes||o.enemies||[]).reduce((n,e)=>n+(e.hp||0),0)),Math.round((o.boss?.hp||0)+(o.elite?.hp||0)+(o.rival?.hp||0)),o.xp??run.xp??0,Math.round(run.hp*10)])
- }
- return JSON.stringify({log,err:wlErrList().map(e=>[e.site,e.msg]).slice(0,3),dmg:S.dmg,hp:S.maxHp})
+ computeStats();sbCore('${kind}');${watch(secs)}
 })()`;
 const ids=JSON.parse(a('?stage=4').call('JSON.stringify(Object.keys(SK))'));
-let n=0,sec=0;
+let n=0,sec=0;const same=(q,s,name,least)=>{const x=JSON.parse(a(q).call(s)),y=JSON.parse(b(q).call(s));assert(x.log.length>least,'太短 '+name);assert.deepEqual(y,x,name);n++;sec+=x.log.length};
 for(const act of [1,2,3])for(const kind of ['battle','elite','boss'])for(let k=0;k<2;k++){
  const skills=[0,1,2,3,4].map(i=>[ids[(act*7+k*11+i*5+kind.length)%ids.length],1+(i+k)%5]);
- const s=script(act,kind,skills,kind==='boss'?40:30),x=JSON.parse(a('?stage=4').call(s)),y=JSON.parse(b('?stage=4').call(sameField+s));
- // 最后一列单位为 0.1 生命。固定旧值和新值，其他帧、其他属性仍逐项全等。
- if(act===1&&kind==='battle'&&k===1){
-  assert.equal(x.hp,112);assert.deepEqual(x.log.slice(16).map(l=>l[7]),[1000,1112]);
-  x.log[16][7]=1016;x.log[17][7]=1120
- }
- if(act===2&&kind==='boss'&&k===1){
-  assert.equal(x.hp,118);assert.deepEqual(x.log.slice(31).map(l=>l[7]),Array(9).fill(1000));
-  for(let j=31;j<40;j++)x.log[j][7]=1180
- }
- assert(x.log.length>5,'fight too short '+act+kind);assert.deepEqual(y.err,x.err);assert.deepEqual(y,x,`act ${act} ${kind} ${skills}`);n++;sec+=x.log.length
+ same('?stage=4',script(act,kind,skills,kind==='boss'?40:30),`act ${act} ${kind} ${skills}`,5)
 }
-// 所有数值表（天赋、武功、敌人、宝物）：名字和文字可以改，数字一个都不能变
-const tables=['SK','TAL','MODS','ACHV','RELICS','SKN'],pick=t=>`(()=>{try{return JSON.stringify(${t},(k,v)=>typeof v==='function'?undefined:v)}catch(e){return ''}})()`;
-const nums=v=>typeof v==='string'?(v.match(/\d+(?:\.\d+)?/g)||[]).join(','):Array.isArray(v)?v.map(nums):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([k,x])=>[k,nums(x)])):v;
-const NEW=['t_heshi','t_yuxi','t_shangfang','t_suihou','t_lanting','t_jiuding','x_lun','x_mao','x_jian','x_yao','x_chui','x_shi','x_lu','x_yan'];
-for(const t of tables){const x=a('?stage=4').call(pick(t)),y=b('?stage=4').call(pick(t));if(!x)continue;const X=JSON.parse(x),Y=JSON.parse(y);
- if(t==='RELICS'){assert.deepEqual(Object.keys(Y).filter(k=>!X[k]).sort(),[...NEW].sort());for(const k of NEW)delete Y[k]}
- assert.deepEqual(nums(Y),nums(X),t)}
-console.log('V104 → V125 with matching device inputs: only 11 expected HP deltas in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+// 五幕的场地各挑几处，连机关一起比
+for(const i of [0,9,18,27,36,42,48,54,60])same('?land='+i,`(()=>{dialog=(q,next)=>{if(next)next()};Land117.launch(${i});if(!battle)return JSON.stringify({log:[0,0,0]});${watch(20)}})()`,'land '+i,1);
+// 数值表和文字
+const tables=['SK','TAL','MODS','ACHV','RELICS','SKN'],pick=t=>`(()=>{try{return JSON.stringify(${t},(k,v)=>typeof v==='function'?String(v):v)}catch(e){return ''}})()`;
+for(const t of tables)assert.equal(b('?stage=4').call(pick(t)),a('?stage=4').call(pick(t)),t);
+console.log('V125 → V126: identical in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};

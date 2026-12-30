@@ -1,4 +1,4 @@
-// V125 强敌交锋。保留 V120 的旧景、环境光和同场试打。
+// V126 黑漆描金：全部界面换成一套材质。玩法、数值、存档和剧情沿用 V125。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -24,7 +24,7 @@ function scope(css){css=css.replace(/\/\*[\s\S]*?\*\//g,'');let o='',i=0;const w
 let html=read(here('base/index.html'));
 // 预加载和游戏里取图的方式要一致，不然会下载两遍；启动失败时把原因写出来，方便截图
 {const r=/<link rel="preload" as="image" href="[^"]+">\n?/g;assert.equal(html.match(r).length,4);let first=true;
- const pre=`<script>(function(){var h=/(^|\\.)githack\\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search),l=h?${JSON.stringify(['ink0','ink1','ink2','ink3','core','face','moves'].map(k=>'art105/pack/'+packs[k][0]))}:['ink80-0.webp','ink80-1.webp','ink80-2.webp','ink80-3.webp','art105/hero-rig.webp','art105/fx.webp','art105/props.webp','art105/objs.webp','art105/moves110.webp'];l.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as=h?'script':'image';if(!h&&/^http/.test(location.protocol))k.crossOrigin='anonymous';k.href='./'+u;document.head.appendChild(k)})})()</script>\n`;
+ const pre=`<script>(function(){var h=/(^|\\.)githack\\.com$/.test(location.hostname)||/[?&]packs=1/.test(location.search),l=h?${JSON.stringify(['skin','icon','ink0','ink1','ink2','ink3','core','face','moves'].map(k=>'art105/pack/'+packs[k][0]))}:['ink80-0.webp','ink80-1.webp','ink80-2.webp','ink80-3.webp','art105/hero-rig.webp','art105/fx.webp','art105/props.webp','art105/objs.webp','art105/moves110.webp'];l.forEach(function(u){var k=document.createElement('link');k.rel='preload';k.as=h?'script':'image';if(!h&&/^http/.test(location.protocol))k.crossOrigin='anonymous';k.href='./'+u;document.head.appendChild(k)})})()</script>\n`;
  html=html.replace(r,()=>{if(!first)return'';first=false;return pre})}
 // 启动页的小头像直接写进网页；进度条说清楚在等什么
 html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/webp;base64,'+fs.readFileSync(path.join(client,'icon/boot.webp')).toString('base64')+'" alt="">');
@@ -33,7 +33,7 @@ html=html.replace('<img src="./feiyu.png" alt="">',()=>'<img src="data:image/web
 {const a="return {progress(n,total){",b="'正在准备角色 · '+Math.floor(100*n/total)+'%'";for(const x of [a,b])assert.equal(html.split(x).length,2,x);html=html.replace(a,'return {progress(n,total,what){').replace(b,"(what||'正在准备角色')+' · '+Math.floor(100*n/total)+'%'")}
 {const x="'游戏启动未完成，请重新加载。');";assert.equal(html.split(x).length,2);html=html.replace(x,"'游戏启动未完成，请重新加载。'+(err?'（'+String(err.message||(err.target&&err.target.src?'主程序没有下载完':'')||err.type||'').slice(0,80)+'）':''));")}
 html=html.replace(/<style([^>]*)>([\s\S]*?)<\/style>/g,(m,a,s)=>'<style'+a+'>'+theme.css(s)+'</style>');
-const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/head.woff2) format('woff2');font-display:swap}`;
+const fonts=`@font-face{font-family:WLPix;font-weight:100 500;src:url(./fonts/body.woff2) format('woff2');font-display:swap}@font-face{font-family:WLPix;font-weight:501 900;src:url(./fonts/bold.woff2) format('woff2');font-display:swap}@font-face{font-family:WLHead;src:url(./fonts/song.woff2) format('woff2');font-display:swap}@font-face{font-family:WLKai;src:url(./fonts/kai.woff2) format('woff2');font-display:swap;unicode-range:U+B7,U+2014-2026,U+3000-9FFF,U+FF00-FFEF}`;
 html=html.replace('<style>','<style id="base105">'+fonts+theme.root+'</style>\n<style>');
 html=html.replace('</head>','<style id="ui105">'+scope(read(here('ui.css'))+'\n'+read(here('ui2.css'))+'\n'+read(here('ui3.css'))+'\n'+read(here('ui4.css'))+'\n'+read(here('ui5.css'))+'\n'+read(here('ui6.css'))+'\n'+read(here('ui7.css'))+'\n'+read(here('ui8.css')))+'</style></head>');
 const old=/src="\.\/(wulin-[\da-f]+\.js)"/.exec(html)[1],mods=fs.readdirSync(here('src')).filter(f=>f.endsWith('.js')).sort().map(f=>read(here('src/'+f)));
@@ -59,8 +59,12 @@ js=require('./rules120p2.cjs')(js);
 js=require('./rules120p3.cjs')(js,read(here('tales120.js')));
 js=require('./rules120p4.cjs')(js,read(here('ferocity120.js')));
 html=html.replace('</head>',()=>'<style>'+read(here('duel120.css'))+'</style></head>');
-new vm.Script(js,{filename:'v125.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V125 ·');
+// V126：最后一层皮肤。图标对照表来自 bake/lacquer126，样式每一条都压过旧样式
+js=require('./rules126.cjs')(js,read(here('dress126.js')),read(here('hud126.js')));
+js=js.replace('/*ICONS126*/{}',()=>JSON.stringify(require('./skin126/icons.json')));
+html=html.replace('</head>',()=>'<style id="skin126">'+require('./skin126/css.cjs')(['base','page','card','menu','trip','fight','late','short','move'].map(n=>read(here('skin126/'+n+'.css'))).join('\n'),fs.readdirSync(path.join(client,'art105/ui126')))+'</style></head>');
+new vm.Script(js,{filename:'v126.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V126 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');
@@ -68,9 +72,10 @@ console.log(file,(js.length/1e6).toFixed(2)+'MB');
 {let page=read(here('base/foes.html')).replace('</head>','<style>'+read(here('foes.css'))+read(here('court111.css'))+'</style></head>').replaceAll('?v=103','?v=106').replaceAll('?v=104','?v=106').replace('motion.js"','motion.js?v=106"').replace('第四幕 · 第五幕</small>','第四、五幕</small>');
  page=page.replaceAll('?v=106','?v=111').replace('rig103.js"','rig103.js?v=111"').replace('切换单次、单招循环或依次播放','切换单次、单招循环、依次播放或实战节奏');
  page=page.replace('</head>',()=>'<script>'+read(here('motion111.js'))+'</script></head>');
- const foePacks=Object.fromEntries(Object.entries(packs).filter(([k])=>k.startsWith('foe')||k==='cast'));
- const loader=read(here('early/art.js')).replace('/*PACKS*/{}',()=>JSON.stringify(foePacks));
- page=page.replace('<script src="./foes100/motion.js',()=>'<script>'+loader+'</script><script src="./foes100/motion.js');
+ // 两页共用的黑漆描金样式；在 githack 上边框和字体走图片包
+ const frames=fs.readdirSync(path.join(client,'art105/ui126')).filter(f=>f.endsWith('.webp')),book=()=>'<style id="book126">:root{'+frames.map(f=>'--f-'+f.slice(0,-5)+':url(./art105/ui126/'+f+')').join(';')+'}'+read(here('skin126/book.css'))+'</style></head>';
+ const art=ks=>'<script>'+read(here('early/art.js')).replace('/*PACKS*/{}',()=>JSON.stringify(Object.fromEntries(Object.entries(packs).filter(([k])=>ks(k)))))+"\nif(Art105.host)for(const k of ['skin','font'])Art105.pack(k).catch(()=>{});"+'</script>';
+ page=page.replace('</head>',book).replace('<script src="./foes100/motion.js',()=>art(k=>k.startsWith('foe')||['cast','skin','font'].includes(k))+'<script src="./foes100/motion.js');
  fs.writeFileSync(path.join(client,'foes.html'),page);
- fs.writeFileSync(path.join(client,'portraits.html'),read(here('portraits.html')).replace('PORTRAITS107',packs.por[0]).replace('MOVES110_FILE',packs.moves[0]).replace('/*GALLERY110*/',()=>read(here('gallery110.js')).replace('/*MOVE_DATA110*/[]',()=>JSON.stringify(moves))).replace('/*INK110*/',()=>read(here('ink110.css'))+read(here('lacquer111.css'))).replace('/*HALL_CSS*/',()=>read(here('hall107.css'))).replace('/*HALL_JS*/',()=>read(here('hall107.js'))));
+ fs.writeFileSync(path.join(client,'portraits.html'),read(here('portraits.html')).replace('PORTRAITS107',packs.por[0]).replace('MOVES110_FILE',packs.moves[0]).replace('/*GALLERY110*/',()=>read(here('gallery110.js')).replace('/*MOVE_DATA110*/[]',()=>JSON.stringify(moves))).replace('/*INK110*/',()=>read(here('ink110.css'))+read(here('lacquer111.css'))).replace('/*HALL_CSS*/',()=>read(here('hall107.css'))).replace('/*HALL_JS*/',()=>read(here('hall107.js'))).replace('</head>',()=>art(k=>k==='skin'||k==='font')+book()));
  for(const f of ['motion.js','paint.js']){const p=path.join(client,'foes100',f);let t=read(p);t=t.replace(/'\.\/foes100\/'\+(key|id)\+'\.png'/g,"'./art105/foes/'+$1+'.webp'");t=t.replaceAll('降龙仿式','游龙仿式');assert(t.includes('./art105/foes/'),f);fs.writeFileSync(p,t)}}

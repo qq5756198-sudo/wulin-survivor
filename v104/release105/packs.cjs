@@ -14,6 +14,8 @@ module.exports=client=>{
   // 分开取十幅开场图，跳过时不用等后面的图。
   ...Object.fromEntries(ls('art105/intro115',/\.webp$/).map(f=>['intro'+path.basename(f,'.webp'),[f]])),
   moves:['art105/moves110.webp'],
+  // V126 界面：边框、按钮、铜牌一包，图标一包，进标题前都要有。两张独立图鉴页只取前一包
+  skin:ls('art105/ui126',/\.webp$/),icon:ls('art105/ic126',/\.webp$/),
   core:['hero-rig','fx','fx2','objs','props','hero-title','hero-bust','lu-full','bg-title','bg-act1'].map(n=>'art105/'+n+'.webp').concat(ls('art105/tile',/\.webp$/)),
   ink0:['ink80-0.webp'],ink1:['ink80-1.webp'],ink2:['ink80-2.webp'],ink3:['ink80-3.webp'],
   // 十六位大侠的立绘单独一包，进了标题再下载
@@ -22,7 +24,8 @@ module.exports=client=>{
   // 首领、宿敌和配角的半身像，还有五位议长：也是进了标题再下载
   cast:ls('art105/face',/\.webp$/).filter(f=>!/\/(erya|tuan|lu|xiaoshi|jian|yan|jun|he|yao|paimai|maizhu|liefeng|zhaoyun|xiangyu|libai|gongsun|huoqubing|peimin|lianpo|mulan|baogong|zhangfei|damo|wangxizhi|zsf|luzhishen|caocao|jingke)\.webp$/.test(f)).concat([0,1,2,3,4].map(i=>'seat79-'+i+'.webp')),
   bg:ls('art105',/^bg-(?!title|act1\.).*\.webp$/),
-  font:ls('fonts',/\.woff2$/)
+  // 楷体只写大标题，单独一包，排在常用的三款后面取
+  font:ls('fonts',/^(?!kai).*\.woff2$/),kai:ls('fonts',/^kai\.woff2$/)
  };
  // 四五幕的人物图多，按编号分成几包，用到哪包取哪包
  {let n=0,sum=0;for(const f of ls('art105/foes',/\.webp$/)){const s=size(f),id=/(\d+)/.exec(path.basename(f))[1],same=groups['foe'+n]?.at(-1)?.match(/foes\/(\d+)/)[1]===id;if(sum+s>9e5&&!same){n++;sum=0}(groups['foe'+n]||(groups['foe'+n]=[])).push(f);sum+=s}}

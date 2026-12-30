@@ -132,7 +132,7 @@ function route(search,fn){
 assert.equal(route('?stage=duel',()=>{
  const setup=Hunt120.setup,dt=1/60;
  assert(Hunt120.train&&UI.innerHTML.includes('duelGo120'));
- assert(UI.innerHTML.includes('武林幸存者　·　V125</small>'));let fights=0;
+ assert(UI.innerHTML.includes('武林幸存者　·　V126</small>'));let fights=0;
  for(let act=1;act<=3;act++)for(let route=0;route<3;route++){
   const line=LINES[act][route];for(const el of line.el)for(const rv of line.rv){
    Object.assign(setup,{act,route,el,rv,mode:2,kit:fights%3,crowd:0});

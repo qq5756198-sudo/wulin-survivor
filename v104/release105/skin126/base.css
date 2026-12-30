@@ -1,0 +1,80 @@
+/* ================= 一 · 颜色、字体、公用零件 ================= */
+/* 旧样式里的颜色都收在这张表里。冷灰换成漆黑，亮黄换成旧金，整套界面就跟着变 */
+html:root{
+ --k0:#0a0708;--k1:#130d0f;--k2:#1c1316;--k3:#281c1f;--k4:#3a2a2a;--k5:#574238;--k6:#7f6b5a;--k7:#a8977c;
+ --b1:#cfc0a4;--b2:#f3e6cc;--b3:#fff8e8;
+ --ac:#d9ac63;--acd:#8f6430;--ack:#3d2715;--acl:#f1d28e;
+ --rd:#c93a28;--rdd:#7d1c17;--rdk:#321011;--rdl:#ee9a80;
+ --jd:#5fb394;--jdd:#2a6a55;--jdk:#132b24;--jdl:#a7dcc4;
+ --vi:#9a82d8;--vid:#5a45a0;--vik:#251c3a;--vil:#d6c8fa;
+ --gold1:#fff4d4;--gold2:#f0d295;--gold3:#c8964b;--gold4:#8a6234;
+ --good:#93d3b1;--cost:#e28c74;--hp:#f2b8a2;--cry:#d8c6ff;
+ --line:#6b4b2b;--line2:#3a2a1e;
+ --font-head:"WLHead","Songti SC","Noto Serif SC",serif;
+ --font-brush:"WLKai","WLHead","Kaiti SC",serif;
+ --font-body:"WLPix","PingFang SC",system-ui,sans-serif;
+ --lacq:radial-gradient(130% 70% at 50% -12%,#4a211c8c 0,#2a141500 62%),linear-gradient(180deg,#1b1215 0,#120c0f 46%,#0b0709 100%);
+ /* 海棠角的轮廓：人像照着牌框剪 */
+ --notch:polygon(9.5px 2px,8.6px 5.7px,5.7px 8.6px,2px 9.5px,2px calc(100% - 9.5px),5.7px calc(100% - 8.6px),8.6px calc(100% - 5.7px),9.5px calc(100% - 2px),calc(100% - 9.5px) calc(100% - 2px),calc(100% - 8.6px) calc(100% - 5.7px),calc(100% - 5.7px) calc(100% - 8.6px),calc(100% - 2px) calc(100% - 9.5px),calc(100% - 2px) 9.5px,calc(100% - 5.7px) 8.6px,calc(100% - 8.6px) 5.7px,calc(100% - 9.5px) 2px);
+ --goldtx:linear-gradient(180deg,#fff7dd 16%,#f1d596 52%,#c8974c 90%);
+}
+body{background:#0b0709}
+/* 滚动条：一根细金线 */
+& *{scrollbar-width:thin;scrollbar-color:#7a5a34 transparent}
+& ::-webkit-scrollbar{width:4px;height:4px}
+& ::-webkit-scrollbar-thumb{background:#7a5a34;border-radius:2px}
+& ::-webkit-scrollbar-track{background:transparent}
+
+/* —— 按钮。朱红漆：这一页最该按的那个；暗漆：别的；铁灰：还不能按 —— */
+& .btn{appearance:none;border:0;border-radius:0;clip-path:none;box-shadow:none;background:none;outline-offset:3px;
+ border-image:var(--f-btn1) 30 186 fill/10px 62px/2px stretch;
+ min-height:46px;padding:4px 26px;color:#fdefcf;font:400 18px/1.15 var(--font-head);letter-spacing:.12em;text-indent:.12em;text-shadow:0 1px 0 #3a0c08,0 2px 5px #0009;
+ display:inline-flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;transition:transform .09s ease-out,filter .12s;transform:none;filter:none}
+& .btn::before,& .btn::after{content:none}
+& .btn.ghost{border-image:var(--f-btn2) 36 fill/12px/2px stretch;color:#e6d2a6;font-size:16px;letter-spacing:.06em;text-indent:.06em;text-shadow:0 1px 2px #000;padding:4px 16px}
+& .btn:active{transform:translateY(2px);filter:brightness(.86)}
+& .btn:disabled,& .btn[disabled],& .btn.dis{border-image:var(--f-btn0) 36 fill/12px/2px stretch;color:#8f857a;text-shadow:0 1px 2px #000;filter:none;transform:none;opacity:1}
+& .btn:focus-visible{outline:1px solid #f1d28e;outline-offset:2px}
+@media(hover:hover){& .btn:not(:disabled):hover{filter:brightness(1.12)}}
+& .btn .i126{width:20px;height:20px;margin:-2px 5px -2px -4px}
+
+/* —— 图标 —— */
+& .i126{background-position:center;background-repeat:no-repeat;background-size:contain;fill:none;color:transparent;filter:none;overflow:visible}
+/* 八角图标格。外框颜色就是级别，图标本身不染色 */
+& .seal.ico{--sk:var(--f-sk-n);--iz:76%;position:relative;flex:none;width:46px;height:46px;border:0;border-radius:0;box-shadow:none;clip-path:none;color:transparent;font-size:0;
+ background:var(--ic) center/var(--iz) var(--iz) no-repeat,var(--sk) center/100% 100% no-repeat;transform:none;outline:0}
+& .seal.ico::before,& .seal.ico::after{content:none}
+& .seal.pic126{--iz:88%}
+& [data-gr=C]{--sk:var(--f-sk-c);--gr:#b9c2cc}& [data-gr=B]{--sk:var(--f-sk-b);--gr:#8fd6ae}& [data-gr=A]{--sk:var(--f-sk-a);--gr:#8fbdf2}& [data-gr=S]{--sk:var(--f-sk-s);--gr:#c6a8f6}
+& [data-gr=SS]{--sk:var(--f-sk-ss);--gr:#f3cf82}& [data-gr=SSS]{--sk:var(--f-sk-sss);--gr:#ff9f52}& [data-gr=X]{--sk:var(--f-sk-x);--gr:#ff7b66}
+& .seal.ico[data-gr]{--sk:inherit}
+& .seal.ico[data-gr=C]{--sk:var(--f-sk-c)}& .seal.ico[data-gr=B]{--sk:var(--f-sk-b)}& .seal.ico[data-gr=A]{--sk:var(--f-sk-a)}& .seal.ico[data-gr=S]{--sk:var(--f-sk-s)}
+& .seal.ico[data-gr=SS]{--sk:var(--f-sk-ss)}& .seal.ico[data-gr=SSS]{--sk:var(--f-sk-sss)}& .seal.ico[data-gr=X]{--sk:var(--f-sk-x)}
+/* 级别小字 */
+& em[data-gr],& .gr126{display:inline-block;border:0;border-radius:0;background:none;box-shadow:none;padding:0;color:var(--gr);font:400 13px/1 var(--font-head);letter-spacing:.02em;text-shadow:0 1px 2px #000}
+
+/* —— 金字标题和分隔花 —— */
+& .rule126{display:block;height:22px;width:min(300px,78%);margin:0 auto;background:var(--f-div) center/100% auto no-repeat;pointer-events:none;flex:none}
+& .hn,& b.hn{color:#ffe0a0;font-weight:700}
+& .hk,& b.hk{font-weight:700;text-shadow:none}
+& input[type=range]{accent-color:#c9a05a}
+/* 拉条：细槽、金液、圆钮。--v 是当前位置，脚本随手更新 */
+& input[type=range]{-webkit-appearance:none;appearance:none;height:30px;background:transparent;margin:0;cursor:pointer}
+& input[type=range]::-webkit-slider-runnable-track{height:8px;border:0;border-radius:4px;background:linear-gradient(180deg,#f6db9c,#b9803a) 0 0/calc(var(--v,.5)*100%) 100% no-repeat,#0a0607;box-shadow:0 0 0 1px #7a5832,inset 0 1px 2px #000}
+& input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3cf 0,#e6bd72 34%,#94632a 72%,#5a3614 100%);box-shadow:0 0 0 1px #1a0d06,0 2px 5px #000b}
+& input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#0a0607;box-shadow:0 0 0 1px #7a5832}
+& input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:linear-gradient(180deg,#f6db9c,#b9803a)}
+& input[type=range]::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff3cf 0,#e6bd72 34%,#94632a 72%,#5a3614 100%);box-shadow:0 0 0 1px #1a0d06,0 2px 5px #000b}
+& .cr126{display:inline-block;width:1.15em;height:1.15em;margin:0 3px 0 5px;background:var(--i-crystal) center/contain no-repeat;vertical-align:-.2em;flex:none}
+& .btn span{white-space:pre}
+
+/* —— 启动页：包还没到，边框全用样式画 —— */
+#boot#boot#boot{background:radial-gradient(90% 46% at 50% 34%,#4a211c80 0,#2a141500 70%),linear-gradient(180deg,#1b1215 0,#120c0f 50%,#0b0709 100%);color:#d8c6a2;font:400 14px/1.6 var(--font-body)}
+#boot#boot#boot img{height:clamp(96px,21vh,152px);width:auto;border-radius:0;box-shadow:none;filter:drop-shadow(0 6px 14px #000c);margin:0 0 6px}
+#boot#boot#boot h1{width:min(78vw,52vh,460px);aspect-ratio:3;height:auto;margin:0 0 6px;padding:0;background:var(--title111) center/contain no-repeat;color:transparent;font-size:0;line-height:0;text-shadow:none;filter:drop-shadow(0 4px 6px #000c)}
+#boot#boot#boot .loadLine{width:min(66vw,300px);height:8px;margin:4px 0 0;border-radius:1px;overflow:hidden;background:#0a0607;box-shadow:0 0 0 1px #2a1a10,0 0 0 2px #96703c,0 0 0 3px #1a0f0a}
+#boot#boot#boot .loadLine b{border-radius:0;background:linear-gradient(180deg,#fff0c2 0,#e8bf74 34%,#b07a36 100%);box-shadow:0 0 8px #e0a95080}
+#boot#boot#boot p{margin:14px 0 12px;font-size:14px;color:#d8c6a2;letter-spacing:.04em;max-width:min(88vw,440px)}
+#boot#boot#boot button{min-height:48px;padding:0 34px;border:0;border-radius:0;color:#fdefcf;font:400 18px/1 var(--font-head);letter-spacing:.14em;text-indent:.14em;text-shadow:0 1px 0 #3a0c08,0 2px 5px #0009;background:linear-gradient(180deg,#b4412c,#8c2419 48%,#6a1712);box-shadow:inset 0 0 0 1px #e8b76a,inset 0 0 0 3px #4a100c,inset 0 1px 0 4px #e0785a40;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px)}
+#boot#boot#boot button:active{filter:brightness(.86)}
+@media(max-height:460px){#boot#boot#boot img{height:88px;margin:0 0 2px}#boot#boot#boot h1{width:min(60vw,80vh);margin:0}#boot#boot#boot p{margin:9px 0 6px}}

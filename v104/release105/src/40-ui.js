@@ -24,7 +24,7 @@ cardHtml=function(o){
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
  // 平时只留一句效果和关键数字；点一下卡片，其余的才展开
  const mo=!!o.seal&&(lines.length>1||!!lv&&(notes.length>0||!!why)),more=mo&&lines.length>1?`<span class="more"><br>${lines.slice(1).map(esc).join('<br>')}</span>`:'';
- return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${mo?' mo':lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:icon?svg105(icon):`<b class="gl">${esc(glyph||String(o.i+1))}</b>`}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${mo?esc(lines[0]||'')+more:lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt more">${notes.join('　')}</div>`:''}${why?`<div class="why${mo?' more':''}">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}${mo?'<div class="mh105">点开看全部</div>':''}</div></button>`};
+ return `<button class="tk rar${o.rar}${rec?' rec':''}${o.seal?'':' opt'}${mo?' mo':lines.join('').length>48?' long':''}" data-i="${o.i}" style="--d:${(o.i*.05).toFixed(2)}s;--c:${gr?GTONE105[gr]:TONE105[o.rar]||TONE105[1]}"><i class="hole"></i>${rec?'<em class="rc105">推荐</em>':''}<div class="art"${gg?` data-gr="${gg}"`:""}>${src?`<img src="${src[1]}" alt="">`:svg105(icon)||svg105('u-event')}</div><div class="tb"><div class="hd"><div class="name">${esc(o.name)}</div>${step?`<div class="step">${step}</div>`:''}</div>${kind?`<div class="kind">${esc(kind)}</div>`:''}${pips}<div class="desc">${mo?esc(lines[0]||'')+more:lines.map(esc).join('<br>')}</div>${cmp.length?`<div class="cmp">${cmp.map(c=>`<div>${c[0]}<b>${c[1]?`<s>${c[1]}</s><i></i>`:''}${c[2]}</b></div>`).join('')}</div>`:''}${notes.length?`<div class="nt more">${notes.join('　')}</div>`:''}${why?`<div class="why${mo?' more':''}">${esc(why)}</div>`:o.combo&&!lv?`<div class="why">${esc(o.combo)}</div>`:''}${mo?'<div class="mh105">点开看全部</div>':''}</div></button>`};
 // ---------- 场景 ----------
 const Scene105={name:'title',by(el){
   const t=el.querySelector('.panel h2,.ev88 h2')?.textContent||'';
@@ -32,7 +32,7 @@ const Scene105={name:'title',by(el){
   if(el.dataset.th)return el.dataset.th;if(/宝箱|遗迹/.test(t))return 'ruin';if(run)return 'act'+Math.min(5,run.act||1);return 'title'}};
 const THEME105={spring:'rest',ice:'act3',caravan:'shop',gamble:'act2',altar:'act5',arena:'title',ruins:'ruin',fleet:'rest'};
 { // 菜单背景：画好的场景 + 飘屑
- const {sin,cos,max,min,PI}=Math;let cur='',prev='',t0=0;
+ const {sin,cos,max,min,PI}=Math;let cur='',prev='',t0=0,markT126=0,markY126=0;
  const cover=(im,a,t)=>{const k=max(W/im.naturalWidth,H/im.naturalHeight)*1.05,w=im.naturalWidth*k,h=im.naturalHeight*k;SC.globalAlpha=a;SC.drawImage(im,(W-w)*(.5+.32*sin(t*.055)),(H-h)*.5,w,h)};
  drawBackdrop=function(t){
   const n=Scene105.name;if(n!==cur){prev=cur;cur=n;t0=t}
@@ -45,10 +45,12 @@ const THEME105={spring:'rest',ice:'act3',caravan:'shop',gamble:'act2',altar:'act
   for(let i=0;i<30;i++){const s=.3+hash(i,7)*.7,p=(t*.05*s+hash(i,8))%1,x=((hash(i,9)*W*1.2+t*9*s)%(W*1.2))-W*.1,y=H*(1.05-p*1.1),r=1+hash(i,4)*1.8;SC.globalAlpha=sin(p*PI)*.55;SC.beginPath();SC.arc(x+7*sin(t*.8+i),y,r,0,7);SC.fill()}
   SC.globalAlpha=1;SC.globalCompositeOperation='source-over';
   if(state==='title'&&UI.querySelector('.title')){const h=img105('hero-title');if(ok105(h)){const tall=H>=W,rail=!tall&&H<=650;
-    // Keep the face above the title in portrait and clear of the tools on short windows.
-    const hh=tall?min(H*.45,W*1.03):min(H*.97,W*(rail?.48:.52)),ww=hh*h.naturalWidth/h.naturalHeight,b=1+.006*sin(t*1.7);
+    // V126：竖屏时人物站在书名上面。书名因为按钮多少会上下挪，隔一会儿量一次，人物跟着缩放，脸永远不被挡
+    if(tall&&!(t<markT126)){markT126=t+.4;const m=UI.querySelector('.title h1')?.getBoundingClientRect(),c=UI.getBoundingClientRect();markY126=m&&m.height?m.top-c.top:0}
+    const topY=max(H*.066,TOUCH.dev?safe73.t+9:0),room=markY126?markY126+W*.085-topY:H*.46;
+    const hh=tall?min(room,H*.56,W*1.03):min(H*.97,W*(rail?.48:.52)),ww=hh*h.naturalWidth/h.naturalHeight,b=1+.006*sin(t*1.7);
     const right=rail?max(W*.34,W-ww*.93-146-(TOUCH.dev?safe73.r:0)):W-ww*.97-max(0,(W-H*2.3)*.12);
-    const x=tall?(W-ww)/2:right,y=tall?max(H*.075,TOUCH.dev?safe73.t+9:0):H-hh*.965;
+    const x=tall?(W-ww)/2:right,y=tall?topY+max(0,room-hh)*.7:H-hh*.965;
     SC.save();SC.fillStyle='rgba(6,4,8,.55)';SC.beginPath();SC.ellipse(x+ww*.46,y+hh*.965,ww*.46,hh*.045,0,0,7);SC.fill();SC.translate(x,y+hh);SC.scale(1,b);SC.drawImage(h,0,-hh,ww,hh);SC.restore()}}
  }}
 // ---------- 每页套组件 ----------
@@ -75,7 +77,7 @@ function dress105(el,html){
 function title105(){const el=UI.querySelector('.title');if(!el||!el.matches||el.dataset.d105)return;el.dataset.d105=1;const row=el.querySelector('.row');if(!row)return;Scene105.name='title';
  const brand=el.querySelector('h1');if(brand)brand.setAttribute('aria-label','武林幸存者');
  UI.firstElementChild.classList.add('tl105');const go=el.querySelector('#go'),main=document.createElement('div'),sub=document.createElement('div'),tools=document.createElement('div');main.className='main105';sub.className='sub105';tools.className='tool105';
- const IC={meta:'swap-bag',life:'scroll-unfurled',cdx:'open-book',gallery74:'evil-minion',book77:'compass',records97:'notebook',set:'spanner',fs:'extra-time'},SH={meta:'遗物',life:'生平',cdx:'名册',gallery74:'图鉴',book77:'航行簿',records97:'武学',set:'设置',fs:'全屏'};
+ const IC={meta:'u-relic',life:'u-life',cdx:'u-codex',gallery74:'u-foes',book77:'u-voyage',records97:'u-arts',set:'u-gear',fs:'u-full'},SH={meta:'遗物',life:'生平',cdx:'名册',gallery74:'图鉴',book77:'航行簿',records97:'武学',set:'设置',fs:'全屏'};
  for(const b of [...row.children]){if(b===go){main.appendChild(b);continue}if(/^(re\d|duoOpen90)$/.test(b.id)||!IC[b.id]){b.id==='duoOpen90'?sub.appendChild(b):sub.prepend(b);continue}
   const full=b.textContent.trim(),num=(/· (.+)$/.exec(full)||[])[1];b.classList.add('ti105');b.title=full;b.setAttribute('aria-label',full);b.innerHTML=svg105(IC[b.id])+'<span>'+SH[b.id]+'</span>'+(num&&num!=='0'?'<small>'+esc(num)+'</small>':'');tools.appendChild(b)}
  row.replaceWith(main);main.after(sub);el.appendChild(tools);el.querySelector('.stampbox')?.remove();Audio109.mount(el);

@@ -23,7 +23,8 @@ const files=json('Hall107.list.map(h=>[Hall107.file(h),SK[h.key].n,h.skill])');
 const read=f=>fs.readFileSync(path.join(client,f)),hash=f=>require('node:crypto').createHash('sha256').update(read(f)).digest('hex');
 assert.equal(new Set(files.map(([f,n,skill])=>{assert.equal(n,skill);return hash(f)})).size,16);
 const old=new Map(fs.readFileSync(path.resolve(root,'../docs/releases/v109-files.sha256'),'utf8').trim().split(/\r?\n/).map(l=>[l.slice(66),l.slice(0,64)]));
-const cast116=require("./cast116.json");
+// V126 拿掉了主角头上用代码画的红头带，三张图换了新的校验值。
+const cast116={...require("./cast116.json"),...require("./cast126.json")};
 for(const [file,h] of Object.entries(cast116))assert.equal(hash(file.slice(12)),h,file);
 for(const [file,h] of old)if(!cast116[file]&&/^dist\/client\/art105\/(?:hero-[\w-]+|face\/(?:yao|erya|xiaoshi|xinmo|qihao)|npc\/erya|foes\/(?:17|39)(?:-[a-z0-9]+)?)\.webp$/.test(file))assert.equal(hash(file.slice(12)),h,file);
 assert.deepEqual(json("Art74.actors[137].bones.map(b=>b[0])"),['body','cloth','cloth','orbit','armL']);

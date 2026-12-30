@@ -93,7 +93,7 @@ for(const extra of [0,111])for(const q of ['c10',null])check(`
 check("setup112(212,156,347,1);run.route=null;cycle78.assign(run);run.pos=run.map[3][0];run.pos.done=true;Save97.checkpoint();let saved=Save97.saved()?.r?.hp;run.hp=1;Save97.resume();let r=life112();sbCore('battle');[saved,r,life112()]",[347,[347,368],[347,368]]);
 // 真实的随机抽数由专门函数决定，固定抽数隔离福箱额外残页。
 check("setup112(200,0,130,1);run.pos=run.map[6][0];run.skills.xixing=1;sbCore('battle');wpick=()=>'heal';let ids=[];for(let n of [3,5,5]){chestRolls=()=>n;const it=chestRewards(false),t=chestNote112(it);ids.push([it.length,t.includes('五连开'),t.includes('加赠'),it.at(-2).desc.includes('0 点')])}ids",[[5,false,true,true],[7,true,true,true],[6,true,false,true]]);
-check("setup112(200,0,130,1);[Object.keys(NT).filter(k=>!NODE105[k]),Object.keys(NODE105).filter(k=>!ICP[NODE105[k][0]])]",[[],[]]);
+check("setup112(200,0,130,1);[Object.keys(NT).filter(k=>!NODE105[k]),Object.keys(NODE105).filter(k=>!Skin126.has(NODE105[k][0]))]",[[],[]]);
 check("setup112(200,0,130,1);run.pos=run.map[5][0];const nd=run.map[6][0];nd.type='altar';nd.fog=false;run.q88={0:true,1:true};run.seats77={floor:7};const pre=Team83.pending();enterNode(nd);const t=UI.innerHTML;nodeDone();[pre,nodeT(nd),NT[nodeT(nd)].n,t.includes('血色祭坛'),gF(),Team83.pending(),state,UI.innerHTML.includes('火海围攻')]",[false,'altar','外星祭坛',true,7,true,'map',true]);
 // 只保护冲刺试炼的陪练。低、高输出均按 60 Hz 逐帧输入。
 for(const level of [0,1])for(const mode of ['aim','off','early']){

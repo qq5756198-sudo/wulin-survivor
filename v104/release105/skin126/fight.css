@@ -1,0 +1,43 @@
+/* ================= 十三 · 战斗：摇杆、闪、偷、夺、暂停 ================= */
+/* 按钮的位置和大小照旧由 V119 算，这里只换面。图比按键略大一圈，手感不变 */
+html #tc#tc#tc.on button:is(#tcd,#tcu,#tcq){background:none;border:0;box-shadow:none;border-radius:50%;animation:none;gap:3px;filter:none;opacity:1;color:#f7e3b4;isolation:isolate}
+html #tc#tc#tc.on button:is(#tcd,#tcu,#tcq)::after{content:"";position:absolute;inset:-7%;z-index:-2;background:var(--f-rd-dash) center/100% 100% no-repeat;filter:drop-shadow(0 4px 6px #0009);pointer-events:none}
+html #tc#tc#tc.on button:is(#tcu,#tcq)::before{content:"";position:absolute;inset:1.5px;z-index:-1;border-radius:50%;background:conic-gradient(var(--rk,#f0c77c) var(--k,0%),#0a060899 0);-webkit-mask-image:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.2px));mask-image:radial-gradient(closest-side,transparent calc(100% - 4px),#000 calc(100% - 3.2px));pointer-events:none}
+html #tc#tc#tc.on button:is(#tcd,#tcu,#tcq) b{display:block;font:400 25px/1 "WLKai","WLHead",serif;font-size:clamp(20px,calc(var(--padD)*.42),36px);color:#f7e3b4;text-shadow:0 2px 3px #000b;letter-spacing:0;opacity:1}
+html #tc#tc#tc.on button:is(#tcd,#tcu,#tcq) small{display:block;margin:0;font:400 11.5px/1 "WLHead","Songti SC",serif;color:#d9c7a2;opacity:1;text-shadow:0 1px 2px #000c}
+/* 闪 */
+html #tc#tc#tc.on button#tcd.cd::after{filter:brightness(.5) saturate(.6)}
+html #tc#tc#tc.on button#tcd.cd :is(b,small){opacity:.5}
+/* 偷：攒满就烧红 */
+html #tc#tc#tc.on button#tcu::after{background-image:var(--f-rd-steal)}
+html #tc#tc#tc.on button#tcu:is(.rdy,.sg)::after{inset:-13%;background-image:var(--f-rd-hot);filter:drop-shadow(0 0 9px #ff9a4acc)}
+html #tc#tc#tc.on button#tcu:is(.rdy,.sg)::before{content:none}
+html #tc#tc#tc.on button#tcu:is(.rdy,.sg) b{color:#fff3cf;text-shadow:0 2px 3px #5a1606}
+html #tc#tc#tc.on button#tcu:is(.rdy,.sg) small{color:#ffe6ae;text-shadow:0 1px 2px #5a1606}
+/* 夺：能用时整块亮成玉色 */
+html #tc#tc#tc.on button#tcq{--rk:var(--qc,#5fb394)}
+html #tc#tc#tc.on button#tcq::after{background-image:var(--f-rd-off)}
+html #tc#tc#tc.on button#tcq b{color:#cdbb9a}
+html #tc#tc#tc.on button#tcq.no::before{content:none}
+html #tc#tc#tc.on button#tcq.no :is(b,small){color:#958a7d}
+html #tc#tc#tc.on button#tcq.go105::after{inset:-14%;background-image:var(--f-rd-take);filter:drop-shadow(0 0 9px #6ff2dccc)}
+html #tc#tc#tc.on button#tcq.go105::before{content:none}
+html #tc#tc#tc.on button#tcq.go105 :is(b,small){color:#06302a;text-shadow:0 1px 0 #eafff8b0}
+html #tc#tc#tc.on button#tcq.on105::after{inset:-13%;background-image:var(--f-rd-hot);filter:drop-shadow(0 0 9px var(--qc,#ffd98a))}
+html #tc#tc#tc.on button#tcq.on105 :is(b,small){color:#fff3cf;text-shadow:0 2px 3px #5a1606}
+html #tc#tc#tc.on button#tcq[data-elite114] b::before{content:"夺";display:inline;position:static;font:inherit;font-size:.5em;margin-right:1px;vertical-align:.34em;padding:0;color:inherit}
+@media(prefers-reduced-motion:no-preference){
+ html #tc#tc#tc.on button#tcq.go105::after,html #tc#tc#tc.on button#tcu.rdy::after{animation:rdy126 1.5s ease-in-out infinite}
+}
+@keyframes rdy126{50%{transform:scale(1.045);opacity:.93}}
+html #tc#tc#tc.on button:is(#tcd,#tcu,#tcq,#tcp).dn{transform:scale(.93)}
+/* 摇杆 */
+html #tc#tc#tc #tcs{background:var(--f-rd-joy) center/112% 112% no-repeat;border:0;box-shadow:none;opacity:.72}
+html #tc#tc#tc #tcs.act{opacity:.95}
+html #tc#tc#tc #tcs i{width:50px;height:50px;margin:-25px 0 0 -25px;background:var(--f-rd-knob) center/100% 100% no-repeat;box-shadow:none;border-radius:50%}
+/* 暂停 */
+html #tc#tc#tc button#tcp{border:0;border-radius:0;background:none;box-shadow:none;border-image:var(--f-btn2) 36 fill/12px/1px stretch;color:#e6cf9f}
+html #tc#tc#tc.on button#tcp svg{display:none}
+html #tc#tc#tc.on button#tcp::before{content:"";width:22px;height:22px;background:var(--i-pause) center/contain no-repeat}
+html #tc#tc#tc.desk119 button#tcp::after{font:400 11px/1.05 "WLHead",serif;color:#cdb98f}
+html #tc#tc#tc.desk119 button#tcp:hover{border-image-source:var(--f-btn3);background:none;outline:0}

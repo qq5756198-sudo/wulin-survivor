@@ -4,12 +4,13 @@
 https://github.com/TakWolf/fusion-pixel-font
 项目使用网页字体子集。授权和著作权说明见随附 LICENSE-fusion-pixel.txt。
 
-Game Icons / Game-icons.net contributors, via @iconify-json/game-icons 1.2.4
-https://game-icons.net/
-https://github.com/game-icons/icons
-https://github.com/game-icons/icons/blob/master/license.txt
-CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
-部分界面图标从矢量素材转换，按游戏需要缩放与着色。原作者及贡献者见上述图标库。
+V126 界面图标与花边
+全部图标由矢量图形铸成鎏金浮雕，外框、按钮、铜牌按中国传统纹样绘制。形状有裁切、合并和缩放。
+主体来自 Game-icons.net（CC BY 3.0），https://github.com/game-icons/icons
+作者：Lorc、Delapouite、Skoll、sbed、DarkZaitzev、Caro Asercion、Lord Berandas、John Redman、Carl Olsen、Faithtoken、Guard13007、Lucas、SeregaCthtuf、Willdabeast、Zeromancer。
+花边与云雷纹：pgfornament-han，图样张晨南，宏包林莲枝（LPPL 1.3c），https://github.com/liantze/pgfornament-han
+另有少量图形来自 UIX Icons、Fluent Emoji、Bootstrap Icons、@icons、IconOven（MIT），MingCute、IconPark、Material Icons、Material Design Icons（Apache 2.0），Pinhead（CC0）。
+完整名单、网址和许可全文见 LICENSE-ui-icons.txt。
 
 Iki 2D 立绘动画引擎，zeikar（@ikijs/engine 0.16.0、@ikijs/format 0.15.0）
 https://github.com/zeikar/iki
@@ -24,12 +25,15 @@ https://github.com/xinntao/Real-ESRGAN
 https://www.npmjs.com/package/waifu2x
 只在制作时用来放大游戏原画，成品里不含模型。
 
-得意黑 / Smiley Sans，atelierAnchor
-https://github.com/atelier-anchor/smiley-sans
-Noto Sans SC（思源黑体），Adobe 与 Google
+思源宋体 / Source Han Serif SC，Adobe（V126 起用于标题、按钮、数字）
+https://github.com/adobe-fonts/source-han-serif
+寒蝉书法体·龙藏 / ChillLongCangKaiShu，ChillCalligraphy（V126 起用于书名、人名）
+https://github.com/Warren2060/ChillCalligraphy
+思源黑体 / Noto Sans SC，Adobe 与 Google（正文）
 https://github.com/notofonts/noto-cjk
-V105 起界面标题和正文使用以上两种字体的网页子集（fonts/head、body、bold），子集内部名称已改为 WLHead、WLBody、WLBold。
-SIL Open Font License 1.1，全文见 fonts/LICENSE-smiley-sans.txt、fonts/LICENSE-noto-sans-sc.txt。
+以上三种都只收了游戏里用到的字，文件是 fonts/song、kai、body、bold，子集内部名称已改为 WLSong、WLKai、WLBody、WLBold。
+SIL Open Font License 1.1，全文见 fonts/LICENSE-source-han-serif.txt、LICENSE-chill-calligraphy.txt、LICENSE-noto-sans-sc.txt。
+V105 到 V125 的标题字体是得意黑 / Smiley Sans（atelierAnchor，SIL OFL 1.1）。
 
 配乐
 游戏曲目使用 FluidR3 GM 音色渲染。感谢 Frank Wen 与音色库贡献者。

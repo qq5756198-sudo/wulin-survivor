@@ -1,0 +1,148 @@
+/* ================= 矮屏竖屏：手机浏览器带着地址栏，只剩六百多高 =================
+   微信、Safari、Chrome 里点开链接多半是这种高度。目标：三张牌一眼看全，最该按的那个键不用滑就在屏幕里。 */
+@media(max-aspect-ratio:1/1) and (max-height:860px){
+ & .pg105 .cards{padding:8px 2px 5px;gap:9px}
+ & .tk.he126 .tb{padding:10px 13px}
+ & .tk.he126 .desc{margin-top:4px;padding-top:5px;line-height:1.42}
+}
+@media(max-aspect-ratio:1/1) and (max-height:800px){
+ & .pg105 .hd105 h2{font-size:33px}& .pg105 .hd105 .rule126{height:20px;width:240px}
+ & .pg105 .ft105{flex-wrap:nowrap;gap:7px}
+ & .pg105 .ft105 .btn{flex:1 1 0;min-height:52px;padding:2px 5px;font-size:14.5px;letter-spacing:0;text-indent:0}
+ & .pg105 .ft105 .btn .i126{width:17px;height:17px;margin:-1px 3px 0 0}
+ & .pg105 .ft105 .btn.ok105,& .pg105 .ft105 .btn.ok105:disabled{flex:1.2 1 0;order:9;min-height:52px;font-size:18px;letter-spacing:.1em;text-indent:.1em}
+ & .tk.he126{min-height:0}& .pg105.lvup .tk:not(.he126){min-height:0}
+ & .tk.he126 .cmp{margin-top:4px}& .tk.he126 .pp105{margin-top:6px}& .tk.he126 .mh105{margin-top:6px}
+}
+@media(max-aspect-ratio:1/1) and (max-height:740px){
+ /* —— 几选一 —— */
+ & .pg105:is(.deck,.split,.many)>.panel{gap:5px 0;padding-top:max(9px,calc(var(--st,0px) + 4px));padding-bottom:max(10px,calc(var(--sb,0px) + 5px))}
+ & .pg105 .hd105 .sub:not(p){font-size:12px;line-height:1.3}
+ & .pg105 .hd105 h2{font-size:29px;line-height:1.16}
+ & .pg105 .hd105 h2.lg126{font-size:26px}
+ & .pg105 .hd105 .rule126{height:16px;width:200px;margin:-2px auto 0}
+ & .pg105 .hd105 p,& .pg105 .hd105 p.sub{font-size:13px;line-height:1.45;margin-top:0}
+ & .pg105 .cards{gap:8px;padding:9px 2px 4px}
+ & .pg105 .ft105{flex-wrap:nowrap;gap:7px}
+ & .pg105 .ft105 .btn{flex:1 1 0;min-height:48px;padding:2px 4px;font-size:13.5px;letter-spacing:0;text-indent:0}
+ & .pg105 .ft105 .btn .i126{width:16px;height:16px;margin:-1px 3px 0 0}
+ & .pg105 .ft105 .btn.ok105,& .pg105 .ft105 .btn.ok105:disabled{flex:1.2 1 0;order:9;min-height:48px;font-size:17px;letter-spacing:.1em;text-indent:.1em}
+ & .pg105>.panel>.xn7{margin:0 2px;padding:6px 14px 7px;font-size:12.5px;line-height:1.45}
+ & .xn7 .xh{font-size:13px;line-height:1.4}
+ /* 升级 */
+ & .pg105.lvup .hd105 .rule126{display:none}
+ & .tk.he126{grid-template-columns:38% minmax(0,1fr);min-height:0}
+ & .tk.he126 .hero107 img{max-height:200px}
+ & .tk.he126 .so126{left:calc(38% - 46px);bottom:9px;width:48px;height:48px}
+ & .tk.he126 .tb{padding:9px 12px 8px}
+ & .tk.he126 .name{font-size:23px}& .tk.he126 .name.lg126{font-size:20.5px}
+ & .tk.he126 .kind,& .tk.he126 .step{font-size:12px;line-height:1.3}
+ & .tk.he126 .desc,& .tk.he126.on105 .desc{margin-top:3px;padding-top:4px;font-size:13.5px;line-height:1.42}
+ & .tk.he126 .cmp{margin-top:4px}& .tk .cmp b{font-size:16.5px}
+ & .tk.he126 .pp105{margin:5px 0 0 2px}& .tk.he126 .mh105{margin:5px 0 0}
+ & .pg105.lvup .tk:not(.he126){grid-template-columns:38% minmax(0,1fr);min-height:0}
+ & .pg105.lvup .tk:not(.he126) .art{width:78px;height:78px}
+ & .pg105.lvup .tk:not(.he126) .tb{padding:9px 12px 8px}
+ & .pg105.lvup .tk:not(.he126) .name{font-size:21px}
+ & .pg105.lvup .tk:not(.he126) .mh105{margin-top:4px}
+ /* 十卷残卷 */
+ & .pg105.many .cards{gap:6px 7px;grid-auto-rows:minmax(min-content,1fr);align-content:stretch;padding:7px 2px 3px}
+ & .pg105.many .tk{grid-template-columns:44px minmax(0,1fr);padding:5px 8px 5px 8px;gap:0 9px}
+ & .pg105.many .tk .art{width:46px;height:46px}
+ & .pg105.many .tk .name{font-size:17px}
+ & .pg105.many .tk .desc{margin-top:1px;font-size:12.5px;line-height:1.36}
+ /* 有画面的 */
+ & .pg105.split:not(.pic126)>.panel{grid-template-rows:auto minmax(0,1fr) auto auto}
+ & .pg105.split:not(.pic126) .hd105{padding-top:6px}
+ & .pg105.split .cards{align-content:safe center}
+ & .pg105.split .hd105 :is(.il105,.portrait){max-height:17vh;margin-bottom:0}
+ & .pg105.split .hd105 .portrait{width:17.5vh;height:17.5vh;max-height:none}
+ & .pg105:is(.split,.deck):not(.lvup) .tk:not(.he126){min-height:74px;padding:10px 13px 9px 12px}
+ & .pg105:is(.split,.deck):not(.lvup) .tk:not(.he126) .name{font-size:18.5px}
+ & .pg105:is(.split,.deck):not(.lvup) .tk:not(.he126) .desc{margin-top:3px;font-size:13.5px;line-height:1.42}
+ & .pg105:is(.split,.deck):not(.lvup) .tk:not(.on105) .kind{-webkit-line-clamp:1}
+ & .pg105:is(.split,.deck):not(.lvup) .tk.on105 .kind{-webkit-line-clamp:4}
+ /* —— 一行一条的奇遇 —— */
+ & .ev105>.ev88{padding-top:max(10px,calc(var(--st,0px) + 5px));padding-bottom:max(10px,calc(var(--sb,0px) + 5px))}
+ & .ev105 .l126 .il105{max-height:19vh}
+ & .ev105 h2{font-size:29px}& .ev105 h2.lg126{font-size:26px}
+ & .ev105 .l126>.rule126{height:16px;width:200px;margin:-2px auto 1px}
+ & .ev105 .ev88 p{font-size:13.5px;line-height:1.5}
+ & .ev105 .rows88{gap:7px;margin-top:8px}
+ & .ev105 .pick88{min-height:62px;padding:9px 72px 9px 16px}
+ & .ev105 .pick88 b{font-size:17.5px}& .ev105 .pick88 span{margin-top:1px;font-size:13px;line-height:1.42}
+ & .ev105 .pick88 em{right:12px;top:10px}
+ & .ev105>.ev88>.ft105{margin-top:7px}
+ & .ev105 .ft105 .ok105,& .ev105 .ft105 .ok105:disabled{min-height:48px;font-size:17px}
+ /* —— 地图：下半屏的牌子压紧，“应战”一直在 —— */
+ & .mp105 .maptitle b{font-size:27px}
+ & .mp105 .pk105{margin:0 6px max(6px,calc(var(--sb,0px) + 3px));padding:12px 17px 11px}
+ & .pk105 h3{font-size:25px}
+ & .pk105 p{margin-top:0;font-size:13px;line-height:1.42}& .pk105 .tip117{font-size:12.5px;line-height:1.42}
+ & .pk105 .mo126{margin-top:5px;gap:9px}
+ & .pk105 .fo105 img{width:44px;height:44px;padding:5px}& .pk105 .fo105.ic{width:46px;height:46px}
+ & .pk105 .mo105{font-size:12.5px;line-height:1.42}
+ & .pk105 :is(.gd105,.bs105){margin-top:7px;padding:4px 9px 4px 5px;gap:10px}
+ & .pk105 .gd105 i{width:46px;height:46px}
+ & .pk105 .gd105 em{display:inline;margin-right:7px}& .pk105 .gd105 b{display:inline;font-size:17px}
+ & .pk105 .bs105 i{width:74px;height:74px}& .pk105 .bs105.late i{width:88px;height:88px}
+ & .pk105 .st105{margin-top:7px;font-size:14.5px}& .pk105 .st105 span::before{width:18px;height:18px}
+ & .mp105 .pk105 .go105{position:sticky;bottom:-1px;z-index:3;margin-top:7px;padding-top:1px;background:linear-gradient(#140d1000,#140d10 5px)}
+ & .pk105 .go105 .btn{min-height:47px;font-size:19px}
+ /* —— 商队 —— */
+ & .shop105 .shopgrid{grid-template-rows:124px minmax(0,1fr) auto}
+ & .shop105 .shopgrid>div:last-child{gap:6px 8px;padding:2px 11px 4px}
+ & .shopitem{padding:7px 10px 8px;gap:3px 8px}& .shopitem .seal.ico{width:46px;height:46px}
+ & .shopitem .nm{font-size:16.5px}
+ & .shopitem .btn,& .shopitem:not(.poor):not(.sold) .btn{min-height:33px}
+ & .shop105 h2{font-size:27px;margin-bottom:54px}
+ & .shop105 .hesay{height:51px;padding-top:14px;font-size:12.5px;line-height:1.45}
+ & .shop105 .shopkeep .kf{inset:max(8px,var(--st,0px)) -14px -26px auto}
+ & .shop105 .shopgrid .row{padding-top:3px;padding-bottom:max(9px,calc(var(--sb,0px) + 5px))}
+ & .shop105 .shopgrid .row .btn{min-height:46px;font-size:15px;letter-spacing:.04em;text-indent:.04em}
+ & .shopitem .ds{font-size:12.5px;line-height:1.42}
+ /* —— 演练、章节出战 —— */
+ & .ring120{padding:15px 15px 13px;gap:6px}
+ & .ring120 .clue120{padding:4px 9px}
+ & .ring120 p{font-size:13.5px;line-height:1.42}
+ & .prep100>.row .btn:first-child{font-size:14px;letter-spacing:0;text-indent:0;white-space:nowrap}
+ /* —— 整页 —— */
+ & .res105 .statsgrid>*{padding:8px 6px}
+ & .res105 .statsgrid b{font-size:18px}
+}
+/* 再矮再窄的小手机：升级牌不写“点开看全部”，三张还是一眼看全 */
+@media(max-aspect-ratio:1/1) and (max-height:600px){
+ & .pg105 .hd105 h2{font-size:25px}& .pg105.lvup .hd105 .sysv{display:none}
+ & .tk.he126 .name{font-size:20px}& .tk.he126 .desc,& .tk.he126.on105 .desc{font-size:13px;line-height:1.36}
+ & .pg105.many .tk .art{width:40px;height:40px}& .pg105.many .tk{grid-template-columns:38px minmax(0,1fr)}
+ & .pg105.split .hd105 :is(.il105,.portrait),& .ev105 .l126 .il105{display:none}
+ & .pk105 .gd105{display:none}
+}
+/* ================= 横屏手机：带地址栏时只有三百多高 ================= */
+& .pg105.split .cards,& .ev105 .rows88{grid-auto-rows:minmax(min-content,auto)}
+@media(min-aspect-ratio:1/1) and (max-height:650px){
+ & .sheet .sh105 .stat3{flex:0 1 430px;align-self:center;margin:0 0 0 auto;padding:4px 0}
+ & .pg105.split .tk:not(.on105) .kind{-webkit-line-clamp:1}
+ & .ev105.pg105 .ft105 .btn.ok105,& .ev105.pg105 .ft105 .btn.ok105:disabled{flex:1 1 auto;min-height:42px;font-size:16px}
+ & .camp105 .camp-b{height:clamp(128px,calc(100vh - 196px),320px)}
+ & .camp105 .sb105>.row:has(.camp-b){margin-top:6px}
+ & .folio117 header{top:52px;left:12px;padding:3px 8px;background:none}
+ &:has(#tbagbtn) .mp105 .maptitle{padding-left:max(58px,calc(var(--sl,0px) + 50px))}
+}
+@media(min-aspect-ratio:1/1) and (max-height:360px){
+ & .pg105.split>.panel{padding-top:max(7px,var(--st,0px));padding-bottom:max(7px,var(--sb,0px));gap:6px 14px}
+ & .pg105.split .cards{gap:7px}
+ & .pg105.split .tk{min-height:62px;padding:7px 13px 7px 11px}
+}
+/* ================= 平板横放、窄窗口：够高但不够宽，电脑那套字号要收一号 ================= */
+@media(min-aspect-ratio:1/1) and (min-height:651px) and (max-width:1240px){
+ & .shopitem{grid-template-columns:58px minmax(0,1fr);padding:14px 15px;gap:7px 11px}& .shopitem .seal.ico{width:58px;height:58px}
+ & .shopitem .nm{font-size:19px}& .shopitem .nm .ty126{font-size:13.5px}& .shopitem .ds{font-size:14.5px}
+ & .shopitem .btn,& .shopitem:not(.poor):not(.sold) .btn{min-height:42px;font-size:19px}
+ & .shop105 .shopgrid>div:last-child{gap:12px;padding:84px 10px 20px}
+ & .shop105 h2{font-size:46px}& .shop105 .hesay{font-size:15.5px}
+ & .shop105 .shopgrid .row{padding-inline:6px;gap:8px}& .shop105 .shopgrid .row .btn{font-size:15.5px;letter-spacing:0;text-indent:0;padding-inline:8px}
+ & .mp105 .pk105{padding:20px 18px 18px}& .pk105 h3{font-size:32px}& .pk105 p{font-size:15.5px}
+ & .mp105 .pk105 .go105{grid-template-columns:92px minmax(0,1fr);gap:8px}& .pk105 .go105 .btn{min-height:54px;font-size:20px;letter-spacing:.06em;text-indent:.06em;padding-inline:6px}& .pk105 .go105 .btn.bg105{font-size:15.5px}
+ & .pk105 .gd105 i{width:64px;height:64px}& .pk105 .gd105 b{font-size:21px}& .pk105 .gd105{gap:11px;padding:9px 10px 9px 7px}
+}

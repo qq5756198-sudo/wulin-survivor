@@ -21,8 +21,10 @@ const Art105=(()=>{
    if(type==='font/woff2')font(f,a.buffer)}
   done.add(k);const s=document.documentElement.style;
   for(const n of ['hero-title','bg-title']){const u=urls.get('art105/'+n+'.webp');if(u)s.setProperty('--a-'+n,'url('+u+')')}
+  // 边框、按钮、铜牌：样式表里用 --f-名字，包到了就换成包里的地址
+  for(const f in o){const m=/^art105\/ui126\/([\w-]+)\.webp$/.exec(f);if(m)s.setProperty('--f-'+m[1],'url('+urls.get(f)+')')}
  }
- function font(f,buf){try{const n=/(\w+)\.woff2$/.exec(f)[1],a=new FontFace(n==='head'?'WLHead':'WLPix',buf,n==='body'?{weight:'100 500'}:n==='bold'?{weight:'501 900'}:{});document.fonts.add(a);a.load().catch(()=>{})}catch(_){}}
+ function font(f,buf){try{const n=/(\w+)\.woff2$/.exec(f)[1],a=new FontFace(n==='song'?'WLHead':n==='kai'?'WLKai':'WLPix',buf,n==='body'?{weight:'100 500'}:n==='bold'?{weight:'501 900'}:n==='kai'?{unicodeRange:'U+B7,U+2014-2026,U+3000-9FFF,U+FF00-FFEF'}:{});document.fonts.add(a);a.load().catch(()=>{})}catch(_){}}
  // 一包最多连试 7 次；还不行就先放下，下次谁要用再从头试
  function pack(k){
   if(jobs.has(k))return jobs.get(k);
