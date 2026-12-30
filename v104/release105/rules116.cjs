@@ -24,20 +24,13 @@ module.exports=ctx=>{
   .replace('if(o.trial)return start(o,go);','if(o.trial)return start({...o,scene116:id,index116:i},go);')
   .replace('const s=snap();o.r();','const s=snap(),reply=o.r();')
   .replace('go();if(state===\'battle\'&&battle)signal(battle,tip);else toast(tip)',"Voyage116.receipt(ev,o,i,reply,tip,go)")
-  .replace(/\}\)\s*\}\s*$/,"});\n   Voyage116.offer(el,id)\n }\n\n "));
+  .replace(/\}\)\s*\}\s*$/,"});\n }\n\n "));
  rep("if(z.title99)Tower99.verdict(z,ok);","if(ok&&z.o.scene116)Voyage116.conclude(z.o.scene116,z.o,z.o.index116,'');\n     if(z.title99)Tower99.verdict(z,ok);");
  rep("const opts=Road113.route(a,routeK(),ev.pool).filter(o=>!o.need||o.need());","const opts=Voyage116.route(a,routeK(),ev);");
- scope('function showQEv(){','// ---------- 前后呼应',s=>s.replace('esc(ev.text)','esc(Voyage116.routeText(a,routeK(),ev))').replace('opts[i].r()));}',"opts[i].r()));Voyage116.offer(el,'q'+a+routeK());}"));
- for(const t of ['msg','m'])rep('resultPanel(dr.who,'+t+');});','resultPanel(dr.who,'+t+');});Voyage116.offer(el,dr.id);');
+ scope('function showQEv(){','// ---------- 前后呼应',s=>s.replace('esc(ev.text)','esc(Voyage116.routeText(a,routeK(),ev))'));
  rep('【系统】又飞过一个朝代。选一样，我替你记住。','梦醒之前，试试偷学一手。',2);
- rep('bindCards(el,i=>resultPanel(title,opts[i].r()));','bindCards(el,i=>resultPanel(title,opts[i].r()));Voyage116.offer(el,illus);');
- rep("if(e.code==='Escape')showRest();else k0(e);};\n  });","if(e.code==='Escape')showRest();else k0(e);};\n  });Voyage116.offer(el,'rest');");
- scope('function showBlack(){','function startAmbush(){',s=>s.replace("el.querySelector('#leave').addEventListener('click',nodeDone);","el.querySelector('#leave').addEventListener('click',nodeDone);Voyage116.offer(el,'black','black');"));
- scope('function ambushReward(b,got){','function illusX(',s=>s.replace("const ok=el.querySelector('#ok');","Voyage116.offer(el,'ambush','ambush');const ok=el.querySelector('#ok');"));
  rep("if(it.after)log.garden=f;","if(it.after)log.garden=f;\n        Voyage116.data().seats[it.id]=idx;");
- rep("for(const button of view.querySelectorAll('button[data-go]')){","if(!chosen)Voyage116.offer(view,it.id,'seat');\n      for(const button of view.querySelectorAll('button[data-go]')){");
  rep('const [scene,name,array]=Plot98[key];','const [scene,name,raw116]=Plot98[key],array=Voyage116.echo(key,raw116);');
- rep("if(!slam(v,key))next()\n  })","if(!slam(v,key))next()\n  });Voyage116.offer(v,key,'act',()=>v.querySelector('.next98').click())");
  rep('Quest88.enter(battle);Road113.enter(battle);','Quest88.enter(battle);Road113.enter(battle);Voyage116.enter(battle);');
  rep('Road113.dash(b,p);Elite114.dash(b,p);','Road113.dash(b,p);Elite114.dash(b,p);Voyage116.dash(b,p);');
  rep('Road113.settle(battle);Elite114.learn(battle);','Road113.settle(battle);Voyage116.settle(battle);Elite114.learn(battle);');
@@ -50,6 +43,6 @@ module.exports=ctx=>{
  rep("if(it.after)log.garden=f;\n        Voyage116.data().seats[it.id]=idx;", "if(it.after)log.garden=f;\n        if(!returning)Voyage116.data().seats[it.id]=idx;");
  rep("const EVP105={","const EVP105={\n sprout:'p:crate@870*3 a:7@625*.93 a:27@760*.75',kitchen:'p:brazier@855*2.5 a:7@565 a:27@700*.82',fugitive:'p:crate@840*3 a:55@680*.8',bench:'o:page@840*1.05 a:55@650*.78',lantern:'p:hull@760*2.2 p:lantern@540*3',dawn:'p:lantern@625*2 p:hull@800*2.15',");
  const boot='bootWulin().catch(window.WLStart.fail);';
- rep(boot,read(here('hands116.js'))+'\n'+read(here('voyage116.js')).replace('/*SCENES116*/{}',()=>read(here('scenes116.json')).trim())+'\n'+boot)
+ rep(boot,read(here('voyage116.js'))+'\n'+boot)
 };
 

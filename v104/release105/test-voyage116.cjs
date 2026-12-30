@@ -10,23 +10,10 @@ const test=(fn,mode='')=>{
  assert.deepEqual(x.log,[]);return out
 };
 test(()=>{
- const v=Voyage116,ids=[...Quest88.all,...DREAMS,...DREAMS3,...Seats77.items].map(e=>e.id);
- assert.equal(Quest88.all.length,67);assert.equal(DREAMS.length+DREAMS3.length,17);
- for(const k of 'chain once forge lost bridge auction lamp rain bounty mirror stove years fight clash mine shade archive borrow ferry tunnel'.split(' '))ids.push('tower99_'+k);
- for(const a of [1,2,3])for(const k of [0,1,2])ids.push('q'+a+k);
- ids.push('treasure','altar','rest','ambush','black','fix','hand','turn','coin','sprout','kitchen','fugitive','bench','lantern','dawn');
- assert.deepEqual(ids.sort(),Object.keys(v.book).sort());
- assert.equal(new Set(ids.map(id=>v.book[id][2])).size,ids.length);
- for(const id of ids){
-  const [type,label,ending]=v.book[id];assert(Hands116.rules[type]&&label.length>2&&ending.length>5,id);
-  for(let n=0;n<50;n++){
-   const g=Hands116.create(type);g.paint();g.status();
-   if(g.peek){g.remember();g.tap((g.solution[0]+1)%g.paint().length);assert(g.peek);g.remember()}
-   for(let i of g.solution){g.tap(i);g.paint();g.status()}
-   assert(g.won,id+' '+type+' '+JSON.stringify(g.solution));g.tap(0);assert(g.won)
-  }
- }
- assert.equal(ids.length,133)
+ const ids=[...Quest88.all,...DREAMS,...DREAMS3].map(e=>e.id);
+ assert.equal(Quest88.all.length,67);assert.equal(DREAMS.length+DREAMS3.length,20);
+ assert.equal(ids.length,new Set(ids).size);
+ assert.equal(typeof Hands116,'undefined');assert(!Voyage116.offer&&!Voyage116.book)
 });
 test(()=>{
  const v=Voyage116;Object.assign(run,{boonDone:true,scrollDone:true,cqDone:true,packDone:true});
@@ -82,5 +69,5 @@ test(()=>{
  UI.firstElementChild.querySelector('#back116').click();
  UI.firstElementChild.querySelector('#try116').click();assert(UI.innerHTML.includes('汤'));assert(UI.innerHTML.includes('赏金'))
 },'?dock=1');
-console.log('V116: 133 distinct scripts, 6650 solvable boards, 36 story paths, 81 route builds, save/resume, 8 dash effects, isolated dock.');
+console.log('V116: boards removed, 36 original story paths, 81 route builds, save/resume, 8 dash effects, isolated dock.');
 
