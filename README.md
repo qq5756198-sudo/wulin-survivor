@@ -1,16 +1,27 @@
-# 武林幸存者 · V120.1
+# 武林幸存者 · V120.2
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/foes.html?id=0&demo=1)
+
+[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
 
 ## 本次更新
+
+### V120.2 · 船上来信
+
+- 直接做决定，接线、记顺序和拼图已取消。限时实战留在挑战选项里，旧存档带着的招式仍能用完。
+- 五条三回支线共有 60 种走法。第一幕的厨子、悬赏犯和十九号船随机相遇，第二幕轮到计分员，第三幕轮到夜班工人。同幕最多开启一条来信支线，遇到其他人时，当次故事就能收尾。
+- 开局的钱、血量、武功和快要打完的场次都会影响选项。救急、本局成长、延后兑现、连续冲刺都有适用的时机。行囊里能看还剩几场。
+- 三条主线都能靠不同方法带出证据。第三幕的关键奇遇选了哪条路都能削掉首领一成生命。第四幕能碰上旧识，第五幕能听到第一段完整支线的回音。
+- 旧梦分开写张飞和包青天、霍去病和裴旻、达摩和王羲之。人物、地点和旧事各自对应。
+- 演练使用临时进度，可重选同一个故事。建议先试「哨声比人快」和「只卖半张的票」，再回到正常闯塔观察后续。演练直接跳到下一回，不用清两层。
 
 ### V120.1 · 手机与电脑流畅度更新
 
@@ -23,14 +34,14 @@
 
 ### V120 · 回到迫降现场
 
-**[打开第一关对比和试打](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=0)**　[菌语林](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=2)　[六处战场同机位对照图](docs/visual/v120-scenes.jpg)
+**[打开第一关对比和试打](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=0)**　[菌语林](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=2)　[六处战场同机位对照图](docs/visual/v120-scenes.jpg)
 
 - 山河图右上角可切换「旧景 116」「现景 119」「优化 120」。选中后点「进场试打」，即可在同一关体验对应画面。只切换绘制风格，战斗规则沿用当前版本。演练不写入正式存档。
 - 正常游戏默认使用优化版。第一关恢复焦土、坠落的飞船和余火。菌林、冰洞和矿场用回各自的地表与环境光。矿车留下车辙，残舰后有擦痕，出生点周围减少遮挡。
 - 第四、五幕恢复原来的刻纹圆台。万舰海的水牢、七日同天的太阳等战斗进度会在台面边缘显示。保留原有关卡、机关和 V119 的手机横竖屏与电脑操作。
 - [战场绘制](v104/release105/stage120.js) · [三版对比与存档隔离测试](v104/release105/test-stage120.cjs)
 
-**[地图试打 · 万舰海](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=39)**　[岩甲旧矿](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=6)　[冰晶观礼台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=19)　[七日同天](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?land=51)
+**[地图试打 · 万舰海](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=39)**　[岩甲旧矿](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=6)　[冰晶观礼台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=19)　[七日同天](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?land=51)
 
 ### V119 · 电脑和手机横竖屏
 
@@ -53,17 +64,17 @@
 
 ### 船舱和奇遇
 
-**[回船舱，演练奇遇或看表情](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，前三段故事都能连玩三回。演练只用临时进度，正式闯塔请点上方「进入游戏」。
+**[回船舱，演练奇遇或看表情](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?dock=1)**　这里有 9 个演练入口，五条来信支线都能连玩三回，还能追踪旧地球信号。演练只用临时进度，正式闯塔请点上方「进入游戏」。
 
 - 打完开幕战回船，可以找禾二丫、地球代表团长和小石聊天。9 个话题随便问，也可以直接出发。聊过的事，有人会记得。
-- 汤锅里有人喊救命，赏金榜上还有一个历飞雨，逃出来的难民船又开回了封锁线。三段奇遇各有两个后续。留意行囊里的约定，过几层再看当初的决定带来了什么。
-- 奇遇和事件里，点菱形按钮就能动手搭桥、听鼓、拆招、配重。也可以直接走原来的选项。解开机关可为下一战的第一次冲刺留一招。一次只带一招，可以保留旧招，不占精英招式的位置。
+- 试试三种办法把十九号拖船带回港，回信里会出现不同的救人手段和证人。
+- 「折返」重置第一次冲刺，第二次冲刺震伤近敌。「借火」用冲刺攒大招。「还手」在首次受伤后提供短时必暴击。
 - 依照序章插画重绘了禾二丫、陆行舟和白昼议长。保留历飞雨和分身的原画。
-- [场景与回响](v104/release105/scenes116.json) · [互动玩法](v104/release105/hands116.js) · [船舱与后续](v104/release105/voyage116.js) · [回归测试](v104/release105/test-voyage116.cjs)
+- [奖励规则](v104/release105/src/10-journeys113.js) · [船舱与来信](v104/release105/voyage116.js) · [旧梦、主线与年代](v104/release105/rules120p2.cjs) · [支线回归](v104/release105/test-stories120.cjs)
 
 ### V115 · 地球不卖
 
-- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
+- [直接进入「地球不卖」序章](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?intro=1)。这个入口使用临时存档，关闭后不保留进度。想继续闯塔，请用上方「进入游戏」。
 - 10 幅插图、15 句对白。地球代表团长撕掉了卖地球的契约，却不肯替陆行舟签下生死状。看完前 11 句，先选残卷、行囊和开局奖励。最后 4 句之后，历飞雨接手开幕战。
 - 点击画面或按空格、回车继续。左右方向键可以回看当前段落，按 Esc 跳过。保留原有的三阵战斗、白色掌印和击败裂锋后的开箱奖励。
 - [序章对白](v104/release105/prologue115.json) · [分镜与交互](v104/release105/prologue115.js) · [开场测试](v104/release105/test-intro115.cjs)
@@ -74,7 +85,7 @@
 
 - 新开一局，打赢裂锋后开箱学会「回身裂空斩」。第一下穿过敌群，2 秒内再按一次就能杀回来。只在正式精英战学新招，首领、宿敌、联战和试炼不教招。
 - 20 招主动技和 20 招变身技都没有品级，一场带一招。电脑按 Q，手机点「夺」。从起手算起冷却 12 秒，变身持续 5 至 6 秒。旧局继续沿用原有天赋规则。
-- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ac95c6a7b1ce24804d1abe0f1d054fcd05a361ae/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
+- [白昼议长战](https://raw.githack.com/qq5756198-sudo/wulin-survivor/702f67cb75ed241534ea81507eabbec88c724fc2/v104/dist/client/index.html?stage=52)可以试用全部 40 招。点「招式 · 回身裂空斩」，按用途筛选，点「换上」后返回。临时试招不影响正式存档。[查看 40 招相应的精英、操作和搭配](docs/releases/v114.md)。
 
 ### V113
 
@@ -115,7 +126,7 @@
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-9a763a2aa245.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-fe7332fb0c81.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [战斗代码](v104/release100/) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
@@ -127,14 +138,14 @@
 下载整个仓库并解压，或在终端执行以下命令。建议使用 Node.js 24 和系统自带的 tar，无需安装游戏依赖。
 
 ```sh
-git clone --branch v120-smooth https://github.com/qq5756198-sudo/wulin-survivor.git
+git clone --branch v120-2-events https://github.com/qq5756198-sudo/wulin-survivor.git
 cd wulin-survivor
 npm run dev
 ```
 
 打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取缺失的独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V120.1 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V120.2 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -152,5 +163,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V120.1 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V120.2 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
 
