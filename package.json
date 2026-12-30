@@ -1,6 +1,6 @@
 {
   "name": "wulin-survivor-workspace",
-  "version": "120.0.1",
+  "version": "125.0.0",
   "private": true,
   "scripts": {
     "dev": "node v104/restore.cjs && node v104/release99/preview.cjs",

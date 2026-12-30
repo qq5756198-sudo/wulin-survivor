@@ -1,4 +1,4 @@
-// V120.4  强敌交锋。只保存上一战的走位习惯，不保存敌人、坐标或计时器。
+// V125  强敌交锋。只保存上一战的走位习惯，不保存敌人、坐标或计时器。
 const Hunt120=(()=>{
  const {PI,cos,sin,max,min,round,abs,hypot,atan2}=Math,I=Ink104,T=PI*2;
  const pt=o=>({x:o.x,y:o.y}),at=(o,a,d)=>({x:o.x+cos(a)*d,y:o.y+sin(a)*d});
@@ -748,7 +748,7 @@ const Hunt120=(()=>{
    return '<button type="button" data-duel="'+id+'" aria-pressed="'+picked+'"><img alt="" src="'+Art74.icon(actor)+'"><span><strong>'+esc(f.n.split(' · ').pop().replace('赤鳞族',''))+'</strong><small>'+hints[id][0]+'</small></span></button>'
   };
   const view=setUI('<section class="ring120">'+
-   '<header><div><small>武林幸存者　·　V120.4</small><h2>强敌擂台</h2></div><a href="'+esc(location.pathname)+'">回到游戏 ↗</a></header>'+
+   '<header><div><small>武林幸存者　·　V125</small><h2>强敌擂台</h2></div><a href="'+esc(location.pathname)+'">回到游戏 ↗</a></header>'+
    selectors('act',['第一幕','第二幕','第三幕'],a-1)+selectors('route',LINES[a].map(d=>d.n),r)+
    '<div class="hand120"><h3>精英</h3>'+line.el.map(id=>card(id,false)).join('')+'<h3>宿敌</h3>'+line.rv.map(id=>card(id,true)).join('')+'</div>'+
    '<div class="clue120">'+(s.mode!==1?'<p>'+hints[s.el][1]+'</p>':'')+(s.mode?'<p>'+(s.history[s.rv]?.length?'「'+memory[s.history[s.rv][0]]+'」　':'')+hints[s.rv][1]+'</p>':'')+'</div>'+

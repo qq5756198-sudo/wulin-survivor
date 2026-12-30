@@ -1,9 +1,10 @@
 'use strict';
 module.exports=(js,code)=>{
- const one=(a,b)=>{if(js.split(a).length!==2)throw Error('V120.4 anchor: '+a.slice(0,96));js=js.replace(a,()=>b)};
- one("window.__wl={version:120,patch:3","window.__wl={version:120,patch:4");
- one("<span>V120.3</span>","<span>V120.4</span>");
- one("武林幸存者　／　V120.3","武林幸存者　／　V120.4");
+ const one=(a,b)=>{if(js.split(a).length!==2)throw Error('V125 anchor: '+a.slice(0,96));js=js.replace(a,()=>b)};
+ one("window.__wl={version:120,patch:3","window.__wl={version:125,patch:0");
+ one("JSON.stringify({version:120,at:p.t})","JSON.stringify({version:125,at:p.t})");
+ one("<span>V120.3</span>","<span>V125</span>");
+ one("武林幸存者　／　V120.3","武林幸存者　／　V125");
  one("const labMode98=['4','5','52','test'].includes(labRoute98);","const labMode98=['4','5','52','test','duel'].includes(labRoute98);");
  one("if(labMode98)return Chapter98.lab();","if(Hunt120.train)return Hunt120.room();if(labMode98)return Chapter98.lab();");
  one("function gameOver(){if(landDemo117)","function gameOver(){if(Hunt120.train&&battle?.practice120){const b=battle;b.dead=true;b.paused=true;setTimeout(()=>{if(battle===b)Hunt120.finishPractice(b)},500);return}if(landDemo117)");

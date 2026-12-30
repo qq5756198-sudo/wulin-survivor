@@ -1,5 +1,6 @@
 {
   "private": true,
+  "version": "125.0.0",
   "scripts": {
     "dev": "node release99/preview.cjs",
     "build:client": "node release105/build.cjs",

@@ -1,4 +1,4 @@
-// V120 旧景、环境光和同场试打。
+// V125 强敌交锋。保留 V120 的旧景、环境光和同场试打。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -59,8 +59,8 @@ js=require('./rules120p2.cjs')(js);
 js=require('./rules120p3.cjs')(js,read(here('tales120.js')));
 js=require('./rules120p4.cjs')(js,read(here('ferocity120.js')));
 html=html.replace('</head>',()=>'<style>'+read(here('duel120.css'))+'</style></head>');
-new vm.Script(js,{filename:'v120.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V120.4 ·');
+new vm.Script(js,{filename:'v125.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V125 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');
