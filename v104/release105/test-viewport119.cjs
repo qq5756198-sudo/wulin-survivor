@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const old=path.resolve(__dirname,'../release98'),base=path.resolve(__dirname,'../dist/client');
 const read=name=>fs.readFileSync(path.join(base,name),'utf8'),html=read('index.html');
 const file=html.match(/src="\.\/(wulin-[a-f0-9]+\.js)"/)[1];
-assert(html.includes('V120.2 ·'));
+assert(html.includes('V120.3 ·'));
 assert(!read(file).includes('orientation.lock('));
 const css=fs.readFileSync(path.join(__dirname,'viewport119.css'),'utf8').trim();
 assert(html.includes(css));
