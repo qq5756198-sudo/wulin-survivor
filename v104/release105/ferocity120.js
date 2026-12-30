@@ -582,6 +582,16 @@ const Hunt120=(()=>{
   I.shard(g,r*cos(a),r*sin(a),a,9,4,'#fff6d0');
   g.restore()
  }
+ function hideLabel(b,o){
+  const f=b.shr89,u=b.hunt120;
+  if((valid(u?.lead)&&u.lead.hunt120?.cast)||(valid(u?.wind)&&u.wind.hunt120?.cast))return true;
+  if(!f||f.k!=='pair'||f.first||!f.other||o.k!=='pair')return false;
+  return o!==(dist(player,f)<=dist(player,f.other)?f:f.other)
+ }
+ function lesson(b){
+  const tips=[b.elite,b.rival].filter(e=>valid(e)&&e.hunt120).map(e=>notes(b,e)).join('');
+  return '<div class="lesson120"><strong>擂台提示　·　反击 '+(b.returns120||0)+' 次</strong>'+tips+'</div>'
+ }
  function detail(g,b,t,low){
   if(!b.hunt120&&!b.pack120&&!b.a84)return;
   g.save();
@@ -607,7 +617,17 @@ const Hunt120=(()=>{
     if(guard(e,h,t))armour(g,e,h.heading,e.r+13,5);
     if(h.open>t)opening(g,e,sat((h.open-t)/h.rest))
    }
-   const actor=b.hunt120?.lead||b.hunt120?.wind;
+   const actor=valid(b.hunt120?.lead)?b.hunt120.lead:b.hunt120?.wind;
+   if(!valid(actor)||!actor.hunt120?.cast||actor.hunt120.cast.beat.fired!=null||!actor.hunt120.cast.beat.marks.some(m=>touches(m,player))){
+    for(const enemy of [b.elite,b.rival])if(valid(enemy)&&enemy.hunt120&&dist(enemy,player)<(enemy.r||33)+34){
+     g.save();g.translate(player.x,player.y);g.scale(1,.66);
+     for(const a of [-.58,PI-.58]){
+      I.ring(g,21,'#161533',5.8,a,a+1.16);
+      I.ring(g,21,'#76f6e4',3,a,a+1.16)
+     }
+     g.restore();break
+    }
+   }
    if(valid(actor)&&actor.hunt120?.cast){
     const w=actor.hunt120.cast.beat,ratio=(t-w.at)/w.sec;
     if(w.fired!=null)return;
@@ -748,5 +768,5 @@ const Hunt120=(()=>{
   uiKey=ev=>{if(!ev.repeat&&ev.code==='Enter'&&!ev.target?.closest?.('button,a'))btn.click()};
  }
  return {rate,recruit,steer,shot,blast,tidy,join,advance,drive,contact,occupied,interrupt,incoming,notes,remember,art,detail,
-   fourth,fourthEnd,fifth,fifthMiss,touches,train,setup,room,spar,finishPractice}
+   fourth,fourthEnd,fifth,fifthMiss,touches,hideLabel,lesson,train,setup,room,spar,finishPractice}
 })();

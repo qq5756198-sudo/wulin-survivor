@@ -58,3 +58,11 @@
  #ui .ring120 h2{font-size:21px}
  #ui .ring120 img{height:34px}
 }
+#ui .lesson120{color:#e5dbd2;line-height:1.55;font-size:clamp(14px,1.9vh,17px);background:#100f188c;border-left:2px solid #daa969;padding:9px 13px;margin:8px 0 13px}
+#ui .lesson120 strong{color:#ffda90}
+#ui .lesson120 article{display:flex;gap:9px;padding:5px 0}
+#ui .lesson120 article i{display:none}
+#ui .lesson120 article h4,#ui .lesson120 article p{font-size:inherit;line-height:inherit;margin:0}
+#ui .lesson120 article h4{color:#ffca91}
+#ui .lesson120 article:last-child .br{color:#ffe7ac}
+#ui .lesson120 article:not(:last-child) .br{display:none}

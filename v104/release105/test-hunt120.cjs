@@ -138,6 +138,10 @@ assert.equal(route('?stage=duel',()=>{
    Hunt120.room();UI.firstElementChild.querySelector('#duelGo120').click();
    const b=battle,E=b.elite,V=b.rival;
    assert.equal(E.hunt120.id,el);assert.equal(V.hunt120.id,rv);assert(Number.isFinite(V.hp+E.hp+run.hp));assert(b.practice120);
+   assert(Tour97.summary().includes("lesson120"));
+   const left={x:-180,y:0,k:'pair'},right={x:95,y:0,k:'pair'};
+   left.other=right;const pair={shr89:left,hunt120:b.hunt120};
+   assert(Hunt120.hideLabel(pair,left)&&!Hunt120.hideLabel(pair,right));
    player.inv=60;const before=JSON.stringify(setup.history[rv]||[]);
    for(let i=0;i<670;i++){
     b.time+=dt;v55Upd(dt);
@@ -158,7 +162,7 @@ assert.equal(route('?stage=duel',()=>{
  for(const mode of [0,1,2]){
   Object.assign(setup,{mode,kit:1,crowd:1});Hunt120.room();Hunt120.spar();const b=battle;player.inv=90;
   for(let j=0;j<210&&battle===b;j++)updateBattle(dt);
-  assert(b.recruits120>0);assert(!b.won);
+  assert(b.recruits120>0);assert(!b.won);assert(!b.side97);
   const drop=o=>{if(o){o.tal=[];o.afx=[];o.hp=0;killEnemy(o)}};
   drop(b.elite);if(mode===2)assert(!b.won);drop(b.rival);
   for(let i=0;i<147&&battle===b;i++)updateBattle(dt);

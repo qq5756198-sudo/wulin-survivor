@@ -59,7 +59,7 @@ module.exports=(js,code)=>{
  one("  const wind=stuck||stun?0:e.act==='wind'||e.act==='aim'?1-.62*limit((e.actT||0)/.75):","  const wind=stuck||stun?0:e.hunt120?.cast?.beat&&e.wind>0?1-.73*limit(e.wind/e.hunt120.cast.beat.sec):e.act==='wind'||e.act==='aim'?1-.62*limit((e.actT||0)/.75):");
  one("   arena(g,b,t,p,low)","   arena(g,b,t,p,low);Hunt120.art(g,b,t,low)");
  one("   // Red-rimmed enemy projectiles stay on top of friendly VFX, even on low.","   Hunt120.detail(g,b,t,low);\n   // Red-rimmed enemy projectiles stay on top of friendly VFX, even on low.");
- one("  if(b.lasers.length)k=max(k,.28);","  if(b.hunt120?.lead?.hunt120?.cast){const w=b.hunt120.lead.hunt120.cast.beat;k=max(k,.68*sat(1-abs(w.end-b.time)/.61))}\n  if(b.lasers.length)k=max(k,.28);");
+ one("  if(b.lasers.length)k=max(k,.28);","  if(!b.hunt120?.lead?.dead&&b.hunt120?.lead?.hunt120?.cast){const w=b.hunt120.lead.hunt120.cast.beat;k=max(k,.68*sat(1-abs(w.end-b.time)/.61))}\n  if(b.lasers.length)k=max(k,.28);");
  one("   b.ebul?.length>=6||b.trial88?.task97==='dodge'||b.a84?.e||b.boss||b.surge||b.atks?.length>=13))","   b.hunt120?.lead||b.hunt120?.wind||b.ebul?.length>=6||b.trial88?.task97==='dodge'||b.a84?.e||b.boss||b.surge||b.atks?.length>=13))");
  one("   +(foes.length>1?'<nav>'+foes.map((x,i)=>'<button type=\"button\" data-foe=\"'+i+'\"'+(x===e?' class=\"on\"':'')+'>'+esc(Field89.identity(b,x)[1])+'</button>').join('')+'</nav>':'')+'<button type=\"button\" class=\"btn\" id=\"foeGo\">继续打</button></header><div class=\"lst\">'+rows+'</div>'+(foot?'<footer>'+foot+'</footer>':'')+'</div>'}","   +(foes.length>1?'<nav>'+foes.map((x,i)=>'<button type=\"button\" data-foe=\"'+i+'\"'+(x===e?' class=\"on\"':'')+'>'+esc(Field89.identity(b,x)[1])+'</button>').join('')+'</nav>':'')+'<button type=\"button\" class=\"btn\" id=\"foeGo\">继续打</button></header><div class=\"lst\">'+Hunt120.notes(b,e)+rows+'</div>'+(foot?'<footer>'+foot+'</footer>':'')+'</div>'}");
  one("   const hp=round(c.h*base);","   const hp=round(c.h*base*([1,2,3,6,7].includes(i)?1.15:1));");
@@ -92,6 +92,12 @@ module.exports=(js,code)=>{
  one("function stunBase(e,t){if(isBig(e))t*=.3;if(t<=0)return;e.stunT=Math.max(e.stunT||0,t);stHint('stun');}","function stunBase(e,t){\n  if(isBig(e))t*=.3;\n  if(e.hunt120&&battle&&t>0){\n    const h=e.hunt120,now=battle.time;\n    if(now>(h.drUntil??-1)){h.drUntil=now+2.8;h.dr=0}\n    t=Math.min(.6,t)*Math.max(.18,1/(1+h.dr));h.dr+=.85;\n  }\n  if(t<=0)return;e.stunT=Math.max(e.stunT||0,t);stHint('stun');\n}");
  one("if(e.wind>0&&e._q){const x=e._q.x*PX","if(e.wind>0&&!e.hunt120&&e._q){const x=e._q.x*PX");
  one("if(e.dead||!e.tr)continue;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;e.tT-=dt;","if(e.dead||!e.tr||e.hunt120)continue;const dx=p.x-e.x,dy=p.y-e.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d;e.tT-=dt;");
+ one("   if(!close&&!tip&&!(prog>0))return;if(shown>=2&&!tip&&!(prog>0))return;shown++;","   if(!close&&!tip&&!(prog>0))return;\n   if(o.name117&&!tip&&!(prog>0)&&Hunt120.hideLabel(b,o))return;\n   if(shown>=2&&!tip&&!(prog>0))return;shown++;");
+ one("     const label=hint||((near||main)?n+' · '+tip:n);","     if(o.name117&&!(prog>0)&&Hunt120.hideLabel(b,o))return;\n     const label=hint||((near||main)?n+' · '+tip:n);");
+ one("  const regular = b => b && run && b.kind==='battle' && b.floor>1 && b.floor<=35 && run.act<4 &&","  const regular = b => b && run && !b.practice120 && b.kind==='battle' && b.floor>1 && b.floor<=35 && run.act<4 &&");
+ one(" const summary=()=>run?Story97.progress()+Fusion97.summary():'';"," const summary=()=>battle?.practice120?Hunt120.lesson(battle):run?Story97.progress()+Fusion97.summary():'';");
+ one("  if(!b.v58wr){Story97.update(b,dt);","  if(!b.v58wr&&!b.practice120){Story97.update(b,dt);");
+ one("const foot=Elite114.modern()?Elite114.hint(b,e):steal?","const foot=b.practice120?'擂台只供试招，不消耗道具，不会改变正式存档。':Elite114.modern()?Elite114.hint(b,e):steal?");
  const start='bootWulin().catch(window.WLStart.fail);';
  one(start,code.trimEnd()+'\n\n'+start);return js
 };
