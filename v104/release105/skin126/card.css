@@ -2,7 +2,7 @@
 /* 整页骨架。书名在上，牌在中间，按钮在底 */
 & .layer.pg105:is(.deck,.split,.many){background:linear-gradient(180deg,#0b070be8 0,#0b070ba8 20%,#0b070b8f 56%,#0b070bf0 100%)}
 & .pg105:is(.deck,.split,.many)>.panel{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;gap:9px 0;padding:max(16px,calc(var(--st,0px) + 8px)) max(12px,var(--sr,0px)) max(14px,calc(var(--sb,0px) + 8px)) max(12px,var(--sl,0px));background:none;border:0;border-image:none;box-shadow:none}
-& .pg105 .hd105{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:center;gap:0;padding:0 4px;max-height:none;overflow:visible;text-align:center;text-shadow:none}
+& .pg105 .hd105{grid-column:1;grid-row:1;display:flex;flex-flow:column nowrap;align-items:center;align-content:normal;gap:0;padding:0 4px;max-height:none;overflow:visible;text-align:center;text-shadow:none}
 & .pg105 .hd105 .sub{width:auto;margin:0;font:400 13px/1.4 var(--font-head);letter-spacing:.28em;text-indent:.28em;color:#cfa35a;text-shadow:0 1px 3px #000}
 & .pg105 .hd105 h2{width:auto;margin:0;padding:0 6px;font:400 38px/1.18 var(--font-brush);letter-spacing:.04em;background:var(--goldtx);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 #1b0d06) drop-shadow(0 3px 5px #000a);text-align:center}
 & .pg105 .hd105 h2.lg126{font-size:31px}

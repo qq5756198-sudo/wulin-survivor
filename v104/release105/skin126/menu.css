@@ -265,6 +265,7 @@
 & :is(.sheet98,.full105) button:active{filter:brightness(.86)}
 & :is(.sheet98,.full105) button.next98{border-image:var(--f-btn1) 30 186 fill/10px 62px/2px stretch;min-height:52px;padding:0 34px;color:#fdefcf;font-size:19px;letter-spacing:.12em;text-indent:.12em;text-shadow:0 1px 0 #3a0c08,0 2px 5px #0009}
 
+& .v86layer .v86load button.r97try:not(.v86go){padding:3px 6px;justify-content:center;align-items:center;gap:2px;line-height:1.2;text-align:center}& .v86layer .v86load button.r97try small{margin:0;line-height:1.25}
 /* —— 竖屏、横屏、电脑 —— */
 
 /* —— 竖屏、横屏、电脑 —— */
