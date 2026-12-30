@@ -1,0 +1,60 @@
+/* Duel rehearsal only. The normal menu and HUD keep their existing measurements. */
+#ui .pit120{box-sizing:border-box;padding:max(9px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(9px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));overflow:auto;display:flex;align-items:safe center;justify-content:center;background:radial-gradient(ellipse at 50% 25%,#392739a8,#080911f2)}
+#ui .ring120{font-family:WLSky,system-ui,sans-serif;box-sizing:border-box;width:min(100%,750px);margin:auto;padding:clamp(12px,2.2vh,24px) clamp(12px,2.1vw,26px);color:#ece3d6;border:1px solid #ba93588e;border-radius:12px;background:linear-gradient(116deg,#271e2a,#161622 65%,#221a25);box-shadow:inset 0 0 0 4px #15121b,0 24px 76px #02030aa6;display:grid;gap:clamp(9px,1.6vh,16px)}
+#ui .ring120 header,#ui .ring120 footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#ui .ring120 h2,#ui .ring120 h3{font-family:WLPix,WLSky,serif;margin:0;text-align:left;letter-spacing:.06em;color:#f6d799;font-size:clamp(24px,3.9vh,35px);line-height:1.2}
+#ui .ring120 header small{color:#d6ae7c;letter-spacing:.1em}
+#ui .ring120 a{font-size:14px;color:#e9d9c5;text-decoration:none;padding:10px 0 10px 7px}
+#ui .ring120 nav{display:flex;gap:6px}
+#ui .ring120 button{display:flex;align-items:center;justify-content:center;flex:1;box-sizing:border-box;font:600 clamp(14px,1.9vh,17px)/1.15 WLSky,system-ui,sans-serif;letter-spacing:0;white-space:normal;min-width:0;min-height:40px;border-radius:6px;color:#d1c8c2;background:#110f19aa;border:1px solid #c0a18752;padding:6px 3px;cursor:pointer;box-shadow:none;text-shadow:none}
+#ui .ring120 button[aria-pressed=true]{color:#ffdf98;border-color:#dfa853;background:linear-gradient(123deg,#543225,#322127);box-shadow:inset 0 -2px #f4b55c}
+#ui .ring120 button:focus-visible{outline:2px solid #fff5d9;outline-offset:2px}
+#ui .ring120 button:hover{border-color:#e3c798}
+#ui .ring120 .hand120{display:grid;grid-template-columns:auto repeat(6,minmax(0,1fr));gap:8px;align-items:stretch}
+#ui .ring120 h3{font-size:17px;align-self:center;grid-column:1;color:#eabe7e}
+#ui .ring120 h3:nth-of-type(2){color:#ff9592}
+#ui .ring120 .hand120 button{grid-column:span 2;padding:0 4px;overflow:hidden;gap:4px;position:relative;isolation:isolate;background:linear-gradient(120deg,#393343,#1d1a28);min-height:72px}
+#ui .ring120 .hand120 button:nth-of-type(n+4){grid-column:span 3}
+#ui .ring120 .hand120 button[aria-pressed=true]{background:radial-gradient(ellipse at 25% 50%,#805137,#402b2d)}
+#ui .ring120 .hand120 button:nth-of-type(n+4)[aria-pressed=true]{background:radial-gradient(ellipse at 25% 50%,#713343,#362131);color:#ffcbc4;border-color:#f18883;box-shadow:inset 0 -2px #ec806e}
+#ui .ring120 img{width:clamp(66px,12vh,105px);max-width:51%;height:clamp(65px,12vh,105px);object-fit:contain;transform:scale(1.15);z-index:-1}
+#ui .ring120 strong{font-size:clamp(15px,2vh,18px)}
+#ui .ring120 small{display:block;font:500 13px/1.45 WLSky,system-ui,sans-serif;color:#cfc1b6}
+#ui .ring120 .clue120{background:#100e169c;border-left:2px solid #a47b57;padding:6px 11px;min-height:39px}
+#ui .ring120 p{font-size:clamp(14px,1.85vh,17px);line-height:1.48;margin:0;color:#f2debc;text-align:left}
+#ui .ring120 p+p{color:#fcbdb4}
+#ui .ring120 footer b{font-size:15px;color:#ffdda5}
+#ui .ring120 #duelGo120{flex:0 0 39%;color:#261819;background:linear-gradient(135deg,#ffe9a9,#d79c5b);font:400 23px/1.2 WLPix,WLSky,serif;min-height:48px}
+@media(max-width:610px){
+ #ui .ring120 .hand120{gap:5px}#ui .ring120 .hand120 button{flex-direction:column;padding:1px 0 5px;gap:0}
+ #ui .ring120 h3{writing-mode:vertical-rl}#ui .ring120 img{width:68px;height:clamp(47px,7.8vh,76px);max-width:100%}
+ #ui .ring120 .hand120 small{font-size:12px}#ui .ring120 strong{font-size:14px}
+ #ui .ring120 nav button{min-height:37px;padding:4px 1px;font-size:14px}#ui .ring120 .clue120{padding:5px 8px}
+ #ui .ring120 footer small{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:600px) and (min-width:611px){
+ #ui .ring120{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:7px 14px;width:min(100%,980px);padding:9px 14px}
+ #ui .ring120 header{grid-column:1/-1}#ui .ring120 header div{display:flex;flex-direction:row-reverse;gap:16px;align-items:center}
+ #ui .ring120 header a{padding:4px}#ui .ring120 .hand120{grid-column:1;grid-row:4/7}
+ #ui .ring120 nav:nth-of-type(1){grid-area:2/1}#ui .ring120 nav:nth-of-type(2){grid-area:3/1}
+ #ui .ring120 .clue120{grid-column:2;grid-row:2/4;align-self:center}
+ #ui .ring120 nav:nth-of-type(3){grid-area:4/2;align-self:start}#ui .ring120 nav:nth-of-type(4){grid-area:5/2;align-self:start}
+ #ui .ring120 nav:nth-of-type(5){grid-area:6/2;align-self:start}#ui .ring120 footer{grid-column:1/-1}#ui .ring120 button{min-height:32px}
+ #ui .ring120 .hand120 button{flex-direction:column;gap:0;min-height:55px;padding:1px 1px 4px}
+ #ui .ring120 img{height:clamp(32px,13vh,64px);max-width:100%}#ui .ring120 .hand120 small{display:none}
+ #ui .ring120 #duelGo120{min-height:36px;font-size:20px}#ui .ring120 h3{writing-mode:vertical-rl}
+ #ui .ring120 .hand120{gap:5px}#ui .ring120 strong{font-size:14px}#ui .ring120 p{font-size:13px}
+}
+@media(max-height:740px) and (max-width:610px){
+ #ui .ring120{padding:10px;gap:6px}
+ #ui .ring120 footer small{font-size:11px}
+ #ui .ring120 #duelGo120{font-size:20px;min-height:43px}
+}
+@media(max-height:365px) and (min-width:611px){
+ #ui .ring120{gap:4px 11px;padding:5px 10px}
+ #ui .ring120 header small{font-size:11px}
+ #ui .ring120 nav button{min-height:31px;padding:3px}
+ #ui .ring120 footer>div{display:flex;gap:8px;align-items:center}
+ #ui .ring120 h2{font-size:21px}
+ #ui .ring120 img{height:34px}
+}

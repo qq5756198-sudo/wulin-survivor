@@ -57,8 +57,10 @@ require('./rules119.cjs')(ctx);
 require('./rules120p1.cjs')(ctx);
 js=require('./rules120p2.cjs')(js);
 js=require('./rules120p3.cjs')(js,read(here('tales120.js')));
+js=require('./rules120p4.cjs')(js,read(here('ferocity120.js')));
+html=html.replace('</head>',()=>'<style>'+read(here('duel120.css'))+'</style></head>');
 new vm.Script(js,{filename:'v120.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V120.3 ·');
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V120.4 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');
