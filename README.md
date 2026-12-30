@@ -1,18 +1,33 @@
-# 武林幸存者 · V125
+# 武林幸存者 · V126
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=0&demo=1)
 
-[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
+[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
 
 ## 本次更新
+
+### V126 · 黑漆描金
+
+全部界面换成一套材质：黑漆底、描金框、朱红主按钮。五幕剧情、数值、存档和玩法沿用 [V125](https://raw.githack.com/qq5756198-sudo/wulin-survivor/c6862843f5c9d53b1ee4aaa0f64d5fa95983b1e7/v104/dist/client/index.html)，旧存档可以直接用。
+
+![V125 与 V126 对照](docs/visual/v126-before-after.jpg)
+
+- 首页、主菜单、三选一、地图、商队、黑市、奇遇、战斗、暂停、结算、后两幕，连两张独立图鉴页和启动页都换了。每页只有一个红按钮，就是最该按的那个。
+- 204 件遗物各用自己的图标，不再几十件共用几张。武功用游戏里画好的彩图，升级牌上能看见是哪位大侠教的。
+- 标题换思源宋体，书名、人名换寒蝉书法体。正文字体原来缺一百多个字，会掉回系统字体，这次补齐。
+- 微信、Safari 里点开链接时地址栏会占掉一截，这种矮屏单独排过版：升级三张牌一眼看全，地图上的「开打」一直在屏幕里。
+- 选牌会翻开、金边一亮、盖「选」字印。手机开了「减少动态效果」就全部关掉。
+- 主角头上用代码画的红头带拿掉了，桌面图标和分享图跟着换。
+
+27 场战斗、706 秒，逐帧和 V125 比对，结果完全一样。在 v104 下运行 `node release105/test-skin126.cjs` 检查图标、边框和页面文字，`node release105/test.cjs` 重跑对打。素材怎么烘出来的见 [lacquer126](v104/release105/bake/lacquer126/README.md)，来源和许可见 [CREDITS.txt](v104/dist/client/CREDITS.txt)。发行清单见 [v126-files.sha256](docs/releases/v126-files.sha256)。
 
 ### V125 · 强敌交锋
 
@@ -171,7 +186,7 @@ npm run dev
 
 打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取缺失的独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V125 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V126 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -189,5 +204,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V125 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V126 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
 
