@@ -1,4 +1,4 @@
-// V126 黑漆描金：全部界面换成一套材质。玩法、数值、存档和剧情沿用 V125。
+// V127 人名写清、图标像样、怪物会配合。界面材质沿用 V126，血量、伤害、存档和剧情不变。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -61,10 +61,11 @@ js=require('./rules120p4.cjs')(js,read(here('ferocity120.js')));
 html=html.replace('</head>',()=>'<style>'+read(here('duel120.css'))+'</style></head>');
 // V126：最后一层皮肤。图标对照表来自 bake/lacquer126，样式每一条都压过旧样式
 js=require('./rules126.cjs')(js,read(here('dress126.js')),read(here('hud126.js')));
+js=require('./rules127.cjs')(js,read(here('mind127.js')));
 js=js.replace('/*ICONS126*/{}',()=>JSON.stringify(require('./skin126/icons.json')));
-html=html.replace('</head>',()=>'<style id="skin126">'+require('./skin126/css.cjs')(['base','page','card','menu','trip','fight','late','short','move'].map(n=>read(here('skin126/'+n+'.css'))).join('\n'),fs.readdirSync(path.join(client,'art105/ui126')))+'</style></head>');
-new vm.Script(js,{filename:'v126.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V126 ·');
+html=html.replace('</head>',()=>'<style id="skin126">'+require('./skin126/css.cjs')(['base','page','card','menu','trip','fight','late','short','move','who'].map(n=>read(here('skin126/'+n+'.css'))).join('\n'),fs.readdirSync(path.join(client,'art105/ui126')))+'</style></head>');
+new vm.Script(js,{filename:'v127.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V127 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');

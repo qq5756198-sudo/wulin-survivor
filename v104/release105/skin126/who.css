@@ -1,0 +1,106 @@
+/* ================= V127 · 题签：这门武功是谁的 ================= */
+/* 画像左上角一条竖写的漆签，下面压一方朱印。每张带人物的牌都有，位置不变 */
+& .slip127{position:absolute;z-index:2;left:11px;top:11px;display:grid;justify-items:center;gap:4px;width:22px;padding:7px 0 5px;background:linear-gradient(#2c1713f5,#150c0ff5);border:0;box-shadow:0 0 0 1px #d0a259,0 0 0 2.5px #150c0f,0 0 0 3.3px #7a5832,0 4px 10px #000b;pointer-events:none}
+& .slip127 b{writing-mode:vertical-rl;font:400 16px/22px var(--font-brush);letter-spacing:.05em;color:#ffdf9c;text-shadow:0 1px 2px #000;white-space:nowrap}
+& .slip127 i{display:grid;place-items:center;width:15px;height:15px;background:#b5301f;border-radius:1.5px;box-shadow:inset 0 0 0 1px #e8836b66;font:400 11px/1 var(--font-head);color:#ffe9cf;font-style:normal}
+/* 合招：两个人各占半边，中间一道斜金线 */
+& .tk.he126 .duo127{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+& .tk.he126 .duo127 .hero107{inset:0 auto 0 0;width:56%;-webkit-clip-path:polygon(0 0,100% 0,78% 100%,0 100%);clip-path:polygon(0 0,100% 0,78% 100%,0 100%)}
+& .tk.he126 .duo127 .hero107.b{inset:0 0 0 auto;-webkit-clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+& .tk.he126 .duo127 .hero107 img{height:118%;transform:translateX(calc(-1*var(--fx127,60%)))}
+& .tk.he126 .duo127 .hero107.a img{left:52%}
+& .tk.he126 .duo127 .hero107.b img{left:50%}
+& .tk.he126 .duo127::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(#ffe2a0,#b9822f 60%,#5b3a17);-webkit-clip-path:polygon(55.2% 0,56.8% 0,44.8% 100%,43.2% 100%);clip-path:polygon(55.2% 0,56.8% 0,44.8% 100%,43.2% 100%)}
+& .tk.two127 .kind{word-break:keep-all;line-height:1.35}
+& .tk .kind .in127{display:none;margin-left:8px;font:400 1.1em/1 var(--font-head);font-style:normal;color:#ffdf9c}
+/* 列表里跟在武功名后面的人名 */
+& .who127{display:inline-block;margin-left:8px;font:400 .8em/1.2 var(--font-head);font-style:normal;letter-spacing:.04em;color:#e6b86a;white-space:nowrap}
+& .who127 i{all:unset;margin:0 2px;font-size:.85em;color:#a8946f}
+& .cg>.who127{margin:2px 0 0;font-size:13.5px}
+/* 残卷：十张小牌，左边一窄条画像 */
+& .many .tk.hm127 .art{position:relative;align-self:stretch;width:auto;height:auto;margin:0;background:none;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+& .many .tk.hm127 .hero107{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;aspect-ratio:auto;background:radial-gradient(90% 80% at 50% 40%,color-mix(in srgb,var(--tone107) 24%,#1a1013),#120b0e00)}
+& .many .tk.hm127 .hero107 img{position:absolute;inset:0 auto auto 58%;width:auto;height:150%;max-width:none;max-height:none;object-fit:initial;transform:translateX(calc(-1*var(--fx127,60%)));-webkit-mask-image:none;mask-image:none;filter:none}
+& .many .tk.hm127 .mv127{position:absolute;z-index:1;display:grid;place-items:center;background:var(--f-sk-n) center/100% 100% no-repeat;filter:drop-shadow(0 2px 4px #000b)}
+& .many .tk.hm127 .mv127 .i126{width:88%;height:88%;filter:none}
+@media(max-aspect-ratio:1/1){
+ & .tk.he126 .tb{position:static}
+ & .many .tk.hm127{grid-template-columns:64px minmax(0,1fr);gap:0 8px;padding:5px 8px 5px 5px}
+ & .many .tk.hm127 .slip127{left:8px;top:8px;width:15px;padding:4px 0 3px;gap:2px;box-shadow:0 0 0 1px #c99a4e,0 2px 6px #000b}
+ & .many .tk.hm127 .slip127 b{font-size:11.5px;line-height:15px;letter-spacing:.02em}
+ & .many .tk.hm127 .slip127 i{display:none}
+ & .many .tk.hm127 .mv127{left:44px;bottom:6px;width:28px;height:28px}
+ & .tk.he126.two127{grid-template-columns:44% minmax(0,1fr)}
+ & .tk.he126.two127 .so126{left:calc(22% - 24px)}
+ & .tk.two127 .slip127.b{left:calc(44% - 28px)}
+}
+@media(max-aspect-ratio:1/1) and (max-height:740px){
+ & .slip127{left:10px;top:10px;width:20px;padding:6px 0 4px;gap:3px}
+ & .slip127 b{font-size:15px;line-height:20px}
+ & .slip127 i{width:14px;height:14px;font-size:10px}
+ & .tk.he126.two127{grid-template-columns:42% minmax(0,1fr)}
+ & .tk.two127 .slip127.b{left:calc(42% - 25px)}
+}
+@media(max-aspect-ratio:1/1) and (max-width:379px){
+ & .many .tk.hm127{grid-template-columns:54px minmax(0,1fr);gap:0 6px;padding:4px 5px 4px 4px}
+ & .many .tk.hm127 .mv127{left:36px;width:25px;height:25px}
+ & .many .tk.hm127 .slip127{left:7px;top:7px;width:14px}& .many .tk.hm127 .slip127 b{font-size:11px;line-height:14px}
+ & .pg105.many .tk.hm127 .name{font-size:16px}& .pg105.many .tk.hm127 .desc{font-size:12px;letter-spacing:-.02em}
+}
+/* 横着放：图标跟着文字块走，说明再长也不会盖住“新武功”三个字 */
+@media(min-aspect-ratio:1/1){
+ & .pg105.deck .tk.he126 .tb{position:relative}
+ & .pg105.deck .tk.he126 .so126,& .pg105.deck .tk.he126.on105 .so126{left:auto;bottom:auto;right:16px;top:-34px;width:72px;height:72px;opacity:1}
+ & .pg105.deck .tk.he126 .slip127{left:17px;top:17px;width:31px;padding:11px 0 7px;gap:6px}
+ & .pg105.deck .tk.he126 .slip127 b{font-size:23px;line-height:31px}
+ & .pg105.deck .tk.he126 .slip127 i{width:21px;height:21px;font-size:15px}
+ & .pg105.deck .tk.two127 .slip127.b{left:auto;right:17px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:650px){
+ & .pg105.deck .tk.he126 .so126,& .pg105.deck .tk.he126.on105 .so126{right:9px;top:-15px;width:42px;height:42px}
+ & .pg105.deck .tk.he126 .slip127{left:11px;top:11px;width:20px;padding:5px 0 4px;gap:3px}
+ & .pg105.deck .tk.he126 .slip127 b{font-size:14.5px;line-height:20px;letter-spacing:.02em}
+ & .pg105.deck .tk.he126 .slip127 i{display:none}
+ & .pg105.deck .tk.two127 .slip127.b{left:auto;right:11px}
+}
+/* 手机横屏点开看全部：文字顶到画像上来了，竖签收起，人名写进小字 */
+@media(min-aspect-ratio:1/1) and (max-height:650px){
+ & .pg105.deck .tk.he126.on105 .slip127{display:none}
+ & .pg105.deck .tk.he126.on105 .kind .in127{display:inline}
+}
+/* 横着放时图标在名字上面，级别小牌挪到右上角，不压名字 */
+@media(min-aspect-ratio:1/1){
+ & .pg105.deck .tk:not(.he126) .art[data-gr]::after{inset:-9px -10px auto auto}
+}
+@media(min-aspect-ratio:1/1) and (min-height:651px) and (max-width:1240px){
+ & .pg105.deck .tk.he126 .so126,& .pg105.deck .tk.he126.on105 .so126{top:-46px;width:64px;height:64px}
+ & .pg105.deck .tk.two127 .name{font-size:30px}
+ & .pg105.deck .tk.he126 .slip127{left:14px;top:14px;width:26px;padding:9px 0 6px}
+ & .pg105.deck .tk.he126 .slip127 b{font-size:19px;line-height:26px}
+ & .pg105.deck .tk.he126 .slip127 i{width:18px;height:18px;font-size:13px}
+ & .pg105.deck .tk.two127 .slip127.b{left:auto;right:14px}
+}
+/* 残卷：横屏五张一排 */
+@media(min-aspect-ratio:1/1){
+ & .pg105.many .tk.hm127{padding:0 12px 12px;grid-template-rows:minmax(0,1fr) auto;gap:8px 0;align-content:stretch}
+ & .pg105.many .tk.hm127 .art{width:auto;height:auto;min-height:84px;justify-self:stretch;margin:5px -7px 0;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+ & .pg105.many .tk.hm127 .hero107 img{height:138%;left:50%}
+ & .pg105.many .tk.hm127 .slip127{left:12px;top:13px}
+ & .pg105.many .tk.hm127 .mv127{right:10px;top:12px;width:46px;height:46px}
+}
+@media(min-aspect-ratio:1/1) and (max-height:650px){
+ & .pg105.many .tk.hm127{padding:0 7px 6px;gap:2px 0}
+ & .pg105.many .tk.hm127 .art{min-height:46px;margin:4px -3px 0}
+ & .pg105.many .tk.hm127 .slip127{left:8px;top:8px;width:15px;padding:3px 0 2px;box-shadow:0 0 0 1px #c99a4e,0 2px 6px #000b}
+ & .pg105.many .tk.hm127 .slip127 b{font-size:11.5px;line-height:15px;letter-spacing:0}
+ & .pg105.many .tk.hm127 .slip127 i{display:none}
+ & .pg105.many .tk.hm127 .mv127{right:7px;top:8px;width:27px;height:27px}
+}
+/* ================= V127 · 图标 ================= */
+/* 图标占满格子，级别小牌往外挪，不压在东西上 */
+& .seal.ico,& .cg .cgi{--iz:85%}
+& .seal.ico.pic126,& .cg .cgi.ink110{--iz:90%}
+& .tk .art :is(.i126,.i105){width:86%;height:86%}
+& .cg .cgi[data-gr]:not([data-gr=""])::after,& .irow .seal.ico[data-gr]::after{inset:auto -8px -8px auto;height:15px;min-width:17px;font-size:11px}
+& .tk .art[data-gr]::after{inset:auto -10px -9px auto;height:17px;font-size:11.5px}
+& .legend2 i{width:27px;height:27px}

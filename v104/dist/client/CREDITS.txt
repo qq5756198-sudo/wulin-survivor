@@ -4,12 +4,14 @@
 https://github.com/TakWolf/fusion-pixel-font
 项目使用网页字体子集。授权和著作权说明见随附 LICENSE-fusion-pixel.txt。
 
-V126 界面图标与花边
-全部图标由矢量图形铸成鎏金浮雕，外框、按钮、铜牌按中国传统纹样绘制。形状有裁切、合并和缩放。
-主体来自 Game-icons.net（CC BY 3.0），https://github.com/game-icons/icons
-作者：Lorc、Delapouite、Skoll、sbed、DarkZaitzev、Caro Asercion、Lord Berandas、John Redman、Carl Olsen、Faithtoken、Guard13007、Lucas、SeregaCthtuf、Willdabeast、Zeromancer。
+V127 界面图标与花边
+图标由开源的立体小图和矢量图形重新上色、拼合，成为鎏金嵌珐琅的小件。外框、按钮、铜牌按中国传统纹样绘制。
+主体来自 withicons（MIT），https://github.com/withevergrow/withicons
+与 Fluent Emoji（MIT，微软），https://github.com/microsoft/fluentui-emoji
+以及 Game-icons.net（CC BY 3.0），https://github.com/game-icons/icons
+作者：Lorc、Delapouite、Skoll、sbed、Caro Asercion、Faithtoken、Guard13007、SeregaCthtuf。
 花边与云雷纹：pgfornament-han，图样张晨南，宏包林莲枝（LPPL 1.3c），https://github.com/liantze/pgfornament-han
-另有少量图形来自 UIX Icons、Fluent Emoji、Bootstrap Icons、@icons、IconOven（MIT），MingCute、IconPark、Material Icons、Material Design Icons（Apache 2.0），Pinhead（CC0）。
+另有少量图形来自 UIX Icons（MIT），IconPark、Material Design Icons（Apache 2.0）。
 完整名单、网址和许可全文见 LICENSE-ui-icons.txt。
 
 Iki 2D 立绘动画引擎，zeikar（@ikijs/engine 0.16.0、@ikijs/format 0.15.0）

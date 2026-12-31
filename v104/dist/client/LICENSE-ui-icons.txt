@@ -1,30 +1,26 @@
-武林幸存者 V126 界面图标与花边 · 来源和许可
+武林幸存者 V127 界面图标与花边 · 来源和许可
 
-图标：以下图形从矢量文件铸成鎏金浮雕后使用，形状有裁切、合并、缩放，均已改动。
-花边、云雷纹、中国结：按 pgfornament-han 的图样重绘并上色，已改动。
+图标：以下图形按颜色和分块重新上色（鎏金、银、朱漆、玉、青金石、紫晶），并裁切、拼合、旋转、缩放，均已改动。
+花边、云雷纹、中国结边饰：按 pgfornament-han 的图样重绘并上色，已改动。
+
+MIT
+  withicons（soft3d 一款），Copyright (c) 2026 with icons contributors，https://github.com/withevergrow/withicons
+  Fluent Emoji（3D 一款），Copyright (c) Microsoft Corporation，https://github.com/microsoft/fluentui-emoji，经 @lobehub/fluent-emoji-3d 打包
+  UIX Icons，Copyright (c) 2026 Rakib Shekh, trading as Sigma Studio，https://github.com/mdrakibshekh/uix-icons
 
 CC BY 3.0（https://creativecommons.org/licenses/by/3.0/）
   Game-icons.net，https://github.com/game-icons/icons
-  用到的作者：Lorc、Delapouite、Skoll、sbed、DarkZaitzev、Caro Asercion、Lord Berandas、John Redman、Carl Olsen、Faithtoken、Guard13007、Lucas、SeregaCthtuf、Willdabeast、Zeromancer
+  用到的作者：Lorc、Delapouite、Skoll、sbed、Caro Asercion、Faithtoken、Guard13007、SeregaCthtuf
+
+Apache 2.0
+  IconPark，ByteDance，https://github.com/bytedance/IconPark
+  Material Design Icons，Pictogrammers，https://github.com/Templarian/MaterialDesign
+
+SIL OFL 1.1
+  令牌、酒坛、书册上的字取自思源宋体 Heavy，Copyright Adobe，许可见 fonts/LICENSE-source-han-serif.txt
 
 LPPL 1.3c（https://www.latex-project.org/lppl/lppl-1-3c/）
   pgfornament-han，图样 张晨南（Chennan Zhang），宏包 林莲枝（LianTze Lim），https://github.com/liantze/pgfornament-han
-
-CC0 1.0
-  Pinhead Map Icons，Quincy Morgan，https://github.com/waysidemapping/pinhead
-
-MIT
-  UIX Icons，Copyright (c) 2026 Rakib Shekh, trading as Sigma Studio，https://github.com/mdrakibshekh/uix-icons
-  Fluent Emoji，Copyright (c) Microsoft Corporation，https://github.com/microsoft/fluentui-emoji
-  Bootstrap Icons，Copyright (c) 2019-2024 The Bootstrap Authors，https://github.com/twbs/icons
-  @icons，Copyright (c) 2026-present Valentin Fossati (Voxybuns) and contributors，https://github.com/Voxybuns/at-icons
-  IconOven，Appic Marketing，https://iconoven.com/icons
-
-Apache 2.0
-  MingCute Icon，MingCute Design，https://github.com/Richard9394/MingCute
-  IconPark，ByteDance，https://github.com/bytedance/IconPark
-  Google Material Icons，https://github.com/material-icons/material-icons
-  Material Design Icons，Pictogrammers，https://github.com/Templarian/MaterialDesign
 
 ======== MIT License ========
 

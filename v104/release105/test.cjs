@@ -1,10 +1,11 @@
 'use strict';
-// V126 只换界面。固定随机数与走位，和冻结的 V125 逐帧对打，结果必须一模一样；数值表和文字也一个字不差。
+// V126 换界面，V127 换怪物的脑子。把脑子关掉（Mind127.off），固定随机数与走位，和冻结的 V125 逐帧对打，结果必须一模一样；数值表也一个数不差。
+// 脑子开着时的样子由 test-mind127.cjs 管。
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const cl=path.join(__dirname,'../dist/client'),old=path.join(__dirname,'../release98');
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0].replace('timeout:20000','timeout:120000');
 const make=file=>new Function('require','__dirname',(file?setup.replace(/const name=read.*\n/,"const name='"+file+"';\n"):setup)+';return engine')(require,old);
-const a=make('wulin-2d141a994be3.js'),b=make();
+const a=make('wulin-2d141a994be3.js'),b0=make(),b=q=>{const e=b0(q);e.call('Mind127.off=true');return e};
 const watch=secs=>`const o=battle,log=[];
  for(let i=0;i<60*${secs}&&battle===o&&!o.dead&&!o.won;i++){
   if(o.paused)o.paused=false;player.x+=Math.cos(i/90)*1.4;player.y+=Math.sin(i/70)*1.1;player.inv=1;updateBattle(1/60);
@@ -29,7 +30,7 @@ for(const i of [0,9,18,27,36,42,48,54,60])same('?land='+i,`(()=>{dialog=(q,next)
 // 数值表和文字
 const tables=['SK','TAL','MODS','ACHV','RELICS','SKN'],pick=t=>`(()=>{try{return JSON.stringify(${t},(k,v)=>typeof v==='function'?String(v):v)}catch(e){return ''}})()`;
 for(const t of tables)assert.equal(b('?stage=4').call(pick(t)),a('?stage=4').call(pick(t)),t);
-console.log('V125 → V126: identical in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
+console.log('V125 → V127（脑子关掉）: identical in',n,'fights,',sec,'seconds,',ids.length,'skills in the pool');
 
 // 改名：一门武功对一个人物，一个人只管一门；宝物都有级别；新宝物的效果真的生效
 {const o=JSON.parse(b('?stage=4').call(`(()=>{newRun();const base=Object.keys(SK).filter(k=>k!=='wrench'&&!SK[k].fuse),out={who:base.map(k=>SK[k].from),name:base.map(k=>SK[k].n),grade:{},fx:{},face:{}};

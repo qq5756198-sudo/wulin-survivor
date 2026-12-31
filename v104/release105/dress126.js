@@ -18,7 +18,6 @@ const Dress126=(()=>{
   }
  }
  // 几选一：书名下加分隔花；带人物的牌把武功图标放进八角格；残卷的得失分两行写
- const PX={lianpo:72,libai:70,mulan:64,jingke:60,luzhishen:46,gongsun:64,caocao:44,baogong:56,damo:56,peimin:62,xiangyu:54,huoqubing:60,wangxizhi:54,zhaoyun:60,zhangfei:56,xinqiji:60};
  function title(h){if(!first(h,'k126'))return;if([...h.textContent].length>8)h.classList.add('lg126');h.after(rule())}
  function cards(root){
   const h=root.querySelector('.hd105 h2');if(h)title(h);
@@ -28,12 +27,15 @@ const Dress126=(()=>{
    const art=c.querySelector('.art'),he=art?.querySelector('.hero107'),nm=c.querySelector('.name');
    if(art?.dataset.gr)c.dataset.gr126=c.dataset.gr=art.dataset.gr;
    if(nm&&[...nm.textContent].length>5)nm.classList.add('lg126');
-   if(he){c.classList.add('he126');const im=he.querySelector('img'),mv=he.querySelector('.move110'),k=/face\/(\w+)\./.exec(im?.getAttribute('src')||im?.dataset.src||'')?.[1];
-    if(PX[k])im.style.setProperty('--px126',PX[k]+'%');
-    if(mv){const s=mk('i','so126');s.appendChild(mv);c.appendChild(s)}
+   if(he){c.classList.add('he126');const mv=art.querySelector('.move110,.pair110');
+    // V127：题签和武功图标挂在牌上，不跟着画像一起淡出。合招两个人各一条
+    for(const s of art.querySelectorAll('.slip127'))c.appendChild(s);if(art.classList.contains('duo127'))c.classList.add('two127');
+    if(mv){const s=mk('i','so126');s.appendChild(mv);(c.querySelector('.tb')||c).appendChild(s)}
     // 新武功也画出五重的格子，第一格是这次要亮的
     const tb=c.querySelector('.tb'),st=c.querySelector('.step');if(tb&&!tb.querySelector('.pp105')&&st&&/新武功/.test(st.textContent))tb.insertBefore(mk('div','pp105','<i class="nx"></i><i></i><i></i><i></i><i></i>'),tb.querySelector('.desc'))}
-   if(!he&&art&&!art.dataset.gr){const t=c.querySelector('.desc')?.textContent||'',q=/(?:觉醒|开局|想起)\s*([^\s\d（，；。]+)/.exec(t)?.[1]||(/只有扳手/.test(t)?'扳手':/^(\S+?) \+1 重/.exec(t)?.[1]),k=q&&Object.keys(SK).find(k=>SK[k].n===q),ic=art.querySelector('.i126');if(k&&ic&&Skin126.has('m-'+k)){ic.style.backgroundImage='url('+Skin126.url('m-'+k)+')';art.classList.add('mv126')}}
+   if(!he&&art&&!art.dataset.gr){const t=c.querySelector('.desc')?.textContent||'',q=/(?:觉醒|开局|想起)\s*([^\s\d（，；。]+)/.exec(t)?.[1]||(/只有扳手/.test(t)?'扳手':/^(\S+?) \+1 重/.exec(t)?.[1]),k=q&&Object.keys(SK).find(k=>SK[k].n===q),ic=art.querySelector('.i126');if(k&&ic&&Skin126.has('m-'+k)){ic.style.backgroundImage='url('+Skin126.url('m-'+k)+')';art.classList.add('mv126');
+     // 残卷：十卷各是谁的，画像和题签都摆出来
+     const h=many&&Who127.of(k)[0];if(h){const mv=mk('i','mv127');mv.appendChild(ic);art.innerHTML=Who127.pic(h);art.className='art';c.classList.add('hm127');c.insertAdjacentHTML('beforeend',Who127.slip(h));c.appendChild(mv)}}}
    if(many){const d=c.querySelector('.desc'),t=d?.textContent.trim()||'';if(d&&t){const ls=t.replace(/^开局\s*(?!没)/,'').split(/[；。]/).map(x=>x.trim()).filter(Boolean);
     d.innerHTML=ls.map(x=>'<span class="ln126 '+(/多拿|\+\d+ 晶石/.test(x)?'good':/没有|失去|-\d|冷却 \+/.test(x)?'cost':'')+'">'+esc(x)+'</span>').join('')}}
   }
@@ -56,9 +58,9 @@ const Dress126=(()=>{
   for(const it of root.querySelectorAll('.shopitem')){if(!first(it,'k126'))continue;const n=it.querySelector('.nm'),b=it.querySelector('button[data-buy]'),pr=it.querySelector('.price'),g=it.querySelector('.seal')?.dataset.gr;if(!n)continue;
    const tail=n.querySelector('span');if(tail&&/遗物/.test(tail.textContent))tail.remove();let t=n.textContent.trim(),ty='';
    const bk=/^(?:来路不明的)?秘籍 · (.+)$/.exec(t),d=it.querySelector('.ds')?.textContent||'';
-   if(g)ty=GTX[g]+' 级遗物';else if(bk){t=bk[1];ty=(/（(.功)）/.exec(d)?.[1]||'')+'秘籍'}else if(/武功 ?\+1 重|随机一门/.test(d))ty='练功';else if(/生命|回复/.test(d))ty='药';else if(/伤害/.test(d))ty='药';
+   if(g)ty=GTX[g]+' 级遗物';else if(bk){t=bk[1];ty='秘籍'+Who127.tag(Who127.byName(t))}else if(/武功 ?\+1 重|随机一门/.test(d))ty='练功';else if(/生命|回复/.test(d))ty='药';else if(/伤害/.test(d))ty='药';
    // 秘籍一律用那门武功自己的画
-   if(bk){const k=Object.keys(SK).find(k=>SK[k].n===t),c=it.querySelector('.seal');if(k&&c&&Skin126.has('m-'+k)){icApply(c,'m-'+k);c.classList.add('pic126')}}
+   if(bk){const k=Who127.byName(t),c=it.querySelector('.seal');if(k&&c&&Skin126.has('m-'+k)){icApply(c,'m-'+k);c.classList.add('pic126')}}
    n.innerHTML='<span class="t126">'+esc(t)+'</span>'+(ty?'<span class="ty126'+(g?' g':'')+'"'+(g?' data-gr="'+g+'"':'')+'>'+ty+'</span>':'');
    if(b&&pr){const p=pr.textContent.trim(),q=/^(\d+)/.exec(p);b.dataset.m126='1';b.setAttribute('aria-label',q?'买'+t+'，'+q[1]+' 晶石':t+'，'+p);b.innerHTML=q?'<i class="cr126"></i><span>'+q[1]+'</span>':'<span>'+esc(p)+'</span>'}}
   // 黑市：身上有多少，换成两个小牌子
@@ -80,7 +82,7 @@ const Dress126=(()=>{
  function camp(root){for(const b of root.querySelectorAll('.camp-b')){if(!first(b,'k126'))continue;const t=[...b.childNodes].filter(n=>n.nodeType===3);const s=mk('span','lb126');s.textContent=t.map(n=>n.data).join('').trim();t.forEach(n=>n.remove());b.appendChild(s)}}
  // 战报：每门武功前面放它自己的图标，字还留给读屏
  const RPX={敌:'u-team',兵:'puppet',毒:'poison-bottle',杂:'u-relic'};
- function report(root){for(const c of root.querySelectorAll('.rep-ic')){if(!first(c,'k126'))continue;const n=c.nextElementSibling?.textContent.trim(),k=Object.keys(SK).find(k=>SK[k].n===n),i=k&&Skin126.has('m-'+k)?'m-'+k:RPX[c.textContent.trim()]||'crossed-swords';if(!Skin126.has(i))continue;c.style.setProperty('--ic','url('+Skin126.url(i)+')');c.classList.add('pi126')}}
+ function report(root){for(const c of root.querySelectorAll('.rep-ic')){if(!first(c,'k126'))continue;const n=c.nextElementSibling?.textContent.trim(),k=Who127.byName(n),i=k&&Skin126.has('m-'+k)?'m-'+k:RPX[c.textContent.trim()]||'crossed-swords';if(!Skin126.has(i))continue;c.style.setProperty('--ic','url('+Skin126.url(i)+')');c.classList.add('pi126')}}
  function dress(){
   const root=UI?.firstElementChild;if(!root||!root.classList||!root.querySelector)return;
   if(root.classList.contains('sheet'))sheet(root);

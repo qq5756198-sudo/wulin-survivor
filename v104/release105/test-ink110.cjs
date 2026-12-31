@@ -10,7 +10,8 @@ const moves=require('./moves110.json'),keys=moves.map(([k])=>k);
 assert.deepEqual(json('Object.keys(SK).map(k=>[k,SK[k].n])'),moves);
 assert.equal(new Set(keys).size,29);
 const art=json(`Object.keys(SK).map(k=>{const s=SK[k];return cardHtml({i:0,rar:3,name:(s.fuse?'合招 · ':'')+s.n,desc:s.d[0],seal:sealHtml(s.ic,s.seal)})})`);
-assert.equal(art.filter(s=>s.includes('hero107')).length,16);
+// V127：每门武功都有主人的画像，扳手是历飞雨自己，合招画两个人
+assert.equal(art.filter(s=>s.includes('hero107')&&s.includes('slip127')).length,29);
 art.forEach((s,i)=>{assert(s.includes('background-position:'+i%5*25+'% '+Math.floor(i/5)*20+'%'),keys[i]);assert(s.includes('class="tb"'),keys[i])});
 assert(!call("cardHtml({i:0,name:'经脉',desc:'根骨',rar:1,seal:sealHtml('力','gold')}).includes('move110')"));
 const draw=json(`(()=>{const img=img105('moves110');Object.assign(img,{complete:true,naturalWidth:960});let depth=0,coords=[];

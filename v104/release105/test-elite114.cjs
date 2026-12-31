@@ -110,7 +110,7 @@ console.log('real combat loops',check(()=>{
   player.inv=99;tUse();
   for(let frame=0;frame<136;frame++){
     keys.KeyS=frame%40<12;keys.KeyD=frame%40>=12&&frame%40<23;
-    keys.Space=frame===12;
+    keys.Space=frame===12;run.xp=0;        // 怪围得快了，杀得也快，别让升级页打断这一轮
     ubBase(.05);if(b.paused)break
   }
   assert(!b.q114,t.n);assert(Number.isFinite(run.hp+player.x+player.y),t.n);assert(b.enemies.every(e=>!e.shade114));

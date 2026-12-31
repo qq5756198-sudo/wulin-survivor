@@ -9,9 +9,10 @@ cardHtml=function(o){
  const lv=Smart105.ctx&&Smart105.ctx[o.i],key=lv&&lv.t!=='stat'&&lv.t!=='fuse'?lv.k:null;
  let gain=null,gg=gr;if(!o.seal){const d=String(o.desc||''),q=/^觉醒 ([^（]+)/.exec(d)||/^(\S+?) \+1 重/.exec(d),r=/获得(?:遗物)? ([^：（，]+)/.exec(d);
   if(q){const k=Object.keys(SK).find(k=>SK[k].n===q[1].trim());gain=k&&ICK[k]}
-  if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=icName(RELICS[k].ic);gg=grade105(k)}}}
- let icon=(key&&ICK[key])||gain||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph));
- if(glyph&&/^[宝泉]$/.test(glyph))icon=icKw(o.name)||icon;if(glyph==='夺')icon='third-eye';
+  if(!gain&&r){const k=Object.keys(RELICS).find(k=>RELICS[k].n===r[1].trim());if(k){gain=Skin126.relicIcon(k);gg=grade105(k)}}}
+ const own=Option127.own[o.name],back=()=>Option127.by(o.name+' '+o.desc);
+ let icon=(key&&ICK[key])||gain||own||(o.seal?null:icKw(o.name+' '+o.desc))||(glyph&&icName(glyph))||back();
+ if(!own&&/^[宝泉祭]$/.test(glyph))icon=icKw(o.name)||icon;if(glyph==='夺')icon=back()||'third-eye';
  const parts=String(o.desc||'').split('\n'),cmp=[],notes=[],lines=[];
  for(const s of parts){let q;
   if(q=/^威力 (\d+%) → (\d+%)$/.exec(s))cmp.push(['威力',q[1],q[2]]);
@@ -19,7 +20,7 @@ cardHtml=function(o){
   else if(/^【五重变招】/.test(s))notes.push('练满可再挑一个变招');
   else if(s.trim())lines.push(s)}
  let tag=o.tag||'',kind='',step='',q=/^(.+?) · (\d+)重 → (\d+)重/.exec(tag);
- if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1]+' · '+q[2];step='新武功'}else kind=tag;
+ if(q){kind=q[1];step=CN105[q[2]]+'重到'+CN105[q[3]]+'重'}else if(q=/^(.+?) · 新觉醒 · (.+)$/.exec(tag)){kind=q[1];step='新武功'}else if(q=/^(.+ \+ .+) · 合成新武功$/.exec(tag)){kind=q[1];step='新武功'}else kind=tag;
  const why=(lv&&lv.why)||'',rec=!!(lv&&lv.rec);
  const pips=q&&/重$/.test(step)?`<div class="pp105">${[1,2,3,4,5].map(i=>`<i class="${i<=+/(\d+)重 →/.exec(tag)[1]?'on':i<=+/→ (\d+)重/.exec(tag)[1]?'nx':''}"></i>`).join('')}</div>`:'';
  // 平时只留一句效果和关键数字；点一下卡片，其余的才展开

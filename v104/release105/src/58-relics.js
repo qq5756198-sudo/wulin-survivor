@@ -31,12 +31,12 @@ const GRADE105={};
 {const T={
  X:Object.keys(NEW105).filter(k=>k[0]==='x').join(' '),
  SSS:'t_heshi t_yuxi t_shangfang t_suihou t_lanting t_jiuding cq_lun cq_tui cq_zhi',
- SS:'yitian tulong shenghuo yinxin nitai z3_yijiao beiming cq_ji cq_lou cq_zi gu_lian cq_hua cq_xiang edge88 seat77_iron',
+ SS:'yitian tulong shenghuo yinxin nitai z3_yijiao beiming cq_ji cq_lou cq_zi gu_lian cq_hua cq_xiang edge88 order88 seat77_iron',
  S:'dagou xuantie yiyan xueyin hanyu liehuo tongren r_daoqiao z3_zhezhi z3_luopan z3_canpian z3_fachui q_ball3 q_egg3 q_box3 cq_ying cq_ming cq_ni cq_lie cq_tou cq_yong cq_ri cq_wu cq_gu cq_ding cq_bai cq_huang cq_zhong cq_hun rv_leizhen rv_yingdou rv_lingshi rv_xuling rv_yuanheng rv_toushi rv_laoyin gu_fu gu_xue gu_deng gu_zui gu_xi gu_mo gu_mu gu_huo gu_bei gu_qi gu_ri',
  A:'hulu yuxiao jinshe suanpan xinbiao xiangwei tongxing yinli liaoya dianchi xingsui duxin shehun lianshi chuanxin lianhuan yinyang r_bixue r_chunqiu r_lvzhu r_tongmu z3_zhenguan q_ball2 q_egg2 q_box2 cq_zui cq_jin cq_tian cq_suo cq_fan cq_yu cq_zhe v4_jiu v4_bei v4_lu v4_lian v4_kai v4_duan v4_gong v4_mi v4_yue v4_tiao rv_xinghuo rv_yeshi rv_fu rv_tieyu rv_rongxin rv_guangyu rv_jixie rv_xuezhai rv_huanming rv_jiaoyin rv_kuang rv_duanjian rv_jigu rv_jingxiang rv_qianji rv_zhangu rv_gepao rv_yangming rv_ciqing gu_yue gu_gu gu_suo gu_hao gu_ying gu_lei gu_xiao gu_yao',
  B:'ruanwei bingpo heimu xingtu chonghou yanjiaxin baonang youti r_jinzhui r_xuanbing r_tiancan r_xiangnang r_qishang z3_cell z3_lanjin q_ball1 q_egg1 q_box1 cq_li v4_dou v4_ling v4_zhen v4_tie v4_pen v4_xi v4_hu v4_xx v4_yao v4_qin rv_dupan rv_bianzi rv_liehen rv_huizhang rv_suijing rv_jiaozhan rv_jinpai rv_baizhang rv_chaoge rv_xueguan rv_jiapian rv_yuxing rv_yingdao rv_touzi rv_jijiang rv_fenzang rv_kouya rv_nilin rv_banma'};
  for(const g in T)for(const k of T[g].split(' '))GRADE105[k]=g}
-const grade105=k=>GRADE105[k]||(Quest88.drops[k]||/^(seat77_|a84_)/.test(k)?'S':'C');
+const grade105=k=>GRADE105[k]||(Quest88.drops[k]||/^(seat77_|arena84_)/.test(k)?'S':'C');
 // 神话残留三成机会露面，国宝六成。身上已经有它对应的大半，就不再出
 function rare105(k){const g=NEW105[k];if(!g)return true;if(g[2].filter(x=>run.relics.includes(x)).length*2>g[2].length)return false;if(k==='x_lu'&&!g[2].some(styleFit))return false;return Math.random()<(k[0]==='x'?.3:.6)}
 const price105=k=>NEW105[k]?k[0]==='x'?2.2:1.6:1;

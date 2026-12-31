@@ -6,7 +6,7 @@ const checks=`
  Object.assign(Image.prototype,{complete:true,naturalWidth:342,naturalHeight:361});
  const g104=layerCanvas(500,500).getContext('2d'),stack104=[];
  let strokes104=0;
- g104.globalAlpha=1;
+ g104.globalAlpha=1;g104.path80=null;                      // 描动作轨迹的开关只有图鉴页会开，假画布别替它打开
  g104.save=()=>stack104.push(g104.globalAlpha);
  g104.restore=()=>{assert(stack104.length>0);g104.globalAlpha=stack104.pop()};
  for(const key of ['translate','arc','scale','rotate','moveTo','lineTo','ellipse','bezierCurveTo','quadraticCurveTo','setTransform','fillRect']){
@@ -22,7 +22,7 @@ const a=engine('?stage=52');
 const result=a.call(checks+`
  UI.firstElementChild.querySelector('.next98').click();
  const b=battle,e=b.a84.e,I=Ink104,A=Tactics104;
- assert.equal(window.__wl.version,125);assert.equal(A.id(e,b),154);
+ assert.equal(window.__wl.version,127);assert.equal(A.id(e,b),154);
  const move104=(x,y,vx,vy)=>Object.assign(player,{x,y,vx,vy});
  const npc={x:0,y:0,type:'mantis'},kit=['slam','charge','pools','blink'];
  const open104=()=>A.choose({...npc},kit,0);

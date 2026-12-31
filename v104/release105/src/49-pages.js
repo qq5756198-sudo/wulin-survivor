@@ -21,7 +21,7 @@ const Pages105=(()=>{
  function codex(){
   const p=root()?.querySelector('.cdxp');if(!p||p.dataset.d105p)return;p.dataset.d105p=1;const h=p.querySelector('h2'),q=/(\d+) \/ (\d+)/.exec(h?.textContent||'');
   if(q){const i=document.createElement('i');i.className='pb105';i.style.setProperty('--v',Math.min(1,q[1]/q[2]).toFixed(3));p.querySelector('.sh105')?.appendChild(i)}
-  if(CDX_TAB==='q')p.querySelectorAll('.cq').forEach((e,i)=>{const d=QUESTS[i];if(!d)return;const ok=!!CDX.q[d[0]],b=e.querySelector('b');b.textContent=d[1];e.insertAdjacentHTML('afterbegin','<span class="qi105">'+svg105(ok?'trophy':d[4].relic?'swap-bag':'laurel-crown')+'</span>');
+  if(CDX_TAB==='q')p.querySelectorAll('.cq').forEach((e,i)=>{const d=QUESTS[i];if(!d)return;const ok=!!CDX.q[d[0]],b=e.querySelector('b');b.textContent=d[1];e.insertAdjacentHTML('afterbegin','<span class="qi105">'+svg105(ok?'trophy':d[4].relic?Skin126.relicIcon(d[4].relic):'laurel-crown')+'</span>');
    const m=LIFE[d[0]];if(m&&!ok){const v=Math.min(m,CDX.st.kills||0);e.insertAdjacentHTML('beforeend','<i class="pb105" style="--v:'+(v/m).toFixed(3)+'"></i><u>'+v+' / '+m+'</u>')}});
   if(CDX_TAB==='ev')p.querySelectorAll('.cg').forEach((e,i)=>{const d=Quest88.all[i],o=d&&EvArt105.parse(EVP105[d.id]||'a:11@0').find(o=>o.k==='a'||o.k==='f'||o.k==='n'||o.k==='b'),c=e.querySelector('.cgi');if(!o||!c)return;const src=o.k==='a'?Art74.icon(+o.n):Art105.now('./art105/'+(o.k==='f'?'foes/'+o.n:o.k==='b'?'face/'+o.n:'npc/'+o.n)+'.webp');c.className='cgi spr';c.textContent='';c.style.cssText='background-image:url('+src+');background-size:contain;'});}
  {const f=showCodex;showCodex=function(){const r=f.apply(this,arguments);try{codex()}catch(e){wlErr(e,'cdx105')}return r}}

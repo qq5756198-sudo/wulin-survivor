@@ -25,7 +25,7 @@ const Got105=(()=>{
  const snap=()=>({hp:Math.ceil(run.hp),max:S.maxHp,score:run.score2||0,cr:run.crystals,sk:{...run.skills},rel:[...run.relics],dmg:S.dmg,crit:S.crit,cm:S.critMul,armor:S.armor,speed:S.speed,dodge:S.dodge});
  const keep=()=>{if(run&&S&&state!=='battle')was=snap()};
  document.addEventListener('click',e=>{const c=e.target?.closest?.('button');if(!c||c.closest('.vnlayer'))return;keep();if(!c.matches('.ok105,.tk,.pick88'))name=''},true);
- const mark=c=>{keep();name=(c.querySelector('.name,b')?.textContent||'').trim()};
+ const mark=c=>{keep();name=((c.querySelector('.name')||c.querySelector('b'))?.textContent||'').trim()};
  function diff(a,b,cash=true){const o=[],n=(v,t,u='')=>{if(v)o.push([t+' '+(v>0?'+':'-')+Math.abs(v)+u,v>0])},r=Math.round;
   n(r(b.max-a.max),'生命上限');n(r(b.hp-a.hp),'生命');if(cash)n(r(b.cr-a.cr),'晶石');n(b.score-a.score,'积分');n(r((b.dmg/a.dmg-1)*100),'伤害','%');n(r((b.crit-a.crit)*100),'暴击率','%');n(r((b.cm-a.cm)*100),'暴击伤害','%');n(r(b.armor-a.armor),'护甲');n(r((b.speed/a.speed-1)*100),'移速','%');n(r(((b.dodge||0)-(a.dodge||0))*100),'闪避','%');
   for(const k in b.sk)if(SK[k]&&b.sk[k]!==a.sk[k])o.push([a.sk[k]?SK[k].n+' '+a.sk[k]+' 重到 '+b.sk[k]+' 重':'学会 '+SK[k].n,true]);
