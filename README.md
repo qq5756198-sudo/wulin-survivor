@@ -2,21 +2,21 @@
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=0&demo=1)
 
-[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
+[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
 
 ## 本次更新
 
 ### V127 · 怪物会配合了
 
-小怪以前只会朝脚下直走，绕两圈就全甩在身后。现在它们会猜你往哪走，分头截、围、扑。剧情、存档、怪的血量和伤害沿用 V126，旧存档可以直接用。
+小怪以前只会朝脚下直走，绕两圈就全甩在身后。现在它们会猜你往哪走，分头截、围、扑。剧情、存档、怪的血量和伤害沿用 [V126](https://raw.githack.com/qq5756198-sudo/wulin-survivor/ea38b7ec8c88d4f1f64b40383843acd948e9a701/v104/dist/client/index.html)，旧存档可以直接用。
 
 ![V126 与 V127 对照](docs/visual/v127-before-after.jpg)
 
