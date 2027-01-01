@@ -77,7 +77,7 @@ console.log('mechanics',check(()=>{
  assert.equal(Hunt120.incoming(e),.40);
  player.x=368;assert(Hunt120.incoming(e)>1);player.x=0;
  for(let j=0;j<86;j++){b.time+=dt;v55Upd(dt)}
- assert.equal(run.hp,1000);assert.equal(Hunt120.incoming(e),1.5);
+ assert.equal(run.hp,1000);assert.equal(Hunt120.incoming(e),1.45);
  [b,e,h]=build('siege');b.time+=dt;v55Upd(dt);
  const when=h.cast.beat.end,orig=e.hp;
  b.paused=true;v55Upd(.1);assert.equal(h.cast.beat.end,when);b.paused=false;
@@ -86,7 +86,7 @@ console.log('mechanics',check(()=>{
   if(b.time>when-.11&&b.time<=when+.04){player.inv=.3;player.dashT=.12}
   v55Upd(dt)
  }
- assert.equal(b.returns120,1);assert.equal(run.hp,1000);assert(e.hp<orig);assert.equal(Hunt120.incoming(e),1.5);
+ assert.equal(b.returns120,1);assert.equal(run.hp,1000);assert(e.hp<orig);assert.equal(Hunt120.incoming(e),1.6);
  [b,e,h]=build('mantis');b.time+=dt;v55Upd(dt);assert(h.cast.heavy);
  v57Break(e,5);assert(!h.cast&&!b.hunt120.lead&&e.v54Hold>0);
  for(let i=0;i<110;i++){b.time+=dt;v55Upd(dt)}assert.equal(run.hp,1000);
@@ -132,7 +132,7 @@ function route(search,fn){
 assert.equal(route('?stage=duel',()=>{
  const setup=Hunt120.setup,dt=1/60;
  assert(Hunt120.train&&UI.innerHTML.includes('duelGo120'));
- assert(UI.innerHTML.includes('武林幸存者　·　V128</small>'));let fights=0;
+ assert(UI.innerHTML.includes('武林幸存者　·　V129</small>'));let fights=0;
  for(let act=1;act<=3;act++)for(let route=0;route<3;route++){
   const line=LINES[act][route];for(const el of line.el)for(const rv of line.rv){
    Object.assign(setup,{act,route,el,rv,mode:2,kit:fights%3,crowd:0});

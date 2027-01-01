@@ -1,13 +1,13 @@
 {
   "name": "wulin-survivor-workspace",
-  "version": "128.0.0",
+  "version": "129.0.0",
   "private": true,
   "scripts": {
     "dev": "node v104/restore.cjs && node v104/release99/preview.cjs",
     "restore": "node v104/restore.cjs --verify",
     "restore:pdf": "node v104/restore.cjs --pdf",
     "build:client": "node v104/restore.cjs && node v104/release105/build.cjs",
-    "balance": "node v104/restore.cjs && node v104/release105/balance128.cjs",
+    "balance": "node v104/restore.cjs && node v104/release105/balance129.cjs",
     "test": "node v104/restore.cjs && npm --prefix v104 test && node v104/release100/test103.cjs && node v104/release100/test104.cjs"
   }
 }
