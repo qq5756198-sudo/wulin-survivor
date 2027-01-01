@@ -1,18 +1,52 @@
-# 武林幸存者 · V127
+# 武林幸存者 · V128
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/foes.html?id=0&demo=1)
 
-[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/26c4228b750f04a44fc3faa4f4993e2df2ffeafb/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
+[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
 
 ## 本次更新
+
+### V128 · 强敌觉醒
+
+[从第一幕开始](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html)　[练精英与宿敌](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=duel)　[选配装，直达第四幕、第五幕或白昼议长](https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ad628df0a17345ef1bbc31fa4dd21757570e8a1/v104/dist/client/index.html?stage=test)　[保留的 V127](https://raw.githack.com/qq5756198-sudo/wulin-survivor/6189f7a6a33d78c9b041b0f647b8e6b473387762/v104/dist/client/index.html)
+
+- **配装**　两门搭档各到三重就有配合，各到五重仍能合招。点开升级牌看下一重的变化，在行囊的「武学搭配」查遗物。每组匹配两件遗物，任一件就能强化，两件的搭配加成不叠加，原有效果仍然保留。
+- **花钱**　商队能定向精修已有武功，也能花晶石补一次升级换牌。结合当前血量决定买药、留钱，还是趁这层练到三重或五重。
+- **前三幕**　保留开局教学。盾兵护枪手，冲锋会撞到自己人。可以引骨刃统领撞上骨刺，让火卫横穿火种，或把镜卫复制的招式引向怪群。看到大招的最后一击，冲刺穿过判定，趁敌人露出破绽反打。九名路线首领在七成、三成半血量附近改变攻势。
+- **第四幕**　天骄塔按楼层限制敌人血量的浮动，挑选武功带来的伤害提升更容易感受到。注意封锁区域、连冲和追打落点，闪过重击后近身还手。
+- **第五幕**　炮台、证物、押送和禁军战各有落点变化。白昼议长先逼你抢占青圈，再献祭禁军。靠近连线的太阳按「偷」或 E，抢先解救他。天黑后，先靠近日轮诱导落拳，拳印锁定再离开。心魔会沿原先的走位追打。
+
+| 三重搭配 | 武功 | 配合方式 |
+| --- | --- | --- |
+| 龙焰 | 游龙十八爪、血气方刚 | 近身追打，点燃后再增伤 |
+| 追影 | 醉仙九剑、扑朔迷离步 | 冲刺后抢攻 |
+| 策反 | 招安符、飞剑归鞘 | 召集帮手对付强敌 |
+| 贯心 | 一指禅、永字剑气 | 集中打破甲目标 |
+| 回澜 | 剑器舞、太极拳 | 周期性挡下部分伤害 |
+| 毒脉 | 当阳大吼、借命大法 | 追打中毒目标，搭配遗物回血 |
+| 背水 | 负荆棍法、霸王掌 | 半血以下反攻 |
+| 追命 | 黑虎掏心、惊堂飞签 | 优先收掉半血以下目标 |
+
+**平衡检查**　运行 `npm run balance`，或查看 [模拟脚本](v104/release105/balance128.cjs)。前三幕各选 4 组精英与宿敌，每组跑 4 次，共 48 场。每幕的四套方案使用相同武功总重数（含扳手，依次 12、22、32）和遗物数（1、2、3），人物基础投入一致。前三套绕圈，第四套沿用常规配装，加上选位、闪避、Q 和 E。模拟器固定初始配装，不选局内升级，不锁血，每场最多推进 5,400 帧。定时回调、音画和触控手感不在模拟范围内。
+
+| 模拟打法 | 击败精英与宿敌并过关 | 阵亡 | 其他 |
+| --- | --- | --- | --- |
+| 集中投入，绕圈 | 10 | 0 | 2 |
+| 常规搭配，绕圈 | 0 | 2 | 10 |
+| 分散投入，绕圈 | 1 | 6 | 5 |
+| 常规搭配，主动应对 | 9 | 2 | 1 |
+
+其他包含对手退场、计时过关和到达测试帧数上限仍在交战的场次。每组只有 12 场，表格用来观察操作和配装的影响，不能推算真人通关率。另有 [战斗与资源回归](v104/release105/test-awake128.cjs)，覆盖 27 个战斗场景。该测试控制血量切换阶段，单独核对机制。
+
+## 历史更新
 
 ### V127 · 怪物会配合了
 
@@ -205,7 +239,7 @@ npm run dev
 
 打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取缺失的独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V127 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V128 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -223,5 +257,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V127 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V128 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
 
