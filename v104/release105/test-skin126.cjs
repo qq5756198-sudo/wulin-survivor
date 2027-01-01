@@ -39,7 +39,7 @@ assert(!/fonts\/head\.woff2/.test(html),'还在用旧标题字体');
 for(const f of ['dress126.js','hud126.js','src/08-skin126.js']){const t=here(f);assert(!/Math\.random|\brnd\(|\brand\(/.test(t),f+' 用了随机数');assert(!/localStorage|metaSet\(|run\.\w+\s*=[^=]|S\.\w+\s*=[^=]/.test(t),f+' 写了存档或属性')}
 // —— 页面上的字 ——
 // 图标格里原来写着一个单字，现在是画，不算；V127 加的人名牌另外查
-const text=s=>s.replace(/<em class="who127">[\s\S]*?<\/em>/g,'').replace(/<(div|i|span)\b[^>]*\bclass="[^"]*\bseal\b[^>]*>[^<]*<\/\1>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<i class="i105[^>]*>[\s\S]*?<\/i>/g,'').replace(/<[^>]+>/g,'').replace(/V12[567]/g,'V').replace(/\s+/g,'');
+const text=s=>s.replace(/<em class="who127">[\s\S]*?<\/em>/g,'').replace(/<(div|i|span)\b[^>]*\bclass="[^"]*\bseal\b[^>]*>[^<]*<\/\1>/g,'').replace(/<svg[\s\S]*?<\/svg>/g,'').replace(/<i class="i105[^>]*>[\s\S]*?<\/i>/g,'').replace(/<[^>]+>/g,'').replace(/V12[5678]/g,'V').replace(/\s+/g,'');
 const pages={标题:'showTitle()',设置:'showSettings(showTitle)',生平:'showLife(showTitle)',名册:'showCodex()',心魔:'showXmPick()',地图:'newRun();showMap()',行囊:'newRun();showMap();UI.innerHTML+=bagHtml()',商队:'newRun();run.crystals=640;showShop()',奇遇:'newRun();showEvent()',打坐:'newRun();showRest()',结算:"newRun();showRunResult('<h2>倒下</h2>','<button>再来</button>')"};
 let n=0;for(const [k,code] of Object.entries(pages)){const run=g=>{try{return g('?dock=1').call('(()=>{dialog=(q,next)=>{if(next)next()};'+code+';return UI.innerHTML})()')}catch(e){return 'ERR '+e.message}},x=run(a),y=run(b);if(x.startsWith('ERR')&&y.startsWith('ERR'))continue;assert.equal(text(y),text(x),k+' 的字变了');assert(text(y).length>10,k);n++}
 assert(n>=8,'只比到 '+n+' 页');

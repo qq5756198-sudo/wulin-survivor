@@ -1,4 +1,4 @@
-// V127 人名写清、图标像样、怪物会配合。界面材质沿用 V126，血量、伤害、存档和剧情不变。
+// V128 强敌觉醒 · 沿用 V127 美术与存档，装配五幕战斗和武功搭配。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -64,8 +64,10 @@ js=require('./rules126.cjs')(js,read(here('dress126.js')),read(here('hud126.js')
 js=require('./rules127.cjs')(js,read(here('mind127.js')));
 js=js.replace('/*ICONS126*/{}',()=>JSON.stringify(require('./skin126/icons.json')));
 html=html.replace('</head>',()=>'<style id="skin126">'+require('./skin126/css.cjs')(['base','page','card','menu','trip','fight','late','short','move','who'].map(n=>read(here('skin126/'+n+'.css'))).join('\n'),fs.readdirSync(path.join(client,'art105/ui126')))+'</style></head>');
-new vm.Script(js,{filename:'v127.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V127 ·');
+js=require('./rules128.cjs')(js,read(here('awaken128.js')));
+html=html.replace('</head>',()=>'<style id="awake128">'+read(here('awake128.css'))+'</style></head>');
+new vm.Script(js,{filename:'v128.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V128 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');
