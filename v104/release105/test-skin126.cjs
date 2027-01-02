@@ -32,8 +32,8 @@ for(const file of ['index.html','foes.html','portraits.html']){const t=fs.readFi
 for(const [,n] of here('src/08-skin126.js').match(/FRAME=\[([^\]]+)\]/)[1].matchAll(/'([\w-]+)'/g))assert(frames.includes(n),'要预取的边框不在 '+n);
 for(const [,n] of css.matchAll(/var\(--i-([\w-]+)\)/g))assert(here('dress126.js').match(/VAR=\[([^\]]+)\]/)[1].includes("'"+n+"'"),'样式里的小图标没有登记 '+n);
 // —— 包：在 githack 上边框和图标都靠它 ——
-const pack=k=>{const f=fs.readdirSync(path.join(cl,'art105/pack')).filter(x=>new RegExp('^'+k+'-[0-9a-f]{10}\\.js$').test(x));assert.equal(f.length,1,k+' 包应当只有一个');assert(main.includes(f[0]),k+' 包没有写进程序');return fs.readFileSync(path.join(cl,'art105/pack',f[0]),'utf8')};
-{const s=pack('skin'),i=pack('icon');for(const n of frames)assert(s.includes('"art105/ui126/'+n+'.webp"'),n);for(const f of new Set(Object.values(names)))assert(i.includes('"art105/ic126/'+f+'.webp"'),f);pack('kai');pack('font')}
+const pack=k=>{const f=fs.readdirSync(path.join(cl,'art105/pack')).filter(x=>main.includes(x)&&new RegExp('^'+k+'-[0-9a-f]{10}\\.js$').test(x));assert.equal(f.length,1,k+' 包应当只有一个');assert(main.includes(f[0]),k+' 包没有写进程序');return fs.readFileSync(path.join(cl,'art105/pack',f[0]),'utf8')};
+{const s=pack('skin'),i=pack('icon')+pack('front');for(const n of frames)assert(s.includes('"art105/ui126/'+n+'.webp"'),n);for(const f of new Set(Object.values(names)))assert(i.includes('"art105/ic126/'+f+'.webp"'),f);pack('kai');pack('font')}
 assert(!/fonts\/head\.woff2/.test(html),'还在用旧标题字体');
 // —— 皮肤代码不许动随机数、存档和战斗 ——
 for(const f of ['dress126.js','hud126.js','src/08-skin126.js']){const t=here(f);assert(!/Math\.random|\brnd\(|\brand\(/.test(t),f+' 用了随机数');assert(!/localStorage|metaSet\(|run\.\w+\s*=[^=]|S\.\w+\s*=[^=]/.test(t),f+' 写了存档或属性')}

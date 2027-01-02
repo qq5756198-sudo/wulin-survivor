@@ -10,7 +10,7 @@ const x=boot('?dock=1');
 const go=code=>{try{return x.call(code)}catch(e){console.error(code.slice(0,110),String(e),e.stack?.split('\n').filter(l=>l.length<150).slice(0,10));process.exit(1)}};
 go("dialog=(l,next)=>next?.();Voyage116.preview();");
 const before=Array.from(x.storage);
-assert.equal(go("window.__wl.version"),127);
+assert.equal(go("window.__wl.version"),130);
 assert.match(go('UI.innerHTML'),/禾二丫/);assert.match(go('UI.innerHTML'),/地球代表团长/);
 assert.match(go('UI.innerHTML'),/小石/);assert.doesNotMatch(go('UI.innerHTML'),/赛前留影|陆行舟|data-who="2"/);
 go(`Voyage116.data().heard={'2-2':1,'3-2':1};Voyage116.home(()=>{},2,2)`);

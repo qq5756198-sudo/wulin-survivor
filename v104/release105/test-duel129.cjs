@@ -1,4 +1,4 @@
-// V129 · Test the shipped client inside isolated, disposable storage. No network or device storage.
+// V130 · Test the shipped client inside isolated, disposable storage. No network or device storage.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'../release98'),base=fs.readFileSync(path.join(root,'test.cjs'),'utf8')
@@ -11,13 +11,13 @@ function probe(search,fn,params={}){
  return result
 }
 function check129(){
- const ok=(value,n)=>{if(!value)throw Error('V129 '+n)};
+ const ok=(value,n)=>{if(!value)throw Error('V130 '+n)};
  dialog=(lines,done)=>done?.();newRun();run.pos=run.map[4][0];run.pos.type='battle';
  run.systemOn=true;run.level=12;run.skills={wrench:2,xianglong:3,jiuyang:3};run.relics=[];
  computeStats();run.hp=S.maxHp;sbCore('battle');const b=battle;b.time=6;
  const D=Duel129,p=player,e={x:225,y:0,hp:500,maxHp:500,r:41,spd:120,big:1},h=e.hunt120={id:'mantis',heading:Math.PI,side:1,open:0,learn:[]};
  p.x=p.y=0;p.inv=0;p.dashT=0;b.elite=e;b.hunt120={};b.enemies=[e];
- ok(window.__wl.version===129&&D.on(b)&&!D.on({...b,floor:3})&&!D.on({...b,twin:{}})&&!D.on({...b,trial88:{}}),'scope');
+ ok(window.__wl.version===130&&D.on(b)&&!D.on({...b,floor:3})&&!D.on({...b,twin:{}})&&!D.on({...b,trial88:{}}),'scope');
  ok([1,1.05,1.08,1.12,1.15].every((v,i)=>D.factor(b,i+1)===v),'five acts');
  run.act=2;D.scale(b,e);D.scale(b,e);ok(e.maxHp===525&&e.hp===525,'once');
  run.bigDps=1;paceBig(e);ok(e.hp===525,'low dps');run.bigDps=1e6;e._paced=0;paceBig(e);ok(e.hp===525,'high dps');
@@ -92,4 +92,4 @@ function demoReturn129(){
 }
 assert.deepEqual(probe('?stage=4',check129),[6,'dugu',true]);
 assert.deepEqual(probe('?land=39',demoReturn129),[true,5,[]]);
-console.log('V129 · scope, fixed encounter budgets, movement, rival memory, crossfire, four counters, six manuals, defeat and retry');
+console.log('V130 · scope, fixed encounter budgets, movement, rival memory, crossfire, four counters, six manuals, defeat and retry');

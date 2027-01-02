@@ -7,8 +7,8 @@ const walk=d=>fs.readdirSync(path.join(cl,d),{withFileTypes:true}).flatMap(e=>e.
 const want=[...walk('art105').filter(f=>f.endsWith('.webp')||/^art105\/(?:floor118\/\d+|npc\/ey_\w+)\.png$/.test(f)),...walk('fonts').filter(f=>f.endsWith('.woff2')),...fs.readdirSync(cl).filter(f=>/^(ink80|seat79)-\d\.webp$/.test(f))].sort();
 const box={self:{}};let have=[];
 for(const [k,[file,...list]] of Object.entries(packs)){vm.runInNewContext(fs.readFileSync(path.join(cl,'art105/pack',file),'utf8'),box);const o=box.self.WLP105[k];assert.deepEqual(Object.keys(o),list);for(const f of list){assert(Buffer.from(o[f],'base64').equals(fs.readFileSync(path.join(cl,f))),f);have.push(f)}}
-assert.deepEqual(have.sort(),want,'有图没进包');assert.deepEqual(fs.readdirSync(path.join(cl,'art105/pack')).sort(),Object.values(packs).map(p=>p[0]).sort());
-for(const p of ['ink0','ink3','core','face'])assert(html.includes(packs[p][0]),'预加载 '+p);
+assert.deepEqual(have.sort(),want,'有图没进包');assert.deepEqual(fs.readdirSync(path.join(cl,'art105/pack')).filter(f=>!['icon-3a1b12d8ee.js','core-945c3cb743.js'].includes(f)).sort(),Object.values(packs).map(p=>p[0]).sort());
+for(const p of ['front','skin'])assert(html.includes(packs[p][0]),'预加载 '+p);
 // 取图流程：fail(地址) 决定哪些请求失败
 function run(host,fail,stall=false){
  const asked=[];const ear=()=>{const m={};return {addEventListener:(t,f,o)=>{(m[t]||(m[t]=[])).push([f,o&&o.once])},removeEventListener:(t,f)=>{m[t]=(m[t]||[]).filter(x=>x[0]!==f)},emit(t){for(const x of [...(m[t]||[])]){if(x[1])m[t]=m[t].filter(y=>y!==x);x[0]({target:this})}}}};

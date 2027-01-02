@@ -1,4 +1,4 @@
-// V129 · 五幕强敌、宿敌记招、反击与六本心诀。
+// V130 · 分阶段加载和战斗绘制优化。
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),vm=require('node:vm'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'),client=path.join(root,'dist/client'),here=f=>path.join(__dirname,f);
@@ -67,8 +67,9 @@ html=html.replace('</head>',()=>'<style id="skin126">'+require('./skin126/css.cj
 js=require('./rules128.cjs')(js,read(here('awaken128.js')));
 html=html.replace('</head>',()=>'<style id="awake128">'+read(here('awake128.css'))+'</style></head>');
 js=require('./rules129.cjs')(js,read(here('duel129.js')));
-new vm.Script(js,{filename:'v129.js'});
-const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V129 ·');
+({js,html}=require('./rules130.cjs')(js,html,read(here('speed130.js')),packs));
+new vm.Script(js,{filename:'v130.js'});
+const file='wulin-'+sha(js)+'.js';html=html.split(old).join(file).replace('>V104 ·','>V130 ·');
 // 保留旧版本入口所需的散列脚本。
 fs.writeFileSync(path.join(client,file),js);fs.writeFileSync(path.join(client,'index.html'),html);
 console.log(file,(js.length/1e6).toFixed(2)+'MB');

@@ -14,7 +14,7 @@ function rules(){
 const check128=(ok,msg)=>{if(!ok)throw Error('V128 '+msg)};
 dialog=(q,next)=>next?.();newRun();run.pos=run.map[4][0];run.pos.type='battle';run.systemOn=true;run.level=12;
 run.relics=[];run.skills={wrench:2,xianglong:2,jiuyang:3};computeStats();sbCore('battle');
-const b=battle;check128(window.__wl.version===129&&Awake128.on(b),'version');
+const b=battle;check128(window.__wl.version===130&&Awake128.on(b),'version');
 const set=new Set();for(let i=0;i<96;i++){
  const ch=levelChoices();check128(ch.length===3&&new Set(ch.map(o=>o.k)).size===3,'duplicate or missing');
  check128(ch.some(o=>o.t==='up')&&!ch.some(o=>o.rec),'choice');
@@ -119,4 +119,4 @@ for(const id of ids){
  if(row[1]<=35)for(const name of row[5])names.add(name);
 }
 assert.equal(names.size,9,[...names].join(','));
-console.log('V129 · 8 martial pairings, 16 relic slots, skill upgrade and counter checks, '+ids.length+' encounters');
+console.log('V130 · 8 martial pairings, 16 relic slots, skill upgrade and counter checks, '+ids.length+' encounters');

@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const old=path.resolve(__dirname,'../release98'),client=path.resolve(__dirname,'../dist/client');
 const html=fs.readFileSync(path.join(client,'index.html'),'utf8');
 const files=html.match(/wulin-[a-f0-9]{12}\.js/g);
-assert.equal(new Set(files).size,1);assert(files.length>=2);assert(html.includes('V129 ·'));
+assert.equal(new Set(files).size,1);assert(files.length>=2);assert(html.includes('V130 ·'));
 const sha=crypto.createHash('sha256').update(fs.readFileSync(path.join(client,files[0]))).digest('hex');
 assert(files[0].includes(sha.slice(0,12)));
 const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pilot(')[0]
@@ -15,7 +15,7 @@ const setup=fs.readFileSync(path.join(old,'test.cjs'),'utf8').split('function pi
  .replace("const c=new Proxy({","const c=new Proxy({path80:null,");
 const make=new Function('require','__dirname',setup+';return engine')(require,old);
 function check(){
- assert.equal(__wl.version,129);assert.equal(__wl.patch,0);assert.equal(Stage120.mode,'120');
+ assert.equal(__wl.version,130);assert.equal(__wl.patch,0);assert.equal(Stage120.mode,'120');
  const counts=[];
  for(const hz of [60,90,120,144]){
   Smooth120.rest();let frames=0;
@@ -74,6 +74,6 @@ function check(){
 }
 try{
  const x=make('?land=6'),r=x.call('('+check.toString()+')()');
- console.log('V129 logical frame tests: menu draws / 10 s at 60/90/120/144 Hz',r.counts);
+ console.log('V130 logical frame tests: menu draws / 10 s at 60/90/120/144 Hz',r.counts);
  console.log('Screen pixels before/under sustained load, fixed world, recovery, touch, quick dash',r.areas)
 }catch(e){console.error(String(e),e.stack.split('\n').filter(l=>l.length<220).slice(0,12));process.exitCode=1}

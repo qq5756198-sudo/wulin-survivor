@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const old=path.resolve(__dirname,'../release98'),base=path.resolve(__dirname,'../dist/client');
 const read=name=>fs.readFileSync(path.join(base,name),'utf8'),html=read('index.html');
 const file=html.match(/src="\.\/(wulin-[a-f0-9]+\.js)"/)[1];
-assert(html.includes('V127 ·'));
+assert(html.includes('V130 ·'));
 assert(!read(file).includes('orientation.lock('));
 const css=fs.readFileSync(path.join(__dirname,'viewport119.css'),'utf8').trim();
 assert(html.includes(css));
@@ -33,7 +33,7 @@ const dims=[
  [800,480,0,0,0,0,false],[1024,576,0,0,0,0,false],[1280,720,0,0,0,0,false],[1440,900,0,0,0,0,false],
  [1920,1080,0,0,0,0,false],[2560,1440,0,0,0,0,false],[3840,2160,0,0,0,0,false],[480,880,0,0,0,0,false]
 ];
-run("assert.equal(window.__wl.version,127);audioInit=()=>{};dialog=(l,next)=>next?.();Land117.launch(6);assert(tcBattleActive());const game119=battle,hp119=run.hp;UI.innerHTML=''");
+run("assert.equal(window.__wl.version,130);audioInit=()=>{};dialog=(l,next)=>next?.();Land117.launch(6);assert(tcBattleActive());const game119=battle,hp119=run.hp;UI.innerHTML=''");
 const storage=Array.from(x.storage);
 const report=run(`(()=>{
  const sizes119=${JSON.stringify(dims)};
