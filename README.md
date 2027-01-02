@@ -1,18 +1,40 @@
-# 武林幸存者 · V129
+# 武林幸存者 · V130
 
 地球被摆上拍卖台，搬货的历飞雨拿起了扳手。闯过五幕，偷学对手的招式，向白昼议长发起挑战。
 
-**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/foes.html?id=16&move=12&loop=1)
+**[进入游戏](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html)**　**[强敌擂台](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?stage=duel)**　[第四幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?stage=4)　[第五幕测试](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?stage=5)　[白昼议长战试用全部 40 招](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?stage=52)　[百怪图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/foes.html?id=16&move=12&loop=1)
 
-[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/foes.html?id=16)
+[十六人群侠谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/portraits.html)　[前三幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?motion=127)　[第四、五幕动作图鉴](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/foes.html?id=16)
 
-[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
+[武功图谱](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/portraits.html#moves110)　[开场七阶主持曜衡](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?motion=137)　[两张画风参照和完整提示词](docs/art-direction.md)
 
-[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/foes.html?id=0&demo=1)
+[禾二丫四种表情 · 进舱后点「看表情」](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?dock=1)　[白昼议长动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/foes.html?id=16&demo=1)　[帝无咎动作演示](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/foes.html?id=0&demo=1)
 
-[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
+[奇遇演练 · 九个入口](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?dock=1&stories=1>)　[原版 V120.1](<https://raw.githack.com/qq5756198-sudo/wulin-survivor/5ec8cea8469d7667cc0ee39b4380f12bd838a23e/v104/dist/client/index.html>)
 
 ## 本次更新
+
+### V130 · 启动与战斗性能
+
+[显示性能数据](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?perf=1)　[强敌练习](https://raw.githack.com/qq5756198-sudo/wulin-survivor/dbb36e3eaee36b80b883171d8d88e11cd977dac6/v104/dist/client/index.html?stage=duel&perf=1)　[回到 V129](https://raw.githack.com/qq5756198-sudo/wulin-survivor/eed971efca53ced576a88d13b2986429193aa4d1/v104/dist/client/index.html)
+
+- 启动时先显示加载界面和主菜单。读序章和选武功时，后台分批准备人物、装备与招式。进场前若资源仍在下载，显示进度并提供重试。连点只会进入一次。
+- 地图按需准备。碰撞检测复用已分配的容器，特效队列原地更新。普通敌人行走动画复用画布，攻击前摇、精英和首领动作保持实时绘制。
+- 开启自动调节后，连续三帧间隔达到 80 毫秒会加快降档。单次卡顿、暂停、切回前台和长时间挂起单独处理。负载持续下降后逐级恢复。调整的是绘制分辨率，视野范围、操作坐标与伤害规则保持原样。
+
+#### 怎样看数据
+
+GitHub 试玩页的首页、主脚本和首批预载美术包按未压缩文件大小合计，从 23,287,834 字节降至 6,076,263 字节，减少约 74%。此项不含后续下载，也不代表手机启动时间缩短 74%。
+
+用上方性能链接打开游戏。「菜单」和「战备」都从打开页面算起，分别记到菜单可操作和主要战斗资源备好。战斗时会显示帧率、采样窗口内超过 50 毫秒的帧间隔数量、主循环平均耗时和峰值。降档 0 为原画质，2 为自动调节的最高降幅。数据只在本地展示。
+
+#### 测试和打包
+
+在仓库根目录使用 Node.js 22 或更高版本。执行 `npm run test:speed` 检查首屏资源预算、加载重试、动画资源、队列复用和极慢帧恢复。执行 `node v104/release105/test-smooth120.cjs` 可另测输入与画质恢复。脚本使用模拟时间和画布。上架前仍需在目标手机与平台容器分别测首次启动、再次打开、切后台恢复和密集战斗。
+
+执行 `npm run build:h5` 生成本地测试包 `wulin-h5-v130.zip`。包内使用同源独立资源，保留配乐、图鉴和许可文件，不含历史脚本、重复图包和对照视频。命令不会自动上传到平台。
+
+[加载逻辑](v104/release105/speed130.js)　[构建规则](v104/release105/rules130.cjs)　[性能测试](v104/release105/test-speed130.cjs)　[文件清单](docs/releases/v130-files.sha256)
 
 ### V129 · 引招反击
 
@@ -251,7 +273,7 @@ V125 沿用 [V120.4 试玩版](https://raw.githack.com/qq5756198-sudo/wulin-surv
 
 | 目标 | 位置 |
 | --- | --- |
-| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-9a7b12ddbc58.js) |
+| 查看当前工程和线上入口 | [当前工程](v104/) · [客户端](v104/dist/client/) · [主脚本](v104/dist/client/wulin-9a21c5634fc8.js) |
 | 改技能、战斗 AI 和角色动作 | [开发指南](docs/development.md) · [五幕战斗](v104/release105/duel129.js) · [接入规则](v104/release105/rules129.cjs) |
 | 改界面、特效、人物画风 | [V105 界面改造](v104/release105/README.md) |
 | 查剧情、设计稿、角色对照图 | [文档目录](docs/README.md) · [版本沿革](docs/releases/history.md) |
@@ -263,14 +285,14 @@ V125 沿用 [V120.4 试玩版](https://raw.githack.com/qq5756198-sudo/wulin-surv
 下载整个仓库并解压，或在终端执行以下命令。建议使用 Node.js 24 和系统自带的 tar，无需安装游戏依赖。
 
 ```sh
-git clone --branch v129 https://github.com/qq5756198-sudo/wulin-survivor.git
+git clone --branch v130 https://github.com/qq5756198-sudo/wulin-survivor.git
 cd wulin-survivor
 npm run dev
 ```
 
-打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取缺失的独立图片。已存在的本地改稿会保留。需要单独托管时，运行 `npm run restore` 后使用整个 `v104/dist/client/` 目录。单人游戏可以静态托管，平台登录需要后端。
+打开 [本地首页](http://127.0.0.1:8799/)。第一次启动会从仓库内的归档还原历史脚本和旧版对照页素材，并从网页资源包校验、提取缺失的独立图片。已存在的本地改稿会保留。需要精简的静态试玩包时，运行 `npm run build:h5`。单人游戏可以静态托管，平台登录需要后端。
 
-根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V129 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
+根目录原有的 `wulin.html`、`build/`、`music/` 和 `tests/` 保留了 V69 的开发流程。当前版本 V130 也在 `v104/` 目录里，请从那里开始。请勿用旧版构建命令覆盖当前版本。
 
 ## 美术维护
 
@@ -288,5 +310,5 @@ npm run build:client
 npm test
 ```
 
-`restore` 对照 V129 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
+`restore` 对照 V130 清单校验全部工程文件。自行修改代码后，清单会提示差异。要查素材来源和随包许可，请看[鸣谢](v104/dist/client/CREDITS.txt)和[字体许可](v104/dist/client/LICENSE-fusion-pixel.txt)。
 
