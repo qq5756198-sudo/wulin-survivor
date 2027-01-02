@@ -95,26 +95,31 @@ const Speed130=(()=>{
   if(Art105.host)jobs.push(Art105.pack('skin'),Art105.pack('front'));
   await Promise.race([Promise.all(jobs).catch(()=>{}),delay(950)])
  }
+ let cpu=0,peak=0;
+ function resetMeter(){prev=ticks=slow=peak=cpu=sampleAt=0}
  function stats(now=performance.now()){
   if(!badge)return;
-  const suffix=ticks&&now>sampleAt?'　'+Math.round(1000*ticks/(now-sampleAt))+' FPS　长帧 '+slow:'';
+  const suffix=ticks&&now>sampleAt?'　'+Math.round(1000*ticks/(now-sampleAt))+' FPS　长帧 '+slow+
+   '\n主线程 '+(cpu/ticks).toFixed(1)+' ms　峰值 '+Math.round(peak)+' ms　降档 '+render120:'';
   badge.textContent='菜单 '+(menuAt||'—')+' ms　战备 '+(fightAt||'…')+(fightAt?' ms':'')+suffix;
-  ticks=slow=0;prev=sampleAt=now
+  ticks=slow=cpu=peak=0;prev=sampleAt=now
  }
- function tick(now){
+ function tick(now,shown,work){
   if(!badge)return;
-  if(!battle||battle.paused||state!=='battle'||document.hidden){if(prev){ticks=0;stats(now);prev=0}return}
-  if(!prev){ticks=slow=0;sampleAt=prev=now;return}
+  if(!shown||!battle||battle.paused||state!=='battle'||document.hidden){
+   if(prev){resetMeter();stats(now);resetMeter()}return
+  }
+  if(!prev||now<=prev||now-prev>2400){resetMeter();sampleAt=prev=now;return}
   if(now-prev>50)slow++;
-  prev=now;ticks++;
+  cpu+=work;peak=Math.max(work,peak);prev=now;ticks++;
   if(now-sampleAt>=1500)stats(now)
  }
  function visible(){
   menuAt=mark('menu');
   if(diagnostic){
    badge=document.createElement('output');
-   badge.style.cssText='position:fixed;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:11px/1.5 monospace;color:#fff3c9;background:#100e17d9;padding:2px 6px;z-index:99999;pointer-events:none;white-space:nowrap';
-   document.body.appendChild(badge);stats()
+   badge.style.cssText='position:fixed;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:11px/1.5 monospace;color:#fff3c9;background:#100e17d9;padding:2px 6px;z-index:99999;pointer-events:none;white-space:pre;text-align:center';
+   document.body.appendChild(badge);stats();resetMeter()
   }
  }
  function notify(){
@@ -199,7 +204,7 @@ const Speed130=(()=>{
   let timer;
   batch=Promise.race([Promise.all(jobs.map(p=>p.then(()=>{if(active===token){progress++;notify()}}))),
    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('等待资源超时')),28000)})])
-   .then(()=>{ready=true;fightAt=mark('ready');stats();preheat();quiet(later)})
+   .then(()=>{ready=true;fightAt=mark('ready');stats();resetMeter();preheat();quiet(later)})
    .finally(()=>{clearTimeout(timer);if(active===token){active=null;batch=null}});
   return batch
  }
@@ -233,7 +238,7 @@ const Speed130=(()=>{
   }
   list.length=w
  }
- return {request,front,prepare,visible,afterPaint,warm,wait,grid,age,tick,
+ return {request,front,prepare,visible,afterPaint,warm,wait,grid,age,tick,resetMeter,
   retry(){if(veil&&!veil.btn.hidden)veil.btn.click()},get diagnostic(){return diagnostic},get stopping(){return !!gate},
   get blocked(){return enabled&&!ready},get times(){return {menu:menuAt,ready:fightAt}}}
 })();
@@ -12533,7 +12538,7 @@ function A_vortexPre(o){atkTag(o);atkLvm(o);return A_vortexBase(o);}
 // ============================================================
 let last=performance.now(),tt=0;
 function frame(now){
-  if(Speed130.diagnostic)Speed130.tick(now);
+  const measured130=Speed130.diagnostic?performance.now():0;
   if(battle&&Speed130.blocked)Speed130.wait(()=>{});
   if(document.hidden||Speed130.stopping){last=now;requestAnimationFrame(frame);return}
   let shown=false;
@@ -12555,7 +12560,7 @@ function frame(now){
       }
       if(Perf85.redraw(battle,now)){drawBattle();shown=true}
     }else if(Smooth120.backdrop(now)){drawBackdrop(tt);shown=true}
-    Smooth120.count(now,shown);
+    Smooth120.count(now,shown);if(Speed130.diagnostic)Speed130.tick(now,shown,performance.now()-measured130);
   }catch(err){console.error(err);}
   requestAnimationFrame(frame);
 }
@@ -21002,7 +21007,7 @@ const Perf85=(()=>{
      still=b;redraw=now+120;return true
    },
    begin(b){
-     p.save=save||QUAL==='low';budget=p.save||render120?3:6;
+     p.save=save||render120===2||QUAL==='low';budget=p.save||render120?3:6;
      p.busy=p.save||b.enemies.length>=(TOUCH.dev?28:44)||b.ebul.length>86||b.parts.length>225||b.atks.length>45
    },
    // Only cache the walk cycle, never a windup, attack, charm or boss.
@@ -32194,7 +32199,7 @@ const Ground105=(()=>{
   g.globalCompositeOperation='source-over';g.fillStyle='rgba(9,8,18,.06)';g.fillRect(0,0,LW,LH);
   return out};
  // 地面缓存：和屏幕一样清楚，跟着镜头挪，不每帧重画
- function cached(key,x,y,w,h,paint){const pad=72,k=Math.max(1,Math.min(PX*DPR,2.5,Math.sqrt(2600000/((w+144)*(h+144)))));
+ function cached(key,x,y,w,h,paint){const pad=72,k=render120===2||QUAL==='low'?1:Math.max(1,Math.min(PX*DPR,render120?1.65:2.5,Math.sqrt(2600000/((w+144)*(h+144)))));
   if(!ter||ter.k!==k||ter.key!==key||w!==ter.w||h!==ter.h||Math.abs(x-ter.x)>pad||Math.abs(y-ter.y)>pad){const a=w+pad*2,b=h+pad*2;let c=ter&&ter.c;const cw=Math.ceil(a*k),ch=Math.ceil(b*k);
    if(!c||c.width!==cw||c.height!==ch){c=layerCanvas(cw,ch);c.addEventListener('contextrestored',()=>{ter=null})}
    const g=c.getContext('2d');g.setTransform(cw/a,0,0,ch/b,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;const items=paint(g,x,y,a,b)||[];ter={c,items,key,x,y,w,h,k,kx:cw/a,ky:ch/b,list:items.map(d=>({...d})),ok:ok105(A)}}
@@ -34823,8 +34828,8 @@ function backing119(w,h,d,q){
  const native=Math.min(2,d||1,Math.max(1,Math.sqrt(4000000/(w*h))));
  if(!render120)return native;
  const touch=!!TOUCH?.dev,hard=render120===2;
- const area=touch?(hard?700000:1050000):(hard?2050000:3200000);
- return Math.min(native,hard?1.35:1.75,Math.max(touch?1:.8,Math.sqrt(area/(w*h))))
+ const area=touch?(hard?520000:1050000):(hard?1120000:2850000);
+ return Math.min(native,hard?1.35:1.75,Math.max(touch?1:hard?.7:.85,Math.sqrt(area/(w*h))))
 }
 function touchScale119(w,h,d){
  const dd=Math.min(2,d||1);
@@ -34941,12 +34946,12 @@ function slots119(w,h,touch,safe,settings,count,y,duo){
 
 // V120.1. Render scale is independent of PX, world size, collision and simulation dt.
 const Smooth120=(()=>{
- let sample=0,bad=0,weight=0,n=0,stable=0,settling=0;
+ let sample=0,bad=0,weight=0,n=0,stable=0,settling=0,stalls130=0;
  let backdropAt=-Infinity,scene=null,menu=null,screen='',lastMode=-1;
  let meter=0,frames=0;
  function clear(){sample=bad=weight=n=0}
  function rest(){
-  clear();stable=0;settling=360;backdropAt=-Infinity;frames=meter=0
+  clear();stalls130=0;stable=0;settling=360;backdropAt=-Infinity;frames=meter=0
  }
  function setLevel(next){
   if(render120===next)return;
@@ -34956,9 +34961,15 @@ const Smooth120=(()=>{
  // the tab returning from the background, or a resize animation.
  function watch(ms){
   if(!battle||state!=='battle'||SET.adapt97===false||QUAL==='low'){
-   setLevel(0);clear();stable=0;return
+   setLevel(0);clear();stalls130=0;stable=0;return
   }
-  if(battle.paused||battle.scene78||document.hidden||ms<=0||ms>180){rest();return}
+  if(battle.paused||battle.scene78||document.hidden||!(ms>0)||ms>2400){rest();return}
+  // A single slow upload or tab wake is harmless. Sustained stalls formerly reset
+  // both samplers forever on slow WebViews. Change backing stores, never world units.
+  if(ms>=80){
+   if(++stalls130>=3){stable=0;clear();if(render120!==2)setLevel(2);return}
+   if(ms>180){clear();stable=0;return}
+  }else stalls130=0;
   if(settling>0){settling-=ms;return}
   sample+=ms;n++;weight+=Math.min(45,ms);
   if(ms>22)bad++;
@@ -34999,7 +35010,7 @@ const Smooth120=(()=>{
   meter=now;frames=0
  }
  function reenter(){
-  rest();last=performance.now();
+  rest();Speed130.resetMeter();last=performance.now();
   for(const k in keys)keys[k]=false;
   if(!document.hidden)request119()
  }

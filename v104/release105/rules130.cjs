@@ -122,5 +122,16 @@ module.exports=function optimize130(js,html,speed,packs){
  put('if(k){try{const R=ramp(k).map(hx),L=new Uint8Array(768),st=[0,.4,.75,1],ink=', 'if(k){try{const ink=');
  put('for(let i=0;i<256;i++){const v=ink?', "const pkey=k+(ink?'|ink':'|lit');let L=pal130.get(pkey);if(!L){L=new Uint8Array(768);const R=ramp(k).map(hx),st=[0,.4,.75,1];for(let i=0;i<256;i++){const v=ink?");
  put('L[i*3+2]=q[2]}','L[i*3+2]=q[2]}if(pal130.size>=96)pal130.delete(pal130.keys().next().value);pal130.set(pkey,L)}');
+ put("let sample=0,bad=0,weight=0,n=0,stable=0,settling=0;","let sample=0,bad=0,weight=0,n=0,stable=0,settling=0,stalls130=0;");
+ put("clear();stable=0;settling=360;backdropAt=-Infinity;frames=meter=0","clear();stalls130=0;stable=0;settling=360;backdropAt=-Infinity;frames=meter=0");
+ put("setLevel(0);clear();stable=0;return","setLevel(0);clear();stalls130=0;stable=0;return");
+ put("if(battle.paused||battle.scene78||document.hidden||ms<=0||ms>180){rest();return}","if(battle.paused||battle.scene78||document.hidden||!(ms>0)||ms>2400){rest();return}\n  // A single slow upload or tab wake is harmless. Sustained stalls formerly reset\n  // both samplers forever on slow WebViews. Change backing stores, never world units.\n  if(ms>=80){\n   if(++stalls130>=3){stable=0;clear();if(render120!==2)setLevel(2);return}\n   if(ms>180){clear();stable=0;return}\n  }else stalls130=0;");
+ put("const area=touch?(hard?700000:1050000):(hard?2050000:3200000);","const area=touch?(hard?520000:1050000):(hard?1120000:2850000);");
+ put("Math.max(touch?1:.8,Math.sqrt(area/(w*h)))","Math.max(touch?1:hard?.7:.85,Math.sqrt(area/(w*h)))");
+ put("p.save=save||QUAL==='low';budget=p.save||render120?3:6;","p.save=save||render120===2||QUAL==='low';budget=p.save||render120?3:6;");
+ put("const pad=72,k=Math.max(1,Math.min(PX*DPR,2.5,Math.sqrt(2600000/((w+144)*(h+144)))));","const pad=72,k=render120===2||QUAL==='low'?1:Math.max(1,Math.min(PX*DPR,render120?1.65:2.5,Math.sqrt(2600000/((w+144)*(h+144)))));");
+ put("if(Speed130.diagnostic)Speed130.tick(now);","const measured130=Speed130.diagnostic?performance.now():0;");
+ put("Smooth120.count(now,shown);","Smooth120.count(now,shown);if(Speed130.diagnostic)Speed130.tick(now,shown,performance.now()-measured130);");
+ put("function reenter(){\n  rest();last=performance.now();","function reenter(){\n  rest();Speed130.resetMeter();last=performance.now();");
  return {js,html}
 };

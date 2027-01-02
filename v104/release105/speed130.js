@@ -21,26 +21,31 @@ const Speed130=(()=>{
   if(Art105.host)jobs.push(Art105.pack('skin'),Art105.pack('front'));
   await Promise.race([Promise.all(jobs).catch(()=>{}),delay(950)])
  }
+ let cpu=0,peak=0;
+ function resetMeter(){prev=ticks=slow=peak=cpu=sampleAt=0}
  function stats(now=performance.now()){
   if(!badge)return;
-  const suffix=ticks&&now>sampleAt?'　'+Math.round(1000*ticks/(now-sampleAt))+' FPS　长帧 '+slow:'';
+  const suffix=ticks&&now>sampleAt?'　'+Math.round(1000*ticks/(now-sampleAt))+' FPS　长帧 '+slow+
+   '\n主线程 '+(cpu/ticks).toFixed(1)+' ms　峰值 '+Math.round(peak)+' ms　降档 '+render120:'';
   badge.textContent='菜单 '+(menuAt||'—')+' ms　战备 '+(fightAt||'…')+(fightAt?' ms':'')+suffix;
-  ticks=slow=0;prev=sampleAt=now
+  ticks=slow=cpu=peak=0;prev=sampleAt=now
  }
- function tick(now){
+ function tick(now,shown,work){
   if(!badge)return;
-  if(!battle||battle.paused||state!=='battle'||document.hidden){if(prev){ticks=0;stats(now);prev=0}return}
-  if(!prev){ticks=slow=0;sampleAt=prev=now;return}
+  if(!shown||!battle||battle.paused||state!=='battle'||document.hidden){
+   if(prev){resetMeter();stats(now);resetMeter()}return
+  }
+  if(!prev||now<=prev||now-prev>2400){resetMeter();sampleAt=prev=now;return}
   if(now-prev>50)slow++;
-  prev=now;ticks++;
+  cpu+=work;peak=Math.max(work,peak);prev=now;ticks++;
   if(now-sampleAt>=1500)stats(now)
  }
  function visible(){
   menuAt=mark('menu');
   if(diagnostic){
    badge=document.createElement('output');
-   badge.style.cssText='position:fixed;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:11px/1.5 monospace;color:#fff3c9;background:#100e17d9;padding:2px 6px;z-index:99999;pointer-events:none;white-space:nowrap';
-   document.body.appendChild(badge);stats()
+   badge.style.cssText='position:fixed;top:max(4px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);font:11px/1.5 monospace;color:#fff3c9;background:#100e17d9;padding:2px 6px;z-index:99999;pointer-events:none;white-space:pre;text-align:center';
+   document.body.appendChild(badge);stats();resetMeter()
   }
  }
  function notify(){
@@ -125,7 +130,7 @@ const Speed130=(()=>{
   let timer;
   batch=Promise.race([Promise.all(jobs.map(p=>p.then(()=>{if(active===token){progress++;notify()}}))),
    new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('等待资源超时')),28000)})])
-   .then(()=>{ready=true;fightAt=mark('ready');stats();preheat();quiet(later)})
+   .then(()=>{ready=true;fightAt=mark('ready');stats();resetMeter();preheat();quiet(later)})
    .finally(()=>{clearTimeout(timer);if(active===token){active=null;batch=null}});
   return batch
  }
@@ -159,7 +164,7 @@ const Speed130=(()=>{
   }
   list.length=w
  }
- return {request,front,prepare,visible,afterPaint,warm,wait,grid,age,tick,
+ return {request,front,prepare,visible,afterPaint,warm,wait,grid,age,tick,resetMeter,
   retry(){if(veil&&!veil.btn.hidden)veil.btn.click()},get diagnostic(){return diagnostic},get stopping(){return !!gate},
   get blocked(){return enabled&&!ready},get times(){return {menu:menuAt,ready:fightAt}}}
 })();

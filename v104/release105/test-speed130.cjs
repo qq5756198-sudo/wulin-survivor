@@ -55,9 +55,29 @@ function work(){
  }
  return [count,allocated.size]
 }
+function stress130(){
+ dialog=(a,next)=>next?.();Land117.launch(6);UI.innerHTML='';
+ const spans=(ms,n)=>{while(n-->0)Smooth120.watch(ms)};
+ const out=[];
+ for(const [w,h,d,touch] of [[1920,869,1,false],[390,844,3,true],[844,390,3,true],[1366,768,1,false]]){
+  innerWidth=w;innerHeight=h;devicePixelRatio=d;TOUCH.dev=touch;QUAL='high';SET.adapt97=true;resize();
+  const a=[W,H,LW,LH,PX,VW,VH,run.hp,battle.time],base=cv.width*cv.height;
+  spans(16.67,40);spans(800,1);spans(16.67,1);spans(400,2);assert.equal(render120,0);
+  battle.paused=true;spans(520,4);battle.paused=false;spans(520,2);assert.equal(render120,0);
+  document.hidden=true;spans(900,5);document.hidden=false;spans(3500,10);assert.equal(render120,0);
+  spans(630,3);assert.equal(render120,2);Perf85.begin(battle);assert(Perf85.busy&&Perf85.save);
+  assert.deepEqual(a,[W,H,LW,LH,PX,VW,VH,run.hp,battle.time]);
+  const load=cv.width*cv.height;assert(load<=base);
+  spans(760,4);assert.equal(render120,2);spans(16,750);assert.equal(render120,0);assert.equal(cv.width*cv.height,base);
+  SET.adapt97=false;spans(640,6);assert.equal(render120,0);SET.adapt97=true;out.push([w,h,base,load])
+ }
+ return out
+}
 const instance=engine('?stage=4');
 assert.deepEqual(JSON.parse(instance.call('JSON.stringify(('+work.toString()+')())')),[352,64]);
-assert.deepEqual(instance.log,[]);
+const slow=engine('?land=6');
+console.log('持续超长帧、降档与恢复',slow.call('('+stress130.toString()+')()'));
+assert.deepEqual(slow.log,[]);assert.deepEqual(instance.log,[]);
 // Run real loader and boot code with a deliberately delayed atlas and fast local fake images.
 async function startup(host){
  const asked=[],hold=[],buttons=[],img=[],seen=[],raf=[];
